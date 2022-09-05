@@ -6,10 +6,10 @@ import OptionsButton from "../components/OptionsButton";
 import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
 import Text from "../components/Text";
-import { IScreenProps } from "./screenTypes";
+import { IScreenNavigationProps } from "./screenTypes";
 import { ScreenName } from "../contexts/appContext/IAppContext";
 
-const OptionsScreen = ({ navigation }: IScreenProps) => {
+const OptionsScreen = ({ navigation }: IScreenNavigationProps) => {
 
 	return (
 		<Screen screen={true} style={styles.screen}>

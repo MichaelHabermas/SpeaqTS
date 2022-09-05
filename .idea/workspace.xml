@@ -6,19 +6,14 @@
   <component name="ChangeListManager">
     <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/ButtonMain.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/ButtonMain.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/HelpMenuItem.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/HelpMenuItem.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/MenuButton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/MenuButton.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/OptionsButton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/OptionsButton.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/IAppContext.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/IAppContext.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/navigation/Navigator.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/navigation/Navigator.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/Screen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/Screen.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/screens/GamePlayScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/GamePlayScreen.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/screens/LevelSelectScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/LevelSelectScreen.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/screens/OptionsResetScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/OptionsResetScreen.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/screens/OptionsScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/OptionsScreen.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/screens/StartScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/StartScreen.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/screenTypes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/screenTypes.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -32,7 +27,7 @@
     <option name="stateVersion" value="1" />
   </component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="ProjectErrors" />
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectId" id="2DrsFBtdzZFBq5aI9g4qXpyZh7d" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true">
@@ -86,7 +81,7 @@
       <updated>1661468443835</updated>
       <workItem from="1661468444204" duration="7046000" />
       <workItem from="1661619477739" duration="1835000" />
-      <workItem from="1661994447884" duration="41181000" />
+      <workItem from="1661994447884" duration="42037000" />
     </task>
     <servers />
   </component>

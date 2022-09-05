@@ -13,7 +13,7 @@ import DeckSelectionContainer from "../components/DeckSelectionContainer";
 
 // styles
 import defaultStyles from "../config/styles";
-import { IScreenProps } from "./screenTypes";
+import { IScreenNavigationProps } from "./screenTypes";
 import {ScreenName} from "../contexts/appContext/IAppContext";
 
 const levelCardsTest = [
@@ -54,7 +54,7 @@ const deckCardsTest = [
 	},
 ];
 
-const LevelSelectScreen = (props: IScreenProps): JSX.Element => {
+const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 	const { navigation } = props;
 
 

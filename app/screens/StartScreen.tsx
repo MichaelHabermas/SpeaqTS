@@ -1,24 +1,14 @@
-// libraries
 import React, { useContext } from "react";
 import { Image, StyleSheet } from "react-native";
-import { NavigationRoute, NavigationScreenProp } from 'react-navigation';
-
-// contexts
 import AppContext from "../contexts/appContext/appContext";
-
-//components
 import ButtonMain from "../components/ButtonMain";
 import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
-
-// TS
 import {IAppContext, ScreenName} from "../contexts/appContext/IAppContext";
-import { IScreenProps } from "./screenTypes";
-
-// assets
+import { IScreenNavigationProps } from "./screenTypes";
 import speaq_logo from "../assets/speaq_logo.png";
 
-const StartScreen = (props: IScreenProps): JSX.Element => {
+const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
 	const { navigation } = props;
 
 	const { profileCreated } = useContext<IAppContext>(AppContext);

@@ -16,15 +16,14 @@ import { deckShuffle, idxRandomizer } from "../gameLogic";
 
 // TODO: get this from the server/dynamically
 import { characters, decks, languages } from "../test_data";
-import { IScreenProps } from "./screenTypes";
-import {ScreenName} from "../contexts/appContext/IAppContext";
+import { IScreenNavigationProps } from "./screenTypes";
+import { ScreenName } from "../contexts/appContext/IAppContext";
 
 // setup
 const deckIndices: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 const initialIndex: number = idxRandomizer(12);
 
-const GamePlayScreen = (props: IScreenProps): JSX.Element => {
-	const { navigation } = props;
+const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	const [streak, setStreak] = useState<number>(12);
 	const [speaker, setSpeaker] = useState(characters[2]);
 	// const [currentDeck, setCurrentDeck] = useState(decks[currentDeckName].deck);

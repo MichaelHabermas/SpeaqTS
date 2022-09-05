@@ -7,7 +7,7 @@ import ScreenHeader from "../components/ScreenHeader";
 import OptionsButton from "../components/OptionsButton";
 import Text from "../components/Text";
 import VertScrollSelector from "../components/VertScrollSelector";
-import {IScreenProps} from "./screenTypes";
+import {IScreenNavigationProps} from "./screenTypes";
 import {AvailableLanguages, Gender, IAppContext, ScreenName} from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
 
@@ -21,7 +21,7 @@ const scrollOptions: AvailableLanguages[] = [
 	AvailableLanguages.Russian,
 ];
 
-const UserProfileScreen = ({ navigation }: IScreenProps): JSX.Element => {
+const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 
 	const { profileCreated, setProfileCreated, userProfile, setUserProfile, } =
 		useContext<IAppContext>(AppContext);

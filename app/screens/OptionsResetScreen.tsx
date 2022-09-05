@@ -6,11 +6,11 @@ import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
 import Text from "../components/Text";
 import defaultStyles from "../config/styles";
-import { IScreenProps } from "./screenTypes";
+import { IScreenNavigationProps } from "./screenTypes";
 import AppContext from "../contexts/appContext/appContext";
 import { IAppContext } from "../contexts/appContext/IAppContext";
 
-const OptionsScreen = ({ navigation }: IScreenProps): JSX.Element => {
+const OptionsScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	const { resetProfile } = useContext<IAppContext>(AppContext)
 
 	const handleReset = (): void => {

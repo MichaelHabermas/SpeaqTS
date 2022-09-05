@@ -1,10 +1,17 @@
-import React from "react";
+import React, {ReactNode} from "react";
 import Constants from "expo-constants";
 import { StyleSheet, ImageBackground, SafeAreaView, View } from "react-native";
-
 import speaq_logo from "../assets/speaq_logo.png";
 
-const Screen = ({ children, screen = false, style }): JSX.Element => {
+interface IScreenProps {
+	children: ReactNode;
+	screen?: boolean;
+	style?: any;
+}
+
+const Screen = (props: IScreenProps): JSX.Element => {
+	const { children, screen = false, style } = props;
+
 	return (
 		<ImageBackground
 			source={require("../assets/bg.png")}
