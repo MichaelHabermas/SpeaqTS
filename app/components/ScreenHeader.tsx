@@ -5,18 +5,31 @@ import defaultStyles from "../config/styles";
 import NavButton from "./NavButton";
 import Text from "./Text";
 
-const ScreenHeader = ({
-	children,
-	navLeftIcon,
-	navRightIcon,
-	navLeft,
-	navRight,
-	showLeftButton = true,
-	showRightButton = true,
-	showTitle = true,
-	title,
-	titleOffset,
-}): JSX.Element => {
+interface IScreenHeader {
+	navLeftIcon?: any;
+	navRightIcon?: any;
+	navLeft?: any;
+	navRight?: any;
+	showLeftButton?: boolean;
+	showRightButton?: boolean;
+	showTitle?: boolean;
+	title?: any;
+	titleOffset?: any;
+}
+
+const ScreenHeader = (props: IScreenHeader): JSX.Element => {
+	const {
+		navLeftIcon,
+		navRightIcon,
+		navLeft,
+		navRight,
+		showLeftButton = true,
+		showRightButton = true,
+		showTitle = true,
+		title,
+		titleOffset,
+	} = props;
+
 	return (
 		<View style={styles.container}>
 			{showTitle && (

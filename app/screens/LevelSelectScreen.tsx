@@ -1,8 +1,7 @@
-import React, {useState, useEffect, useContext} from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { StyleSheet, View } from "react-native";
 
 // redux
-// import { connect } from "react-redux";
 import { setCurrentGame } from "../../store/MandMActions";
 
 // components
@@ -14,10 +13,8 @@ import DeckSelectionContainer from "../components/DeckSelectionContainer";
 
 // styles
 import defaultStyles from "../config/styles";
-import {IScreenProps} from "./screenTypes";
-import {ScreenName} from "../contexts/appContext/AppContextProvider";
-import AppContext from "../contexts/appContext/appContext";
-import {IAppContext} from "../contexts/appContext/IAppContext";
+import { IScreenProps } from "./screenTypes";
+import { ScreenName } from "../contexts/appContext/AppContextProvider";
 
 const levelCardsTest = [
 	{ level: 1, unlocked: true, completed: false, isSelected: false },

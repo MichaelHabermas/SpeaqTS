@@ -21,13 +21,13 @@ import ScreenHeader from "../components/ScreenHeader";
 import OptionsButton from "../components/OptionsButton";
 import Text from "../components/Text";
 import VertScrollSelector from "../components/VertScrollSelector";
-import {IScreenProps} from "./screenTypes";
-import {ScreenName} from "../contexts/appContext/AppContextProvider";
-import {IAppContext} from "../contexts/appContext/IAppContext";
+import { IScreenProps } from "./screenTypes";
+import { ScreenName } from "../contexts/appContext/AppContextProvider";
+import { IAppContext } from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
 
 // TODO: will need to get this from the data
-const scrollOptions = [
+const scrollOptions: string[] = [
 	"English",
 	"Spanish",
 	"French",

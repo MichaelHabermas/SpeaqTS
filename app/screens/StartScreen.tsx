@@ -16,13 +16,12 @@ import { ScreenName } from "../contexts/appContext/AppContextProvider";
 import ButtonMain from "../components/ButtonMain";
 import { IScreenProps } from "./screenTypes";
 
-// TODO: can I type this
 const StartScreen = (props: IScreenProps): JSX.Element => {
 	const { navigation } = props;
-	const { profileCreated } = useContext<IAppContext>(AppContext);
-	const { OptionsReset, UserProfile, LevelSelect } = ScreenName;
 
-	// navLeftIcon={require("../assets/buttons/options_icon_light.png")}
+	const { profileCreated } = useContext<IAppContext>(AppContext);
+
+	const { OptionsReset, UserProfile, LevelSelect } = ScreenName;
 
 	return (
 		<Screen style={styles.screen}>
@@ -33,7 +32,6 @@ const StartScreen = (props: IScreenProps): JSX.Element => {
 				showTitle={false}
 			/>
 			<Image source={speaq_logo} style={styles.logo} />
-			 {/*// TODO: get from context */}
 			<ButtonMain title="Start" onPress={() => {
 				navigation.navigate(profileCreated ? LevelSelect : UserProfile)
 			}} />

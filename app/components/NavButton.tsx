@@ -3,7 +3,16 @@ import { StyleSheet, TouchableOpacity, Image } from "react-native";
 
 import { LinearGradient } from "expo-linear-gradient";
 
-const NavButton = ({ icon, onPress, positionAndSize, shape }): JSX.Element => {
+interface INavButton {
+	icon: any;
+	onPress: any;
+	positionAndSize: any;
+	shape?: any;
+}
+
+const NavButton = (props: INavButton): JSX.Element => {
+	const { icon, onPress, positionAndSize, shape } = props;
+
 	return (
 		<TouchableOpacity
 			onPress={onPress}

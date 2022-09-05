@@ -5,26 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/app/styles/config/styles.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/styles/config/themes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.json" beforeDir="false" afterPath="$PROJECT_DIR$/app.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/assets/splash.png" beforeDir="false" afterPath="$PROJECT_DIR$/app/assets/splash.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/components/ButtonMain.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/ButtonMain.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/components/NavButton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/NavButton.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/Text.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/Text.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/ScreenHeader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/ScreenHeader.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/screens/LevelSelectScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/LevelSelectScreen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/StartScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/StartScreen.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/styles/config/palette.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/config/palette.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/styles/config/styles.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/styles/config/themes.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/adaptive-icon.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/favicon.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/icon.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/splash.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -92,7 +80,7 @@
       <updated>1661468443835</updated>
       <workItem from="1661468444204" duration="7046000" />
       <workItem from="1661619477739" duration="1835000" />
-      <workItem from="1661994447884" duration="34194000" />
+      <workItem from="1661994447884" duration="36181000" />
     </task>
     <servers />
   </component>
