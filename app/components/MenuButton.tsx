@@ -16,6 +16,7 @@ interface IMenuButton {
 }
 
 const MenuButton = (props: IMenuButton): JSX.Element => {
+	// TODO: use style...?
 	const { chosen, onPress, title, style } = props;
 
 	return (

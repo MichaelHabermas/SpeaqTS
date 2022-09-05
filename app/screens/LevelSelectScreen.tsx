@@ -1,22 +1,17 @@
 import React, { useState, useEffect, useContext } from "react";
 import { StyleSheet, View } from "react-native";
-
-// redux
 import { setCurrentGame } from "../../store/MandMActions";
-
-// components
 import MenuButton from "../components/MenuButton";
 import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
 import LevelSelectionContainer from "../components/LevelSelectionContainer";
 import DeckSelectionContainer from "../components/DeckSelectionContainer";
-
-// styles
 import defaultStyles from "../config/styles";
 import { IScreenNavigationProps } from "./screenTypes";
-import {ScreenName} from "../contexts/appContext/IAppContext";
+import { DeckName, IAppContext, IGameDeck, IGameLevel, ScreenName } from "../contexts/appContext/IAppContext";
+import AppContext from "../contexts/appContext/appContext";
 
-const levelCardsTest = [
+const levelCardsTest: IGameLevel[] = [
 	{ level: 1, unlocked: true, completed: false, isSelected: false },
 	{ level: 2, unlocked: true, completed: false, isSelected: false },
 	{ level: 3, unlocked: true, completed: false, isSelected: false },
@@ -33,21 +28,21 @@ const levelCardsTest = [
 	{ level: 14, unlocked: true, completed: false, isSelected: false },
 	{ level: 15, unlocked: true, completed: false, isSelected: false },
 ];
-const deckCardsTest = [
-	{ name: "Numbers 1", unlocked: true, completed: false, isSelected: false },
-	{ name: "Numbers 2", unlocked: true, completed: false, isSelected: false },
-	{ name: "Numbers 3", unlocked: true, completed: false, isSelected: false },
-	{ name: "Food 1", unlocked: true, completed: false, isSelected: false },
-	{ name: "Animals 1", unlocked: true, completed: false, isSelected: false },
-	{ name: "Feelings", unlocked: true, completed: false, isSelected: false },
+const deckCardsTest: IGameDeck[] = [
+	{ name: DeckName.Numbers1, unlocked: true, completed: false, isSelected: false },
+	{ name: DeckName.Numbers2, unlocked: true, completed: false, isSelected: false },
+	{ name: DeckName.Numbers3, unlocked: true, completed: false, isSelected: false },
+	{ name: DeckName.Food1, unlocked: true, completed: false, isSelected: false },
+	{ name: DeckName.Animals1, unlocked: true, completed: false, isSelected: false },
+	{ name: DeckName.Feelings1, unlocked: true, completed: false, isSelected: false },
 	{
-		name: "Prepositions",
+		name: DeckName.Prepositions1,
 		unlocked: true,
 		completed: false,
 		isSelected: false,
 	},
 	{
-		name: "Shapes & Colors",
+		name: DeckName.ShapesAndColors1,
 		unlocked: true,
 		completed: false,
 		isSelected: false,
@@ -57,29 +52,25 @@ const deckCardsTest = [
 const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 	const { navigation } = props;
 
+	const { gameSettings, setGameSettings } = useContext<IAppContext>(AppContext);
 
 	const [menuChoice, setMenuChoice] = useState<boolean>(true);
 	// TODO: these should be renamed;  options, choices, but not cards
-	const [levelCards, setLevelCards] = useState(levelCardsTest);
-	const [deckCards, setDeckCards] = useState(deckCardsTest);
+	const [levelCards, setLevelCards] = useState<IGameLevel[]>(levelCardsTest);
+	const [deckCards, setDeckCards] = useState<IGameDeck[]>(deckCardsTest);
 
-	// const [newGameSettings, setNewGameSettings] = useState({
-	// 	currentLevel: currentLevel,
-	// 	currentDeckName: currentDeckName,
-	// });
-
-	// useEffect(() => {
-	// 	handleLevelSelection(currentLevel);
-	// 	// needed because of the way the local temp data is structured
-	// 	if (currentDeckName) {
-	// 		handleDeckSelection(
-	// 			currentDeckName
-	// 				.split("_")
-	// 				.map(word => word[0].toUpperCase() + word.slice(1))
-	// 				.join(" ")
-	// 		);
-	// 	}
-	// }, []);
+	useEffect(() => {
+		handleLevelSelection(gameSettings.currentLevel);
+		// needed because of the way the local temp data is structured
+		if (gameSettings.currentDeckName) {
+			handleDeckSelection(
+				gameSettings.currentDeckName
+					// .split("_")
+					// .map(word => word[0].toUpperCase() + word.slice(1))
+					// .join(" ")
+			);
+		}
+	}, []);
 
 	const handleGoBack = (): void => {
 		navigation.navigate(ScreenName.Start);
@@ -93,10 +84,10 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 					: { ...card, isSelected: false }
 			})
 		);
-		// setNewGameSettings({ ...newGameSettings, currentLevel: level });
+		setGameSettings({ ...gameSettings, currentLevel: level });
 	};
 
-	const handleDeckSelection = (deckName: string): void => {
+	const handleDeckSelection = (deckName: DeckName): void => {
 		setDeckCards(
 			deckCards.map(deck => {
 				return deck.name === deckName
@@ -104,14 +95,15 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 					: { ...deck, isSelected: false }
 			})
 		);
-		// setNewGameSettings({ ...newGameSettings, currentDeckName: deckName });
+		setGameSettings({ ...gameSettings, currentDeckName: deckName });
 	};
 
 	const handleSaveCurrentGameSettings = (): void => {
-		// if (newGameSettings.currentDeckName) {
-		// 	dispatch(setCurrentGame(newGameSettings));
+		if (gameSettings.currentDeckName) {
+			// what do i do with this?
+			// dispatch(setCurrentGame(newGameSettings));
 			navigation.navigate(ScreenName.GamePlay);
-		// }
+		}
 	};
 
 	return (
@@ -119,9 +111,9 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 			<ScreenHeader
 				navLeft={handleGoBack}
 				navLeftIcon={require("../assets/buttons/back_icon_dark.png")}
-				// showRightButton={
-				// 	newGameSettings.currentLevel && newGameSettings.currentDeckName
-				// }
+				showRightButton={
+					!!gameSettings.currentLevel && !!gameSettings.currentDeckName
+				}
 				navRight={handleSaveCurrentGameSettings}
 				navRightIcon={require("../assets/buttons/forward_icon_dark.png")}
 				title="Level Select"

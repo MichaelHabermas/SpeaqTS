@@ -1,5 +1,5 @@
-import React, {useContext, useState} from "react";
-import {Image, Modal, Pressable, StyleSheet, TouchableOpacity, View,} from "react-native";
+import React, {useContext, useEffect, useState} from "react";
+import { Image, Modal, Pressable, StyleSheet, TouchableOpacity, View } from "react-native";
 import ButtonMain from "../components/ButtonMain";
 import defaultStyles from "../config/styles";
 import Screen from "../components/Screen";
@@ -7,8 +7,8 @@ import ScreenHeader from "../components/ScreenHeader";
 import OptionsButton from "../components/OptionsButton";
 import Text from "../components/Text";
 import VertScrollSelector from "../components/VertScrollSelector";
-import {IScreenNavigationProps} from "./screenTypes";
-import {AvailableLanguages, Gender, IAppContext, ScreenName} from "../contexts/appContext/IAppContext";
+import { IScreenNavigationProps } from "./screenTypes";
+import { AvailableLanguages, Gender, IAppContext, ScreenName } from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
 
 // TODO: will need to get this from the data
@@ -23,7 +23,7 @@ const scrollOptions: AvailableLanguages[] = [
 
 const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 
-	const { profileCreated, setProfileCreated, userProfile, setUserProfile, } =
+	const { profileCreated, setProfileCreated, userProfile, setUserProfile } =
 		useContext<IAppContext>(AppContext);
 
 	const isUserFemale: boolean = userProfile.gender === Gender.Female;
@@ -31,7 +31,7 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
 	const [modalVisible, setModalVisible] = useState<boolean>(false);
 
 	// useEffect(() => {
-	// 	setNewProfile({
+	// 	setUserProfile({
 	// 		gender: gender,
 	// 		userLanguage: userLanguage,
 	// 		languageToLearn: null,

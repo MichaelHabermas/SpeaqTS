@@ -40,30 +40,55 @@ export enum AvailableLanguages {
     Russian = 'Russian',
 }
 
+export enum Games {
+    MatchAndMemory = 'Match and Memory',
+}
+
+export enum DeckName {
+    Numbers1 = 'Numbers 1',
+    Numbers2 = 'Numbers 2',
+    Numbers3 = 'Numbers 3',
+    Food1 = 'Food 1',
+    Animals1 = 'Animals 1',
+    Feelings1 = 'Feelings',
+    Prepositions1 = 'Prepositions',
+    ShapesAndColors1 = 'Shapes & Colors',
+}
+
+export interface IGameSettings {
+    currentGame: Games;
+    currentLevel: number;
+    currentDeckName: DeckName,
+}
+
 export interface IUserProfile {
     gender: Gender;
     userLanguage: AvailableLanguages;
     languageToLearn: AvailableLanguages | null;
 }
 
+interface IGameOptionsSettings {
+    unlocked: boolean;
+    completed: boolean;
+    isSelected: boolean;
+}
+
+export interface IGameDeck extends IGameOptionsSettings {
+    name: DeckName;
+}
+
+export interface IGameLevel extends IGameOptionsSettings {
+    level: number;
+}
+
 export interface IAppContext {
+    // app (maybe)
     profileCreated: boolean;
-    // TODO: rename parameter
-    setProfileCreated: (v: boolean) => void;
+    setProfileCreated: (isProfileCreated: boolean) => void;
     userProfile: IUserProfile;
-    setUserProfile;
+    setUserProfile: (userProfile: IUserProfile) => void;
     resetProfile: () => void;
-    // charPlates: ICharPlates;
-    // gameOver: boolean;
-    // gameOverMessage: ImageSourcePropType;
-    // isUserTurn: boolean;
-    // playerHands: IPlayerHands;
-    // removedCard: IImageAsset | null;
-    //
-    // handleSwitchPlate: () => void;
-    // playSound: (soundEffect: soundEffects) => Promise<void>;
-    // resetGame: () => void;
-    // setGameOver: (gamePlayState: boolean) => void;
-    // setGameOverMessage: (message: ImageSourcePropType) => void;
-    // takePlayerTurn: (cardsOfTaker: IImageAsset[], cardsOfBeingTaken: IImageAsset[]) => void;
+    // game (maybe)
+    gameSettings: IGameSettings;
+    setGameSettings: (gameSettings: IGameSettings) => void;
 }
