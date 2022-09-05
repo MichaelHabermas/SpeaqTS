@@ -1,5 +1,6 @@
 // types, enums, & interfaces
 import { ImageSourcePropType } from 'react-native';
+import {ScreenName} from "./AppContextProvider";
 
 // assets
 // import { gameAudio } from '../../../assets';
@@ -28,6 +29,9 @@ import { ImageSourcePropType } from 'react-native';
 // }
 
 export interface IAppContext {
+    profileCreated: boolean,
+    // TODO: rename parameter
+    setProfileCreated: (v: boolean) => void,
     // charPlates: ICharPlates;
     // gameOver: boolean;
     // gameOverMessage: ImageSourcePropType;
