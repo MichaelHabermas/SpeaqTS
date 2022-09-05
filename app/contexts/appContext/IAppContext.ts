@@ -1,8 +1,4 @@
-// types, enums, & interfaces
 import { ImageSourcePropType } from 'react-native';
-import {ScreenName} from "./AppContextProvider";
-
-// assets
 // import { gameAudio } from '../../../assets';
 // const { marimba, cardFlipSound, cupBtnSound } = gameAudio.soundFX;
 
@@ -12,26 +8,51 @@ import {ScreenName} from "./AppContextProvider";
 //     cupBtnSFX = cupBtnSound,
 // }
 
-// export interface IPlayerHands {
-//     userHand: IImageAsset[];
-//     opponentHand: IImageAsset[];
-// }
-//
-// export interface IImageAsset {
-//     id: string;
-//     name: string;
-//     image: ImageSourcePropType;
-// }
+export interface IImageAsset {
+    id: string;
+    name: string;
+    image: ImageSourcePropType;
+}
 
-// export interface ICharPlates {
-//     userPlate: IImageAsset;
-//     opponentPlate: IImageAsset;
-// }
+export enum ScreenName {
+    GameOver = 'GAME_OVER',
+    GamePlay = 'GAME_PLAY',
+    Help = 'HELP',
+    LevelSelect = 'LEVEL_SELECT',
+    Options = 'OPTIONS',
+    OptionsReset = 'OPTIONS_RESET',
+    Start = 'START',
+    UserProfile = 'USER_PROFILE',
+}
+
+export enum Gender {
+    Male,
+    Female,
+    // TODO: how will we handle other genders?
+}
+
+export enum AvailableLanguages {
+    English = 'English',
+    Spanish ='Spanish',
+    French = 'French',
+    Italian = 'Italian',
+    German = 'German',
+    Russian = 'Russian',
+}
+
+export interface IUserProfile {
+    gender: Gender;
+    userLanguage: AvailableLanguages;
+    languageToLearn: AvailableLanguages | null;
+}
 
 export interface IAppContext {
-    profileCreated: boolean,
+    profileCreated: boolean;
     // TODO: rename parameter
-    setProfileCreated: (v: boolean) => void,
+    setProfileCreated: (v: boolean) => void;
+    userProfile: IUserProfile;
+    setUserProfile;
+    resetProfile: () => void;
     // charPlates: ICharPlates;
     // gameOver: boolean;
     // gameOverMessage: ImageSourcePropType;

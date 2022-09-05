@@ -7,7 +7,7 @@ import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
 import Text from "../components/Text";
 import { IScreenProps } from "./screenTypes";
-import { ScreenName } from "../contexts/appContext/AppContextProvider";
+import { ScreenName } from "../contexts/appContext/IAppContext";
 
 const OptionsScreen = ({ navigation }: IScreenProps) => {
 
@@ -27,9 +27,8 @@ const OptionsScreen = ({ navigation }: IScreenProps) => {
 			<OptionsButton
 				onPress={() => navigation.navigate(ScreenName.Start)}
 				style={styles.buttonText}
-			>
-				EXIT
-			</OptionsButton>
+				btnText={'EXIT'}
+			/>
 		</Screen>
 	);
 }

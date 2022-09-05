@@ -1,35 +1,29 @@
-// libraries
 import React, { useState } from 'react';
-
-// contexts & reducers
 import AppContext from './appContext';
-
-// types, enums, & interfaces
-import { ImageSourcePropType } from 'react-native';
-
-export enum ScreenName {
-    GameOver = 'GAME_OVER',
-    GamePlay = 'GAME_PLAY',
-    Help = 'HELP',
-    LevelSelect = 'LEVEL_SELECT',
-    Options = 'OPTIONS',
-    OptionsReset = 'OPTIONS_RESET',
-    Start = 'START',
-    UserProfile = 'USER_PROFILE',
-}
-
-// helpers
-
-// assets
+import { AvailableLanguages, Gender, IUserProfile } from "./IAppContext";
 
 export const AppContextProvider = ({ children }): JSX.Element => {
     // const [state, dispatch] = useReducer(appReducer, {});
-    const [profileCreated, setProfileCreated] = useState<boolean>(true); // TODO: set to false default when ready
+
+    const defaultUserProfile: IUserProfile = {
+        gender: Gender.Female,
+        userLanguage: AvailableLanguages.English,
+        languageToLearn: null,
+    }
+    const [userProfile, setUserProfile] = useState<IUserProfile>(defaultUserProfile);
+    const [profileCreated, setProfileCreated] = useState<boolean>(!!userProfile.languageToLearn); // TODO: set to false default when ready
+
+    const resetProfile = (): void => {
+        setUserProfile(defaultUserProfile)
+    }
 
     return (
         <AppContext.Provider value={{
             profileCreated,
             setProfileCreated,
+            userProfile,
+            setUserProfile,
+            resetProfile,
         }}>
             {children}
         </AppContext.Provider>

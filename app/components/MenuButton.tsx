@@ -1,18 +1,25 @@
 import React from "react";
 import {
 	Image,
+	Pressable,
 	StyleSheet,
-	TouchableWithoutFeedback,
 	View,
 } from "react-native";
-
 import Text from "../components/Text";
-
 import defaultStyles from "../config/styles";
 
-const MenuButton = ({ chosen, onPress, title }): JSX.Element => {
+interface IMenuButton {
+	chosen: boolean;
+	onPress: () => any;
+	title: string;
+	style?: any;
+}
+
+const MenuButton = (props: IMenuButton): JSX.Element => {
+	const { chosen, onPress, title, style } = props;
+
 	return (
-		<TouchableWithoutFeedback onPress={onPress}>
+		<Pressable onPress={onPress}>
 			<View style={styles.container}>
 				{chosen && (
 					<Image
@@ -24,7 +31,7 @@ const MenuButton = ({ chosen, onPress, title }): JSX.Element => {
 					{title}
 				</Text>
 			</View>
-		</TouchableWithoutFeedback>
+		</Pressable>
 	);
 }
 

@@ -22,7 +22,7 @@ import OptionsScreen from "../screens/OptionsScreen";
 import OptionsResetScreen from "../screens/OptionsResetScreen";
 import StartScreen from "../screens/StartScreen";
 import UserProfileScreen from "../screens/UserProfileScreen";
-import {ScreenName} from "../contexts/appContext/AppContextProvider";
+import {ScreenName} from "../contexts/appContext/IAppContext";
 
 //redux
 // import store from "./store/store";

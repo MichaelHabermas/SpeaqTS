@@ -14,7 +14,7 @@ import DeckSelectionContainer from "../components/DeckSelectionContainer";
 // styles
 import defaultStyles from "../config/styles";
 import { IScreenProps } from "./screenTypes";
-import { ScreenName } from "../contexts/appContext/AppContextProvider";
+import {ScreenName} from "../contexts/appContext/IAppContext";
 
 const levelCardsTest = [
 	{ level: 1, unlocked: true, completed: false, isSelected: false },
@@ -130,12 +130,14 @@ const LevelSelectScreen = (props: IScreenProps): JSX.Element => {
 				<MenuButton
 					chosen={menuChoice}
 					onPress={() => setMenuChoice(true)}
+					// TODO: style not currently used, fix it
 					style={styles.selectionItem}
 					title="Level"
 				/>
 				<MenuButton
 					chosen={!menuChoice}
 					onPress={() => setMenuChoice(false)}
+					// TODO: style not currently used, fix it
 					style={styles.selectionItem}
 					title="Deck"
 				/>

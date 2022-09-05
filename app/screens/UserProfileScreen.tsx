@@ -1,19 +1,5 @@
-import React, {useState, useEffect, useContext} from "react";
-import {
-	Alert,
-	Modal,
-	StyleSheet,
-	TouchableOpacity,
-	View,
-	Image,
-	Pressable,
-} from "react-native";
-
-// redux
-// import { connect } from "react-redux";
-import { setProfile } from "../../store/MandMActions";
-
-// components
+import React, {useContext, useState} from "react";
+import {Image, Modal, Pressable, StyleSheet, TouchableOpacity, View,} from "react-native";
 import ButtonMain from "../components/ButtonMain";
 import defaultStyles from "../config/styles";
 import Screen from "../components/Screen";
@@ -21,31 +7,27 @@ import ScreenHeader from "../components/ScreenHeader";
 import OptionsButton from "../components/OptionsButton";
 import Text from "../components/Text";
 import VertScrollSelector from "../components/VertScrollSelector";
-import { IScreenProps } from "./screenTypes";
-import { ScreenName } from "../contexts/appContext/AppContextProvider";
-import { IAppContext } from "../contexts/appContext/IAppContext";
+import {IScreenProps} from "./screenTypes";
+import {AvailableLanguages, Gender, IAppContext, ScreenName} from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
 
 // TODO: will need to get this from the data
-const scrollOptions: string[] = [
-	"English",
-	"Spanish",
-	"French",
-	"Italian",
-	"German",
-	"Russian",
+const scrollOptions: AvailableLanguages[] = [
+	AvailableLanguages.English,
+	AvailableLanguages.Spanish,
+	AvailableLanguages.French,
+	AvailableLanguages.Italian,
+	AvailableLanguages.German,
+	AvailableLanguages.Russian,
 ];
 
 const UserProfileScreen = ({ navigation }: IScreenProps): JSX.Element => {
 
-	const { profileCreated, setProfileCreated } = useContext<IAppContext>(AppContext);
+	const { profileCreated, setProfileCreated, userProfile, setUserProfile, } =
+		useContext<IAppContext>(AppContext);
 
-	// const [newProfile, setNewProfile] = useState({
-	// 	gender: gender,
-	// 	userLanguage: userLanguage,
-	// 	languageToLearn: null,
-	// });
-	const [isFemale, setIsFemale] = useState<boolean>(true);
+	const isUserFemale: boolean = userProfile.gender === Gender.Female;
+
 	const [modalVisible, setModalVisible] = useState<boolean>(false);
 
 	// useEffect(() => {
@@ -56,16 +38,14 @@ const UserProfileScreen = ({ navigation }: IScreenProps): JSX.Element => {
 	// 	});
 	// }, []);
 
-	// const handleSelectGender = gender => {
-	// 	setIsFemale(gender === "female");
-	// 	setNewProfile({
-	// 		...newProfile,
-	// 		gender: gender,
-	// 	});
-	// };
+	const handleSelectGender = (gender: Gender): void => {
+		setUserProfile({
+			...userProfile,
+			gender: gender,
+		});
+	};
 
-	const handleSaveProfile = () => {
-		// dispatch(setProfile(newProfile));
+	const handleSaveProfile = (): void => {
 		navigation.navigate(ScreenName.LevelSelect);
 	};
 
@@ -122,17 +102,15 @@ const UserProfileScreen = ({ navigation }: IScreenProps): JSX.Element => {
 
 				<View style={styles.genderButtons}>
 					<OptionsButton
-						isSelected={isFemale}
-						// onPress={() => handleSelectGender("female")}
-					>
-						Female
-					</OptionsButton>
+						isSelected={isUserFemale}
+						onPress={() => handleSelectGender(Gender.Female)}
+						btnText={'Female'}
+					/>
 					<OptionsButton
-						isSelected={!isFemale}
-						// onPress={() => handleSelectGender("male")}
-					>
-						Male
-					</OptionsButton>
+						isSelected={!isUserFemale}
+						onPress={() => handleSelectGender(Gender.Female)}
+						btnText={'Male'}
+					/>
 				</View>
 			</View>
 
@@ -148,20 +126,20 @@ const UserProfileScreen = ({ navigation }: IScreenProps): JSX.Element => {
 					<VertScrollSelector
 						scrollOptions={scrollOptions}
 						style={styles.languageSelector}
-						// setNewProfile={setNewProfile}
-						// profile={newProfile}
+						setNewProfile={setUserProfile}
+						profile={userProfile}
 					/>
 				</View>
 			</View>
 
-			{/*{newProfile.languageToLearn && (*/}
-			<ButtonMain
-				// TODO: make conditional work again
-				onPress={handleSaveProfile}
-				style={styles.saveButton}
-				title="Save"
-			/>
-			{/*}*/}
+			{userProfile.languageToLearn &&
+				<ButtonMain
+					// TODO: make conditional work again
+					onPress={handleSaveProfile}
+					style={styles.saveButton}
+					title="Save"
+				/>
+			}
 		</Screen>
 	);
 }
@@ -251,11 +229,5 @@ const styles = StyleSheet.create({
 		fontSize: 30,
 	},
 });
-
-// const mapStateToProps = state => ({
-// 	gender: state.matchAndMemory.userProfile.gender,
-// 	userLanguage: state.matchAndMemory.userProfile.userLanguage,
-// 	languageToLearn: state.matchAndMemory.gameSettings.languageToLearn,
-// });
 
 export default UserProfileScreen;

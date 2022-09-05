@@ -1,5 +1,5 @@
 import React from "react";
-import { Pressable, StyleSheet, TouchableOpacity } from "react-native";
+import { Pressable, StyleSheet } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 
 import colors from "../config/colors";
@@ -12,7 +12,6 @@ export interface IButtonProps {
 	style?: any;
 }
 
-// const AppButton = ({ color = "yellow", onPress, style, title }): JSX.Element => {
 const AppButton = (props: IButtonProps): JSX.Element => {
 	const { color = "yellow", onPress, style, title = 'PRESS' } = props;
 	return (

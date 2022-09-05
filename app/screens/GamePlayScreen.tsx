@@ -17,7 +17,7 @@ import { deckShuffle, idxRandomizer } from "../gameLogic";
 // TODO: get this from the server/dynamically
 import { characters, decks, languages } from "../test_data";
 import { IScreenProps } from "./screenTypes";
-import {ScreenName} from "../contexts/appContext/AppContextProvider";
+import {ScreenName} from "../contexts/appContext/IAppContext";
 
 // setup
 const deckIndices: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
@@ -36,6 +36,9 @@ const GamePlayScreen = (props: IScreenProps): JSX.Element => {
 
 	// const preText: string = languages[languageToLearn].levels[currentLevel].pre;
 	// const postText: string = languages[languageToLearn].levels[currentLevel].post;
+
+	const preText: string = 'PRE ';
+	const postText: string = ' POST.';
 
 	// useEffect(() => {
 	// 	resetStreak();
@@ -127,6 +130,7 @@ const GamePlayScreen = (props: IScreenProps): JSX.Element => {
 			<SpeechBubble
 				character={speaker}
 				// text={`${preText}${currentRequestText.cardText}${postText}`}
+				text={`${preText} MIDDLE ${postText}`}
 			/>
 		</Screen>
 	);

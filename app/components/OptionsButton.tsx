@@ -1,37 +1,39 @@
 import React from "react";
 import {
+	Pressable,
 	StyleSheet,
-	TouchableOpacity,
-	TouchableWithoutFeedback,
 	View,
 } from "react-native";
 
 import defaultStyles from "../config/styles";
 import Text from "../components/Text";
 
-const OptionsButton = ({
-	children,
-	isSelected,
-	onPress,
-	style,
-	...otherProps
-}): JSX.Element => {
+interface IOptionsButton {
+	isSelected?: boolean,
+	onPress: any,
+	btnText: string;
+	style?: any,
+}
+
+const OptionsButton = (props: IOptionsButton): JSX.Element => {
+	const { isSelected = false, onPress, style, btnText = 'TEST' } = props;
+
 	return (
 		<>
-			<TouchableWithoutFeedback onPress={onPress}>
+			<Pressable onPress={onPress}>
 				<View style={[styles.container, style]}>
 					<Text fontFam="alfa" style={styles.text}>
-						{children}
+						{btnText}
 					</Text>
 					{isSelected && (
 						<View style={[styles.container, styles.selectedContainer, style]}>
 							<Text fontFam="alfa" style={styles.text}>
-								{children}
+								{btnText}
 							</Text>
 						</View>
 					)}
 				</View>
-			</TouchableWithoutFeedback>
+			</Pressable>
 		</>
 	);
 }

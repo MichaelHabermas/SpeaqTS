@@ -1,15 +1,19 @@
 import React from "react";
-import { View, StyleSheet, TouchableOpacity, Image } from "react-native";
-
-// components
+import { View, StyleSheet, Image, Pressable } from "react-native";
 import Text from "./Text";
-
-// styles
 import defaultStyles from "../config/styles";
 
-const HelpMenuItem = ({ card, onPress, fontFam }): JSX.Element => {
+interface IHelpMenuItem {
+	card: any;
+	onPress: () => any;
+	fontFam?: string;
+}
+
+const HelpMenuItem = (props: IHelpMenuItem): JSX.Element => {
+	const { card, onPress, fontFam = 'bowlby' } = props;
+
 	return (
-		<TouchableOpacity onPress={onPress}>
+		<Pressable onPress={onPress}>
 		{/*<TouchableOpacity underlayColor="gray" onPress={onPress}>*/}
 			<View style={styles.container}>
 				<View style={styles.textContainer}>
@@ -18,15 +22,16 @@ const HelpMenuItem = ({ card, onPress, fontFam }): JSX.Element => {
 					</Text>
 				</View>
 
-				<View onPress={onPress} style={styles.card}>
+				{/*<View onPress={onPress} style={styles.card}>*/}
+				<View style={styles.card}>
 					<Image
 						style={styles.cardBack}
 						source={require("../assets/cards/card_front.png")}
 					/>
-					<Image style={styles.cardImage} source={card.image} />
+					<Image style={styles.cardImage} source={card.image}/>
 				</View>
 			</View>
-		</TouchableOpacity>
+		</Pressable>
 	);
 }
 

@@ -1,20 +1,22 @@
+// libraries
 import React, { useContext } from "react";
 import { Image, StyleSheet } from "react-native";
 import { NavigationRoute, NavigationScreenProp } from 'react-navigation';
 
-// redux
-// import { connect } from "react-redux";
+// contexts
+import AppContext from "../contexts/appContext/appContext";
+
 //components
-import ScreenHeader from "../components/ScreenHeader";
+import ButtonMain from "../components/ButtonMain";
 import Screen from "../components/Screen";
+import ScreenHeader from "../components/ScreenHeader";
+
+// TS
+import {IAppContext, ScreenName} from "../contexts/appContext/IAppContext";
+import { IScreenProps } from "./screenTypes";
 
 // assets
 import speaq_logo from "../assets/speaq_logo.png";
-import AppContext from "../contexts/appContext/appContext";
-import { IAppContext } from "../contexts/appContext/IAppContext";
-import { ScreenName } from "../contexts/appContext/AppContextProvider";
-import ButtonMain from "../components/ButtonMain";
-import { IScreenProps } from "./screenTypes";
 
 const StartScreen = (props: IScreenProps): JSX.Element => {
 	const { navigation } = props;
@@ -57,9 +59,5 @@ const styles = StyleSheet.create({
 // const mapStateToProps = state => ({
 // 	profileCreated: state.matchAndMemory.profileCreated,
 // });
-
-// const mapActionsToProps = {
-//     updateRouterElem // unrelated example
-// }
 
 export default StartScreen;

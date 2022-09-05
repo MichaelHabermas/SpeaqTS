@@ -1,27 +1,22 @@
-import React from "react";
+import React, {useContext} from "react";
 import { StyleSheet } from "react-native";
-
-// redux
-// import { connect } from "react-redux";
 import { resetProfile } from "../../store/MandMActions";
-
-// components
 import OptionsButton from "../components/OptionsButton";
 import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
 import Text from "../components/Text";
-
-//styling
 import defaultStyles from "../config/styles";
+import { IScreenProps } from "./screenTypes";
+import AppContext from "../contexts/appContext/appContext";
+import { IAppContext } from "../contexts/appContext/IAppContext";
 
-const OptionsScreen = ({
-						   // dispatch,
-						   navigation
-}): JSX.Element => {
-	// const handleReset = (): void => {
-	// 	dispatch(resetProfile());
-	// 	navigation.navigate("Start");
-	// };
+const OptionsScreen = ({ navigation }: IScreenProps): JSX.Element => {
+	const { resetProfile } = useContext<IAppContext>(AppContext)
+
+	const handleReset = (): void => {
+		resetProfile();
+		navigation.navigate("Start");
+	};
 
 	return (
 		<Screen screen={true} style={styles.screen}>
@@ -38,11 +33,10 @@ const OptionsScreen = ({
 				undone.
 			</Text>
 			<OptionsButton
-				// onPress={handleReset}
+				onPress={handleReset}
 				style={styles.buttonText}
-			>
-				RESET
-			</OptionsButton>
+				btnText='RESET'
+			/>
 		</Screen>
 	);
 }
