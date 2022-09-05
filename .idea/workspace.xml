@@ -6,10 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/MenuButton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/MenuButton.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/NavButtonSection.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/NavButtonSection.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/IAppContext.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/IAppContext.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/LevelSelectScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/LevelSelectScreen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/GamePlayScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/GamePlayScreen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/OptionsResetScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/OptionsResetScreen.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -78,7 +78,7 @@
       <updated>1661468443835</updated>
       <workItem from="1661468444204" duration="7046000" />
       <workItem from="1661619477739" duration="1835000" />
-      <workItem from="1661994447884" duration="48478000" />
+      <workItem from="1661994447884" duration="51280000" />
     </task>
     <servers />
   </component>

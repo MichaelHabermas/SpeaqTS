@@ -1,9 +1,8 @@
 import React from "react";
-import { View, StyleSheet } from "react-native";
+import {StyleSheet, View} from "react-native";
 
 // redux
 // import { connect } from "react-redux";
-import { increaseLevel } from "../../store/MandMActions";
 
 // component
 import NavButton from "./NavButton";
@@ -12,10 +11,12 @@ import NavButton from "./NavButton";
 import home from "../assets/buttons/home_icon_dark.png";
 import replay from "../assets/buttons/replay_icon_dark.png";
 import next from "../assets/buttons/forward_icon_dark.png";
+import {ScreenName} from "../contexts/appContext/IAppContext";
 
 // const NavButtonSection = ({ navigation, dispatch }): JSX.Element => {
 const NavButtonSection = ({ navigation }): JSX.Element => {
-	const handleNavigation = (route, shouldProgress) => {
+
+	const handleNavigation = (route: ScreenName, shouldProgress) => {
 		// if (shouldProgress) {
 		// 	dispatch(increaseLevel());
 		// }
@@ -27,19 +28,19 @@ const NavButtonSection = ({ navigation }): JSX.Element => {
 			<View style={styles.buttonsContainer}>
 				<NavButton
 					icon={home}
-					onPress={() => handleNavigation("Start", true)}
+					onPress={() => handleNavigation(ScreenName.Start, true)}
 					positionAndSize={styles.navButtonPos}
 					shape={styles.navButton}
 				/>
 				<NavButton
 					icon={replay}
-					onPress={() => handleNavigation("GamePlay", false)}
+					onPress={() => handleNavigation(ScreenName.GamePlay, false)}
 					positionAndSize={styles.navButtonPos}
 					shape={styles.navButton}
 				/>
 				<NavButton
 					icon={next}
-					onPress={() => handleNavigation("GamePlay", true)}
+					onPress={() => handleNavigation(ScreenName.GamePlay, true)}
 					// GamePlay
 					positionAndSize={styles.navButtonPos}
 					shape={styles.navButton}

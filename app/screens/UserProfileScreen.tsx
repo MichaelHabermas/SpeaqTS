@@ -39,10 +39,12 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
 	// }, []);
 
 	const handleSelectGender = (gender: Gender): void => {
-		setUserProfile({
-			...userProfile,
-			gender: gender,
-		});
+		if (gender !== userProfile.gender) {
+			setUserProfile({
+				...userProfile,
+				gender: gender,
+			});
+		}
 	};
 
 	const handleSaveProfile = (): void => {
@@ -108,7 +110,7 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
 					/>
 					<OptionsButton
 						isSelected={!isUserFemale}
-						onPress={() => handleSelectGender(Gender.Female)}
+						onPress={() => handleSelectGender(Gender.Male)}
 						btnText={'Male'}
 					/>
 				</View>

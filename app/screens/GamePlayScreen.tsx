@@ -27,11 +27,11 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 	const [streak, setStreak] = useState<number>(12);
 	const [speaker, setSpeaker] = useState(characters[2]);
 	// const [currentDeck, setCurrentDeck] = useState(decks[currentDeckName].deck);
-	// const [currentRequestText, setCurrentRequestText] = useState({
-	// 	cardText: currentDeck[initialIndex].languages[languageToLearn],
-	// 	unchosen: deckIndices.filter(num => num != initialIndex),
-	// 	currentCardIndex: initialIndex,
-	// });
+	const [currentRequestText, setCurrentRequestText] = useState({
+		cardText: currentDeck[initialIndex].languages[languageToLearn],
+		unchosen: deckIndices.filter(num => num != initialIndex),
+		currentCardIndex: initialIndex,
+	});
 
 	// const preText: string = languages[languageToLearn].levels[currentLevel].pre;
 	// const postText: string = languages[languageToLearn].levels[currentLevel].post;
@@ -47,15 +47,15 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 	// 	setBubbleText();
 	// }, [currentDeck, currentRequestText.unchosen]);
 
-	const handleNavButtonTap = (screen): void => {
+	const handleNavButtonTap = (screen: ScreenName): void => {
 		streak > 0 && navigation.navigate(screen);
 	};
 
-	// const shuffleAndSet = (): void => {
-	// 	const shuffledDeck = deckShuffle(currentDeck);
-	// 	setCurrentDeck(shuffledDeck);
-	// 	setStreak(12);
-	// };
+	const shuffleAndSet = (): void => {
+		const shuffledDeck = deckShuffle(currentDeck);
+		setCurrentDeck(shuffledDeck);
+		setStreak(12);
+	};
 
 	// const determineNextCard = (array = deckIndices): void => {
 	// 	const randomCardIdx: number = array.length == 12
@@ -106,17 +106,16 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 	// 	determineNextCard();
 	// };
 
-	// const handleGameOver = (): void => {
-	// 	setStreak(streak - 1);
-	// 	setTimeout(() => {
-	// 		navigation.navigate("GameOver");
-	// 		resetStreak();
-	// 	}, 500);
-	// };
+	const handleGameOver = (): void => {
+		setStreak(streak - 1);
+		setTimeout(() => {
+			navigation.navigate(ScreenName.GameOver);
+			resetStreak();
+		}, 500);
+	};
 
 	return (
-		<Screen>
-		{/*<Screen style={styles.screen}>*/}
+		<Screen style={styles.screen}>
 			<ScreenHeader
 				navLeft={() => handleNavButtonTap(ScreenName.Options)}
 				navLeftIcon={require("../assets/buttons/options_icon_light.png")}
@@ -137,11 +136,4 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 
 const styles = StyleSheet.create({});
 
-// const mapStateToProps = state => ({
-// 	currentDeckName: state.matchAndMemory.gameSettings.currentDeckName,
-// 	currentLevel: state.matchAndMemory.gameSettings.currentLevel,
-// 	languageToLearn: state.matchAndMemory.gameSettings.languageToLearn,
-// });
-
-// export default connect(mapStateToProps)(GamePlayScreen);
 export default GamePlayScreen;

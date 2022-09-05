@@ -8,14 +8,14 @@ import Text from "../components/Text";
 import defaultStyles from "../config/styles";
 import { IScreenNavigationProps } from "./screenTypes";
 import AppContext from "../contexts/appContext/appContext";
-import { IAppContext } from "../contexts/appContext/IAppContext";
+import {IAppContext, ScreenName} from "../contexts/appContext/IAppContext";
 
 const OptionsScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	const { resetProfile } = useContext<IAppContext>(AppContext)
 
 	const handleReset = (): void => {
 		resetProfile();
-		navigation.navigate("Start");
+		navigation.navigate(ScreenName.Start);
 	};
 
 	return (
