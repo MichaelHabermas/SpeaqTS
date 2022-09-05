@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, {useState, useEffect, useContext} from "react";
 import { StyleSheet, View } from "react-native";
 
 // redux
@@ -16,6 +16,8 @@ import DeckSelectionContainer from "../components/DeckSelectionContainer";
 import defaultStyles from "../config/styles";
 import {IScreenProps} from "./screenTypes";
 import {ScreenName} from "../contexts/appContext/AppContextProvider";
+import AppContext from "../contexts/appContext/appContext";
+import {IAppContext} from "../contexts/appContext/IAppContext";
 
 const levelCardsTest = [
 	{ level: 1, unlocked: true, completed: false, isSelected: false },
@@ -57,6 +59,7 @@ const deckCardsTest = [
 
 const LevelSelectScreen = (props: IScreenProps): JSX.Element => {
 	const { navigation } = props;
+
 
 	const [menuChoice, setMenuChoice] = useState<boolean>(true);
 	// TODO: these should be renamed;  options, choices, but not cards

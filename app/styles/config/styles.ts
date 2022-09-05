@@ -13,7 +13,7 @@ import {
 
 export const useStyles = () => {
   const theme = useTheme();
-  const styles = StyleSheet.create({
+  return StyleSheet.create({
     ...components,
     ...global,
     ...startScreen,
@@ -29,5 +29,4 @@ export const useStyles = () => {
       justifyContent: "center",
     },
   });
-  return styles;
 };

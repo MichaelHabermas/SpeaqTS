@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleSheet, TouchableOpacity, Image } from "react-native";
 
-// import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "expo-linear-gradient";
 
 const NavButton = ({ icon, onPress, positionAndSize, shape }): JSX.Element => {
 	return (
@@ -9,12 +9,12 @@ const NavButton = ({ icon, onPress, positionAndSize, shape }): JSX.Element => {
 			onPress={onPress}
 			style={[styles.overContainer, positionAndSize]}
 		>
-			{/*<LinearGradient*/}
-			{/*	colors={["#F0FF49", "#FFF494"]}*/}
-			{/*	style={[styles.container, shape]}*/}
-			{/*>*/}
+			<LinearGradient
+				colors={["#F0FF49", "#FFF494"]}
+				style={[styles.container, shape]}
+			>
 				<Image source={icon} style={styles.icon} />
-			{/*</LinearGradient>*/}
+			</LinearGradient>
 		</TouchableOpacity>
 	);
 }

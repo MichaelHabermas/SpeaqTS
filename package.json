@@ -11,6 +11,8 @@
     "test": "jest --watchAll"
   },
   "dependencies": {
+    "@expo-google-fonts/alfa-slab-one": "^0.2.2",
+    "@expo-google-fonts/bowlby-one-sc": "^0.2.2",
     "@react-navigation/native": "^6.0.12",
     "@react-navigation/native-stack": "^6.8.0",
     "dotenv": "^16.0.1",
@@ -22,7 +24,9 @@
     "react-native-screens": "~3.15.0",
     "react-native-web": "~0.18.7",
     "react-navigation": "^4.4.4",
-    "ts-node": "^10.9.1"
+    "ts-node": "^10.9.1",
+    "expo-app-loading": "~2.1.0",
+    "expo-linear-gradient": "~11.4.0"
   },
   "devDependencies": {
     "@babel/core": "^7.12.9",

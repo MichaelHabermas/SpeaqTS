@@ -1,6 +1,6 @@
 import React from "react";
 import {Pressable, StyleSheet, TouchableOpacity} from "react-native";
-// import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from "expo-linear-gradient";
 
 import colors from "../config/colors";
 import Text from "./Text";
@@ -20,11 +20,11 @@ const AppButton = (props: IButtonProps): JSX.Element => {
 			// style={[styles.button, { backgroundColor: colors[color] }, style]}
 			onPress={onPress}
 		>
-			{/*<LinearGradient colors={["#F0FF49", "#FFF494"]} style={styles.button}>*/}
+			<LinearGradient colors={["#F0FF49", "#FFF494"]} style={styles.button}>
 				<Text style={styles.text} fontFam="alfa">
 					{title}
 				</Text>
-			{/*</LinearGradient>*/}
+			</LinearGradient>
 		</Pressable>
 	);
 }

@@ -23,8 +23,8 @@ export enum ScreenName {
 // assets
 
 export const AppContextProvider = ({ children }): JSX.Element => {
-    // const [state, dispatch] = useReducer(gameReducer, {});
-    const [profileCreated, setProfileCreated] = useState<boolean>(false); // TODO: set to false default when ready
+    // const [state, dispatch] = useReducer(appReducer, {});
+    const [profileCreated, setProfileCreated] = useState<boolean>(true); // TODO: set to false default when ready
 
     return (
         <AppContext.Provider value={{

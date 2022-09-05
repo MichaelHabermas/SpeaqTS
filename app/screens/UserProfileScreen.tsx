@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, {useState, useEffect, useContext} from "react";
 import {
 	Alert,
 	Modal,
@@ -23,6 +23,8 @@ import Text from "../components/Text";
 import VertScrollSelector from "../components/VertScrollSelector";
 import {IScreenProps} from "./screenTypes";
 import {ScreenName} from "../contexts/appContext/AppContextProvider";
+import {IAppContext} from "../contexts/appContext/IAppContext";
+import AppContext from "../contexts/appContext/appContext";
 
 // TODO: will need to get this from the data
 const scrollOptions = [
@@ -35,6 +37,9 @@ const scrollOptions = [
 ];
 
 const UserProfileScreen = ({ navigation }: IScreenProps): JSX.Element => {
+
+	const { profileCreated, setProfileCreated } = useContext<IAppContext>(AppContext);
+
 	// const [newProfile, setNewProfile] = useState({
 	// 	gender: gender,
 	// 	userLanguage: userLanguage,
@@ -105,7 +110,6 @@ const UserProfileScreen = ({ navigation }: IScreenProps): JSX.Element => {
 						onPress={() => {
 							// TODO: insert modal for gender info
 							setModalVisible(!modalVisible);
-							console.log(" Gender help is pushed");
 						}}
 						style={styles.genderInfoButton}
 					>

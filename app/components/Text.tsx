@@ -1,34 +1,33 @@
 import React from "react";
 import { Text, StyleSheet } from "react-native";
-// import AppLoading from "expo-app-loading";
-// import {
-// 	useFonts,
-// 	AlfaSlabOne_400Regular,
-// } from "@expo-google-fonts/alfa-slab-one";
-// import { BowlbyOneSC_400Regular } from "@expo-google-fonts/bowlby-one-sc";
+import AppLoading from "expo-app-loading";
+import {
+	useFonts,
+	AlfaSlabOne_400Regular,
+} from "@expo-google-fonts/alfa-slab-one";
+import { BowlbyOneSC_400Regular } from "@expo-google-fonts/bowlby-one-sc";
 
 import defaultStyles from "../config/styles";
 
 const AppText = ({ children, fontFam = "alfa", style, ...otherProps }): JSX.Element => {
-	// const [fontsLoaded] = useFonts({
-	// 	AlfaSlabOne_400Regular,
-	// 	BowlbyOneSC_400Regular,
-	// });
+	const [fontsLoaded] = useFonts({
+		AlfaSlabOne_400Regular,
+		BowlbyOneSC_400Regular,
+	});
 
-	// const fontyFont: string =
-	// 	fontFam == "alfa" ? "AlfaSlabOne_400Regular" : "BowlbyOneSC_400Regular";
-	//
-	// if (!fontsLoaded) {
-	// 	return <AppLoading />;
-	// }
+	const fontyFont: string = fontFam == "alfa" ? "AlfaSlabOne_400Regular" : "BowlbyOneSC_400Regular";
+
+	if (!fontsLoaded) {
+		return <AppLoading />;
+	}
 
 	return (
 		<Text
-			// numberOfLines={4}
+			numberOfLines={4}
 			style={[
 				styles.text,
 				style,
-				// { fontFamily: fontyFont || "AlfaSlabOne_400Regular" },
+				{ fontFamily: fontyFont || "AlfaSlabOne_400Regular" },
 			]}
 		>
 			{children}
