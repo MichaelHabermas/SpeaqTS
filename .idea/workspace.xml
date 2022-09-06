@@ -54,7 +54,7 @@
     "nodejs_package_manager_path": "npm",
     "prettierjs.PrettierConfiguration.Package": "/Users/Habermoose/Desktop/SpeaQ_rn_ts/SpeaqTS/node_modules/prettier",
     "settings.editor.selected.configurable": "editor.preferences.fonts.default",
-    "ts.external.directory.path": "C:\\Users\\super\\Documents\\michaelthegreat\\SpeaqTS\\node_modules\\typescript\\lib",
+    "ts.external.directory.path": "/Users/Habermoose/Desktop/SpeaqTS/node_modules/typescript/lib",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
