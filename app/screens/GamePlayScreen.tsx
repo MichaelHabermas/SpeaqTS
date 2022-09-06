@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, {useContext, useEffect, useState} from "react";
 import { StyleSheet } from "react-native";
 
 // redux
@@ -17,45 +17,62 @@ import { deckShuffle, idxRandomizer } from "../gameLogic";
 // TODO: get this from the server/dynamically
 import { characters, decks, languages } from "../test_data";
 import { IScreenNavigationProps } from "./screenTypes";
-import { ScreenName } from "../contexts/appContext/IAppContext";
+import {IAppContext, ScreenName} from "../contexts/appContext/IAppContext";
+import AppContext from "../contexts/appContext/appContext";
 
 // setup
-const deckIndices: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-const initialIndex: number = idxRandomizer(12);
+// const deckIndices: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+// const initialIndex: number = idxRandomizer(12);
 
 const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-	const [streak, setStreak] = useState<number>(12);
-	const [speaker, setSpeaker] = useState(characters[2]);
-	// const [currentDeck, setCurrentDeck] = useState(decks[currentDeckName].deck);
-	const [currentRequestText, setCurrentRequestText] = useState({
-		cardText: currentDeck[initialIndex].languages[languageToLearn],
-		unchosen: deckIndices.filter(num => num != initialIndex),
-		currentCardIndex: initialIndex,
-	});
+	const {
+		streak,
+		setStreak,
+		speaker,
+		setSpeaker,
+		currentDeck,
+		setCurrentDeck,
+		currentRequestText,
+		resetStreak,
+		shuffleAndSet,
+		setBubbleText,
+		handleCorrectCardChoice,
+		userProfile,
+		gameSettings,
+	} = useContext<IAppContext>(AppContext)
 
-	// const preText: string = languages[languageToLearn].levels[currentLevel].pre;
-	// const postText: string = languages[languageToLearn].levels[currentLevel].post;
+	// const [streak, setStreak] = useState<number>(12);
+	// const [speaker, setSpeaker] = useState(characters[2]);
+	// // const [currentDeck, setCurrentDeck] = useState(decks[currentDeckName].deck);
+	// const [currentRequestText, setCurrentRequestText] = useState({
+	// 	cardText: currentDeck[initialIndex].languages[languageToLearn],
+	// 	unchosen: deckIndices.filter(num => num != initialIndex),
+	// 	currentCardIndex: initialIndex,
+	// });
 
-	const preText: string = 'PRE ';
-	const postText: string = ' POST.';
+	const preText: string = languages[`${userProfile.languageToLearn}`].levels[gameSettings.currentLevel].pre;
+	const postText: string = languages[`${userProfile.languageToLearn}`].levels[gameSettings.currentLevel].post;
 
-	// useEffect(() => {
-	// 	resetStreak();
-	// }, []);
+	// const preText: string = 'PRE ';
+	// const postText: string = ' POST.';
 
-	// useEffect(() => {
-	// 	setBubbleText();
-	// }, [currentDeck, currentRequestText.unchosen]);
+	useEffect(() => {
+		resetStreak();
+	}, []);
+
+	useEffect(() => {
+		setBubbleText();
+	}, [currentDeck, currentRequestText.unchosen]);
 
 	const handleNavButtonTap = (screen: ScreenName): void => {
 		streak > 0 && navigation.navigate(screen);
 	};
 
-	const shuffleAndSet = (): void => {
-		const shuffledDeck = deckShuffle(currentDeck);
-		setCurrentDeck(shuffledDeck);
-		setStreak(12);
-	};
+	// const shuffleAndSet = (): void => {
+	// 	const shuffledDeck = deckShuffle(currentDeck);
+	// 	setCurrentDeck(shuffledDeck);
+	// 	setStreak(12);
+	// };
 
 	// const determineNextCard = (array = deckIndices): void => {
 	// 	const randomCardIdx: number = array.length == 12
@@ -82,18 +99,18 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 	// 	}
 	// };
 
-	// const handleCardTap = (cardText): void => {
-	// 	// prevent over-selecting cards on game over
-	// 	if (streak <= 0) return;
-	//
-	// 	if (cardText === currentRequestText.cardText) {
-	// 		streak <= 1
-	// 			? handleGameOver()
-	// 			: handleCorrectCardChoice()
-	// 	} else {
-	// 		resetStreak();
-	// 	}
-	// };
+	const handleCardTap = (cardText): void => {
+		// prevent over-selecting cards on game over
+		if (streak <= 0) return;
+
+		if (cardText === currentRequestText.cardText) {
+			streak <= 1
+				? handleGameOver()
+				: handleCorrectCardChoice()
+		} else {
+			resetStreak();
+		}
+	};
 
 	// const handleCorrectCardChoice = (): void => {
 	// 	determineNextCard(currentRequestText.unchosen);
@@ -115,7 +132,8 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 	};
 
 	return (
-		<Screen style={styles.screen}>
+		<Screen>
+		{/*<Screen style={styles.screen}>*/}
 			<ScreenHeader
 				navLeft={() => handleNavButtonTap(ScreenName.Options)}
 				navLeftIcon={require("../assets/buttons/options_icon_light.png")}
@@ -124,11 +142,11 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 				showTitle={false}
 			/>
 			<StreakTracker streak={streak} />
-			{/*<GameCardsContainer handleCardTap={handleCardTap} deck={currentDeck} />*/}
+			<GameCardsContainer handleCardTap={handleCardTap} deck={currentDeck} />
 			<SpeechBubble
 				character={speaker}
-				// text={`${preText}${currentRequestText.cardText}${postText}`}
-				text={`${preText} MIDDLE ${postText}`}
+				text={`${preText}${currentRequestText.cardText}${postText}`}
+				// text={`${preText} MIDDLE ${postText}`}
 			/>
 		</Screen>
 	);

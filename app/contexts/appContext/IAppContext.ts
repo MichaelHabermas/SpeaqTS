@@ -83,12 +83,27 @@ export interface IGameLevel extends IGameOptionsSettings {
 
 export interface IAppContext {
     // app (maybe)
-    profileCreated: boolean;
-    setProfileCreated: (isProfileCreated: boolean) => void;
+    isProfileCreated: boolean;
     userProfile: IUserProfile;
     setUserProfile: (userProfile: IUserProfile) => void;
     resetProfile: () => void;
     // game (maybe)
     gameSettings: IGameSettings;
     setGameSettings: (gameSettings: IGameSettings) => void;
+    streak: number;
+    setStreak: (newStreak: number) => void;
+    speaker;
+    setSpeaker;
+    currentDeck;
+    setCurrentDeck;
+    currentRequestText;
+    // setCurrentRequestText;
+    shuffleAndSet: () => void;
+    // TODO: rename this parameter (array)
+    determineNextCard: (array: number[]) => void;
+    resetStreak: () => void;
+    setBubbleText: () => void;
+    handleCorrectCardChoice: () => void;
 }
+
+

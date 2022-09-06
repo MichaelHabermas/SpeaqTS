@@ -11,7 +11,7 @@ import speaq_logo from "../assets/speaq_logo.png";
 const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
 	const { navigation } = props;
 
-	const { profileCreated } = useContext<IAppContext>(AppContext);
+	const { isProfileCreated } = useContext<IAppContext>(AppContext);
 
 	const { OptionsReset, UserProfile, LevelSelect } = ScreenName;
 
@@ -25,7 +25,7 @@ const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
 			/>
 			<Image source={speaq_logo} style={styles.logo} />
 			<ButtonMain title="Start" onPress={() => {
-				navigation.navigate(profileCreated ? LevelSelect : UserProfile)
+				navigation.navigate(isProfileCreated ? LevelSelect : UserProfile)
 			}} />
 		</Screen>
 	);

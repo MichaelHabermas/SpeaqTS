@@ -1,3 +1,6 @@
+import {ImageSourcePropType} from "react-native";
+import {DeckName, Gender} from "./contexts/appContext/IAppContext";
+
 // characters
 import sasha from "./assets/speech_bubbles/sasha.png";
 import toby from "./assets/speech_bubbles/toby.png";
@@ -117,37 +120,45 @@ import surprised from "./assets/cards/feelings/surprised.png";
 import suspicious from "./assets/cards/feelings/suspicious.png";
 import tired from "./assets/cards/feelings/tired.png";
 
-const characters = [
+
+
+interface Character {
+    id: number;
+    image: ImageSourcePropType;
+    gender: Gender;
+}
+
+const characters: Character[] = [
     {
         id: 1,
         image: toby,
-        gender: "male",
+        gender: Gender.Male,
     },
     {
         id: 2,
         image: sasha,
-        gender: "female",
+        gender: Gender.Female,
     },
     {
         id: 3,
         image: steven,
-        gender: "male",
+        gender: Gender.Male,
     },
     {
         id: 4,
         image: andrea,
-        gender: "female",
+        gender: Gender.Female,
     },
     {
         id: 5,
         image: jessica,
-        gender: "female",
+        gender: Gender.Female,
     },
 ];
 
 // TODO: THIS NEEDS WORK...look at food_1 and numbers_1, vs LSS
-const decks = {
-    food_1: {
+const decks: Record<DeckName, any> = {
+    [DeckName.Food1]: {
         unlocked: true,
         completed: false,
         isSelected: false,
@@ -337,7 +348,7 @@ const decks = {
             },
         ],
     },
-    feelings: {
+    [DeckName.Feelings1]: {
         unlocked: true,
         completed: false,
         isSelected: false,
@@ -500,7 +511,7 @@ const decks = {
             },
         ],
     },
-    numbers_1: {
+    [DeckName.Numbers1]: {
         locked: "false",
         deck: [
             {
@@ -661,7 +672,7 @@ const decks = {
             },
         ],
     },
-    numbers_2: {
+    [DeckName.Numbers2]: {
         locked: "false",
         deck: [
             {
@@ -822,7 +833,7 @@ const decks = {
             },
         ],
     },
-    numbers_3: {
+    [DeckName.Numbers3]: {
         locked: "false",
         deck: [
             {
@@ -983,7 +994,7 @@ const decks = {
             },
         ],
     },
-    "shapes_&_colors": {
+    [DeckName.ShapesAndColors1]: {
         locked: "false",
         deck: [
             {
@@ -1144,7 +1155,7 @@ const decks = {
             },
         ],
     },
-    prepositions: {
+    [DeckName.Prepositions1]: {
         locked: "false",
         deck: [
             {
@@ -1306,7 +1317,7 @@ const decks = {
             },
         ],
     },
-    animals_1: {
+    [DeckName.Animals1]: {
         locked: "false",
         deck: [
             {
@@ -1467,110 +1478,110 @@ const decks = {
             },
         ],
     },
-    template: {
-        locked: "true",
-        deck: [
-            {
-                id: 1,
-                image: card_0,
-                isFlipped: false,
-                languages: {
-                    english: "",
-                },
-            },
-            {
-                id: 2,
-                image: card_0,
-                isFlipped: false,
-                languages: {
-                    english: "",
-                },
-            },
-            {
-                id: 3,
-                image: card_0,
-                isFlipped: false,
-                languages: {
-                    english: "",
-                },
-            },
-            {
-                id: 4,
-                image: card_0,
-                isFlipped: false,
-                languages: {
-                    english: "",
-                },
-            },
-            {
-                id: 5,
-                image: card_0,
-                isFlipped: false,
-                languages: {
-                    english: "",
-                },
-            },
-            {
-                id: 6,
-                image: card_0,
-                isFlipped: false,
-                languages: {
-                    english: "",
-                },
-            },
-            {
-                id: 7,
-                image: card_0,
-                isFlipped: false,
-                languages: {
-                    english: "",
-                },
-            },
-            {
-                id: 8,
-                image: card_0,
-                isFlipped: false,
-                languages: {
-                    english: "",
-                },
-            },
-            {
-                id: 9,
-                image: card_0,
-                isFlipped: false,
-                languages: {
-                    english: "",
-                },
-            },
-            {
-                id: 10,
-                image: card_0,
-                isFlipped: false,
-                languages: {
-                    english: "",
-                },
-            },
-            {
-                id: 11,
-                image: card_0,
-                isFlipped: false,
-                languages: {
-                    english: "",
-                },
-            },
-            {
-                id: 12,
-                image: card_0,
-                isFlipped: false,
-                languages: {
-                    english: "",
-                },
-            },
-        ],
-    },
+    // [DeckName.Template]: {
+    //     locked: "true",
+    //     deck: [
+    //         {
+    //             id: 1,
+    //             image: card_0,
+    //             isFlipped: false,
+    //             languages: {
+    //                 english: "",
+    //             },
+    //         },
+    //         {
+    //             id: 2,
+    //             image: card_0,
+    //             isFlipped: false,
+    //             languages: {
+    //                 english: "",
+    //             },
+    //         },
+    //         {
+    //             id: 3,
+    //             image: card_0,
+    //             isFlipped: false,
+    //             languages: {
+    //                 english: "",
+    //             },
+    //         },
+    //         {
+    //             id: 4,
+    //             image: card_0,
+    //             isFlipped: false,
+    //             languages: {
+    //                 english: "",
+    //             },
+    //         },
+    //         {
+    //             id: 5,
+    //             image: card_0,
+    //             isFlipped: false,
+    //             languages: {
+    //                 english: "",
+    //             },
+    //         },
+    //         {
+    //             id: 6,
+    //             image: card_0,
+    //             isFlipped: false,
+    //             languages: {
+    //                 english: "",
+    //             },
+    //         },
+    //         {
+    //             id: 7,
+    //             image: card_0,
+    //             isFlipped: false,
+    //             languages: {
+    //                 english: "",
+    //             },
+    //         },
+    //         {
+    //             id: 8,
+    //             image: card_0,
+    //             isFlipped: false,
+    //             languages: {
+    //                 english: "",
+    //             },
+    //         },
+    //         {
+    //             id: 9,
+    //             image: card_0,
+    //             isFlipped: false,
+    //             languages: {
+    //                 english: "",
+    //             },
+    //         },
+    //         {
+    //             id: 10,
+    //             image: card_0,
+    //             isFlipped: false,
+    //             languages: {
+    //                 english: "",
+    //             },
+    //         },
+    //         {
+    //             id: 11,
+    //             image: card_0,
+    //             isFlipped: false,
+    //             languages: {
+    //                 english: "",
+    //             },
+    //         },
+    //         {
+    //             id: 12,
+    //             image: card_0,
+    //             isFlipped: false,
+    //             languages: {
+    //                 english: "",
+    //             },
+    //         },
+    //     ],
+    // },
 };
 
-const levels = {
+const levels: Record<string, any> = {
     1: {
         languages: {
             english: {
