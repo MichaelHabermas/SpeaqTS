@@ -1,7 +1,16 @@
 import React, { useState } from 'react';
 import AppContext from './appContext';
-import {AvailableLanguages, DeckName, Games, Gender, IGameSettings, IUserProfile, ScreenName} from "./IAppContext";
-import {deckShuffle, idxRandomizer} from "../../gameLogic";
+import {
+    AvailableLanguages,
+    DeckName,
+    Games,
+    Gender,
+    ICardChoice,
+    IGameSettings,
+    IUserProfile,
+    ScreenName
+} from "./IAppContext";
+import {deckShuffle, getRandomIdx} from "../../gameLogic";
 import { characters, decks, languages } from "../../test_data";
 
 export const AppContextProvider = ({ children }): JSX.Element => {
@@ -25,14 +34,20 @@ export const AppContextProvider = ({ children }): JSX.Element => {
     const [speaker, setSpeaker] = useState(characters[2]);
 
     const deckIndices: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-    const initialIndex: number = idxRandomizer(12);
+    const initialIndex: number = getRandomIdx(12);
 
     const [currentDeck, setCurrentDeck] = useState(decks[`${gameSettings.currentDeckName}`].deck);
-    const [currentRequestText, setCurrentRequestText] = useState({
-    	cardText: currentDeck[initialIndex].languages[userProfile.languageToLearn],
-    	unchosen: deckIndices.filter(num => num != initialIndex),
-    	currentCardIndex: initialIndex,
-    });
+    const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(deckIndices)
+
+    const defaultCurrCardToChoose: ICardChoice = {
+        cardText: currentDeck[initialIndex].languages[userProfile.languageToLearn],
+        cardIndex: initialIndex,
+    }
+    const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>(defaultCurrCardToChoose)
+
+    console.log("cardText: ", currCardToChoose.cardText)
+    console.log("remainingCardIdxs: ", remainingCardIdxs)
+    console.log("cardIndex: ", currCardToChoose.cardIndex)
 
     const resetProfile = (): void => { setUserProfile(defaultUserProfile) };
 
@@ -42,37 +57,36 @@ export const AppContextProvider = ({ children }): JSX.Element => {
         setStreak(12);
     };
 
-    const determineNextCard = (array: number[] = deckIndices): void => {
-    	const randomCardIdx: number = array.length == 12
-    		? idxRandomizer(array.length)
-    		: currentRequestText.unchosen[idxRandomizer(array.length)];
+    const determineNextCard = (remainingCardIdxs: number[] = deckIndices): void => {
+    	const randomCardIdx: number = remainingCardIdxs.length === 12
+    		? getRandomIdx(remainingCardIdxs.length)
+    		: remainingCardIdxs[getRandomIdx(remainingCardIdxs.length)];
 
-    	setCurrentRequestText({
-    		...currentRequestText,
-    		currentCardIndex: randomCardIdx,
-    		cardText: currentDeck[randomCardIdx].languages[userProfile.languageToLearn],
-    		unchosen: array.filter(num => num != randomCardIdx),
-    	});
+        setRemainingCardIdxs(remainingCardIdxs.filter((num: number) => num !== randomCardIdx));
+        setCurrCardToChoose({
+            cardText: currentDeck[randomCardIdx].languages[userProfile.languageToLearn],
+            cardIndex: randomCardIdx,
+        });
     };
 
-    const resetStreak = (): void => {
+    const resetGame = (): void => {
         shuffleAndSet();
         determineNextCard();
     };
 
     const setBubbleText = (): void => {
     	if (streak >= 0) {
-    		setCurrentRequestText({
-    			...currentRequestText,
-    			cardText: currentDeck[currentRequestText.currentCardIndex].languages[userProfile.languageToLearn],
-    		});
+            setCurrCardToChoose({
+                ...currCardToChoose,
+                cardText: currentDeck[currCardToChoose.cardIndex].languages[userProfile.languageToLearn]
+            })
     	}
     };
 
     const handleCorrectCardChoice = (): void => {
-    	determineNextCard(currentRequestText.unchosen);
+    	determineNextCard(remainingCardIdxs);
     	setStreak(streak - 1);
-    	setSpeaker(characters[idxRandomizer(characters.length)]);
+    	setSpeaker(characters[getRandomIdx(characters.length)]);
     };
 
     return (
@@ -91,13 +105,15 @@ export const AppContextProvider = ({ children }): JSX.Element => {
             setSpeaker,
             currentDeck,
             setCurrentDeck,
-            currentRequestText,
+            // currentRequestText,
             // setCurrentRequestText,
             shuffleAndSet,
             determineNextCard,
-            resetStreak,
+            resetGame,
             setBubbleText,
-            handleCorrectCardChoice
+            handleCorrectCardChoice,
+            remainingCardIdxs,
+            currCardToChoose,
         }}>
             {children}
         </AppContext.Provider>

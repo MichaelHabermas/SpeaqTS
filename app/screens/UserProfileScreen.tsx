@@ -23,7 +23,7 @@ const scrollOptions: AvailableLanguages[] = [
 
 const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 
-	const { profileCreated, setProfileCreated, userProfile, setUserProfile } =
+	const { userProfile, setUserProfile } =
 		useContext<IAppContext>(AppContext);
 
 	const isUserFemale: boolean = userProfile.gender === Gender.Female;

@@ -81,6 +81,11 @@ export interface IGameLevel extends IGameOptionsSettings {
     level: number;
 }
 
+export interface ICardChoice {
+    cardText: string;
+    cardIndex: number;
+}
+
 export interface IAppContext {
     // app (maybe)
     isProfileCreated: boolean;
@@ -96,14 +101,16 @@ export interface IAppContext {
     setSpeaker;
     currentDeck;
     setCurrentDeck;
-    currentRequestText;
+    // currentRequestText;
     // setCurrentRequestText;
     shuffleAndSet: () => void;
     // TODO: rename this parameter (array)
     determineNextCard: (array: number[]) => void;
-    resetStreak: () => void;
+    resetGame: () => void;
     setBubbleText: () => void;
     handleCorrectCardChoice: () => void;
+    remainingCardIdxs: number[];
+    currCardToChoose: ICardChoice;
 }
 
 

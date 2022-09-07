@@ -11,7 +11,7 @@ import { IScreenNavigationProps } from "./screenTypes";
 import { DeckName, IAppContext, IGameDeck, IGameLevel, ScreenName } from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
 
-const levelCardsTest: IGameLevel[] = [
+const levelOptionsTest: IGameLevel[] = [
 	{ level: 1, unlocked: true, completed: false, isSelected: false },
 	{ level: 2, unlocked: true, completed: false, isSelected: false },
 	{ level: 3, unlocked: true, completed: false, isSelected: false },
@@ -28,7 +28,7 @@ const levelCardsTest: IGameLevel[] = [
 	{ level: 14, unlocked: true, completed: false, isSelected: false },
 	{ level: 15, unlocked: true, completed: false, isSelected: false },
 ];
-const deckCardsTest: IGameDeck[] = [
+const deckOptionsTest: IGameDeck[] = [
 	{ name: DeckName.Numbers1, unlocked: true, completed: false, isSelected: false },
 	{ name: DeckName.Numbers2, unlocked: true, completed: false, isSelected: false },
 	{ name: DeckName.Numbers3, unlocked: true, completed: false, isSelected: false },
@@ -54,10 +54,12 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 
 	const { gameSettings, setGameSettings } = useContext<IAppContext>(AppContext);
 
+	// Level or Deck (coming soon game choice)
 	const [menuChoice, setMenuChoice] = useState<boolean>(true);
+
 	// TODO: these should be renamed;  options, choices, but not cards
-	const [levelCards, setLevelCards] = useState<IGameLevel[]>(levelCardsTest);
-	const [deckCards, setDeckCards] = useState<IGameDeck[]>(deckCardsTest);
+	const [levelOptions, setLevelOptions] = useState<IGameLevel[]>(levelOptionsTest);
+	const [deckOptions, setDeckOptions] = useState<IGameDeck[]>(deckOptionsTest);
 
 	useEffect(() => {
 		handleLevelSelection(gameSettings.currentLevel);
@@ -77,8 +79,8 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 	};
 
 	const handleLevelSelection = (level: number): void => {
-		setLevelCards(
-			levelCards.map(card => {
+		setLevelOptions(
+			levelOptions.map(card => {
 				return card.level === level
 					? { ...card, isSelected: true }
 					: { ...card, isSelected: false }
@@ -88,8 +90,8 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 	};
 
 	const handleDeckSelection = (deckName: DeckName): void => {
-		setDeckCards(
-			deckCards.map(deck => {
+		setDeckOptions(
+			deckOptions.map(deck => {
 				return deck.name === deckName
 					? { ...deck, isSelected: true }
 					: { ...deck, isSelected: false }
@@ -136,11 +138,11 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 			</View>
 			{menuChoice
 				? <LevelSelectionContainer
-					levelCards={levelCards}
+					levelCards={levelOptions}
 					handleLevelSelection={handleLevelSelection}
 				/>
 				: <DeckSelectionContainer
-					deckCards={deckCards}
+					deckCards={deckOptions}
 					handleDeckSelection={handleDeckSelection}
 				/>
 			}
