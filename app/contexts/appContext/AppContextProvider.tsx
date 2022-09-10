@@ -11,7 +11,7 @@ import {
     ScreenName
 } from "./IAppContext";
 import {deckShuffle, getRandomIdx} from "../../gameLogic";
-import { characters, decks, languages } from "../../test_data";
+import { characters, decks, languageLevels } from "../../test_data";
 
 export const AppContextProvider = ({ children }): JSX.Element => {
     // const [state, dispatch] = useReducer(appReducer, {});
@@ -40,7 +40,7 @@ export const AppContextProvider = ({ children }): JSX.Element => {
     const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(deckIndices)
 
     const defaultCurrCardToChoose: ICardChoice = {
-        cardText: currentDeck[initialIndex].languages[userProfile.languageToLearn],
+        cardText: currentDeck[initialIndex].languageLevels[userProfile.languageToLearn],
         cardIndex: initialIndex,
     }
     const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>(defaultCurrCardToChoose)
@@ -64,7 +64,7 @@ export const AppContextProvider = ({ children }): JSX.Element => {
 
         setRemainingCardIdxs(remainingCardIdxs.filter((num: number) => num !== randomCardIdx));
         setCurrCardToChoose({
-            cardText: currentDeck[randomCardIdx].languages[userProfile.languageToLearn],
+            cardText: currentDeck[randomCardIdx].languageLevels[userProfile.languageToLearn],
             cardIndex: randomCardIdx,
         });
     };
@@ -78,7 +78,7 @@ export const AppContextProvider = ({ children }): JSX.Element => {
     	if (streak >= 0) {
             setCurrCardToChoose({
                 ...currCardToChoose,
-                cardText: currentDeck[currCardToChoose.cardIndex].languages[userProfile.languageToLearn]
+                cardText: currentDeck[currCardToChoose.cardIndex].languageLevels[userProfile.languageToLearn]
             })
     	}
     };

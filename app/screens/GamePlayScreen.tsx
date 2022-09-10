@@ -6,7 +6,7 @@ import ScreenHeader from "../components/ScreenHeader";
 import SpeechBubble from "../components/SpeechBubble";
 import StreakTracker from "../components/StreakTracker";
 // TODO: get this from the server/dynamically
-import { characters, decks, languages } from "../test_data";
+import { characters, decks, languageLevels } from "../test_data";
 import { IScreenNavigationProps } from "./screenTypes";
 import {IAppContext, ScreenName} from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
@@ -26,8 +26,8 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 		currCardToChoose,
 	} = useContext<IAppContext>(AppContext)
 
-	const preText: string = languages[`${userProfile.languageToLearn}`].levels[gameSettings.currentLevel].pre;
-	const postText: string = languages[`${userProfile.languageToLearn}`].levels[gameSettings.currentLevel].post;
+	const preText: string = languageLevels[`${userProfile.languageToLearn}`].levels[gameSettings.currentLevel].pre;
+	const postText: string = languageLevels[`${userProfile.languageToLearn}`].levels[gameSettings.currentLevel].post;
 
 	useEffect(() => {
 		resetGame();

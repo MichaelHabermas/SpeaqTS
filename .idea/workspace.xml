@@ -8,11 +8,8 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/contexts/appContext/IAppContext.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/IAppContext.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/gameLogic.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/gameLogic.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/screens/GamePlayScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/GamePlayScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/LevelSelectScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/LevelSelectScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/test_data.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/test_data.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,7 +51,7 @@
     "nodejs_package_manager_path": "npm",
     "prettierjs.PrettierConfiguration.Package": "/Users/Habermoose/Desktop/SpeaQ_rn_ts/SpeaqTS/node_modules/prettier",
     "settings.editor.selected.configurable": "editor.preferences.fonts.default",
-    "ts.external.directory.path": "C:\\Users\\super\\Documents\\michaelthegreat\\SpeaqTS\\node_modules\\typescript\\lib",
+    "ts.external.directory.path": "/Users/Habermoose/Desktop/SpeaqTS/node_modules/typescript/lib",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -107,7 +104,7 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/app/contexts/appContext/IAppContext.ts</url>
-          <line>24</line>
+          <line>23</line>
           <option name="timeStamp" value="5" />
         </line-breakpoint>
       </breakpoints>
