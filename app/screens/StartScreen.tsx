@@ -6,7 +6,7 @@ import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
 import {IAppContext, ScreenName} from "../contexts/appContext/IAppContext";
 import { IScreenNavigationProps } from "./screenTypes";
-import speaq_logo from "../assets/speaq_logo.png";
+import { assets } from "../assets";
 
 const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
 	const { navigation } = props;
@@ -19,11 +19,11 @@ const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
 		<Screen style={styles.screen}>
 			<ScreenHeader
 				navLeft={() => navigation.navigate(OptionsReset)}
-				navLeftIcon={require("../assets/buttons/options_icon_light.png")}
+				navLeftIcon={assets.buttons.optionsIconLight}
 				showRightButton={false}
 				showTitle={false}
 			/>
-			<Image source={speaq_logo} style={styles.logo} />
+			<Image source={assets.menuAssets.speaqLogo} style={styles.logo} />
 			<ButtonMain title="Start" onPress={() => {
 				navigation.navigate(isProfileCreated ? LevelSelect : UserProfile)
 			}} />
@@ -45,9 +45,5 @@ const styles = StyleSheet.create({
 		width: "100%",
 	},
 });
-
-// const mapStateToProps = state => ({
-// 	profileCreated: state.matchAndMemory.profileCreated,
-// });
 
 export default StartScreen;

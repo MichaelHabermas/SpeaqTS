@@ -1,4 +1,4 @@
-import React, {useContext, useEffect, useState} from "react";
+import React, {useContext, useState} from "react";
 import { Image, Modal, Pressable, StyleSheet, TouchableOpacity, View } from "react-native";
 import ButtonMain from "../components/ButtonMain";
 import defaultStyles from "../config/styles";
@@ -8,23 +8,24 @@ import OptionsButton from "../components/OptionsButton";
 import Text from "../components/Text";
 import VertScrollSelector from "../components/VertScrollSelector";
 import { IScreenNavigationProps } from "./screenTypes";
-import { AvailableLanguages, Gender, IAppContext, ScreenName } from "../contexts/appContext/IAppContext";
+import { Gender, IAppContext, ScreenName } from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
+import {assets} from "../assets";
+import {Language} from "../test_data";
 
 // TODO: will need to get this from the data
-const scrollOptions: AvailableLanguages[] = [
-	AvailableLanguages.English,
-	AvailableLanguages.Spanish,
-	AvailableLanguages.French,
-	AvailableLanguages.Italian,
-	AvailableLanguages.German,
-	AvailableLanguages.Russian,
+const scrollOptions: Language[] = [
+	Language.English,
+	Language.Spanish,
+	Language.French,
+	Language.Italian,
+	Language.German,
+	Language.Russian,
 ];
 
 const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 
-	const { userProfile, setUserProfile } =
-		useContext<IAppContext>(AppContext);
+	const { userProfile, setUserProfile } = useContext<IAppContext>(AppContext);
 
 	const isUserFemale: boolean = userProfile.gender === Gender.Female;
 
@@ -78,7 +79,7 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
 			</Modal>
 			<ScreenHeader
 				navLeft={() => navigation.goBack()}
-				navLeftIcon={require("../assets/buttons/back_icon_dark.png")}
+				navLeftIcon={assets.buttons.backIconDark}
 				showRightButton={false}
 				title="User Profile"
 				titleOffset={20}
@@ -97,7 +98,7 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
 					>
 						<Image
 							style={styles.genderHelp}
-							source={require("../assets/buttons/help_icon_light.png")}
+							source={assets.buttons.helpIconLight}
 						/>
 					</TouchableOpacity>
 				</View>

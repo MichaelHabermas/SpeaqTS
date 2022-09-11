@@ -1,16 +1,14 @@
-import React, { useState, useEffect } from "react";
-import { ScrollView, StyleSheet, View, Platform } from "react-native";
-
-// redux
-// import { connect } from "react-redux";
-
-// components
+import React, {useContext, useEffect, useState} from "react";
+import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import HelpMenuItem from "../components/HelpMenuItem";
 import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
+import { assets } from "../assets";
+import AppContext from "../contexts/appContext/appContext";
+import { IAppContext } from "../contexts/appContext/IAppContext";
+import { IScreenNavigationProps } from "./screenTypes";
 
-// temporary data structures
-import { decks } from "../test_data";
+import {decks, Language} from "../test_data";
 
 export interface Card {
 	id: number;
@@ -18,30 +16,26 @@ export interface Card {
 	name: string;
 }
 
-const HelpScreen = ({
-						// currentDeckName,
-						// languageToLearn,
-						navigation
-}): JSX.Element => {
+const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+	const { currentDeck, userProfile } = useContext<IAppContext>(AppContext)
 	const [deck, setDeck] = useState<Card[]>([]);
 
-	// useEffect(() => {
-	// 	const helpCards: Card[] = decks[currentDeckName].deck.map(card => {
-	// 		return {
-	// 			id: card.id,
-	// 			image: card.image,
-	// 			name: card.languages[languageToLearn],
-	// 		};
-	// 	});
-	// 	setDeck(helpCards);
-	// }, []);
+	useEffect(() => {
+		const helpCards: Card[] = decks[currentDeck].deck.map(card => {
+			return {
+				id: card.id,
+				image: card.image,
+				name: card.languages[userProfile.languageToLearn ?? Language.German],
+			};
+		});
+		setDeck(helpCards);
+	}, []);
 
 	return (
 		<Screen screen={true} style={styles.screen}>
 			<ScreenHeader
 				navRight={() => navigation.goBack()}
-				// TODO: fix this
-				navRightIcon={require("../assets/buttons/cancel_icon_dark.png")}
+				navRightIcon={assets.buttons.cancelIconDark}
 				showLeftButton={false}
 				title="Help"
 			/>

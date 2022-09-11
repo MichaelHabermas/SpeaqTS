@@ -10,6 +10,7 @@ import defaultStyles from "../config/styles";
 import { IScreenNavigationProps } from "./screenTypes";
 import { DeckName, IAppContext, IGameDeck, IGameLevel, ScreenName } from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
+import {assets} from "../assets";
 
 const levelOptionsTest: IGameLevel[] = [
 	{ level: 1, unlocked: true, completed: false, isSelected: false },
@@ -112,12 +113,12 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 		<Screen screen={true} style={styles.screen}>
 			<ScreenHeader
 				navLeft={handleGoBack}
-				navLeftIcon={require("../assets/buttons/back_icon_dark.png")}
+				navLeftIcon={assets.buttons.backIconDark}
 				showRightButton={
 					!!gameSettings.currentLevel && !!gameSettings.currentDeckName
 				}
 				navRight={handleSaveCurrentGameSettings}
-				navRightIcon={require("../assets/buttons/forward_icon_dark.png")}
+				navRightIcon={assets.buttons.forwardIconDark}
 				title="Level Select"
 			/>
 			<View style={styles.selections}>

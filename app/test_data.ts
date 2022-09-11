@@ -1,124 +1,5 @@
-import {ImageSourcePropType} from 'react-native';
-import {DeckName, Gender, IImageAsset} from './contexts/appContext/IAppContext';
-
-// characters
-import sasha from './assets/speech_bubbles/sasha.png';
-import toby from './assets/speech_bubbles/toby.png';
-import steven from './assets/speech_bubbles/steven.png';
-import andrea from './assets/speech_bubbles/andrea.png';
-import jessica from './assets/speech_bubbles/jessica.png';
-
-// numbers 1
-import card_0 from './assets/cards/numbers_1/card_0.png';
-import card_1 from './assets/cards/numbers_1/card_1.png';
-import card_2 from './assets/cards/numbers_1/card_2.png';
-import card_3 from './assets/cards/numbers_1/card_3.png';
-import card_4 from './assets/cards/numbers_1/card_4.png';
-import card_5 from './assets/cards/numbers_1/card_5.png';
-import card_6 from './assets/cards/numbers_1/card_6.png';
-import card_7 from './assets/cards/numbers_1/card_7.png';
-import card_8 from './assets/cards/numbers_1/card_8.png';
-import card_9 from './assets/cards/numbers_1/card_9.png';
-import card_10 from './assets/cards/numbers_1/card_10.png';
-import card_11 from './assets/cards/numbers_1/card_11.png';
-
-// numbers 2
-// card 11 pulled from above
-import card_12 from './assets/cards/numbers_2/card_12.png';
-import card_13 from './assets/cards/numbers_2/card_13.png';
-import card_14 from './assets/cards/numbers_2/card_14.png';
-import card_15 from './assets/cards/numbers_2/card_15.png';
-import card_16 from './assets/cards/numbers_2/card_16.png';
-import card_17 from './assets/cards/numbers_2/card_17.png';
-import card_18 from './assets/cards/numbers_2/card_18.png';
-import card_19 from './assets/cards/numbers_2/card_19.png';
-import card_20 from './assets/cards/numbers_2/card_20.png';
-import card_21 from './assets/cards/numbers_2/card_21.png';
-import card_22 from './assets/cards/numbers_2/card_22.png';
-
-// numbers 3
-// card 10 pulled from above
-// card 20 pulled from above
-import card_30 from './assets/cards/numbers_3/card_30.png';
-import card_40 from './assets/cards/numbers_3/card_40.png';
-import card_50 from './assets/cards/numbers_3/card_50.png';
-import card_60 from './assets/cards/numbers_3/card_60.png';
-import card_70 from './assets/cards/numbers_3/card_70.png';
-import card_80 from './assets/cards/numbers_3/card_80.png';
-import card_90 from './assets/cards/numbers_3/card_90.png';
-import card_100 from './assets/cards/numbers_3/card_100.png';
-import card_1000 from './assets/cards/numbers_3/card_1000.png';
-import card_10000 from './assets/cards/numbers_3/card_10000.png';
-
-// food 1
-import bread from './assets/cards/food_1/bread.png';
-import cheese from './assets/cards/food_1/cheese.png';
-import chicken from './assets/cards/food_1/chicken.png';
-import coffee from './assets/cards/food_1/coffee.png';
-import egg from './assets/cards/food_1/egg.png';
-import fish from './assets/cards/food_1/fish.png';
-import meat from './assets/cards/food_1/meat.png';
-import milk from './assets/cards/food_1/milk.png';
-import rice from './assets/cards/food_1/rice.png';
-import tea from './assets/cards/food_1/tea.png';
-import vegetables from './assets/cards/food_1/vegetables.png';
-import water from './assets/cards/food_1/water.png';
-
-// animals1
-import animals1Cow from './assets/cards/animals_1/animals1Cow.png';
-import animals1Bird from './assets/cards/animals_1/animals1Bird.png';
-import animals1Bug from './assets/cards/animals_1/animals1Bug.png';
-import animals1Cat from './assets/cards/animals_1/animals1Cat.png';
-import animals1Chicken from './assets/cards/animals_1/animals1Chicken.png';
-import animals1Dog from './assets/cards/animals_1/animals1Dog.png';
-import animals1Fish from './assets/cards/animals_1/animals1Fish.png';
-import animals1Horse from './assets/cards/animals_1/animals1Horse.png';
-import animals1Mouse from './assets/cards/animals_1/animals1Mouse.png';
-import animals1Pig from './assets/cards/animals_1/animals1Pig.png';
-import animals1Rabbit from './assets/cards/animals_1/animals1Rabbit.png';
-import animals1Snake from './assets/cards/animals_1/animals1Snake.png';
-
-//shapes and colors 1
-import arrow from './assets/cards/shapes_colors_1/grey_arrow.png';
-import circle from './assets/cards/shapes_colors_1/blue_circle.png';
-import cone from './assets/cards/shapes_colors_1/brown_cone.png';
-import crescent from './assets/cards/shapes_colors_1/pink_crescent.png';
-import cylinder from './assets/cards/shapes_colors_1/green_cylinder.png';
-import cube from './assets/cards/shapes_colors_1/purple_cube.png';
-import line from './assets/cards/shapes_colors_1/black_line.png';
-import oval from './assets/cards/shapes_colors_1/white_oval.png';
-import rectangle from './assets/cards/shapes_colors_1/rainbow_rectangle.png';
-import sphere from './assets/cards/shapes_colors_1/orange_sphere.png';
-import square from './assets/cards/shapes_colors_1/red_square.png';
-import triangle from './assets/cards/shapes_colors_1/yellow_triangle.png';
-
-// prepositions 1
-import above from './assets/cards/prepositions/above.png';
-import behind from './assets/cards/prepositions/behind.png';
-import below from './assets/cards/prepositions/below.png';
-import between from './assets/cards/prepositions/between.png';
-import far from './assets/cards/prepositions/far.png';
-import in_front from './assets/cards/prepositions/in_front.png';
-import in_it from './assets/cards/prepositions/in.png';
-import near from './assets/cards/prepositions/near.png';
-import next_to from './assets/cards/prepositions/next_to.png';
-import on from './assets/cards/prepositions/on.png';
-import surrounded_by from './assets/cards/prepositions/surrounded_by.png';
-import under from './assets/cards/prepositions/under.png';
-
-// feelings
-import angry from './assets/cards/feelings/angry.png';
-import confident from './assets/cards/feelings/confident.png';
-import confused from './assets/cards/feelings/confused.png';
-import embarrassed from './assets/cards/feelings/embarrassed.png';
-import frightened from './assets/cards/feelings/frightened.png';
-import guilty from './assets/cards/feelings/guilty.png';
-import happy from './assets/cards/feelings/happy.png';
-import sad from './assets/cards/feelings/sad.png';
-import shy from './assets/cards/feelings/shy.png';
-import surprised from './assets/cards/feelings/surprised.png';
-import suspicious from './assets/cards/feelings/suspicious.png';
-import tired from './assets/cards/feelings/tired.png';
+import { DeckName, Gender, IImageAsset } from './contexts/appContext/IAppContext';
+import { assets } from "./assets";
 
 interface ICharacter extends IImageAsset {
     name: string;
@@ -129,37 +10,37 @@ const characters: ICharacter[] = [
     {
         id: 'char1',
         name: 'Toby',
-        image: toby,
+        image: assets.charBubbles.toby,
         gender: Gender.Male,
     },
     {
         id: 'char2',
         name: 'Sasha',
-        image: sasha,
+        image: assets.charBubbles.sasha,
         gender: Gender.Female,
     },
     {
         id: 'char3',
         name: 'Steven',
-        image: steven,
+        image: assets.charBubbles.steven,
         gender: Gender.Male,
     },
     {
         id: 'char4',
         name: 'Andrea',
-        image: andrea,
+        image: assets.charBubbles.andrea,
         gender: Gender.Female,
     },
     {
         id: 'char5',
         name: 'Jessica',
-        image: jessica,
+        image: assets.charBubbles.jessica,
         gender: Gender.Female,
     },
 ];
 
 // TODO: add Languages, see 'decks'
-enum Language {
+export enum Language {
     English = 'English',
     Spanish = 'Spanish',
     French = 'French',
@@ -168,10 +49,8 @@ enum Language {
     Russian = 'Russian',
 }
 
-// TODO: THIS NEEDS WORK...languages
 interface IDeck extends IImageAsset {
     isFlipped: false;
-    // languages: Record<string, string>;
     languages: Record<Language, string>;
 }
 
@@ -185,7 +64,7 @@ interface IDeckSettings extends IAccessStatus {
     deck: IDeck[],
 }
 
-// TODO: THIS NEEDS WORK...look at food_1 and numbers_1, vs LSS
+// TODO: THIS NEEDS WORK...look at food1 and numbers1, vs LSS
 const decks: Record<DeckName, IDeckSettings> = {
     [DeckName.Food1]: {
         unlocked: true,
@@ -194,7 +73,7 @@ const decks: Record<DeckName, IDeckSettings> = {
         deck: [
             {
                 id: '1',
-                image: bread,
+                image: assets.cards.food1.bread,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a loaf of bread',
@@ -234,7 +113,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '2',
-                image: cheese,
+                image: assets.cards.food1.cheese,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a piece of cheese',
@@ -247,7 +126,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '3',
-                image: chicken,
+                image: assets.cards.food1.chicken,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a piece of chicken',
@@ -260,7 +139,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '4',
-                image: coffee,
+                image: assets.cards.food1.coffee,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a cup of coffee',
@@ -273,7 +152,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '5',
-                image: egg,
+                image: assets.cards.food1.egg,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'an egg',
@@ -286,7 +165,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '6',
-                image: fish,
+                image: assets.cards.food1.fish,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a piece of fish',
@@ -300,7 +179,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             {
                 id: '7',
                 isFlipped: false,
-                image: meat,
+                image: assets.cards.food1.meat,
                 languages: {
                     [Language.English]: 'a piece of meat',
                     [Language.Spanish]: 'un trozo de carne',
@@ -313,7 +192,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             {
                 id: '8',
                 isFlipped: false,
-                image: milk,
+                image: assets.cards.food1.milk,
                 languages: {
                     [Language.English]: 'a glass of milk',
                     [Language.Spanish]: 'una copa de leche',
@@ -326,7 +205,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             {
                 id: '9',
                 isFlipped: false,
-                image: rice,
+                image: assets.cards.food1.rice,
                 languages: {
                     [Language.English]: 'a bowl of rice',
                     [Language.Spanish]: 'una cesta de arroz',
@@ -339,7 +218,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             {
                 id: '10',
                 isFlipped: false,
-                image: tea,
+                image: assets.cards.food1.tea,
                 languages: {
                     [Language.English]: 'a cup of tea',
                     [Language.Spanish]: 'una taza de té',
@@ -352,7 +231,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             {
                 id: '11',
                 isFlipped: false,
-                image: vegetables,
+                image: assets.cards.food1.vegetables,
                 languages: {
                     [Language.English]: 'a bunch of vegetables',
                     [Language.Spanish]: 'un trozo de verduras',
@@ -364,7 +243,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '12',
-                image: water,
+                image: assets.cards.food1.water,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a glass of water',
@@ -384,7 +263,7 @@ const decks: Record<DeckName, IDeckSettings> = {
         deck: [
             {
                 id: '1',
-                image: angry,
+                image: assets.cards.feelings1.angry,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'an angry man',
@@ -397,7 +276,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '2',
-                image: confident,
+                image: assets.cards.feelings1.confident,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a confident man',
@@ -410,7 +289,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '3',
-                image: confused,
+                image: assets.cards.feelings1.confused,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a confused man',
@@ -423,7 +302,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '4',
-                image: embarrassed,
+                image: assets.cards.feelings1.embarrassed,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'an embarrassed man',
@@ -436,7 +315,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '5',
-                image: frightened,
+                image: assets.cards.feelings1.frightened,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a frightened man',
@@ -449,7 +328,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '6',
-                image: guilty,
+                image: assets.cards.feelings1.guilty,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a guilty man',
@@ -462,7 +341,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '7',
-                image: happy,
+                image: assets.cards.feelings1.happy,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a happy man',
@@ -475,7 +354,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '8',
-                image: sad,
+                image: assets.cards.feelings1.sad,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a sad man',
@@ -488,7 +367,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '9',
-                image: shy,
+                image: assets.cards.feelings1.shy,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a shy man',
@@ -501,7 +380,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '10',
-                image: surprised,
+                image: assets.cards.feelings1.surprised,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a surprised man',
@@ -514,7 +393,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '11',
-                image: suspicious,
+                image: assets.cards.feelings1.suspicious,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a suspicious man',
@@ -527,7 +406,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '12',
-                image: tired,
+                image: assets.cards.feelings1.tired,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a tired man',
@@ -547,7 +426,7 @@ const decks: Record<DeckName, IDeckSettings> = {
         deck: [
             {
                 id: '1',
-                image: card_0,
+                image: assets.cards.numbers1.card_0,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a zero',
@@ -560,7 +439,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '2',
-                image: card_1,
+                image: assets.cards.numbers1.card_1,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a one',
@@ -573,7 +452,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '3',
-                image: card_2,
+                image: assets.cards.numbers1.card_2,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a two',
@@ -586,7 +465,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '4',
-                image: card_3,
+                image: assets.cards.numbers1.card_3,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a three',
@@ -599,7 +478,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '5',
-                image: card_4,
+                image: assets.cards.numbers1.card_4,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a four',
@@ -612,7 +491,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '6',
-                image: card_5,
+                image: assets.cards.numbers1.card_5,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a five',
@@ -625,7 +504,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '7',
-                image: card_6,
+                image: assets.cards.numbers1.card_6,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a six',
@@ -638,7 +517,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '8',
-                image: card_7,
+                image: assets.cards.numbers1.card_7,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a seven',
@@ -651,7 +530,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '9',
-                image: card_8,
+                image: assets.cards.numbers1.card_8,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'an eight',
@@ -664,7 +543,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '10',
-                image: card_9,
+                image: assets.cards.numbers1.card_9,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a nine',
@@ -677,7 +556,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '11',
-                image: card_10,
+                image: assets.cards.numbers1.card_10,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a ten',
@@ -690,7 +569,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '12',
-                image: card_11,
+                image: assets.cards.numbers1.card_11,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'an eleven',
@@ -710,7 +589,7 @@ const decks: Record<DeckName, IDeckSettings> = {
         deck: [
             {
                 id: '1',
-                image: card_11,
+                image: assets.cards.numbers2.card_11,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'an eleven',
@@ -723,7 +602,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '2',
-                image: card_12,
+                image: assets.cards.numbers2.card_12,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a twelve',
@@ -736,7 +615,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '3',
-                image: card_13,
+                image: assets.cards.numbers2.card_13,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a thirteen',
@@ -749,7 +628,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '4',
-                image: card_14,
+                image: assets.cards.numbers2.card_14,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a fourteen',
@@ -762,7 +641,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '5',
-                image: card_15,
+                image: assets.cards.numbers2.card_15,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a fifteen',
@@ -775,7 +654,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '6',
-                image: card_16,
+                image: assets.cards.numbers2.card_16,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a sixteen',
@@ -788,7 +667,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '7',
-                image: card_17,
+                image: assets.cards.numbers2.card_17,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a seventeen',
@@ -801,7 +680,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '8',
-                image: card_18,
+                image: assets.cards.numbers2.card_18,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'an eighteen',
@@ -814,7 +693,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '9',
-                image: card_19,
+                image: assets.cards.numbers2.card_19,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'an nineteen',
@@ -827,7 +706,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '10',
-                image: card_20,
+                image: assets.cards.numbers2.card_20,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a twenty',
@@ -840,7 +719,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '11',
-                image: card_21,
+                image: assets.cards.numbers2.card_21,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a twenty-one',
@@ -853,7 +732,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '12',
-                image: card_22,
+                image: assets.cards.numbers2.card_22,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'an twenty-two',
@@ -873,7 +752,7 @@ const decks: Record<DeckName, IDeckSettings> = {
         deck: [
             {
                 id: '1',
-                image: card_10,
+                image: assets.cards.numbers3.card_10,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a ten',
@@ -886,7 +765,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '2',
-                image: card_20,
+                image: assets.cards.numbers3.card_20,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a twenty',
@@ -899,7 +778,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '3',
-                image: card_30,
+                image: assets.cards.numbers3.card_30,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a thirty',
@@ -912,7 +791,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '4',
-                image: card_40,
+                image: assets.cards.numbers3.card_40,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a fourty',
@@ -925,7 +804,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '5',
-                image: card_50,
+                image: assets.cards.numbers3.card_50,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a fifty',
@@ -938,7 +817,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '6',
-                image: card_60,
+                image: assets.cards.numbers3.card_60,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a sixty',
@@ -951,7 +830,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '7',
-                image: card_70,
+                image: assets.cards.numbers3.card_70,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a seventy',
@@ -964,7 +843,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '8',
-                image: card_80,
+                image: assets.cards.numbers3.card_80,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'an eighty',
@@ -977,7 +856,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '9',
-                image: card_90,
+                image: assets.cards.numbers3.card_90,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'an ninety',
@@ -990,7 +869,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '10',
-                image: card_100,
+                image: assets.cards.numbers3.card_100,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a hundred',
@@ -1003,7 +882,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '11',
-                image: card_1000,
+                image: assets.cards.numbers3.card_1000,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a thousand',
@@ -1016,7 +895,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '12',
-                image: card_10000,
+                image: assets.cards.numbers3.card_10000,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a ten thousand',
@@ -1036,7 +915,7 @@ const decks: Record<DeckName, IDeckSettings> = {
         deck: [
             {
                 id: '1',
-                image: arrow,
+                image: assets.cards.shapesAndColors1.greyArrow,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a grey arrow',
@@ -1049,7 +928,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '2',
-                image: circle,
+                image: assets.cards.shapesAndColors1.blueCircle,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a blue circle',
@@ -1062,7 +941,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '3',
-                image: cone,
+                image: assets.cards.shapesAndColors1.brownCone,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a brown cone',
@@ -1075,7 +954,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '4',
-                image: crescent,
+                image: assets.cards.shapesAndColors1.pinkCrescent,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a pink crescent',
@@ -1088,7 +967,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '5',
-                image: cylinder,
+                image: assets.cards.shapesAndColors1.greenCylinder,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a green cylinder',
@@ -1101,7 +980,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '6',
-                image: cube,
+                image: assets.cards.shapesAndColors1.purpleCube,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a purple cube',
@@ -1114,7 +993,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '7',
-                image: line,
+                image: assets.cards.shapesAndColors1.blackLine,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a black line',
@@ -1127,7 +1006,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '8',
-                image: oval,
+                image: assets.cards.shapesAndColors1.whiteOval,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a white oval',
@@ -1140,7 +1019,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '9',
-                image: rectangle,
+                image: assets.cards.shapesAndColors1.rainbowRectangle,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a rainbow rectangle',
@@ -1153,7 +1032,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '10',
-                image: sphere,
+                image: assets.cards.shapesAndColors1.orangeSphere,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'an orange sphere',
@@ -1166,7 +1045,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '11',
-                image: square,
+                image: assets.cards.shapesAndColors1.redSquare,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a red square',
@@ -1179,7 +1058,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '12',
-                image: triangle,
+                image: assets.cards.shapesAndColors1.yellowTriangle,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a yellow triangle',
@@ -1199,7 +1078,7 @@ const decks: Record<DeckName, IDeckSettings> = {
         deck: [
             {
                 id: '1',
-                image: above,
+                image: assets.cards.prepositions1.above,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a ball above a box',
@@ -1212,7 +1091,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '2',
-                image: behind,
+                image: assets.cards.prepositions1.behind,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a ball behind a box',
@@ -1225,7 +1104,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '3',
-                image: below,
+                image: assets.cards.prepositions1.below,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a ball below a box',
@@ -1238,7 +1117,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '4',
-                image: between,
+                image: assets.cards.prepositions1.between,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a ball between boxes',
@@ -1251,7 +1130,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '5',
-                image: far,
+                image: assets.cards.prepositions1.far,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a ball far from a box',
@@ -1264,7 +1143,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '6',
-                image: in_front,
+                image: assets.cards.prepositions1.in_front,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a ball in front of a box',
@@ -1276,8 +1155,9 @@ const decks: Record<DeckName, IDeckSettings> = {
                 },
             },
             {
+                // TODO: change text to 'inside'?
                 id: '7',
-                image: in_it,
+                image: assets.cards.prepositions1.inside,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a ball in a box',
@@ -1290,7 +1170,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '8',
-                image: near,
+                image: assets.cards.prepositions1.near,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a ball near a box',
@@ -1303,7 +1183,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '9',
-                image: next_to,
+                image: assets.cards.prepositions1.next_to,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a ball next to a box',
@@ -1316,7 +1196,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '10',
-                image: on,
+                image: assets.cards.prepositions1.on,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a ball on a box',
@@ -1329,7 +1209,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '11',
-                image: surrounded_by,
+                image: assets.cards.prepositions1.surrounded_by,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a ball surrounded by boxes',
@@ -1342,7 +1222,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '12',
-                image: under,
+                image: assets.cards.prepositions1.under,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a ball under a box',
@@ -1362,7 +1242,7 @@ const decks: Record<DeckName, IDeckSettings> = {
         deck: [
             {
                 id: '1',
-                image: animals1Cow,
+                image: assets.cards.animals1.cow,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a cow',
@@ -1375,7 +1255,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '2',
-                image: animals1Bird,
+                image: assets.cards.animals1.bird,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a bird',
@@ -1388,7 +1268,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '3',
-                image: animals1Bug,
+                image: assets.cards.animals1.bug,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a bug',
@@ -1401,7 +1281,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '4',
-                image: animals1Cat,
+                image: assets.cards.animals1.cat,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a cat',
@@ -1414,7 +1294,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '5',
-                image: animals1Chicken,
+                image: assets.cards.animals1.chicken,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a chicken',
@@ -1427,7 +1307,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '6',
-                image: animals1Dog,
+                image: assets.cards.animals1.dog,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a dog',
@@ -1440,7 +1320,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '7',
-                image: animals1Fish,
+                image: assets.cards.animals1.fish,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a fish',
@@ -1453,7 +1333,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '8',
-                image: animals1Horse,
+                image: assets.cards.animals1.horse,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a horse',
@@ -1466,7 +1346,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '9',
-                image: animals1Mouse,
+                image: assets.cards.animals1.mouse,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a mouse',
@@ -1479,7 +1359,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '10',
-                image: animals1Pig,
+                image: assets.cards.animals1.pig,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a pig',
@@ -1492,7 +1372,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '11',
-                image: animals1Rabbit,
+                image: assets.cards.animals1.rabbit,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a rabbit',
@@ -1505,7 +1385,7 @@ const decks: Record<DeckName, IDeckSettings> = {
             },
             {
                 id: '12',
-                image: animals1Snake,
+                image: assets.cards.animals1.snake,
                 isFlipped: false,
                 languages: {
                     [Language.English]: 'a snake',

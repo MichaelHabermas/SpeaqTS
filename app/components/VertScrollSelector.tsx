@@ -8,7 +8,7 @@ import { View, StyleSheet, ScrollView, Image, Platform } from "react-native";
 import Text from "../components/Text";
 
 // assets
-import scrollIndicator from "../assets/lang_marker.png";
+import scrollIndicator from "../assets/menuAssets/lang_marker.png";
 
 // styling
 import defaultStyles from "../config/styles";

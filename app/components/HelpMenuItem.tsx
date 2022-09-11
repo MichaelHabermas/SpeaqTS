@@ -2,6 +2,7 @@ import React from "react";
 import { View, StyleSheet, Image, Pressable } from "react-native";
 import Text from "./Text";
 import defaultStyles from "../config/styles";
+import { assets } from "../assets";
 
 interface IHelpMenuItem {
 	card: any;
@@ -26,7 +27,7 @@ const HelpMenuItem = (props: IHelpMenuItem): JSX.Element => {
 				<View style={styles.card}>
 					<Image
 						style={styles.cardBack}
-						source={require("../assets/cards/card_front.png")}
+						source={assets.cards.otherCards.cFront}
 					/>
 					<Image style={styles.cardImage} source={card.image}/>
 				</View>

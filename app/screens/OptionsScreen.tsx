@@ -8,6 +8,7 @@ import ScreenHeader from "../components/ScreenHeader";
 import Text from "../components/Text";
 import { IScreenNavigationProps } from "./screenTypes";
 import { ScreenName } from "../contexts/appContext/IAppContext";
+import {assets} from "../assets";
 
 const OptionsScreen = ({ navigation }: IScreenNavigationProps) => {
 
@@ -15,7 +16,7 @@ const OptionsScreen = ({ navigation }: IScreenNavigationProps) => {
 		<Screen screen={true} style={styles.screen}>
 			<ScreenHeader
 				navLeft={() => navigation.goBack()}
-				navLeftIcon={require("../assets/buttons/back_icon_dark.png")}
+				navLeftIcon={assets.buttons.backIconDark}
 				showRightButton={false}
 				title="Options"
 				titleOffset={80}

@@ -1,7 +1,7 @@
 import React, {ReactNode} from "react";
 import Constants from "expo-constants";
 import { StyleSheet, ImageBackground, SafeAreaView, View } from "react-native";
-import speaq_logo from "../assets/speaq_logo.png";
+import { assets } from "../assets";
 
 interface IScreenProps {
 	children: ReactNode;
@@ -14,12 +14,12 @@ const Screen = (props: IScreenProps): JSX.Element => {
 
 	return (
 		<ImageBackground
-			source={require("../assets/bg.png")}
+			source={assets.menuAssets.screenBG}
 			style={styles.background}
 		>
 			{screen ? (
 				<ImageBackground
-					source={require("../assets/bg_screen.png")}
+					source={assets.menuAssets.screenBGOverlay}
 					style={styles.background}
 				>
 					<SafeAreaView style={[styles.screen, style]}>

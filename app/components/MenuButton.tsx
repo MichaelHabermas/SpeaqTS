@@ -7,6 +7,7 @@ import {
 } from "react-native";
 import Text from "../components/Text";
 import defaultStyles from "../config/styles";
+import {assets} from "../assets";
 
 interface IMenuButton {
 	chosen: boolean;
@@ -25,7 +26,7 @@ const MenuButton = (props: IMenuButton): JSX.Element => {
 				{chosen && (
 					<Image
 						style={styles.club}
-						source={require("../assets/club_orange.png")}
+						source={assets.menuAssets.orangeClub}
 					/>
 				)}
 				<Text style={styles.selectionItem} fontFam="bowlby">

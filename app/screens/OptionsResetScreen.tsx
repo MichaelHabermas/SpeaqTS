@@ -1,6 +1,5 @@
 import React, {useContext} from "react";
 import { StyleSheet } from "react-native";
-import { resetProfile } from "../../store/MandMActions";
 import OptionsButton from "../components/OptionsButton";
 import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
@@ -9,6 +8,7 @@ import defaultStyles from "../config/styles";
 import { IScreenNavigationProps } from "./screenTypes";
 import AppContext from "../contexts/appContext/appContext";
 import {IAppContext, ScreenName} from "../contexts/appContext/IAppContext";
+import {assets} from "../assets";
 
 const OptionsScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	const { resetProfile } = useContext<IAppContext>(AppContext)
@@ -22,7 +22,7 @@ const OptionsScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 		<Screen screen={true} style={styles.screen}>
 			<ScreenHeader
 				navLeft={() => navigation.goBack()}
-				navLeftIcon={require("../assets/buttons/back_icon_dark.png")}
+				navLeftIcon={assets.buttons.backIconDark}
 				showRightButton={false}
 				title="Options"
 				titleOffset={80}

@@ -1,4 +1,5 @@
 import { ImageSourcePropType } from 'react-native';
+import {Language} from "../../test_data";
 // import { gameAudio } from '../../../assets';
 // const { marimba, cardFlipSound, cupBtnSound } = gameAudio.soundFX;
 
@@ -30,15 +31,6 @@ export enum Gender {
     // TODO: how will we handle other genders?
 }
 
-export enum AvailableLanguages {
-    English = 'English',
-    Spanish ='Spanish',
-    French = 'French',
-    Italian = 'Italian',
-    German = 'German',
-    Russian = 'Russian',
-}
-
 export enum Games {
     MatchAndMemory = 'Match and Memory',
 }
@@ -62,8 +54,8 @@ export interface IGameSettings {
 
 export interface IUserProfile {
     gender: Gender;
-    userLanguage: AvailableLanguages;
-    languageToLearn: AvailableLanguages | null;
+    userLanguage: Language;
+    languageToLearn: Language;
 }
 
 interface IGameOptionsSettings {

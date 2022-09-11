@@ -1,4 +1,4 @@
-import React, {useContext, useEffect, useState} from "react";
+import React, { useContext, useEffect } from "react";
 import { StyleSheet } from "react-native";
 import GameCardsContainer from "../components/GameCardsContainer";
 import Screen from "../components/Screen";
@@ -6,10 +6,11 @@ import ScreenHeader from "../components/ScreenHeader";
 import SpeechBubble from "../components/SpeechBubble";
 import StreakTracker from "../components/StreakTracker";
 // TODO: get this from the server/dynamically
-import { characters, decks, languageLevels } from "../test_data";
+import { languageLevels } from "../test_data";
 import { IScreenNavigationProps } from "./screenTypes";
-import {IAppContext, ScreenName} from "../contexts/appContext/IAppContext";
+import { IAppContext, ScreenName } from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
+import { assets } from "../assets";
 
 const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	const {
@@ -67,9 +68,9 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 		{/*<Screen style={styles.screen}>*/}
 			<ScreenHeader
 				navLeft={() => handleNavButtonTap(ScreenName.Options)}
-				navLeftIcon={require("../assets/buttons/options_icon_light.png")}
+				navLeftIcon={assets.buttons.optionsIconLight}
 				navRight={() => handleNavButtonTap(ScreenName.Help)}
-				navRightIcon={require("../assets/buttons/help_icon_light.png")}
+				navRightIcon={assets.buttons.helpIconLight}
 				showTitle={false}
 			/>
 			<StreakTracker streak={streak} />

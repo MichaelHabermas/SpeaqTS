@@ -8,7 +8,7 @@ const shuffler = (deck) => {
 	return deck;
 };
 
-const deckShuffle = deck => {
+const deckShuffle = (deck) => {
 	const newDeck = deck.map(card => {
 		card.isFlipped = false;
 		return card;
