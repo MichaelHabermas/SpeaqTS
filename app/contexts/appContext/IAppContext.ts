@@ -1,6 +1,6 @@
 import { ImageSourcePropType } from 'react-native';
-import {Language} from "../../test_data";
 // import { gameAudio } from '../../../assets';
+
 // const { marimba, cardFlipSound, cupBtnSound } = gameAudio.soundFX;
 
 // export enum soundEffects {
@@ -14,6 +14,15 @@ export interface IImageAsset {
     image: ImageSourcePropType;
 }
 
+export interface IHelpCard extends IImageAsset {
+    name: string;
+}
+
+export interface ICharacter extends IImageAsset {
+    name: string;
+    gender: Gender;
+}
+
 export enum ScreenName {
     GameOver = 'GAME_OVER',
     GamePlay = 'GAME_PLAY',
@@ -23,6 +32,30 @@ export enum ScreenName {
     OptionsReset = 'OPTIONS_RESET',
     Start = 'START',
     UserProfile = 'USER_PROFILE',
+}
+
+export enum Language {
+    English = 'English',
+    Spanish = 'Spanish',
+    French = 'French',
+    Italian = 'Italian',
+    German = 'German',
+    Russian = 'Russian',
+}
+
+export interface ICard extends IImageAsset {
+    isFlipped: false;
+    languages: Record<Language, string>;
+}
+
+export interface IAccessStatus {
+    unlocked: boolean,
+    completed: boolean,
+}
+
+export interface IDeckSettings extends IAccessStatus {
+    isSelected: boolean,
+    deck: ICard[],
 }
 
 export enum Gender {
@@ -55,10 +88,10 @@ export interface IGameSettings {
 export interface IUserProfile {
     gender: Gender;
     userLanguage: Language;
-    languageToLearn: Language;
+    languageToLearn: Language | null;
 }
 
-interface IGameOptionsSettings {
+export interface IGameOptionsSettings {
     unlocked: boolean;
     completed: boolean;
     isSelected: boolean;
@@ -77,11 +110,21 @@ export interface ICardChoice {
     cardIndex: number;
 }
 
+export interface ISentenceParts extends IAccessStatus {
+    pre: string;
+    post: string;
+}
+
+export interface ILevel extends Record<number, ISentenceParts> {}
+
+export interface ILevels extends Record<'levels', ILevel> {}
+
 export interface IAppContext {
     // app (maybe)
     isProfileCreated: boolean;
     userProfile: IUserProfile;
     setUserProfile: (userProfile: IUserProfile) => void;
+    defaultUserProfile: IUserProfile,
     resetProfile: () => void;
     // game (maybe)
     gameSettings: IGameSettings;
@@ -92,8 +135,6 @@ export interface IAppContext {
     setSpeaker;
     currentDeck;
     setCurrentDeck;
-    // currentRequestText;
-    // setCurrentRequestText;
     shuffleAndSet: () => void;
     // TODO: rename this parameter (array)
     determineNextCard: (array: number[]) => void;

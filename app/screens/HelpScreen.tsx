@@ -1,31 +1,25 @@
-import React, {useContext, useEffect, useState} from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import HelpMenuItem from "../components/HelpMenuItem";
 import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
 import { assets } from "../assets";
 import AppContext from "../contexts/appContext/appContext";
-import { IAppContext } from "../contexts/appContext/IAppContext";
+import { IAppContext, IHelpCard, Language } from "../contexts/appContext/IAppContext";
 import { IScreenNavigationProps } from "./screenTypes";
 
-import {decks, Language} from "../test_data";
-
-export interface Card {
-	id: number;
-	image: any;
-	name: string;
-}
+import { decks } from "../test_data";
 
 const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	const { currentDeck, userProfile } = useContext<IAppContext>(AppContext)
-	const [deck, setDeck] = useState<Card[]>([]);
+	const [deck, setDeck] = useState<IHelpCard[]>([]);
 
 	useEffect(() => {
-		const helpCards: Card[] = decks[currentDeck].deck.map(card => {
+		const helpCards: IHelpCard[] = decks[currentDeck].deck.map(card => {
 			return {
 				id: card.id,
 				image: card.image,
-				name: card.languages[userProfile.languageToLearn ?? Language.German],
+				name: card.languages[userProfile.languageToLearn ?? Language.English],
 			};
 		});
 		setDeck(helpCards);
@@ -45,7 +39,10 @@ const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 						{deck.map(card => (
 							<HelpMenuItem
 								key={card.id}
-								onPress={() => console.log(`Card ${card.name} pressed`)}
+								onPress={() => {
+									// TODO: have the card audio play here
+									console.log(`Card ${card.name} pressed`)
+								}}
 								card={card}
 							/>
 							// TODO: add a divider between cards

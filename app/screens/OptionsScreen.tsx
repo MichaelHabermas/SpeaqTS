@@ -1,6 +1,5 @@
 import React from "react";
 import { StyleSheet } from "react-native";
-
 import defaultStyles from "../config/styles";
 import OptionsButton from "../components/OptionsButton";
 import Screen from "../components/Screen";

@@ -12,7 +12,7 @@ export interface IButtonProps {
 	style?: any;
 }
 
-const AppButton = (props: IButtonProps): JSX.Element => {
+const ButtonMain = (props: IButtonProps): JSX.Element => {
 	const { color = "yellow", onPress, style, title = 'PRESS' } = props;
 	return (
 		<Pressable
@@ -58,4 +58,4 @@ const styles = StyleSheet.create({
 	},
 });
 
-export default AppButton;
+export default ButtonMain;

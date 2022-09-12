@@ -1,4 +1,4 @@
-import React, {useContext} from "react";
+import React, { useContext } from "react";
 import { StyleSheet } from "react-native";
 import OptionsButton from "../components/OptionsButton";
 import Screen from "../components/Screen";
@@ -7,11 +7,11 @@ import Text from "../components/Text";
 import defaultStyles from "../config/styles";
 import { IScreenNavigationProps } from "./screenTypes";
 import AppContext from "../contexts/appContext/appContext";
-import {IAppContext, ScreenName} from "../contexts/appContext/IAppContext";
-import {assets} from "../assets";
+import { IAppContext, ScreenName } from "../contexts/appContext/IAppContext";
+import { assets } from "../assets";
 
-const OptionsScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-	const { resetProfile } = useContext<IAppContext>(AppContext)
+const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+	const { resetProfile } = useContext<IAppContext>(AppContext);
 
 	const handleReset = (): void => {
 		resetProfile();
@@ -21,7 +21,7 @@ const OptionsScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	return (
 		<Screen screen={true} style={styles.screen}>
 			<ScreenHeader
-				navLeft={() => navigation.goBack()}
+				navLeft={() => navigation.navigate(ScreenName.Start)}
 				navLeftIcon={assets.buttons.backIconDark}
 				showRightButton={false}
 				title="Options"
@@ -89,4 +89,4 @@ const styles = StyleSheet.create({
 // 	gameState: state.matchAndMemory,
 // });
 
-export default OptionsScreen;
+export default OptionsResetScreen;

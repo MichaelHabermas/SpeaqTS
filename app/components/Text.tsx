@@ -1,6 +1,5 @@
 import React from "react";
 import { Text, StyleSheet } from "react-native";
-import AppLoading from "expo-app-loading";
 import {
 	useFonts,
 	AlfaSlabOne_400Regular,
@@ -10,16 +9,17 @@ import { BowlbyOneSC_400Regular } from "@expo-google-fonts/bowlby-one-sc";
 import defaultStyles from "../config/styles";
 
 const AppText = ({ children, fontFam = "alfa", style, ...otherProps }): JSX.Element => {
-	const [fontsLoaded] = useFonts({
-		AlfaSlabOne_400Regular,
-		BowlbyOneSC_400Regular,
-	});
+	// const [fontsLoaded] = useFonts({
+	// 	AlfaSlabOne_400Regular,
+	// 	BowlbyOneSC_400Regular,
+	// });
 
-	const fontyFont: string = fontFam == "alfa" ? "AlfaSlabOne_400Regular" : "BowlbyOneSC_400Regular";
+	// TODO: rename this
+	const fontyFont: string = fontFam === "bowlby" ? "BowlbyOneSC_400Regular" : "AlfaSlabOne_400Regular";
 
-	if (!fontsLoaded) {
-		return <AppLoading />;
-	}
+	// if (!fontsLoaded) {
+	// 	return <AppLoading />;
+	// }
 
 	return (
 		<Text
@@ -27,7 +27,7 @@ const AppText = ({ children, fontFam = "alfa", style, ...otherProps }): JSX.Elem
 			style={[
 				styles.text,
 				style,
-				{ fontFamily: fontyFont || "AlfaSlabOne_400Regular" },
+				{ fontFamily: fontyFont },
 			]}
 		>
 			{children}

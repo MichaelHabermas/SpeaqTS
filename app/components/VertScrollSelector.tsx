@@ -1,32 +1,24 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 import { View, StyleSheet, ScrollView, Image, Platform } from "react-native";
-
-// redux
-// import { connect } from "react-redux";
-
-// components
 import Text from "../components/Text";
-
-// assets
 import scrollIndicator from "../assets/menuAssets/lang_marker.png";
-
-// styling
 import defaultStyles from "../config/styles";
 
 // temp variables
-const CARD_WIDTH = 190;
-const SPACING_FOR_CARD_INSET = 60;
+const SELECTION_WIDTH = 190;
+const SPACING_FOR_SELECTION_INSET = 60;
 
-const VertScrollSelector = ({ profile, scrollOptions, setNewProfile, style }): JSX.Element => {
-	const handleScroll = event => {
-		const { contentOffset } = event.nativeEvent;
-		const { x, y } = contentOffset;
-		const index = Math.round(x / CARD_WIDTH);
+const VertScrollSelector = ({ profile, scrollOptions, setNewProfile, style, value }): JSX.Element => {
+
+	const handleScroll = (e): void => {
+		const { contentOffset } = e.nativeEvent;
+		const { x } = contentOffset;
+		const index: number = Math.round(x / SELECTION_WIDTH);
 		setNewProfile({
 			...profile,
-			languageToLearn: scrollOptions[index]
-				? scrollOptions[index].toLowerCase()
-				: scrollOptions[0].toLowerCase(), // needed to prevent an 'undefined object' bug
+			[value]: scrollOptions[index] !== 'Choose'
+				? scrollOptions[index]
+				: null, // needed to prevent an 'undefined object' bug
 		});
 	};
 
@@ -37,22 +29,28 @@ const VertScrollSelector = ({ profile, scrollOptions, setNewProfile, style }): J
 				contentContainerStyle={{
 					// contentInset alternative for Android
 					paddingHorizontal:
-						Platform.OS === "android" ? SPACING_FOR_CARD_INSET : 0, // Horizontal spacing before and after the ScrollView
+						// Horizontal spacing before and after the ScrollView
+						Platform.OS === "android" ? SPACING_FOR_SELECTION_INSET : 0,
 				}}
 				contentInset={{
 					// iOS ONLY
 					top: 0,
-					left: SPACING_FOR_CARD_INSET, // Left spacing for the very first card
+					// Left spacing for the very first card
+					left: SPACING_FOR_SELECTION_INSET,
 					bottom: 0,
-					right: SPACING_FOR_CARD_INSET, // Right spacing for the very last card
+					// Right spacing for the very last card
+					right: SPACING_FOR_SELECTION_INSET,
 				}}
 				decelerationRate="fast"
-				horizontal // Change the direction to horizontal
-				onScroll={e => handleScroll(e)}
-				scrollEventThrottle={16000} // Reduce the number of events fired
+				// Change the direction to horizontal
+				horizontal
+				onScroll={(e): void => handleScroll(e)}
+				// Reduce the number of events fired
+				scrollEventThrottle={16000}
 				showsHorizontalScrollIndicator={false}
 				snapToAlignment="center"
-				snapToInterval={CARD_WIDTH + 10} // Calculate the size for a card including marginLeft and marginRight
+				// Calculate the size for a card including marginLeft and marginRight
+				snapToInterval={SELECTION_WIDTH + 10}
 			>
 				{scrollOptions.map((option, index) => {
 					return (
@@ -80,7 +78,7 @@ const styles = StyleSheet.create({
 		backgroundColor: "transparent",
 		justifyContent: "center",
 		marginHorizontal: 5,
-		width: CARD_WIDTH,
+		width: SELECTION_WIDTH,
 	},
 	optionText: {
 		color: defaultStyles.colors.light_blue,
@@ -93,9 +91,5 @@ const styles = StyleSheet.create({
 		textShadowRadius: 0,
 	},
 });
-
-// const mapStateToProps = state => ({
-// 	gameState: state.matchAndMemory,
-// });
 
 export default VertScrollSelector;

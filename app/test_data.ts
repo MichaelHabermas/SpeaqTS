@@ -1,10 +1,5 @@
-import { DeckName, Gender, IImageAsset } from './contexts/appContext/IAppContext';
+import { DeckName, Gender, ICharacter, IDeckSettings, ILevels, Language } from './contexts/appContext/IAppContext';
 import { assets } from "./assets";
-
-interface ICharacter extends IImageAsset {
-    name: string;
-    gender: Gender;
-}
 
 const characters: ICharacter[] = [
     {
@@ -38,31 +33,6 @@ const characters: ICharacter[] = [
         gender: Gender.Female,
     },
 ];
-
-// TODO: add Languages, see 'decks'
-export enum Language {
-    English = 'English',
-    Spanish = 'Spanish',
-    French = 'French',
-    Italian = 'Italian',
-    German = 'German',
-    Russian = 'Russian',
-}
-
-interface IDeck extends IImageAsset {
-    isFlipped: false;
-    languages: Record<Language, string>;
-}
-
-interface IAccessStatus {
-    unlocked: boolean,
-    completed: boolean,
-}
-
-interface IDeckSettings extends IAccessStatus {
-    isSelected: boolean,
-    deck: IDeck[],
-}
 
 // TODO: THIS NEEDS WORK...look at food1 and numbers1, vs LSS
 const decks: Record<DeckName, IDeckSettings> = {
@@ -1422,15 +1392,6 @@ const decks: Record<DeckName, IDeckSettings> = {
     //     ],
     // },
 };
-
-interface ISentenceParts extends IAccessStatus {
-    pre: string;
-    post: string;
-}
-
-interface ILevel extends Record<number, ISentenceParts> {}
-
-interface ILevels extends Record<'levels', ILevel> {}
 
 const languageLevels: Record<Language, ILevels> = {
     [Language.English]: {

@@ -1,16 +1,16 @@
-import React, { useContext, useEffect } from "react";
-import { StyleSheet } from "react-native";
+import React, {useContext, useEffect} from "react";
+import {StyleSheet} from "react-native";
 import GameCardsContainer from "../components/GameCardsContainer";
 import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
 import SpeechBubble from "../components/SpeechBubble";
 import StreakTracker from "../components/StreakTracker";
 // TODO: get this from the server/dynamically
-import { languageLevels } from "../test_data";
-import { IScreenNavigationProps } from "./screenTypes";
-import { IAppContext, ScreenName } from "../contexts/appContext/IAppContext";
+import {languageLevels} from "../test_data";
+import {IScreenNavigationProps} from "./screenTypes";
+import {IAppContext, Language, ScreenName} from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
-import { assets } from "../assets";
+import {assets} from "../assets";
 
 const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	const {
@@ -27,8 +27,8 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 		currCardToChoose,
 	} = useContext<IAppContext>(AppContext)
 
-	const preText: string = languageLevels[`${userProfile.languageToLearn}`].levels[gameSettings.currentLevel].pre;
-	const postText: string = languageLevels[`${userProfile.languageToLearn}`].levels[gameSettings.currentLevel].post;
+	const preText: string = languageLevels[userProfile.languageToLearn ?? Language.English].levels[gameSettings.currentLevel].pre;
+	const postText: string = languageLevels[userProfile.languageToLearn ?? Language.English].levels[gameSettings.currentLevel].post;
 
 	useEffect(() => {
 		resetGame();
