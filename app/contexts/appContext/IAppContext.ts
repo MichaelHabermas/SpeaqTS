@@ -121,7 +121,7 @@ export interface ILevels extends Record<'levels', ILevel> {}
 
 export interface IAppContext {
     // app (maybe)
-    styles,
+    styles: any, // TODO: do something about this
     isProfileCreated: boolean;
     userProfile: IUserProfile;
     setUserProfile: (userProfile: IUserProfile) => void;
