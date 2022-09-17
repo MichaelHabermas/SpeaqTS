@@ -11,22 +11,23 @@ import {
   gameOverScreen,
 } from "../screenStyles";
 
+// TODO: fix this
 export const useStyles = () => {
   const theme = useTheme();
   return StyleSheet.create({
-    ...components,
-    ...global,
-    ...startScreen,
-    ...charSelectScreen,
-    ...gamePlayScreen,
-    ...gameOverScreen,
+    // ...components,
+    // ...global,
+    // ...startScreen,
+    // ...charSelectScreen,
+    // ...gamePlayScreen,
+    // ...gameOverScreen,
 
-    app: {
-      alignItems: "center",
-      backgroundColor: theme.color.appBackground,
-      color: theme.color.font,
-      flexDirection: "column",
-      justifyContent: "center",
-    },
+    // app: {
+    //   alignItems: "center",
+    //   backgroundColor: theme.color.appBackground,
+    //   color: theme.color.font,
+    //   flexDirection: "column",
+    //   justifyContent: "center",
+    // },
   });
 };

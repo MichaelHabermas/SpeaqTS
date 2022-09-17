@@ -1,6 +1,5 @@
 import React from "react";
 import {
-    NavigationContainer,
     TypedNavigator,
     ParamListBase,
     StackNavigationState,
@@ -10,10 +9,7 @@ import {
     NativeStackNavigationOptions,
     NativeStackNavigationEventMap,
 } from '@react-navigation/native-stack';
-
 import { NativeStackNavigatorProps } from '@react-navigation/native-stack/lib/typescript/src/types';
-
-// screens
 import GameOverScreen from "../screens/GameOverScreen";
 import GamePlayScreen from "../screens/GamePlayScreen";
 import HelpScreen from "../screens/HelpScreen";
@@ -23,10 +19,6 @@ import OptionsResetScreen from "../screens/OptionsResetScreen";
 import StartScreen from "../screens/StartScreen";
 import UserProfileScreen from "../screens/UserProfileScreen";
 import {ScreenName} from "../contexts/appContext/IAppContext";
-
-//redux
-// import store from "./store/store";
-// import { Provider } from "react-redux";
 
 const Navigator = (): JSX.Element => {
     const Stack: TypedNavigator<
@@ -45,11 +37,7 @@ const Navigator = (): JSX.Element => {
     > = createNativeStackNavigator();
 
     const StackNavigator = (): JSX.Element => (
-        <Stack.Navigator
-            screenOptions={{
-                headerShown: false,
-            }}
-        >
+        <Stack.Navigator screenOptions={{ headerShown: false }} >
             <Stack.Screen name={ScreenName.Start} component={StartScreen} />
             <Stack.Screen name={ScreenName.OptionsReset} component={OptionsResetScreen} />
             <Stack.Screen name={ScreenName.UserProfile} component={UserProfileScreen} />

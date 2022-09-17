@@ -1,10 +1,8 @@
-
-
 export const palette: Record<string, string> = {
-	black: '#000000',
-	lightGrey: '#aeaeae',
-	white: '#fff',
-	yellow: '',
-	lato: 'Lato, sans-serif',
-	poppins: 'Poppins, sans-serif',
+	gold: "#F3FF6C",
+	light_blue: "#00CEDD",
+	black: "#000",
+	white: "#fff",
+	lato: 'Lato, sans-serif', // might not be needed? fixed on load?
+	poppins: 'Poppins, sans-serif', // might not be needed? fixed on load?
 };

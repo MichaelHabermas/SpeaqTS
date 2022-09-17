@@ -3,26 +3,23 @@ import { palette } from './palette';
 // TODO: update this
 const defaultTheme = {
 	color: {
-		appBackground: palette.lightCyan,
-		cardBackgroundPrimary: palette.mintCream,
-		font: palette.gunmetal,
-		shadow: palette.shadow,
-		button: palette.bittersweet,
-		button2: palette.naplesYellow,
-		btnFont: palette.white,
+		gold: palette.gold,
+		lightBlue: palette.light_blue,
+		black: palette.black,
+		white: palette.white,
 	},
 	spacing: {
-		S: '1rem',
-		M: '2rem',
-		L: '4rem',
+		S: 15, // currently unused
+		M: 20,
+		L: 30, // currently unused
 	},
 	font: {
-		primary: palette.lato,
-		secondary: palette.poppins,
+		primary: palette.lato, // might not be needed? fixed on load?
+		secondary: palette.poppins, // might not be needed? fixed on load?
 		size: {
-			S: '1rem',
-			M: '2rem',
-			L: '4rem',
+			S: 15, // currently unused
+			M: 20,
+			L: 30, // currently unused
 		},
 	},
 };
