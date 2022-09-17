@@ -6,8 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/IAppContext.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/IAppContext.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/test_data.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/test_data.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/gameLogic.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/gameLogic.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/GamePlayScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/GamePlayScreen.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -78,7 +79,7 @@
       <workItem from="1661619477739" duration="1835000" />
       <workItem from="1661994447884" duration="51280000" />
       <workItem from="1662506273307" duration="8056000" />
-      <workItem from="1663166100259" duration="3181000" />
+      <workItem from="1663166100259" duration="5173000" />
     </task>
     <servers />
   </component>

@@ -5,12 +5,19 @@ import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
 import SpeechBubble from "../components/SpeechBubble";
 import StreakTracker from "../components/StreakTracker";
-// TODO: get this from the server/dynamically
 import {languageLevels} from "../test_data";
 import {IScreenNavigationProps} from "./screenTypes";
 import {IAppContext, Language, ScreenName} from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
 import {assets} from "../assets";
+
+/**
+ * TODO list: (currently unordered)
+ * 1. Make sure progress is saved to (local data?) so can persist between sessions
+ * 2. Determine need and uses of, if/then design and implement a scoring system
+ * 3. Create working game session with (local state? Reducer?)
+ * 4. Get LanguageLevels and decks from (the server? dynamically? etc?)
+ **/
 
 const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	const {
@@ -27,6 +34,7 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 		currCardToChoose,
 	} = useContext<IAppContext>(AppContext)
 
+	// TODO: this will need to change when there are more than 1 options
 	const preText: string = languageLevels[userProfile.languageToLearn ?? Language.English].levels[gameSettings.currentLevel].pre;
 	const postText: string = languageLevels[userProfile.languageToLearn ?? Language.English].levels[gameSettings.currentLevel].post;
 
@@ -65,7 +73,6 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 
 	return (
 		<Screen>
-		{/*<Screen style={styles.screen}>*/}
 			<ScreenHeader
 				navLeft={() => handleNavButtonTap(ScreenName.Options)}
 				navLeftIcon={assets.buttons.optionsIconLight}

@@ -1,8 +1,8 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import AppContext from './appContext';
-import {DeckName, Games, Gender, ICardChoice, IGameSettings, IUserProfile, Language} from "./IAppContext";
-import {deckShuffle, getRandomIdx} from "../../gameLogic";
-import {characters, decks} from "../../test_data";
+import {DeckName, Games, Gender, ICard, ICardChoice, IGameSettings, IUserProfile, Language} from "./IAppContext";
+import { deckShuffle, getRandomIdx } from "../../gameLogic";
+import { characters, decks } from "../../test_data";
 
 export const AppContextProvider = ({ children }): JSX.Element => {
     // const [state, dispatch] = useReducer(appReducer, {});
@@ -42,7 +42,7 @@ export const AppContextProvider = ({ children }): JSX.Element => {
     };
 
     const shuffleAndSet = (): void => {
-        const shuffledDeck = deckShuffle(currentDeck);
+        const shuffledDeck: ICard[] = deckShuffle(currentDeck);
         setCurrentDeck(shuffledDeck);
         setStreak(12);
     };
