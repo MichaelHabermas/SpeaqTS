@@ -4,37 +4,71 @@ import { assets } from "./assets";
 const characters: ICharacter[] = [
     {
         id: 'char1',
-        name: 'Toby',
+        name: {
+            [Language.English]: 'Toby',
+            [Language.Spanish]: 'José',
+            [Language.French]: 'François',
+            [Language.Italian]: 'Mattia',
+            [Language.German]: 'Siegfried',
+            [Language.Russian]: 'Борис',
+        },
         image: assets.charBubbles.toby,
         gender: Gender.Male,
     },
     {
         id: 'char2',
-        name: 'Sasha',
+        name: {
+            [Language.English]: 'Sasha',
+            [Language.Spanish]: 'Guadalupe',
+            [Language.French]: 'Sacha',
+            [Language.Italian]: 'Francesca',
+            [Language.German]: 'Zelda',
+            [Language.Russian]: 'Наташа',
+        },
         image: assets.charBubbles.sasha,
         gender: Gender.Female,
     },
     {
         id: 'char3',
-        name: 'Steven',
+        name: {
+            [Language.English]: 'Steven',
+            [Language.Spanish]: 'Manuel',
+            [Language.French]: 'Pierre',
+            [Language.Italian]: 'Giovanni',
+            [Language.German]: 'Jürgen',
+            [Language.Russian]: 'Гриша',
+        },
         image: assets.charBubbles.steven,
         gender: Gender.Male,
     },
     {
         id: 'char4',
-        name: 'Andrea',
+        name: {
+            [Language.English]: 'Andrea',
+            [Language.Spanish]: 'Andrea',
+            [Language.French]: 'Amélie',
+            [Language.Italian]: 'Bella',
+            [Language.German]: 'Hilde',
+            [Language.Russian]: 'Anastassia',
+        },
         image: assets.charBubbles.andrea,
         gender: Gender.Female,
     },
     {
         id: 'char5',
-        name: 'Jessica',
+        name: {
+            [Language.English]: 'Jessica',
+            [Language.Spanish]: 'Lucia',
+            [Language.French]: 'Camille',
+            [Language.Italian]: 'Giorgia',
+            [Language.German]: 'Gretchen',
+            [Language.Russian]: 'Оксана',
+        },
         image: assets.charBubbles.jessica,
         gender: Gender.Female,
     },
 ];
 
-// TODO: THIS NEEDS WORK...look at food1 and numbers1, vs LSS
 const decks: Record<DeckName, IDeckSettings> = {
     [DeckName.Food1]: {
         unlocked: true,
@@ -1392,7 +1426,11 @@ const decks: Record<DeckName, IDeckSettings> = {
     //     ],
     // },
 };
-
+/**
+ * TODO: pre and post should be made differently (into arrays/objects/something) to account for
+ * having more than one request per level.
+ * TODO: get the <multiples of 5> challenge levels working
+ **/
 const languageLevels: Record<Language, ILevels> = {
     [Language.English]: {
         levels: {

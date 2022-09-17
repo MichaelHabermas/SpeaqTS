@@ -19,7 +19,7 @@ export interface IHelpCard extends IImageAsset {
 }
 
 export interface ICharacter extends IImageAsset {
-    name: string;
+    name: Record<Language, string>;
     gender: Gender;
 }
 
