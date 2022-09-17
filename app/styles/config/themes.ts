@@ -1,7 +1,21 @@
 import { palette } from './palette';
 
+type Color = Record<string, string>
+
+interface ISize {
+	S: number,
+	M: number,
+	L: number,
+}
+
+export interface ITheme {
+	color: Color,
+	spacing: ISize,
+	font: ISize,
+}
+
 // TODO: update this
-const defaultTheme = {
+const defaultTheme: ITheme = {
 	color: {
 		gold: palette.gold,
 		lightBlue: palette.light_blue,
@@ -9,20 +23,16 @@ const defaultTheme = {
 		white: palette.white,
 	},
 	spacing: {
-		S: 15, // currently unused
+		S: 15, // currently unused, need?
 		M: 20,
-		L: 30, // currently unused
+		L: 30, // currently unused, need?
 	},
 	font: {
-		primary: palette.lato, // might not be needed? fixed on load?
-		secondary: palette.poppins, // might not be needed? fixed on load?
-		size: {
-			S: 15, // currently unused
-			M: 20,
-			L: 30, // currently unused
-		},
+		S: 15, // currently unused, need?
+		M: 20,
+		L: 30, // currently unused, need?
 	},
 };
 
 // this can be modified to include more themes in the future
-export const useTheme = () => defaultTheme;
+export const useTheme = (): ITheme => defaultTheme;

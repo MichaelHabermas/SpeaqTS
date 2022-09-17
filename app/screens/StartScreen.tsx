@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { Image, StyleSheet } from "react-native";
+import { Image } from "react-native";
 import AppContext from "../contexts/appContext/appContext";
 import ButtonMain from "../components/ButtonMain";
 import Screen from "../components/Screen";
@@ -11,8 +11,7 @@ import { assets } from "../assets";
 const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
 	const { navigation } = props;
 
-	const { isProfileCreated } = useContext<IAppContext>(AppContext);
-
+	const { isProfileCreated, styles } = useContext<IAppContext>(AppContext);
 	const { OptionsReset, UserProfile, LevelSelect } = ScreenName;
 
 	return (
@@ -30,20 +29,5 @@ const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
 		</Screen>
 	);
 }
-
-const styles = StyleSheet.create({
-	logo: {
-		alignItems: "center",
-		justifyContent: "center",
-		marginBottom: "30%",
-		marginTop: "45%",
-	},
-	screen: {
-		alignItems: "center",
-		flex: 1,
-		height: "100%",
-		width: "100%",
-	},
-});
 
 export default StartScreen;

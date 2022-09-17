@@ -1,3 +1,3 @@
-import { useStyles } from './config/styles.js';
+import { IStyles, useStyles } from './config/styles.js';
 
-export const styles = useStyles();
+export const styles: IStyles = useStyles();

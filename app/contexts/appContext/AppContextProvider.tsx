@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
 import AppContext from './appContext';
-import {DeckName, Games, Gender, ICard, ICardChoice, IGameSettings, IUserProfile, Language} from "./IAppContext";
+import {
+    DeckName, Games, Gender, ICard, ICardChoice, IGameSettings, IUserProfile, Language,
+} from "./IAppContext";
 import { deckShuffle, getRandomIdx } from "../../gameLogic";
 import { characters, decks } from "../../test_data";
+import { IStyles, useStyles } from "../../styles/config/styles";
 
 export const AppContextProvider = ({ children }): JSX.Element => {
     // const [state, dispatch] = useReducer(appReducer, {});
+
+    const styles: IStyles = useStyles();
 
     const defaultUserProfile: IUserProfile = {
         gender: Gender.Female,
@@ -82,6 +87,7 @@ export const AppContextProvider = ({ children }): JSX.Element => {
     return (
         <AppContext.Provider value={{
             // app (maybe)
+            styles,
             userProfile,
             setUserProfile,
             defaultUserProfile,

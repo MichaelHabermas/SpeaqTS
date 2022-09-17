@@ -1,33 +1,19 @@
-import { StyleSheet } from "react-native";
+import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from "react-native";
 
-import { useTheme } from "./themes";
+import { ITheme, useTheme } from "./themes";
+import { startScreen, gameOverScreen, gamePlayScreen } from "../screenStyles";
 
-import { components } from "../components";
-import { global } from "../global";
-import {
-  startScreen,
-  charSelectScreen,
-  gamePlayScreen,
-  gameOverScreen,
-} from "../screenStyles";
+export type StyleSheetTypes = ViewStyle | TextStyle | ImageStyle;
+
+export interface IStyles extends Record<string, StyleSheetTypes>{}
 
 // TODO: fix this
-export const useStyles = () => {
-  const theme = useTheme();
-  return StyleSheet.create({
-    // ...components,
-    // ...global,
-    // ...startScreen,
-    // ...charSelectScreen,
-    // ...gamePlayScreen,
-    // ...gameOverScreen,
+export const useStyles = (): IStyles => {
+  const theme: ITheme = useTheme();
 
-    // app: {
-    //   alignItems: "center",
-    //   backgroundColor: theme.color.appBackground,
-    //   color: theme.color.font,
-    //   flexDirection: "column",
-    //   justifyContent: "center",
-    // },
+  return StyleSheet.create<IStyles>({
+    ...startScreen,
+    // ...gameOverScreen,
+    // ...gamePlayScreen,
   });
 };
