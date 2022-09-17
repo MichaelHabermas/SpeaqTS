@@ -1,5 +1,4 @@
 import React, {useContext, useEffect} from "react";
-import {StyleSheet} from "react-native";
 import GameCardsContainer from "../components/GameCardsContainer";
 import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
@@ -89,7 +88,5 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 		</Screen>
 	);
 }
-
-const styles = StyleSheet.create({});
 
 export default GamePlayScreen;

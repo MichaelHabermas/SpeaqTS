@@ -1,51 +1,32 @@
-import React from "react";
-import { StyleSheet, View } from "react-native";
-
-// redux
-// import { connect } from "react-redux";
-
-// components
+import React, {useContext} from "react";
+import { View } from "react-native";
 import NavButtonSection from "../components/NavButtonSection";
 import Screen from "../components/Screen";
 import Text from "../components/Text";
+import {IScreenNavigationProps} from "./screenTypes";
+import {IAppContext} from "../contexts/appContext/IAppContext";
+import AppContext from "../contexts/appContext/appContext";
 
-const GameOverScreen = ({
-	navigation,
-	// currentDeckName,
-	// currentLevel,
-	// languageToLearn,
-}): JSX.Element => {
+const GameOverScreen = (props: IScreenNavigationProps): JSX.Element => {
+	const { navigation } = props;
+	const { gameSettings, styles, userProfile } = useContext<IAppContext>(AppContext);
+
+	/**
+	 * TODO: this screen needs a LOT of work
+	 * 1. list needed work
+	 * 2.
+	 **/
 	return (
-		<Screen style={styles.screen} screen={true}>
+		<Screen screen={true}>
 			<View style={styles.gameOverTextContainer}>
-				{/*<Text style={styles.gameOverText}>`Level ${currentLevel} Complete!`</Text>*/}
-				{/*<Text style={styles.gameOverText}>`Language: ${languageToLearn}`</Text>*/}
-				{/*<Text style={styles.gameOverText}>`Deck: ${currentDeckName}`</Text>*/}
-				{/*<Text style={styles.gameOverText}>`Next Level: ${currentLevel + 1}`</Text>*/}
+				<Text style={styles.gameOverText}>`Level ${gameSettings.currentLevel} Complete!`</Text>
+				<Text style={styles.gameOverText}>`Language: ${userProfile.languageToLearn}`</Text>
+				<Text style={styles.gameOverText}>`Deck: ${gameSettings.currentDeckName}`</Text>
+				<Text style={styles.gameOverText}>`Next Level: ${gameSettings.currentLevel + 1}`</Text>
 			</View>
 			<NavButtonSection navigation={navigation} />
 		</Screen>
 	);
 }
 
-const styles = StyleSheet.create({
-	screen: {},
-	gameOverTextContainer: {
-		display: "flex",
-		flex: 1,
-		flexDirection: "column",
-		alignItems: "center",
-		justifyContent: "center",
-	},
-	gameOverText: { fontSize: 35, marginVertical: 20 },
-});
-
 export default GameOverScreen;
-
-// const mapStateToProps = state => ({
-// 	currentDeckName: state.matchAndMemory.gameSettings.currentDeckName,
-// 	currentLevel: state.matchAndMemory.gameSettings.currentLevel,
-// 	languageToLearn: state.matchAndMemory.gameSettings.languageToLearn,
-// });
-
-// export default connect(mapStateToProps)(GameOverScreen);

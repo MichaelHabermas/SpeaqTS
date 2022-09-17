@@ -6,16 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/IAppContext.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/IAppContext.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/StartScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/StartScreen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/GameOverScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/GameOverScreen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/GamePlayScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/GamePlayScreen.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/styles/config/styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/config/styles.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/styles/config/themes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/config/themes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/styles/global/global.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/global/global.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/styles/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/styles/screenStyles/charSelectScreen.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/styles/screenStyles/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/screenStyles/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/styles/screenStyles/startScreen.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/screenStyles/startScreen.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/styles/screenStyles/gameOverScreen.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/screenStyles/gameOverScreen.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -86,7 +81,7 @@
       <workItem from="1661619477739" duration="1835000" />
       <workItem from="1661994447884" duration="51280000" />
       <workItem from="1662506273307" duration="8056000" />
-      <workItem from="1663166100259" duration="10327000" />
+      <workItem from="1663166100259" duration="11083000" />
     </task>
     <servers />
   </component>

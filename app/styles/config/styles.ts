@@ -13,7 +13,7 @@ export const useStyles = (): IStyles => {
 
   return StyleSheet.create<IStyles>({
     ...startScreen,
-    // ...gameOverScreen,
+    ...gameOverScreen,
     // ...gamePlayScreen,
   });
 };

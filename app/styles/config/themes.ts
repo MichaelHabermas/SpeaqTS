@@ -29,8 +29,8 @@ const defaultTheme: ITheme = {
 	},
 	font: {
 		S: 15, // currently unused, need?
-		M: 20,
-		L: 30, // currently unused, need?
+		M: 20, // currently unused, need?
+		L: 35,
 	},
 };
 
