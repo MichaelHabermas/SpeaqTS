@@ -1,33 +1,35 @@
-import React, { useContext } from "react";
-import { Image } from "react-native";
+import {Image, ImageStyle, StyleProp} from "react-native";
 import AppContext from "../contexts/appContext/appContext";
 import ButtonMain from "../components/ButtonMain";
 import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
+import React, {useContext} from "react";
 import {IAppContext, ScreenName} from "../contexts/appContext/IAppContext";
-import { IScreenNavigationProps } from "./screenTypes";
-import { assets } from "../assets";
+import {IScreenNavigationProps} from "./screenTypes";
+import {assets} from "../assets";
 
 const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
-	const { navigation } = props;
+    const {navigation} = props;
 
-	const { isProfileCreated, styles } = useContext<IAppContext>(AppContext);
-	const { OptionsReset, UserProfile, LevelSelect } = ScreenName;
+    const {isProfileCreated, styles} = useContext<IAppContext>(AppContext);
+    const {OptionsReset, UserProfile, LevelSelect} = ScreenName;
 
-	return (
-		<Screen style={styles.screen}>
-			<ScreenHeader
-				navLeft={() => navigation.navigate(OptionsReset)}
-				navLeftIcon={assets.buttons.optionsIconLight}
-				showRightButton={false}
-				showTitle={false}
-			/>
-			<Image source={assets.menuAssets.speaqLogo} style={styles.logo} />
-			<ButtonMain title="Start" onPress={() => {
-				navigation.navigate(isProfileCreated ? LevelSelect : UserProfile)
-			}} />
-		</Screen>
-	);
+    return (
+        <Screen style={styles.startScreen}>
+            <ScreenHeader
+                navLeft={() => navigation.navigate(OptionsReset)}
+                navLeftIcon={assets.buttons.optionsIconLight}
+                // TODO: this is where the
+                showRightButton={false}
+                showTitle={false}
+            />
+            {/* TODO: look at the way style is cast, and maybe find a better way */}
+            <Image source={assets.menuAssets.speaqLogo} style={styles.logo as StyleProp<ImageStyle>}/>
+            <ButtonMain title="Start" onPress={() => {
+                navigation.navigate(isProfileCreated ? LevelSelect : UserProfile)
+            }}/>
+        </Screen>
+    );
 }
 
 export default StartScreen;

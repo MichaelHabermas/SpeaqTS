@@ -1,23 +1,26 @@
-import React, {ReactNode} from "react";
-import Constants from "expo-constants";
-import { StyleSheet, ImageBackground, SafeAreaView, View } from "react-native";
+import React, {ReactNode, useContext} from "react";
+import { ImageBackground, SafeAreaView, View } from "react-native";
 import { assets } from "../assets";
+import {IAppContext} from "../contexts/appContext/IAppContext";
+import AppContext from "../contexts/appContext/appContext";
 
 interface IScreenProps {
 	children: ReactNode;
-	screen?: boolean;
+	darkScreen?: boolean;
 	style?: any;
 }
 
 const Screen = (props: IScreenProps): JSX.Element => {
-	const { children, screen = false, style } = props;
+	const { children, darkScreen = false, style } = props;
+
+	const {styles} = useContext<IAppContext>(AppContext);
 
 	return (
 		<ImageBackground
 			source={assets.menuAssets.screenBG}
 			style={styles.background}
 		>
-			{screen ? (
+			{darkScreen ? (
 				<ImageBackground
 					source={assets.menuAssets.screenBGOverlay}
 					style={styles.background}
@@ -34,22 +37,5 @@ const Screen = (props: IScreenProps): JSX.Element => {
 		</ImageBackground>
 	);
 }
-
-const styles = StyleSheet.create({
-	background: {
-		flex: 1,
-		justifyContent: "center",
-		alignItems: "center",
-		width: "100%",
-	},
-	screen: {
-		paddingTop: Constants.statusBarHeight,
-		flex: 1,
-		width: "100%",
-	},
-	view: {
-		flex: 1,
-	},
-});
 
 export default Screen;

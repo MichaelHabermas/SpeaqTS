@@ -26,7 +26,7 @@ const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	}, []);
 
 	return (
-		<Screen screen={true} style={styles.screen}>
+		<Screen darkScreen style={styles.screen}>
 			<ScreenHeader
 				navRight={() => navigation.goBack()}
 				navRightIcon={assets.buttons.cancelIconDark}

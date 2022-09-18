@@ -17,7 +17,7 @@ const GameOverScreen = (props: IScreenNavigationProps): JSX.Element => {
 	 * 2.
 	 **/
 	return (
-		<Screen screen={true}>
+		<Screen darkScreen >
 			<View style={styles.gameOverTextContainer}>
 				<Text style={styles.gameOverText}>`Level ${gameSettings.currentLevel} Complete!`</Text>
 				<Text style={styles.gameOverText}>`Language: ${userProfile.languageToLearn}`</Text>

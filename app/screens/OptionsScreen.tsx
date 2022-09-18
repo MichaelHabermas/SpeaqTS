@@ -12,7 +12,7 @@ import {assets} from "../assets";
 const OptionsScreen = ({ navigation }: IScreenNavigationProps) => {
 
 	return (
-		<Screen screen={true} style={styles.screen}>
+		<Screen darkScreen style={styles.screen}>
 			<ScreenHeader
 				navLeft={() => navigation.goBack()}
 				navLeftIcon={assets.buttons.backIconDark}

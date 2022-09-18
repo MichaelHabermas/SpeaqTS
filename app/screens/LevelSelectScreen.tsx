@@ -110,7 +110,7 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 	};
 
 	return (
-		<Screen screen={true} style={styles.screen}>
+		<Screen darkScreen style={styles.screen}>
 			<ScreenHeader
 				navLeft={handleGoBack}
 				navLeftIcon={assets.buttons.backIconDark}

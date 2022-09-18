@@ -19,7 +19,7 @@ const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element
 	};
 
 	return (
-		<Screen screen={true} style={styles.screen}>
+		<Screen darkScreen style={styles.screen}>
 			<ScreenHeader
 				navLeft={() => navigation.navigate(ScreenName.Start)}
 				navLeftIcon={assets.buttons.backIconDark}

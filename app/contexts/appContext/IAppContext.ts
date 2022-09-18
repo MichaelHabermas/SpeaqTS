@@ -1,4 +1,5 @@
 import { ImageSourcePropType } from 'react-native';
+import {StyleSheetTypes} from "../../styles/config/styles";
 // import { gameAudio } from '../../../assets';
 
 // const { marimba, cardFlipSound, cupBtnSound } = gameAudio.soundFX;
@@ -121,7 +122,7 @@ export interface ILevels extends Record<'levels', ILevel> {}
 
 export interface IAppContext {
     // app (maybe)
-    styles: any, // TODO: do something about this
+    styles: {[p: string]: StyleSheetTypes}, // TODO: do something about this
     isProfileCreated: boolean;
     userProfile: IUserProfile;
     setUserProfile: (userProfile: IUserProfile) => void;

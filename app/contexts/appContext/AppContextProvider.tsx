@@ -5,12 +5,12 @@ import {
 } from "./IAppContext";
 import { deckShuffle, getRandomIdx } from "../../gameLogic";
 import { characters, decks } from "../../test_data";
-import { useStyles } from "../../styles/config/styles";
+import {StyleSheetTypes, useStyles} from "../../styles/config/styles";
 
 export const AppContextProvider = ({ children }): JSX.Element => {
     // const [state, dispatch] = useReducer(appReducer, {});
 
-    const styles = useStyles();
+    const styles: {[p: string]: StyleSheetTypes} = useStyles();
 
     const defaultUserProfile: IUserProfile = {
         gender: Gender.Female,
