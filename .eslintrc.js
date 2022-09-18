@@ -3,6 +3,7 @@ module.exports = {
     parser: '@typescript-eslint/parser',
     plugins: ['@typescript-eslint', 'import'],
     root: true,
+    // TODO: needs work, errors related to the lint scripts, comment out until you figure it out
     rules: {
         quotes: ['error', 'single'],
         // we want to force semicolons

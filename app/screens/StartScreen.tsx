@@ -1,9 +1,9 @@
+import React, {useContext} from "react";
 import {Image, ImageStyle, StyleProp} from "react-native";
 import AppContext from "../contexts/appContext/appContext";
 import ButtonMain from "../components/ButtonMain";
 import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
-import React, {useContext} from "react";
 import {IAppContext, ScreenName} from "../contexts/appContext/IAppContext";
 import {IScreenNavigationProps} from "./screenTypes";
 import {assets} from "../assets";

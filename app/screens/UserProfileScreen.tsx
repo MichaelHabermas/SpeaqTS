@@ -63,7 +63,7 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
     }
 
     return (
-        <Screen darkScreen style={styles.screen}>
+        <Screen darkScreen >
             <Modal
                 animationType='slide'
                 transparent={true}

@@ -8,7 +8,9 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "eject": "expo eject",
-    "test": "jest --watchAll"
+    "test": "jest --watchAll",
+    "lint": "eslint . --ext .js,.jsx,.ts.tsx",
+    "lint:fix": "eslint . --ext .js,.jsx,.ts.tsx --fix"
   },
   "dependencies": {
     "@expo-google-fonts/alfa-slab-one": "^0.2.2",
@@ -49,6 +51,13 @@
     "jsxSingleQuote": true,
     "arrowParens": "always",
     "semi": true
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest",
+      "prettier"
+    ]
   },
   "private": true
 }
