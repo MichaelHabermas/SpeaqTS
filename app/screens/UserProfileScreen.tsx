@@ -68,9 +68,7 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
                 animationType='slide'
                 transparent={true}
                 visible={modalVisible}
-                onRequestClose={() => {
-                    setModalVisible(!modalVisible);
-                }}
+                onRequestClose={() => setModalVisible(!modalVisible)}
             >
                 <View style={styles.centeredView}>
                     <View style={styles.modalView}>
