@@ -1,6 +1,7 @@
 import { palette } from './palette';
+import {ColorValue} from "react-native";
 
-type Color = Record<string, string>
+type Color = Record<string, ColorValue>
 
 interface ISize {
 	S: number,
@@ -10,27 +11,43 @@ interface ISize {
 
 export interface ITheme {
 	color: Color,
+	gradients: Record<string, string[]>,
+	baseUnit: number,
 	spacing: ISize,
 	font: ISize,
 }
 
+const baseUnit: number = 10;
+
 // TODO: update this
 const defaultTheme: ITheme = {
 	color: {
-		gold: palette.gold,
-		lightBlue: palette.light_blue,
 		black: palette.black,
+		black_transparent: palette.black_transparent,
 		white: palette.white,
+		light_blue: palette.light_blue,
+		dodger_blue: palette.dodger_blue,
+		shocking_pink: palette.shocking_pink,
+		gold: palette.gold,
+		paris_daisy_yellow: palette.paris_daisy_yellow,
+		gorse: palette.gorse,
+		Elphaba_green: palette.Elphaba_green,
+
 	},
+	gradients: {
+		// needs to be cst as string[] for the Linear Gradient module
+		main_button_gradient: [palette.paris_daisy_yellow, palette.Elphaba_green] as string[],
+	},
+	baseUnit: baseUnit,
 	spacing: {
-		S: 15, // currently unused, need?
-		M: 20,
-		L: 30, // currently unused, need?
+		S: baseUnit*1.5, // currently unused, need?
+		M: baseUnit*2,
+		L: baseUnit*3, // currently unused, need?
 	},
 	font: {
-		S: 15, // currently unused, need?
-		M: 20, // currently unused, need?
-		L: 35,
+		S: baseUnit*1.5, // currently unused, need?
+		M: baseUnit*2, // currently unused, need?
+		L: baseUnit*3,
 	},
 };
 

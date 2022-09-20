@@ -1,83 +1,43 @@
-import React from "react";
-import { View, StyleSheet, Image, Pressable } from "react-native";
-import Text from "./Text";
-import defaultStyles from "../config/styles";
+import React, {useContext} from "react";
+import {View, Image, Pressable, StyleProp, ImageStyle} from "react-native";
+import Text, {Font} from "./Text";
 import { assets } from "../assets";
+import {IAppContext} from "../contexts/appContext/IAppContext";
+import AppContext from "../contexts/appContext/appContext";
 
 interface IHelpMenuItem {
 	card: any;
 	onPress: () => any;
-	fontFam?: string;
+	fontFam?: Font;
 }
 
 const HelpMenuItem = (props: IHelpMenuItem): JSX.Element => {
-	const { card, onPress, fontFam = 'bowlby' } = props;
+	const { card, onPress, fontFam = Font.bowlby } = props;
+
+	const {styles} = useContext<IAppContext>(AppContext);
 
 	return (
 		<Pressable onPress={onPress}>
+		{/*	Why? */}
 		{/*<TouchableOpacity underlayColor="gray" onPress={onPress}>*/}
-			<View style={styles.container}>
+			<View style={styles.helpMenuItemContainer}>
 				<View style={styles.textContainer}>
-					<Text fontFam={fontFam} style={styles.text}>
+					<Text fontFam={fontFam} style={styles.helpMenuItemText}>
 						{card.name}
 					</Text>
 				</View>
-
+				{/*	Why? */}
 				{/*<View onPress={onPress} style={styles.card}>*/}
 				<View style={styles.card}>
 					<Image
-						style={styles.cardBack}
+						style={styles.cardImage as StyleProp<ImageStyle>}
 						source={assets.cards.otherCards.cFront}
 					/>
-					<Image style={styles.cardImage} source={card.image}/>
+					<Image style={styles.cardImage as StyleProp<ImageStyle>} source={card.image}/>
 				</View>
 			</View>
 		</Pressable>
 	);
 }
-
-const styles = StyleSheet.create({
-	container: {
-		alignItems: "center",
-		flexDirection: "row",
-		height: 150,
-		justifyContent: "space-between",
-		width: "100%",
-	},
-	text: {
-		color: defaultStyles.colors.white,
-		fontSize: 25,
-	},
-	textContainer: {
-		height: "100%",
-		justifyContent: "center",
-		width: "70%",
-	},
-	card: {
-		height: "100%",
-		marginRight: 10,
-		shadowColor: "#000",
-		shadowOffset: {
-			width: 2,
-			height: 2,
-		},
-		shadowOpacity: 0.2,
-		shadowRadius: 3,
-		transform: [{ rotate: "10deg" }],
-		width: "25%",
-	},
-	cardBack: {
-		height: "100%",
-		position: "absolute",
-		resizeMode: "contain",
-		width: "100%",
-	},
-	cardImage: {
-		height: "100%",
-		position: "absolute",
-		resizeMode: "contain",
-		width: "100%",
-	},
-});
 
 export default HelpMenuItem;

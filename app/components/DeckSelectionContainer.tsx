@@ -1,15 +1,17 @@
 import React from "react";
 import { View, ScrollView, StyleSheet, Platform } from "react-native";
 
-import DeckCard from "./DeckCard";
+import DeckOption from "./DeckOption";
 
 const DeckSelectionContainer = ({ handleDeckSelection, deckCards }): JSX.Element => {
+
+
 	return (
 		<View style={styles.container}>
 			<ScrollView showsVerticalScrollIndicator={false}>
 				<View style={styles.subContainer}>
 					{deckCards.map((deck, index) => (
-						<DeckCard
+						<DeckOption
 							key={index}
 							handleDeckSelection={handleDeckSelection}
 							name={deck.name}

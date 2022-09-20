@@ -1,8 +1,10 @@
-import React, {useEffect, useState} from "react";
-import { View, StyleSheet, ScrollView, Image, Platform } from "react-native";
-import Text from "../components/Text";
-import scrollIndicator from "../assets/menuAssets/lang_marker.png";
-import defaultStyles from "../config/styles";
+import React, {useContext} from 'react';
+import {View, ScrollView, Image, Platform, ImageStyle, StyleProp} from 'react-native';
+import Text from '../components/Text';
+// TODO: get from assets
+import scrollIndicator from '../assets/menuAssets/lang_marker.png';
+import {IAppContext} from "../contexts/appContext/IAppContext";
+import AppContext from "../contexts/appContext/appContext";
 
 // temp variables
 const SELECTION_WIDTH = 190;
@@ -10,10 +12,13 @@ const SPACING_FOR_SELECTION_INSET = 60;
 
 const VertScrollSelector = ({ profile, scrollOptions, setNewProfile, style, value }): JSX.Element => {
 
+	const { styles } = useContext<IAppContext>(AppContext);
+
 	const handleScroll = (e): void => {
 		const { contentOffset } = e.nativeEvent;
 		const { x } = contentOffset;
 		const index: number = Math.round(x / SELECTION_WIDTH);
+
 		setNewProfile({
 			...profile,
 			[value]: scrollOptions[index] !== 'Choose'
@@ -23,14 +28,14 @@ const VertScrollSelector = ({ profile, scrollOptions, setNewProfile, style, valu
 	};
 
 	return (
-		<View style={[styles.container, style]}>
-			<Image source={scrollIndicator} style={styles.indicator} />
+		<View style={[styles.vertScrollSelectorContainer, style]}>
+			<Image source={scrollIndicator} style={styles.indicator as StyleProp<ImageStyle>} />
 			<ScrollView
 				contentContainerStyle={{
 					// contentInset alternative for Android
 					paddingHorizontal:
 						// Horizontal spacing before and after the ScrollView
-						Platform.OS === "android" ? SPACING_FOR_SELECTION_INSET : 0,
+						Platform.OS === 'android' ? SPACING_FOR_SELECTION_INSET : 0,
 				}}
 				contentInset={{
 					// iOS ONLY
@@ -41,21 +46,21 @@ const VertScrollSelector = ({ profile, scrollOptions, setNewProfile, style, valu
 					// Right spacing for the very last card
 					right: SPACING_FOR_SELECTION_INSET,
 				}}
-				decelerationRate="fast"
+				decelerationRate='fast'
 				// Change the direction to horizontal
 				horizontal
 				onScroll={(e): void => handleScroll(e)}
 				// Reduce the number of events fired
 				scrollEventThrottle={16000}
 				showsHorizontalScrollIndicator={false}
-				snapToAlignment="center"
+				snapToAlignment='center'
 				// Calculate the size for a card including marginLeft and marginRight
 				snapToInterval={SELECTION_WIDTH + 10}
 			>
 				{scrollOptions.map((option, index) => {
 					return (
 						<View key={index} style={styles.option}>
-							<Text style={styles.optionText}>{option}</Text>
+							<Text style={styles.vertScrollSelectorOptionText}>{option}</Text>
 						</View>
 					);
 				})}
@@ -63,33 +68,5 @@ const VertScrollSelector = ({ profile, scrollOptions, setNewProfile, style, valu
 		</View>
 	);
 }
-
-const styles = StyleSheet.create({
-	container: {
-		backgroundColor: defaultStyles.colors.white,
-		borderRadius: 50,
-		height: 60,
-		justifyContent: "center",
-		width: 100,
-	},
-	indicator: { position: "absolute", alignSelf: "center" },
-	option: {
-		alignItems: "center",
-		backgroundColor: "transparent",
-		justifyContent: "center",
-		marginHorizontal: 5,
-		width: SELECTION_WIDTH,
-	},
-	optionText: {
-		color: defaultStyles.colors.light_blue,
-		fontSize: 35,
-		textShadowColor: "rgba(0, 0, 0, 0.0)",
-		textShadowOffset: {
-			height: 0,
-			width: 0,
-		},
-		textShadowRadius: 0,
-	},
-});
 
 export default VertScrollSelector;

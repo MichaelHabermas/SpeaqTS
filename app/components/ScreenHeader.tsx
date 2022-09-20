@@ -1,10 +1,11 @@
-import React from "react";
-import { View, StyleSheet } from "react-native";
+import React, {useContext} from 'react';
+import { View } from 'react-native';
+import NavButton from './NavButton';
+import Text, {Font} from './Text';
+import {IAppContext} from "../contexts/appContext/IAppContext";
+import AppContext from "../contexts/appContext/appContext";
 
-import defaultStyles from "../config/styles";
-import NavButton from "./NavButton";
-import Text from "./Text";
-
+// TODO: do better than 'any'
 interface IScreenHeader {
 	navLeftIcon?: any;
 	navRightIcon?: any;
@@ -30,12 +31,14 @@ const ScreenHeader = (props: IScreenHeader): JSX.Element => {
 		titleOffset,
 	} = props;
 
+	const { styles } = useContext<IAppContext>(AppContext);
+
 	return (
-		<View style={styles.container}>
+		<View style={styles.screenHeader}>
 			{showTitle && (
 				<Text
 					style={[styles.headerText, { marginTop: titleOffset }]}
-					fontFam="bowlby"
+					fontFam={Font.bowlby}
 				>
 					{title}
 				</Text>
@@ -57,31 +60,5 @@ const ScreenHeader = (props: IScreenHeader): JSX.Element => {
 		</View>
 	);
 }
-
-const styles = StyleSheet.create({
-	container: {
-		alignItems: "center",
-		width: "100%",
-	},
-	buttonPos: {
-		position: "absolute",
-	},
-	headerText: {
-		color: defaultStyles.colors.gold,
-		fontSize: 60,
-		lineHeight: 55,
-		paddingTop: 40,
-		textAlign: "center",
-		width: "80%",
-	},
-	leftButton: {
-		top: 0,
-		left: 20,
-	},
-	rightButton: {
-		top: 0,
-		right: 20,
-	},
-});
 
 export default ScreenHeader;

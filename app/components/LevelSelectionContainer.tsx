@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View, ScrollView, StyleSheet, Platform } from "react-native";
 
-import LevelCard from "./LevelCard";
+import LevelOption from "./LevelOption";
 
 const LevelSelectionContainer = ({ handleLevelSelection, levelCards }): JSX.Element => {
 	return (
@@ -9,7 +9,7 @@ const LevelSelectionContainer = ({ handleLevelSelection, levelCards }): JSX.Elem
 			<ScrollView showsVerticalScrollIndicator={false}>
 				<View style={styles.subContainer}>
 					{levelCards.map((levelCard, index) => (
-						<LevelCard
+						<LevelOption
 							key={index}
 							isSelected={levelCard.isSelected}
 							handleLevelSelection={handleLevelSelection}

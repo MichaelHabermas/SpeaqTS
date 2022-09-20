@@ -1,50 +1,46 @@
-import React from "react";
-import { Text, StyleSheet } from "react-native";
-import {
-	useFonts,
-	AlfaSlabOne_400Regular,
-} from "@expo-google-fonts/alfa-slab-one";
-import { BowlbyOneSC_400Regular } from "@expo-google-fonts/bowlby-one-sc";
+import React, {ReactNode, useContext} from 'react';
+import { Text, StyleSheet } from 'react-native';
+import {IAppContext} from '../contexts/appContext/IAppContext';
+import AppContext from '../contexts/appContext/appContext';
+// import {
+// 	useFonts,
+// 	AlfaSlabOne_400Regular,
+// } from '@expo-google-fonts/alfa-slab-one';
+// import { BowlbyOneSC_400Regular } from '@expo-google-fonts/bowlby-one-sc';
 
-import defaultStyles from "../config/styles";
+export enum Font {
+	alfa = 'AlfaSlabOne_400Regular',
+	bowlby = 'BowlbyOneSC_400Regular',
+}
 
-const AppText = ({ children, fontFam = "alfa", style, ...otherProps }): JSX.Element => {
+interface IAppText {
+	children: ReactNode;
+	fontFam?: Font,
+	style?: any,
+}
+
+const AppText = (props: IAppText): JSX.Element => {
+	const { children, fontFam = Font.alfa, style } = props;
+	const {styles} = useContext<IAppContext>(AppContext);
+
+	// I think this is now handled elsewhere, near the top, but gets an error
 	// const [fontsLoaded] = useFonts({
 	// 	AlfaSlabOne_400Regular,
 	// 	BowlbyOneSC_400Regular,
 	// });
 
-	// TODO: rename this
-	const fontyFont: string = fontFam === "bowlby" ? "BowlbyOneSC_400Regular" : "AlfaSlabOne_400Regular";
-
-	// if (!fontsLoaded) {
-	// 	return <AppLoading />;
-	// }
-
 	return (
 		<Text
 			numberOfLines={4}
 			style={[
-				styles.text,
+				styles.base_text,
 				style,
-				{ fontFamily: fontyFont },
+				{ fontFamily: fontFam },
 			]}
 		>
 			{children}
 		</Text>
 	);
 }
-
-const styles = StyleSheet.create({
-	text: {
-		color: defaultStyles.colors.white,
-		textShadowColor: "rgba(0, 0, 0, 0.25)",
-		textShadowOffset: {
-			width: 2,
-			height: 2,
-		},
-		textShadowRadius: 8,
-	},
-});
 
 export default AppText;

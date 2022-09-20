@@ -1,17 +1,15 @@
-import React, { useContext } from "react";
-import { StyleSheet } from "react-native";
-import OptionsButton from "../components/OptionsButton";
-import Screen from "../components/Screen";
-import ScreenHeader from "../components/ScreenHeader";
-import Text from "../components/Text";
-import defaultStyles from "../config/styles";
-import { IScreenNavigationProps } from "./screenTypes";
-import AppContext from "../contexts/appContext/appContext";
-import { IAppContext, ScreenName } from "../contexts/appContext/IAppContext";
-import { assets } from "../assets";
+import React, { useContext } from 'react';
+import OptionsButton from '../components/OptionsButton';
+import Screen from '../components/Screen';
+import ScreenHeader from '../components/ScreenHeader';
+import Text, {Font} from '../components/Text';
+import { IScreenNavigationProps } from './screenTypes';
+import AppContext from '../contexts/appContext/appContext';
+import { IAppContext, ScreenName } from '../contexts/appContext/IAppContext';
+import { assets } from '../assets';
 
 const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-	const { resetProfile } = useContext<IAppContext>(AppContext);
+	const { resetProfile, styles } = useContext<IAppContext>(AppContext);
 
 	const handleReset = (): void => {
 		resetProfile();
@@ -19,74 +17,25 @@ const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element
 	};
 
 	return (
-		<Screen darkScreen style={styles.screen}>
+		<Screen darkScreen style={styles.optionsScreen}>
 			<ScreenHeader
 				navLeft={() => navigation.navigate(ScreenName.Start)}
 				navLeftIcon={assets.buttons.backIconDark}
 				showRightButton={false}
-				title="Options"
+				title={'Options'}
 				titleOffset={80}
 			/>
-			<Text style={styles.message}>Reset Profile and Progress?</Text>
-			<Text fontFam="alfa" style={styles.subMessage}>
-				WARNING: This will reset all progress and achievements, and cannot be
-				undone.
+			<Text style={styles.message}>{'Reset Profile and Progress?'}</Text>
+			<Text fontFam={Font.alfa} style={styles.subMessage}>
+				{'WARNING: This will reset all progress and achievements, and cannot be undone.'}
 			</Text>
 			<OptionsButton
 				onPress={handleReset}
 				style={styles.buttonText}
-				btnText='RESET'
+				btnText={'RESET'}
 			/>
 		</Screen>
 	);
 }
-
-const styles = StyleSheet.create({
-	buttonText: {
-		alignItems: "center",
-		color: defaultStyles.colors.light_blue,
-		fontSize: 30,
-		justifyContent: "center",
-		textShadowColor: "rgba(0, 0, 0, 0.0)",
-		textShadowOffset: {
-			height: 0,
-			width: 0,
-		},
-		textShadowRadius: 0,
-	},
-	view: {
-		alignItems: "center",
-		backgroundColor: defaultStyles.colors.white,
-		borderRadius: 50,
-		justifyContent: "center",
-		height: 60,
-		width: 160,
-	},
-	message: {
-		color: defaultStyles.colors.white,
-		fontSize: 50,
-		lineHeight: 60,
-		marginTop: 30,
-		marginBottom: 20,
-		paddingTop: 20,
-		textAlign: "center",
-		width: "90%",
-	},
-	screen: {
-		alignItems: "center",
-		width: "100%",
-	},
-	subMessage: {
-		color: "#F3FF6C",
-		fontSize: 19,
-		marginBottom: 70,
-		textAlign: "center",
-		width: "90%",
-	},
-});
-
-// const mapStateToProps = state => ({
-// 	gameState: state.matchAndMemory,
-// });
 
 export default OptionsResetScreen;

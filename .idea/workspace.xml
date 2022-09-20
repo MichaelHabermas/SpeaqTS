@@ -5,9 +5,28 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.eslintrc.js" beforeDir="false" afterPath="$PROJECT_DIR$/.eslintrc.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/DeckOption.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/ButtonMain.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/ButtonMain.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/DeckCard.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/DeckSelectionContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/DeckSelectionContainer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/HelpMenuItem.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/HelpMenuItem.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/LevelCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/LevelOption.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/LevelSelectionContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/LevelSelectionContainer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/MenuButton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/MenuButton.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/OptionsButton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/OptionsButton.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/ScreenHeader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/ScreenHeader.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/Text.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/Text.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/VertScrollSelector.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/VertScrollSelector.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/config/colors.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/config/styles.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/LevelSelectScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/LevelSelectScreen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/OptionsResetScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/OptionsResetScreen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/OptionsScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/OptionsScreen.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/styles/config/palette.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/config/palette.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/styles/config/styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/config/styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/styles/config/themes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/config/themes.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -79,6 +98,7 @@
       <workItem from="1661994447884" duration="51280000" />
       <workItem from="1662506273307" duration="8056000" />
       <workItem from="1663166100259" duration="11083000" />
+      <workItem from="1663589048812" duration="126000" />
     </task>
     <servers />
   </component>

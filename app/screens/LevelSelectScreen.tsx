@@ -1,17 +1,16 @@
-import React, { useState, useEffect, useContext } from "react";
-import { StyleSheet, View } from "react-native";
-import { setCurrentGame } from "../../store/MandMActions";
-import MenuButton from "../components/MenuButton";
-import Screen from "../components/Screen";
-import ScreenHeader from "../components/ScreenHeader";
-import LevelSelectionContainer from "../components/LevelSelectionContainer";
-import DeckSelectionContainer from "../components/DeckSelectionContainer";
-import defaultStyles from "../config/styles";
-import { IScreenNavigationProps } from "./screenTypes";
-import { DeckName, IAppContext, IGameDeck, IGameLevel, ScreenName } from "../contexts/appContext/IAppContext";
-import AppContext from "../contexts/appContext/appContext";
-import {assets} from "../assets";
+import React, { useState, useEffect, useContext } from 'react';
+import { View } from 'react-native';
+import MenuButton from '../components/MenuButton';
+import Screen from '../components/Screen';
+import ScreenHeader from '../components/ScreenHeader';
+import LevelSelectionContainer from '../components/LevelSelectionContainer';
+import DeckSelectionContainer from '../components/DeckSelectionContainer';
+import { IScreenNavigationProps } from './screenTypes';
+import { DeckName, IAppContext, IGameDeck, IGameLevel, ScreenName } from '../contexts/appContext/IAppContext';
+import AppContext from '../contexts/appContext/appContext';
+import {assets} from '../assets';
 
+// TODO: this isn't right, fix this whole dang thing
 const levelOptionsTest: IGameLevel[] = [
 	{ level: 1, unlocked: true, completed: false, isSelected: false },
 	{ level: 2, unlocked: true, completed: false, isSelected: false },
@@ -53,7 +52,7 @@ const deckOptionsTest: IGameDeck[] = [
 const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 	const { navigation } = props;
 
-	const { gameSettings, setGameSettings } = useContext<IAppContext>(AppContext);
+	const { gameSettings, setGameSettings, styles } = useContext<IAppContext>(AppContext);
 
 	// Level or Deck (coming soon game choice)
 	const [menuChoice, setMenuChoice] = useState<boolean>(true);
@@ -68,9 +67,9 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 		if (gameSettings.currentDeckName) {
 			handleDeckSelection(
 				gameSettings.currentDeckName
-					// .split("_")
+					// .split('_')
 					// .map(word => word[0].toUpperCase() + word.slice(1))
-					// .join(" ")
+					// .join(' ')
 			);
 		}
 	}, []);
@@ -110,7 +109,7 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 	};
 
 	return (
-		<Screen darkScreen style={styles.screen}>
+		<Screen darkScreen >
 			<ScreenHeader
 				navLeft={handleGoBack}
 				navLeftIcon={assets.buttons.backIconDark}
@@ -119,7 +118,7 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 				}
 				navRight={handleSaveCurrentGameSettings}
 				navRightIcon={assets.buttons.forwardIconDark}
-				title="Level Select"
+				title={'Level Select'}
 			/>
 			<View style={styles.selections}>
 				<MenuButton
@@ -127,14 +126,14 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 					onPress={() => setMenuChoice(true)}
 					// TODO: style not currently used, fix it
 					style={styles.selectionItem}
-					title="Level"
+					title={'Level'}
 				/>
 				<MenuButton
 					chosen={!menuChoice}
 					onPress={() => setMenuChoice(false)}
 					// TODO: style not currently used, fix it
 					style={styles.selectionItem}
-					title="Deck"
+					title={'Deck'}
 				/>
 			</View>
 			{menuChoice
@@ -150,26 +149,5 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 		</Screen>
 	);
 }
-
-const styles = StyleSheet.create({
-	club: {
-		position: "absolute",
-	},
-	screen: {},
-	selections: {
-		alignItems: "center",
-		flexDirection: "row",
-		justifyContent: "space-evenly",
-	},
-	selectionItem: {
-		color: defaultStyles.colors.white,
-		fontSize: 40,
-	},
-});
-
-// const mapStateToProps = state => ({
-// 	currentLevel: state.matchAndMemory.gameSettings.currentLevel,
-// 	currentDeckName: state.matchAndMemory.gameSettings.currentDeckName,
-// });
 
 export default LevelSelectScreen;

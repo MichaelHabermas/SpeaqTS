@@ -1,12 +1,8 @@
-import React from "react";
-import {
-	Pressable,
-	StyleSheet,
-	View,
-} from "react-native";
-
-import defaultStyles from "../config/styles";
-import Text from "../components/Text";
+import React, {useContext} from 'react';
+import { Pressable, View } from 'react-native';
+import Text, {Font} from '../components/Text';
+import {IAppContext} from '../contexts/appContext/IAppContext';
+import AppContext from '../contexts/appContext/appContext';
 
 interface IOptionsButton {
 	isSelected?: boolean,
@@ -17,17 +13,18 @@ interface IOptionsButton {
 
 const OptionsButton = (props: IOptionsButton): JSX.Element => {
 	const { isSelected = false, onPress, style, btnText = 'TEST' } = props;
+	const { styles } = useContext<IAppContext>(AppContext);
 
 	return (
 		<>
 			<Pressable onPress={onPress}>
-				<View style={[styles.container, style]}>
-					<Text fontFam="alfa" style={styles.text}>
+				<View style={[styles.optionsButtonContainer, style]}>
+					<Text fontFam={Font.alfa} style={styles.optionsButtonText}>
 						{btnText}
 					</Text>
 					{isSelected && (
-						<View style={[styles.container, styles.selectedContainer, style]}>
-							<Text fontFam="alfa" style={styles.text}>
+						<View style={[styles.optionsButtonContainer, styles.optionsButtonSelectedContainer, style]}>
+							<Text fontFam={Font.alfa} style={styles.optionsButtonText}>
 								{btnText}
 							</Text>
 						</View>
@@ -37,37 +34,5 @@ const OptionsButton = (props: IOptionsButton): JSX.Element => {
 		</>
 	);
 }
-
-const styles = StyleSheet.create({
-	container: {
-		alignItems: "center",
-		justifyContent: "center",
-		backgroundColor: defaultStyles.colors.white,
-		borderRadius: 50,
-		height: 60,
-		width: 160,
-	},
-	selectedContainer: {
-		position: "absolute",
-		backgroundColor: defaultStyles.colors.gold,
-		shadowColor: "#000",
-		shadowOffset: {
-			width: 3,
-			height: 3,
-		},
-		shadowOpacity: 0.2,
-		shadowRadius: 3,
-	},
-	text: {
-		color: defaultStyles.colors.light_blue,
-		fontSize: 30,
-		textShadowColor: "rgba(0, 0, 0, 0.0)",
-		textShadowOffset: {
-			height: 0,
-			width: 0,
-		},
-		textShadowRadius: 0,
-	},
-});
 
 export default OptionsButton;

@@ -1,19 +1,19 @@
 import React, {useContext, useEffect, useState} from 'react';
-import {Image, Modal, Pressable, StyleSheet, TouchableOpacity, View} from 'react-native';
+import {Image, ImageStyle, Modal, Pressable, StyleProp, TouchableOpacity, View} from 'react-native';
 import ButtonMain from '../components/ButtonMain';
-import defaultStyles from '../config/styles';
 import Screen from '../components/Screen';
 import ScreenHeader from '../components/ScreenHeader';
 import OptionsButton from '../components/OptionsButton';
-import Text from '../components/Text';
+import Text, {Font} from '../components/Text';
 import VertScrollSelector from '../components/VertScrollSelector';
 import {IScreenNavigationProps} from './screenTypes';
 import {Gender, IAppContext, IUserProfile, Language, ScreenName} from '../contexts/appContext/IAppContext';
 import AppContext from '../contexts/appContext/appContext';
 import {assets} from '../assets';
 
-// TODO: will need to get this from the data
+// TODO: will need to get this from the data?
 // one for each vertScroller, and a choose null option for L2L
+// TODO: I don't love how the 2 lang scroll fields are working now....improve in the future
 const scrollOptions1: Language[] | string[] = [
     Language.English,
     Language.Spanish,
@@ -30,7 +30,7 @@ const scrollOptions2: Language[] | string[] = [
 
 const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element => {
 
-    const {setUserProfile, defaultUserProfile} = useContext<IAppContext>(AppContext);
+    const {setUserProfile, defaultUserProfile, styles} = useContext<IAppContext>(AppContext);
     const [modalVisible, setModalVisible] = useState<boolean>(false);
     const [newUserProfile, setNewUserProfile] = useState<IUserProfile>(defaultUserProfile);
     const isUserFemale: boolean = newUserProfile.gender === Gender.Female;
@@ -96,7 +96,7 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
             <View style={styles.optionsContainer}>
                 <View style={styles.optionContainer}>
                     <View style={styles.optionLabel}>
-                        <Text style={styles.optionText} fontFam='bowlby'>
+                        <Text style={styles.optionText} fontFam={Font.bowlby} >
                             Gender
                         </Text>
                         <TouchableOpacity
@@ -105,7 +105,8 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
                             style={styles.genderInfoButton}
                         >
                             <Image
-                                style={styles.genderHelp}
+                                // TODO: do something about this?
+                                style={styles.genderHelp as StyleProp<ImageStyle>}
                                 source={assets.buttons.helpIconLight}
                             />
                         </TouchableOpacity>
@@ -127,7 +128,7 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
 
                 <View style={styles.optionContainer}>
                     <View style={styles.optionLabel}>
-                        <Text style={styles.optionText} fontFam='bowlby'>
+                        <Text style={styles.optionText} fontFam={Font.bowlby} >
                             User Lang
                         </Text>
                     </View>
@@ -144,7 +145,7 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
 
                 <View style={styles.optionContainer}>
                     <View style={styles.optionLabel}>
-                        <Text style={styles.optionText} fontFam='bowlby'>
+                        <Text style={styles.optionText} fontFam={Font.bowlby} >
                             Learning
                         </Text>
                     </View>
@@ -172,101 +173,5 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
         </Screen>
     );
 }
-
-const styles = StyleSheet.create({
-    screen: {},
-    genderButtons: {
-        flexDirection: 'row',
-        justifyContent: 'space-evenly',
-        width: '100%',
-    },
-    genderHelp: {
-        height: '100%',
-        resizeMode: 'contain',
-        width: '100%',
-    },
-    genderInfoButton: {
-        backgroundColor: defaultStyles.colors.gold,
-        borderRadius: 13,
-        height: 26,
-        position: 'absolute',
-        right: -20,
-        top: 0,
-        width: 26,
-    },
-    languageField: {
-        width: '80%',
-    },
-    languageSelector: {
-        width: '100%',
-    },
-    optionsContainer: {
-        position: 'absolute',
-        bottom: 10,
-        height: '75%',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-    },
-    saveContainer: {
-        alignItems: 'center',
-        justifyContent: 'center',
-        height: '27%',
-    },
-    optionContainer: {
-        alignItems: 'center',
-    },
-    optionLabel: {},
-    optionText: {
-        color: defaultStyles.colors.white,
-        fontSize: 35,
-    },
-    saveButton: {
-        width: '100%',
-    },
-    centeredView: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginTop: 22,
-    },
-    modalView: {
-        margin: 20,
-        backgroundColor: '#FFEB5C',
-        borderRadius: 20,
-        padding: 15,
-        alignItems: 'center',
-        shadowColor: '#000',
-        shadowOffset: {
-            width: 0,
-            height: 2,
-        },
-        shadowOpacity: 0.25,
-        shadowRadius: 4,
-        elevation: 5,
-    },
-    button: {
-        borderRadius: 20,
-        padding: 10,
-        elevation: 2,
-    },
-    buttonOpen: {
-        backgroundColor: '#F194FF',
-    },
-    buttonClose: {
-        backgroundColor: '#2196F3',
-    },
-    textStyle: {
-        color: 'white',
-        fontWeight: 'bold',
-        textAlign: 'center',
-        fontSize: 20,
-        paddingHorizontal: 10,
-    },
-    modalText: {
-        marginBottom: 15,
-        // textAlign: 'center',
-        fontSize: 30,
-    },
-});
 
 export default UserProfileScreen;

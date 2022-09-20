@@ -1,13 +1,9 @@
-import React from "react";
-import {
-	Image,
-	Pressable,
-	StyleSheet,
-	View,
-} from "react-native";
-import Text from "../components/Text";
-import defaultStyles from "../config/styles";
-import {assets} from "../assets";
+import React, {useContext} from 'react';
+import {Image, ImageStyle, Pressable, StyleProp, View,} from 'react-native';
+import Text, {Font} from '../components/Text';
+import {assets} from '../assets';
+import {IAppContext} from '../contexts/appContext/IAppContext';
+import AppContext from '../contexts/appContext/appContext';
 
 interface IMenuButton {
 	chosen: boolean;
@@ -17,35 +13,25 @@ interface IMenuButton {
 }
 
 const MenuButton = (props: IMenuButton): JSX.Element => {
-	// TODO: use style...?
+	// TODO: use style...? (it is being passed in...)
 	const { chosen, onPress, title, style } = props;
+	const { styles } = useContext<IAppContext>(AppContext);
 
 	return (
 		<Pressable onPress={onPress}>
-			<View style={styles.container}>
+			<View style={styles.menuButtonContainer}>
 				{chosen && (
 					<Image
-						style={styles.club}
+						style={styles.club as StyleProp<ImageStyle>}
 						source={assets.menuAssets.orangeClub}
 					/>
 				)}
-				<Text style={styles.selectionItem} fontFam="bowlby">
+				<Text style={styles.selectionItem} fontFam={Font.bowlby}>
 					{title}
 				</Text>
 			</View>
 		</Pressable>
 	);
 }
-
-const styles = StyleSheet.create({
-	club: {
-		position: "absolute",
-	},
-	container: { alignItems: "center", justifyContent: "center" },
-	selectionItem: {
-		color: defaultStyles.colors.white,
-		fontSize: 40,
-	},
-});
 
 export default MenuButton;
