@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import AppContext from './appContext';
 import {
-    DeckName, Games, Gender, ICard, ICardChoice, IGameSettings, IUserProfile, Language,
+    DeckName, Games, Gender, ICard, ICardChoice, ICharacter, IGameSettings, IUserProfile, Language,
 } from "./IAppContext";
 import { deckShuffle, getRandomIdx } from "../../gameLogic";
 import { characters, decks } from "../../test_data";
@@ -27,12 +27,12 @@ export const AppContextProvider = ({ children }): JSX.Element => {
     }
     const [gameSettings, setGameSettings] = useState(defaultGameSettings);
     const [streak, setStreak] = useState<number>(12);
-    const [speaker, setSpeaker] = useState(characters[2]);
+    const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
 
     const deckIndices: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
     const initialIndex: number = getRandomIdx(12);
 
-    const [currentDeck, setCurrentDeck] = useState(decks[gameSettings.currentDeckName].deck);
+    const [currentDeck, setCurrentDeck] = useState<ICard[]>(decks[gameSettings.currentDeckName].deck);
     const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(deckIndices)
 
     const defaultCurrCardToChoose: ICardChoice = {

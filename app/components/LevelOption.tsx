@@ -4,7 +4,14 @@ import Text from "./Text";
 import {IAppContext} from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
 
-const LevelOption = ({ handleLevelSelection, level, isSelected }): JSX.Element => {
+interface ILevelOption {
+	handleLevelSelection: (level: number) => void;
+	level: number;
+	isSelected: boolean;
+}
+
+const LevelOption = (props: ILevelOption): JSX.Element => {
+	const { handleLevelSelection, level, isSelected } = props;
 	const {styles} = useContext<IAppContext>(AppContext);
 
 	return (

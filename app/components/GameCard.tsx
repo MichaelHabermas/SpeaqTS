@@ -1,24 +1,33 @@
-import React, { useLayoutEffect, useRef } from "react";
-import { Animated, Pressable, StyleSheet } from "react-native";
-
-// redux
-// import { connect } from "react-redux";
-
+import React, {useContext, useLayoutEffect, useRef} from "react";
+import {Animated, ImageStyle, Pressable, RegisteredStyle, StyleSheet} from "react-native";
 import cardFront from "../assets/cards/card_front.png";
 import cardBack from "../assets/cards/card_back.png";
+import {IAppContext, ICard} from "../contexts/appContext/IAppContext";
+import AppContext from "../contexts/appContext/appContext";
+
+interface IGameCard {
+	card: ICard;
+	handleCardTap; // TODO: type this properly, do we need this?
+	deck: ICard[];
+}
+type AnimatedStyle = false | RegisteredStyle<ImageStyle> | Animated.Value | Animated.AnimatedInterpolation | Animated.WithAnimatedObject<ImageStyle> | null | undefined;
+
 
 // const GameCard = ({ card, handleCardTap, deck, languageToLearn }): JSX.Element => {
-const GameCard = ({ card, handleCardTap, deck }): JSX.Element => {
+const GameCard = (props: IGameCard): JSX.Element => {
+	const { card, handleCardTap, deck } = props;
+	// TODO: we may need to do this as state instead of props
+	const { styles } = useContext<IAppContext>(AppContext);
 	const flipAnimation = useRef(new Animated.Value(0)).current;
 
-	let flipRotation = 0;
+	let flipRotation: number = 0;
 	flipAnimation.addListener(({ value }) => (flipRotation = value));
 
 	useLayoutEffect(() => {
 		flipToBack(flipAnimation);
 	}, [deck]);
 
-	const flipToFrontStyle = {
+	const flipToFrontStyle: {transform: {rotateY: Animated.AnimatedInterpolation}[]} = {
 		transform: [
 			{
 				rotateY: flipAnimation.interpolate({
@@ -29,7 +38,7 @@ const GameCard = ({ card, handleCardTap, deck }): JSX.Element => {
 		],
 	};
 
-	const flipToBackStyle = {
+	const flipToBackStyle: {transform: {rotateY: Animated.AnimatedInterpolation}[]} = {
 		transform: [
 			{
 				rotateY: flipAnimation.interpolate({
@@ -40,7 +49,7 @@ const GameCard = ({ card, handleCardTap, deck }): JSX.Element => {
 		],
 	};
 
-	const flipToFront = flipAnimationProp => {
+	const flipToFront = (flipAnimationProp: Animated.Value): void => {
 		Animated.timing(flipAnimationProp, {
 			toValue: 180,
 			duration: 200,
@@ -48,7 +57,7 @@ const GameCard = ({ card, handleCardTap, deck }): JSX.Element => {
 		}).start();
 	};
 
-	const flipToBack = flipAnimationProp => {
+	const flipToBack = (flipAnimationProp: Animated.Value): void => {
 		Animated.timing(flipAnimationProp, {
 			toValue: 0,
 			duration: 200,
@@ -56,62 +65,31 @@ const GameCard = ({ card, handleCardTap, deck }): JSX.Element => {
 		}).start();
 	};
 
-	const handleCardPress = () => {
+	const handleCardPress = (): void => {
 		if (!card.isFlipped) {
 			flipToFront(flipAnimation);
 			card.isFlipped = true;
+			// TODO: Get this working
 			// handleCardTap(card.languages[languageToLearn]);
 		}
 	};
 
 	return (
-		<Pressable style={styles.container} onPress={handleCardPress}>
+		<Pressable style={styles.gameCardContainer} onPress={handleCardPress}>
 			<Animated.Image
-				style={{ ...styles.card, ...styles.cardBack, ...flipToBackStyle }}
+				style={{ ...styles.gameCardCard, ...flipToBackStyle } as AnimatedStyle}
 				source={cardBack}
 			/>
 			<Animated.Image
-				style={{ ...styles.card, ...styles.cardFront, ...flipToFrontStyle }}
+				style={{ ...styles.gameCardCard, ...styles.gameCardCardFront, ...flipToFrontStyle } as AnimatedStyle}
 				source={cardFront}
 			/>
 			<Animated.Image
-				style={{ ...styles.card, ...styles.cardFront, ...flipToFrontStyle }}
+				style={{ ...styles.gameCardCard, ...styles.gameCardCardFront, ...flipToFrontStyle } as AnimatedStyle}
 				source={card.image}
 			/>
 		</Pressable>
 	);
 }
-
-const styles = StyleSheet.create({
-	container: {
-		height: "25%",
-		paddingHorizontal: 1,
-		shadowColor: "#000",
-		shadowOffset: {
-			width: 2,
-			height: 2,
-		},
-		shadowOpacity: 0.2,
-		shadowRadius: 3,
-		width: "33%",
-	},
-	// need this for the non animated build
-	card: {
-		height: "100%",
-		position: "absolute",
-		resizeMode: "contain",
-		width: "100%",
-	},
-	// need these for the animated build
-	cardFront: {
-		position: "absolute",
-		backfaceVisibility: "hidden",
-	},
-	cardBack: {},
-});
-
-// const mapStateToProps = state => ({
-// 	languageToLearn: state.matchAndMemory.gameSettings.languageToLearn,
-// });
 
 export default GameCard;

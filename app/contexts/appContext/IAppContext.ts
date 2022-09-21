@@ -45,7 +45,7 @@ export enum Language {
 }
 
 export interface ICard extends IImageAsset {
-    isFlipped: false;
+    isFlipped: boolean;
     languages: Record<Language, string>;
 }
 
@@ -133,10 +133,10 @@ export interface IAppContext {
     setGameSettings: (gameSettings: IGameSettings) => void;
     streak: number;
     setStreak: (newStreak: number) => void;
-    speaker;
-    setSpeaker;
-    currentDeck;
-    setCurrentDeck;
+    speaker: ICharacter;
+    setSpeaker: (character: ICharacter) => void;
+    currentDeck: ICard[];
+    setCurrentDeck: (deck: ICard[]) => void;
     shuffleAndSet: () => void;
     // TODO: rename this parameter (array)
     determineNextCard: (array: number[]) => void;

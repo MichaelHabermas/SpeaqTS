@@ -1,13 +1,22 @@
-import React, { useState } from "react";
-import { View, ScrollView, StyleSheet, Platform } from "react-native";
-
+import React, { useContext } from "react";
+import { View, ScrollView } from "react-native";
 import LevelOption from "./LevelOption";
+import {IAppContext, IGameLevel} from "../contexts/appContext/IAppContext";
+import AppContext from "../contexts/appContext/appContext";
 
-const LevelSelectionContainer = ({ handleLevelSelection, levelCards }): JSX.Element => {
+interface ILevelSelectionContainer {
+	handleLevelSelection: (level: number) => void;
+	levelCards: IGameLevel[];
+}
+
+const LevelSelectionContainer = (props: ILevelSelectionContainer): JSX.Element => {
+	const { handleLevelSelection, levelCards } = props;
+	const { styles } = useContext<IAppContext>(AppContext);
+
 	return (
-		<View style={styles.container}>
+		<View style={styles.levelSelectionContainerContainer}>
 			<ScrollView showsVerticalScrollIndicator={false}>
-				<View style={styles.subContainer}>
+				<View style={styles.levelSelectionContainerSubContainer}>
 					{levelCards.map((levelCard, index) => (
 						<LevelOption
 							key={index}
@@ -21,23 +30,5 @@ const LevelSelectionContainer = ({ handleLevelSelection, levelCards }): JSX.Elem
 		</View>
 	);
 }
-
-const styles = StyleSheet.create({
-	container: {
-		alignSelf: "center",
-		bottom: 0,
-		height: "70%",
-		left: "10%", // TODO: fix with Constants (width of screen - width of container / 2) (unless this works)
-		marginBottom: Platform.OS === "ios" ? -35 : 0, // TODO: fix all these with Constants
-		position: "absolute",
-		width: "90%",
-	},
-	subContainer: {
-		flexDirection: "row",
-		flexWrap: "wrap",
-		height: "100%",
-		width: "100%",
-	},
-});
 
 export default LevelSelectionContainer;

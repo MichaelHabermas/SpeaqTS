@@ -1,11 +1,20 @@
-import React from "react";
+import React, {useContext} from "react";
 import { View, StyleSheet } from "react-native";
-
 import GameCard from "./GameCard";
+import {IAppContext, ICard} from "../contexts/appContext/IAppContext";
+import AppContext from "../contexts/appContext/appContext";
 
-const GameCardsContainer = ({ deck, handleCardTap }): JSX.Element => {
+interface IGameCardsContainer {
+	deck: ICard[];
+	handleCardTap: any; // TODO: fix this should be a function type
+}
+
+const GameCardsContainer = (props: IGameCardsContainer): JSX.Element => {
+	const { styles } = useContext<IAppContext>(AppContext);
+	const { deck, handleCardTap } = props;
+
 	return (
-		<View style={styles.container}>
+		<View style={styles.gameCardsContainerContainer}>
 			{deck.map(card => (
 				<GameCard
 					key={card.id}
@@ -17,17 +26,5 @@ const GameCardsContainer = ({ deck, handleCardTap }): JSX.Element => {
 		</View>
 	);
 }
-
-const styles = StyleSheet.create({
-	container: {
-		alignSelf: "center",
-		alignItems: "center",
-		flexDirection: "row",
-		flexWrap: "wrap",
-		height: "70%",
-		justifyContent: "space-between",
-		width: "75%",
-	},
-});
 
 export default GameCardsContainer;

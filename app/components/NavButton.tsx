@@ -1,7 +1,9 @@
-import React from "react";
-import { StyleSheet, TouchableOpacity, Image } from "react-native";
-
+import React, {useContext} from "react";
+import {TouchableOpacity, Image, ImageStyle, StyleProp} from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
+import {IAppContext} from "../contexts/appContext/IAppContext";
+import AppContext from "../contexts/appContext/appContext";
+import {ITheme, useTheme} from "../styles/config/themes";
 
 interface INavButton {
 	icon: any;
@@ -11,40 +13,23 @@ interface INavButton {
 }
 
 const NavButton = (props: INavButton): JSX.Element => {
+	const {styles} = useContext<IAppContext>(AppContext);
+	const theme: ITheme = useTheme();
 	const { icon, onPress, positionAndSize, shape } = props;
 
 	return (
 		<TouchableOpacity
 			onPress={onPress}
-			style={[styles.overContainer, positionAndSize]}
+			style={[styles.navButtonOverContainer, positionAndSize]}
 		>
 			<LinearGradient
-				colors={["#F0FF49", "#FFF494"]}
-				style={[styles.container, shape]}
+				colors={[...theme.gradients.main_button_gradient]}
+				style={[styles.navButtonContainer, shape]}
 			>
-				<Image source={icon} style={styles.icon} />
+				<Image source={icon} style={styles.icon as StyleProp<ImageStyle>} />
 			</LinearGradient>
 		</TouchableOpacity>
 	);
 }
-
-const styles = StyleSheet.create({
-	overContainer: {
-		height: 69,
-		shadowColor: "#000",
-		shadowOffset: {
-			width: 2,
-			height: 2,
-		},
-		shadowOpacity: 0.2,
-		shadowRadius: 3,
-		width: 69,
-	},
-	container: { borderRadius: 35 },
-	icon: {
-		height: "100%",
-		width: "100%",
-	},
-});
 
 export default NavButton;

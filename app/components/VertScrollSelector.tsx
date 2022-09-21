@@ -3,16 +3,25 @@ import {View, ScrollView, Image, Platform, ImageStyle, StyleProp} from 'react-na
 import Text from '../components/Text';
 // TODO: get from assets
 import scrollIndicator from '../assets/menuAssets/lang_marker.png';
-import {IAppContext} from "../contexts/appContext/IAppContext";
+import {IAppContext, IUserProfile, Language} from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
+import {StyleSheetTypes} from "../styles/config/styles";
+
+interface IVertScrollSelector {
+	profile: IUserProfile;
+	scrollOptions: Language[] | string[];
+	setNewProfile: (profile: IUserProfile) => void;
+	style: StyleSheetTypes;
+	value: string;
+}
 
 // temp variables
 const SELECTION_WIDTH = 190;
 const SPACING_FOR_SELECTION_INSET = 60;
 
-const VertScrollSelector = ({ profile, scrollOptions, setNewProfile, style, value }): JSX.Element => {
-
+const VertScrollSelector = (props: IVertScrollSelector): JSX.Element => {
 	const { styles } = useContext<IAppContext>(AppContext);
+	const { profile, scrollOptions, setNewProfile, style, value } = props;
 
 	const handleScroll = (e): void => {
 		const { contentOffset } = e.nativeEvent;

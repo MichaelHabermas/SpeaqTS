@@ -5,28 +5,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/app/components/DeckOption.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/ButtonMain.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/ButtonMain.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/DeckCard.tsx" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/app/components/DeckSelectionContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/DeckSelectionContainer.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/HelpMenuItem.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/HelpMenuItem.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/LevelCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/LevelOption.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/GameCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/GameCard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/GameCardsContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/GameCardsContainer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/LevelOption.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/LevelOption.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/components/LevelSelectionContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/LevelSelectionContainer.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/MenuButton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/MenuButton.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/OptionsButton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/OptionsButton.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/ScreenHeader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/ScreenHeader.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/Text.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/Text.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/NavButton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/NavButton.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/NavButtonSection.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/NavButtonSection.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/SpeechBubble.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/SpeechBubble.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/StreakTracker.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/StreakTracker.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/components/VertScrollSelector.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/VertScrollSelector.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/config/colors.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/config/styles.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/LevelSelectScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/LevelSelectScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/OptionsResetScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/OptionsResetScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/OptionsScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/OptionsScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/styles/config/palette.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/config/palette.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/IAppContext.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/IAppContext.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/HelpScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/HelpScreen.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/styles/config/styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/config/styles.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/styles/config/themes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/config/themes.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,26 +45,26 @@
     <option name="showMembers" value="true" />
     <option name="sortByType" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
-    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/Habermoose/Desktop/SpeaqTS/app/assets&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;prettierjs.PrettierConfiguration.Package&quot;: &quot;/Users/Habermoose/Desktop/SpeaQ_rn_ts/SpeaqTS/node_modules/prettier&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.fonts.default&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;/Users/Habermoose/Desktop/SpeaqTS/node_modules/typescript/lib&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_ADD_EXTERNAL_FILES": "true",
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "WebServerToolWindowFactoryState": "false",
+    "last_opened_file_path": "/Users/Habermoose/Desktop/SpeaqTS/app/assets",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "prettierjs.PrettierConfiguration.Package": "/Users/Habermoose/Desktop/SpeaQ_rn_ts/SpeaqTS/node_modules/prettier",
+    "settings.editor.selected.configurable": "terminal",
+    "ts.external.directory.path": "C:\\Users\\super\\Documents\\michaelthegreat\\SpeaqTS\\node_modules\\typescript\\lib",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/app/assets" />
@@ -99,6 +92,7 @@
       <workItem from="1662506273307" duration="8056000" />
       <workItem from="1663166100259" duration="11083000" />
       <workItem from="1663589048812" duration="126000" />
+      <workItem from="1663717588163" duration="7738000" />
     </task>
     <servers />
   </component>

@@ -1,15 +1,22 @@
-import React from "react";
-import { View, ScrollView, StyleSheet, Platform } from "react-native";
-
+import React, { useContext } from "react";
+import { View, ScrollView } from "react-native";
 import DeckOption from "./DeckOption";
+import { DeckName, IAppContext, IGameDeck } from "../contexts/appContext/IAppContext";
+import AppContext from "../contexts/appContext/appContext";
 
-const DeckSelectionContainer = ({ handleDeckSelection, deckCards }): JSX.Element => {
+interface IDeckSelectionContainer {
+	handleDeckSelection: (deckName: DeckName) => void;
+	deckCards: IGameDeck[];
+}
 
+const DeckSelectionContainer = (props: IDeckSelectionContainer): JSX.Element => {
+	const { handleDeckSelection, deckCards } = props;
+	const { styles } = useContext<IAppContext>(AppContext);
 
 	return (
-		<View style={styles.container}>
+		<View style={styles.deckSelectionContainerContainer}>
 			<ScrollView showsVerticalScrollIndicator={false}>
-				<View style={styles.subContainer}>
+				<View style={styles.deckSelectionContainerSubContainer}>
 					{deckCards.map((deck, index) => (
 						<DeckOption
 							key={index}
@@ -23,20 +30,5 @@ const DeckSelectionContainer = ({ handleDeckSelection, deckCards }): JSX.Element
 		</View>
 	);
 }
-
-const styles = StyleSheet.create({
-	container: {
-		alignSelf: "center",
-		bottom: 0,
-		height: "70%",
-		marginBottom: Platform.OS === "ios" ? -35 : 0,
-		position: "absolute",
-		width: "80%",
-	},
-	subContainer: {
-		height: "100%",
-		width: "100%",
-	},
-});
 
 export default DeckSelectionContainer;

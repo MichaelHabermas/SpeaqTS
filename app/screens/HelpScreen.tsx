@@ -11,7 +11,7 @@ import { IScreenNavigationProps } from "./screenTypes";
 import { decks } from "../test_data";
 
 const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-	const { currentDeck, userProfile } = useContext<IAppContext>(AppContext)
+	const { currentDeck, userProfile, styles } = useContext<IAppContext>(AppContext)
 	const [deck, setDeck] = useState<IHelpCard[]>([]);
 
 	useEffect(() => {
@@ -26,16 +26,16 @@ const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	}, []);
 
 	return (
-		<Screen darkScreen style={styles.screen}>
+		<Screen darkScreen style={styles.helpScreenScreen}>
 			<ScreenHeader
 				navRight={() => navigation.goBack()}
 				navRightIcon={assets.buttons.cancelIconDark}
 				showLeftButton={false}
 				title="Help"
 			/>
-			<View style={styles.container}>
+			<View style={styles.helpScreenContainer}>
 				<ScrollView showsVerticalScrollIndicator={false}>
-					<View style={styles.subContainer}>
+					<View style={styles.helpScreenSubContainer}>
 						{deck.map(card => (
 							<HelpMenuItem
 								key={card.id}
@@ -54,27 +54,5 @@ const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	);
 }
 
-const styles = StyleSheet.create({
-	container: {
-		alignSelf: "center",
-		bottom: 0,
-		height: "90%",
-		marginBottom: Platform.OS === "ios" ? -35 : 0, // TODO: fix all these with Constants
-		position: "absolute",
-		width: "90%",
-	},
-	subContainer: {
-		height: "100%",
-		width: "100%",
-	},
-	screen: {
-		width: "100%",
-	},
-});
-
-// const mapStateToProps = state => ({
-// 	currentDeckName: state.matchAndMemory.gameSettings.currentDeckName,
-// 	languageToLearn: state.matchAndMemory.gameSettings.languageToLearn,
-// });
 
 export default HelpScreen;

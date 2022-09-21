@@ -1,7 +1,8 @@
-import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from 'react-native';
+import {ImageStyle, Platform, StyleSheet, TextStyle, ViewStyle} from 'react-native';
 import { ITheme, useTheme } from './themes';
 import Constants from 'expo-constants';
 import MenuButton from '../../components/MenuButton';
+import GameCardsContainer from "../../components/GameCardsContainer";
 // import { startScreen, gameOverScreen, gamePlayScreen } from '../screenStyles';
 
 export type StyleSheetTypes = ViewStyle | TextStyle | ImageStyle;
@@ -448,5 +449,185 @@ export const useStyles = () => {
       textShadowRadius: 0,
     },
 
+    // helpScreen
+    helpScreenContainer: {
+      alignSelf: "center",
+      bottom: 0,
+      height: "90%",
+      marginBottom: Platform.OS === "ios" ? -35 : 0, // TODO: fix all these with Constants
+      position: "absolute",
+      width: "90%",
+    },
+    helpScreenSubContainer: {
+      height: "100%",
+      width: "100%",
+    },
+    helpScreenScreen: {
+      width: "100%",
+    },
+
+    // deckSelectionContainer
+    deckSelectionContainerContainer: {
+      alignSelf: "center",
+      bottom: 0,
+      height: "70%",
+      marginBottom: Platform.OS === "ios" ? -35 : 0,
+      position: "absolute",
+      width: "80%",
+    },
+    deckSelectionContainerSubContainer: {
+      height: "100%",
+      width: "100%",
+    },
+
+    // gameCard
+    gameCardContainer: {
+      height: "25%",
+      paddingHorizontal: 1,
+      shadowColor: "#000",
+      shadowOffset: {
+        width: 2,
+        height: 2,
+      },
+      shadowOpacity: 0.2,
+      shadowRadius: 3,
+      width: "33%",
+    },
+    // need this for the non-animated build
+    gameCardCard: {
+      height: "100%",
+      position: "absolute",
+      resizeMode: "contain",
+      width: "100%",
+    },
+    // need these for the animated build
+    gameCardCardFront: {
+      position: "absolute",
+      backfaceVisibility: "hidden",
+    },
+
+    // gameCardsContainer
+    gameCardsContainerContainer: {
+      alignSelf: "center",
+      alignItems: "center",
+      flexDirection: "row",
+      flexWrap: "wrap",
+      height: "70%",
+      justifyContent: "space-between",
+      width: "75%",
+    },
+
+    // levelSelectionContainer
+    levelSelectionContainerContainer: {
+      alignSelf: "center",
+      bottom: 0,
+      height: "70%",
+      left: "10%", // TODO: fix with Constants (width of screen - width of container / 2) (unless this works)
+      marginBottom: Platform.OS === "ios" ? -35 : 0, // TODO: fix all these with Constants
+      position: "absolute",
+      width: "90%",
+    },
+    levelSelectionContainerSubContainer: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      height: "100%",
+      width: "100%",
+    },
+
+    // navButton
+    navButtonOverContainer: {
+      height: 69,
+      shadowColor: "#000",
+      shadowOffset: {
+        width: 2,
+        height: 2,
+      },
+      shadowOpacity: 0.2,
+      shadowRadius: 3,
+      width: 69,
+    },
+    navButtonContainer: { borderRadius: 35 },
+    icon: {
+      height: "100%",
+      width: "100%",
+    },
+
+    // navButtonSection
+    navButtonSectionButtonsContainer: {
+      alignItems: "center",
+      flexDirection: "row",
+      height: "100%",
+      justifyContent: "space-evenly",
+      width: "100%",
+    },
+    navButtonSectionContainer: {
+      alignSelf: "center",
+      bottom: 0,
+      height: "20%",
+      position: "absolute",
+      width: "90%",
+    },
+    navButtonSectionNavButton: {
+      borderRadius: 50,
+    },
+    navButtonSectionNavButtonPos: {
+      height: 100,
+      shadowOffset: {
+        width: 3,
+        height: 3,
+      },
+      shadowOpacity: 0.3,
+      shadowRadius: 5,
+      width: 100,
+    },
+
+    // speechBubble
+    speaker: {
+      alignSelf: "center",
+      bottom: 0,
+      height: 170,
+      marginBottom: Platform.OS === "ios" ? -40 : 0, // adjust to Constant
+      position: "absolute",
+      width: "100%",
+    },
+    speakerImage: {
+      height: "100%",
+      resizeMode: "contain",
+      width: "100%",
+    },
+    speakerTextContainer: {
+      alignItems: "center",
+      alignSelf: "center",
+      flex: 1,
+      height: "56%",
+      justifyContent: "center",
+      position: "absolute",
+      top: -3,
+      width: "96%",
+    },
+    speakerText: {
+      // TODO: make font size change dynamically for 2 or 3 lines of text
+      // fontSize: 22, // ~ Max for 3 lines of text
+      // lineHeight: 29, // ~ Max for 3 lines of text
+      fontSize: 30, // ~ Max for 1- 2 lines of text
+      lineHeight: 40, // ~ Max for 1 - 2 lines of text
+      textAlign: "center",
+    },
+
+    // streakTracker
+    streakContainer: {
+      alignSelf: "center",
+      backgroundColor: "red",
+      borderRadius: 40,
+      marginBottom: 20,
+      marginTop: 30,
+      paddingHorizontal: 30,
+      paddingVertical: 5,
+    },
+    streakText: {
+      fontSize: 25,
+      textAlign: "center",
+    },
   });
+
 };
