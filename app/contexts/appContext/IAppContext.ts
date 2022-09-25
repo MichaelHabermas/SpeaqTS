@@ -137,6 +137,7 @@ export interface IAppContext {
     setSpeaker: (character: ICharacter) => void;
     currentDeck: ICard[];
     setCurrentDeck: (deck: ICard[]) => void;
+    increaseLevel: () => void;
     shuffleAndSet: () => void;
     // TODO: rename this parameter (array)
     determineNextCard: (array: number[]) => void;

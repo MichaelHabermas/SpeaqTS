@@ -1,11 +1,10 @@
 import React, {useContext} from 'react';
 import {View, ScrollView, Image, Platform, ImageStyle, StyleProp} from 'react-native';
 import Text from '../components/Text';
-// TODO: get from assets
-import scrollIndicator from '../assets/menuAssets/lang_marker.png';
 import {IAppContext, IUserProfile, Language} from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
 import {StyleSheetTypes} from "../styles/config/styles";
+import {assets} from "../assets";
 
 interface IVertScrollSelector {
 	profile: IUserProfile;
@@ -38,7 +37,7 @@ const VertScrollSelector = (props: IVertScrollSelector): JSX.Element => {
 
 	return (
 		<View style={[styles.vertScrollSelectorContainer, style]}>
-			<Image source={scrollIndicator} style={styles.indicator as StyleProp<ImageStyle>} />
+			<Image source={assets.menuAssets.menuItemMarker} style={styles.indicator as StyleProp<ImageStyle>} />
 			<ScrollView
 				contentContainerStyle={{
 					// contentInset alternative for Android

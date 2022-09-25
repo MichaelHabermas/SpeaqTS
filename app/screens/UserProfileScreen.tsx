@@ -165,7 +165,7 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
                         <ButtonMain
                             onPress={handleSaveProfile}
                             style={styles.saveButton}
-                            title='Save'
+                            title={'Save'}
                         />
                     }
                 </View>

@@ -2,12 +2,20 @@ import {ImageStyle, Platform, StyleSheet, TextStyle, ViewStyle} from 'react-nati
 import { ITheme, useTheme } from './themes';
 import Constants from 'expo-constants';
 import MenuButton from '../../components/MenuButton';
-import GameCardsContainer from "../../components/GameCardsContainer";
+import GameCardsContainer from '../../components/GameCardsContainer';
 // import { startScreen, gameOverScreen, gamePlayScreen } from '../screenStyles';
 
 export type StyleSheetTypes = ViewStyle | TextStyle | ImageStyle;
 // export interface IStyles extends Record<string, StyleSheetTypes>{}
 
+const theme: ITheme = useTheme();
+const {baseUnit, font, spacing, color} = theme;
+
+const border: StyleSheetTypes = {
+  borderStyle: 'solid',
+  borderColor: 'red',
+  borderWidth: 1,
+}
 const centered: StyleSheetTypes = {
   alignItems: 'center',
   justifyContent: 'center',
@@ -20,15 +28,19 @@ const fullSize: StyleSheetTypes = {
   height: '100%',
   width: '100%',
 }
+const transparentTextShadow: StyleSheetTypes = {
+  textShadowColor: color.black_transparent,
+  textShadowOffset: {
+    height: 0,
+    width: 0,
+  },
+  textShadowRadius: 0,
+}
 
 // TODO: fix this
 export const useStyles = () => {
-  const theme: ITheme = useTheme();
-  const {baseUnit, font, spacing, color} = theme;
 
   return StyleSheet.create({
-    // ...gamePlayScreen,
-
     // ...startScreen,
     logo: {
       ...centered,
@@ -86,6 +98,7 @@ export const useStyles = () => {
     saveContainer: {
       ...centered,
       height: '27%',
+      width: '100%',
     },
     optionContainer: {
       alignItems: 'center',
@@ -93,9 +106,6 @@ export const useStyles = () => {
     optionText: {
       color: color.white,
       fontSize: font.L,
-    },
-    saveButton: {
-      width: '100%',
     },
     centeredView: {
       ...flex_centered,
@@ -159,7 +169,7 @@ export const useStyles = () => {
       backgroundColor: color.gold,
       borderRadius: baseUnit,
       marginVertical: baseUnit,
-      padding: 3,
+      width: '80%',
       shadowColor: color.black,
       shadowOffset: {
         width: 2,
@@ -171,18 +181,12 @@ export const useStyles = () => {
     text: {
       color: color.light_blue,
       fontSize: baseUnit*5,
-      paddingLeft: baseUnit*9,
-      paddingRight: baseUnit*9,
-      textShadowColor: color.black_transparent,
-      textShadowOffset: {
-        height: 0,
-        width: 0,
-      },
-      textShadowRadius: 0,
+      paddingHorizontal: baseUnit*4,
+      ...transparentTextShadow,
     },
 
     // base text element (in appText)
-    base_text: {
+    baseText: {
       color: color.white,
       textShadowColor: 'rgba(0, 0, 0, 0.25)',
       textShadowOffset: {
@@ -219,12 +223,7 @@ export const useStyles = () => {
       fontSize: font.L,
       paddingHorizontal: baseUnit,
       textAlign: 'center',
-      textShadowColor: color.black_transparent,
-      textShadowOffset: {
-        height: 0,
-        width: 0,
-      },
-      textShadowRadius: 0,
+      ...transparentTextShadow,
     },
 
     // levelOption
@@ -253,12 +252,7 @@ export const useStyles = () => {
       color: color.light_blue,
       fontSize: baseUnit*6,
       textAlign: 'center',
-      textShadowColor: color.black_transparent,
-      textShadowOffset: {
-        width: 0,
-        height: 0,
-      },
-      textShadowRadius: 0,
+      ...transparentTextShadow,
       width: '100%',
     },
 
@@ -267,12 +261,7 @@ export const useStyles = () => {
       ...centered,
       color: color.light_blue,
       fontSize: 30,
-      textShadowColor: color.black_transparent,
-      textShadowOffset: {
-        height: 0,
-        width: 0,
-      },
-      textShadowRadius: 0,
+      ...transparentTextShadow,
     },
     message: {
       color: color.white,
@@ -387,12 +376,7 @@ export const useStyles = () => {
     optionsButtonText: {
       color: color.light_blue,
       fontSize: 30,
-      textShadowColor: color.black_transparent,
-      textShadowOffset: {
-        height: 0,
-        width: 0,
-      },
-      textShadowRadius: 0,
+      ...transparentTextShadow,
     },
 
     // screenHeader
@@ -441,103 +425,98 @@ export const useStyles = () => {
     vertScrollSelectorOptionText: {
       color: color.light_blue,
       fontSize: font.L,
-      textShadowColor: color.black_transparent,
-      textShadowOffset: {
-        height: 0,
-        width: 0,
-      },
-      textShadowRadius: 0,
+      ...transparentTextShadow,
     },
 
     // helpScreen
     helpScreenContainer: {
-      alignSelf: "center",
+      alignSelf: 'center',
       bottom: 0,
-      height: "90%",
-      marginBottom: Platform.OS === "ios" ? -35 : 0, // TODO: fix all these with Constants
-      position: "absolute",
-      width: "90%",
+      height: '90%',
+      marginBottom: Platform.OS === 'ios' ? -35 : 0, // TODO: fix all these with Constants
+      position: 'absolute',
+      width: '90%',
     },
     helpScreenSubContainer: {
-      height: "100%",
-      width: "100%",
+      height: '100%',
+      width: '100%',
     },
     helpScreenScreen: {
-      width: "100%",
+      width: '100%',
     },
 
     // deckSelectionContainer
     deckSelectionContainerContainer: {
-      alignSelf: "center",
+      alignSelf: 'center',
       bottom: 0,
-      height: "70%",
-      marginBottom: Platform.OS === "ios" ? -35 : 0,
-      position: "absolute",
-      width: "80%",
+      height: '70%',
+      marginBottom: Platform.OS === 'ios' ? -35 : 0,
+      position: 'absolute',
+      width: '80%',
     },
     deckSelectionContainerSubContainer: {
-      height: "100%",
-      width: "100%",
+      height: '100%',
+      width: '100%',
     },
 
     // gameCard
     gameCardContainer: {
-      height: "25%",
+      height: '25%',
       paddingHorizontal: 1,
-      shadowColor: "#000",
+      shadowColor: color.black,
       shadowOffset: {
         width: 2,
         height: 2,
       },
       shadowOpacity: 0.2,
       shadowRadius: 3,
-      width: "33%",
+      width: '33%',
     },
     // need this for the non-animated build
     gameCardCard: {
-      height: "100%",
-      position: "absolute",
-      resizeMode: "contain",
-      width: "100%",
+      height: '100%',
+      position: 'absolute',
+      resizeMode: 'contain',
+      width: '100%',
     },
     // need these for the animated build
     gameCardCardFront: {
-      position: "absolute",
-      backfaceVisibility: "hidden",
+      position: 'absolute',
+      backfaceVisibility: 'hidden',
     },
 
     // gameCardsContainer
     gameCardsContainerContainer: {
-      alignSelf: "center",
-      alignItems: "center",
-      flexDirection: "row",
-      flexWrap: "wrap",
-      height: "70%",
-      justifyContent: "space-between",
-      width: "75%",
+      alignSelf: 'center',
+      alignItems: 'center',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      height: '70%',
+      justifyContent: 'space-between',
+      width: '75%',
     },
 
     // levelSelectionContainer
     levelSelectionContainerContainer: {
-      alignSelf: "center",
+      alignSelf: 'center',
       bottom: 0,
-      height: "70%",
-      left: "10%", // TODO: fix with Constants (width of screen - width of container / 2) (unless this works)
-      marginBottom: Platform.OS === "ios" ? -35 : 0, // TODO: fix all these with Constants
-      position: "absolute",
-      width: "90%",
+      height: '70%',
+      left: '10%', // TODO: fix with Constants (width of screen - width of container / 2) (unless this works)
+      marginBottom: Platform.OS === 'ios' ? -35 : 0, // TODO: fix all these with Constants
+      position: 'absolute',
+      width: '90%',
     },
     levelSelectionContainerSubContainer: {
-      flexDirection: "row",
-      flexWrap: "wrap",
-      height: "100%",
-      width: "100%",
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      height: '100%',
+      width: '100%',
     },
 
     // navButton
     navButtonOverContainer: {
       height: 69,
-      shadowColor: "#000",
+      shadowColor: color.black,
       shadowOffset: {
         width: 2,
         height: 2,
@@ -548,24 +527,24 @@ export const useStyles = () => {
     },
     navButtonContainer: { borderRadius: 35 },
     icon: {
-      height: "100%",
-      width: "100%",
+      height: '100%',
+      width: '100%',
     },
 
     // navButtonSection
     navButtonSectionButtonsContainer: {
-      alignItems: "center",
-      flexDirection: "row",
-      height: "100%",
-      justifyContent: "space-evenly",
-      width: "100%",
+      alignItems: 'center',
+      flexDirection: 'row',
+      height: '100%',
+      justifyContent: 'space-evenly',
+      width: '100%',
     },
     navButtonSectionContainer: {
-      alignSelf: "center",
+      alignSelf: 'center',
       bottom: 0,
-      height: "20%",
-      position: "absolute",
-      width: "90%",
+      height: '20%',
+      position: 'absolute',
+      width: '90%',
     },
     navButtonSectionNavButton: {
       borderRadius: 50,
@@ -583,27 +562,27 @@ export const useStyles = () => {
 
     // speechBubble
     speaker: {
-      alignSelf: "center",
+      alignSelf: 'center',
       bottom: 0,
       height: 170,
-      marginBottom: Platform.OS === "ios" ? -40 : 0, // adjust to Constant
-      position: "absolute",
-      width: "100%",
+      marginBottom: Platform.OS === 'ios' ? -40 : 0, // adjust to Constant
+      position: 'absolute',
+      width: '100%',
     },
     speakerImage: {
-      height: "100%",
-      resizeMode: "contain",
-      width: "100%",
+      height: '100%',
+      resizeMode: 'contain',
+      width: '100%',
     },
     speakerTextContainer: {
-      alignItems: "center",
-      alignSelf: "center",
+      alignItems: 'center',
+      alignSelf: 'center',
       flex: 1,
-      height: "56%",
-      justifyContent: "center",
-      position: "absolute",
+      height: '56%',
+      justifyContent: 'center',
+      position: 'absolute',
       top: -3,
-      width: "96%",
+      width: '96%',
     },
     speakerText: {
       // TODO: make font size change dynamically for 2 or 3 lines of text
@@ -611,13 +590,13 @@ export const useStyles = () => {
       // lineHeight: 29, // ~ Max for 3 lines of text
       fontSize: 30, // ~ Max for 1- 2 lines of text
       lineHeight: 40, // ~ Max for 1 - 2 lines of text
-      textAlign: "center",
+      textAlign: 'center',
     },
 
     // streakTracker
     streakContainer: {
-      alignSelf: "center",
-      backgroundColor: "red",
+      alignSelf: 'center',
+      backgroundColor: 'red',
       borderRadius: 40,
       marginBottom: 20,
       marginTop: 30,
@@ -626,7 +605,7 @@ export const useStyles = () => {
     },
     streakText: {
       fontSize: 25,
-      textAlign: "center",
+      textAlign: 'center',
     },
   });
 

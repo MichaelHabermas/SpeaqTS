@@ -33,7 +33,7 @@ const AppText = (props: IAppText): JSX.Element => {
 		<Text
 			numberOfLines={4}
 			style={[
-				styles.base_text,
+				styles.baseText,
 				style,
 				{ fontFamily: fontFam },
 			]}

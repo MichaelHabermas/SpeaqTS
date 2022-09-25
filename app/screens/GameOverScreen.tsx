@@ -7,8 +7,7 @@ import {IScreenNavigationProps} from "./screenTypes";
 import {IAppContext} from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
 
-const GameOverScreen = (props: IScreenNavigationProps): JSX.Element => {
-	const { navigation } = props;
+const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	const { gameSettings, styles, userProfile } = useContext<IAppContext>(AppContext);
 
 	/**

@@ -1,21 +1,20 @@
 import React, {useContext} from 'react';
-import { View } from 'react-native';
+import {ImageSourcePropType, View} from 'react-native';
 import NavButton from './NavButton';
 import Text, {Font} from './Text';
 import {IAppContext} from "../contexts/appContext/IAppContext";
 import AppContext from "../contexts/appContext/appContext";
 
-// TODO: do better than 'any'
 interface IScreenHeader {
-	navLeftIcon?: any;
-	navRightIcon?: any;
-	navLeft?: any;
-	navRight?: any;
+	navLeftIcon?: ImageSourcePropType;
+	navRightIcon?: ImageSourcePropType;
+	navLeft?: () => void;
+	navRight?: () => void;
 	showLeftButton?: boolean;
 	showRightButton?: boolean;
 	showTitle?: boolean;
-	title?: any;
-	titleOffset?: any;
+	title?: string;
+	titleOffset?: number;
 }
 
 const ScreenHeader = (props: IScreenHeader): JSX.Element => {
@@ -34,7 +33,7 @@ const ScreenHeader = (props: IScreenHeader): JSX.Element => {
 	const { styles } = useContext<IAppContext>(AppContext);
 
 	return (
-		<View style={styles.screenHeader}>
+		<View style={styles.screenHeaderContainer}>
 			{showTitle && (
 				<Text
 					style={[styles.headerText, { marginTop: titleOffset }]}

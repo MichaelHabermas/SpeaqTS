@@ -17,7 +17,7 @@ const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
     return (
         <Screen style={styles.startScreen}>
             <ScreenHeader
-                navLeft={() => navigation.navigate(OptionsReset)}
+                navLeft={(): void => { navigation.navigate(OptionsReset) }}
                 navLeftIcon={assets.buttons.optionsIconLight}
                 // TODO: this is where the
                 showRightButton={false}
@@ -25,9 +25,12 @@ const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
             />
             {/* TODO: look at the way style is cast, and maybe find a better way */}
             <Image source={assets.menuAssets.speaqLogo} style={styles.logo as StyleProp<ImageStyle>}/>
-            <ButtonMain title="Start" onPress={() => {
-                navigation.navigate(isProfileCreated ? LevelSelect : UserProfile)
-            }}/>
+            <ButtonMain
+                title={'Start'}
+                onPress={(): void => {
+                    navigation.navigate(isProfileCreated ? LevelSelect : UserProfile)}
+                }
+            />
         </Screen>
     );
 }

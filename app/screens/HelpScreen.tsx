@@ -1,21 +1,21 @@
-import React, { useContext, useEffect, useState } from "react";
-import { Platform, ScrollView, StyleSheet, View } from "react-native";
-import HelpMenuItem from "../components/HelpMenuItem";
-import Screen from "../components/Screen";
-import ScreenHeader from "../components/ScreenHeader";
-import { assets } from "../assets";
-import AppContext from "../contexts/appContext/appContext";
-import { IAppContext, IHelpCard, Language } from "../contexts/appContext/IAppContext";
-import { IScreenNavigationProps } from "./screenTypes";
+import React, { useContext, useEffect, useState } from 'react';
+import { ScrollView, View } from 'react-native';
+import HelpMenuItem from '../components/HelpMenuItem';
+import Screen from '../components/Screen';
+import ScreenHeader from '../components/ScreenHeader';
+import { assets } from '../assets';
+import AppContext from '../contexts/appContext/appContext';
+import { IAppContext, IHelpCard, Language } from '../contexts/appContext/IAppContext';
+import { IScreenNavigationProps } from './screenTypes';
 
-import { decks } from "../test_data";
+import { decks } from '../test_data';
 
 const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	const { currentDeck, userProfile, styles } = useContext<IAppContext>(AppContext)
 	const [deck, setDeck] = useState<IHelpCard[]>([]);
 
 	useEffect(() => {
-		const helpCards: IHelpCard[] = decks[currentDeck].deck.map(card => {
+		const helpCards: IHelpCard[] = decks[`${currentDeck}`].deck.map(card => {
 			return {
 				id: card.id,
 				image: card.image,
@@ -31,7 +31,7 @@ const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 				navRight={() => navigation.goBack()}
 				navRightIcon={assets.buttons.cancelIconDark}
 				showLeftButton={false}
-				title="Help"
+				title={'Help'}
 			/>
 			<View style={styles.helpScreenContainer}>
 				<ScrollView showsVerticalScrollIndicator={false}>

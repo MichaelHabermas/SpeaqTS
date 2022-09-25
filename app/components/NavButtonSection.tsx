@@ -11,12 +11,13 @@ import { IScreenNavigationProps } from "../screens/screenTypes";
 
 // const NavButtonSection = ({ navigation, dispatch }): JSX.Element => {
 const NavButtonSection = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-	const { styles } = useContext<IAppContext>(AppContext);
+	const { styles, increaseLevel } = useContext<IAppContext>(AppContext);
 
 	const handleNavigation = (route: ScreenName, shouldProgress) => {
-		// if (shouldProgress) {
-		// 	dispatch(increaseLevel());
-		// }
+		if (shouldProgress) {
+			increaseLevel();
+			console.log('FIX ME')
+		}
 		navigation.navigate(route);
 	};
 

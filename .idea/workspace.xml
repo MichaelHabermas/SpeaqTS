@@ -6,19 +6,17 @@
   <component name="ChangeListManager">
     <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/DeckSelectionContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/DeckSelectionContainer.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/GameCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/GameCard.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/GameCardsContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/GameCardsContainer.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/LevelOption.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/LevelOption.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/LevelSelectionContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/LevelSelectionContainer.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/NavButton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/NavButton.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/components/NavButtonSection.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/NavButtonSection.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/SpeechBubble.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/SpeechBubble.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/StreakTracker.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/StreakTracker.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/ScreenHeader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/ScreenHeader.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/Text.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/Text.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/components/VertScrollSelector.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/VertScrollSelector.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/contexts/appContext/IAppContext.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/IAppContext.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/GameOverScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/GameOverScreen.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/screens/HelpScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/HelpScreen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/StartScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/StartScreen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/screenTypes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/screenTypes.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/styles/config/styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/config/styles.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -61,7 +59,7 @@
     "nodejs_package_manager_path": "npm",
     "prettierjs.PrettierConfiguration.Package": "/Users/Habermoose/Desktop/SpeaQ_rn_ts/SpeaqTS/node_modules/prettier",
     "settings.editor.selected.configurable": "terminal",
-    "ts.external.directory.path": "C:\\Users\\super\\Documents\\michaelthegreat\\SpeaqTS\\node_modules\\typescript\\lib",
+    "ts.external.directory.path": "/Users/Habermoose/Desktop/SpeaqTS/node_modules/typescript/lib",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>

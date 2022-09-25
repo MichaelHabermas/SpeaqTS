@@ -64,6 +64,14 @@ export const AppContextProvider = ({ children }): JSX.Element => {
         });
     };
 
+    const increaseLevel = (): void => {
+        // prevent from going over maximum
+        setGameSettings({
+            ...gameSettings,
+            currentLevel: gameSettings.currentLevel++
+        });
+    }
+
     const resetGame = (): void => {
         shuffleAndSet();
         determineNextCard();
@@ -102,8 +110,7 @@ export const AppContextProvider = ({ children }): JSX.Element => {
             setSpeaker,
             currentDeck,
             setCurrentDeck,
-            // currentRequestText,
-            // setCurrentRequestText,
+            increaseLevel,
             shuffleAndSet,
             determineNextCard,
             resetGame,
