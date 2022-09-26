@@ -20,7 +20,7 @@ const centered: StyleSheetTypes = {
   alignItems: 'center',
   justifyContent: 'center',
 }
-const flex_centered: StyleSheetTypes = {
+const flexCentered: StyleSheetTypes = {
   ...centered,
   flex: 1,
 }
@@ -36,6 +36,8 @@ const transparentTextShadow: StyleSheetTypes = {
   },
   textShadowRadius: 0,
 }
+// TODO: fix all these with Constants
+const platformBottom: number = Platform.OS === 'ios' ? -35 : 0;
 
 // TODO: fix this
 export const useStyles = () => {
@@ -56,7 +58,7 @@ export const useStyles = () => {
     // ...gameOverScreen,
     gameOverTextContainer: {
       // flexDirection: 'column',
-      ...flex_centered,
+      ...flexCentered,
     },
     gameOverText: {
       fontSize: font.L,
@@ -108,7 +110,7 @@ export const useStyles = () => {
       fontSize: font.L,
     },
     centeredView: {
-      ...flex_centered,
+      ...flexCentered,
       marginTop: 22,
     },
     modalView: {
@@ -151,7 +153,7 @@ export const useStyles = () => {
 
     // screen
     background: {
-      ...flex_centered,
+      ...flexCentered,
       width: '100%',
     },
     screen: {
@@ -433,13 +435,12 @@ export const useStyles = () => {
       alignSelf: 'center',
       bottom: 0,
       height: '90%',
-      marginBottom: Platform.OS === 'ios' ? -35 : 0, // TODO: fix all these with Constants
+      marginBottom: platformBottom,
       position: 'absolute',
       width: '90%',
     },
     helpScreenSubContainer: {
-      height: '100%',
-      width: '100%',
+      ...fullSize,
     },
     helpScreenScreen: {
       width: '100%',
@@ -450,13 +451,12 @@ export const useStyles = () => {
       alignSelf: 'center',
       bottom: 0,
       height: '70%',
-      marginBottom: Platform.OS === 'ios' ? -35 : 0,
+      marginBottom: platformBottom,
       position: 'absolute',
       width: '80%',
     },
     deckSelectionContainerSubContainer: {
-      height: '100%',
-      width: '100%',
+      ...fullSize,
     },
 
     // gameCard
@@ -474,10 +474,9 @@ export const useStyles = () => {
     },
     // need this for the non-animated build
     gameCardCard: {
-      height: '100%',
+      ...fullSize,
       position: 'absolute',
       resizeMode: 'contain',
-      width: '100%',
     },
     // need these for the animated build
     gameCardCardFront: {
@@ -498,19 +497,22 @@ export const useStyles = () => {
 
     // levelSelectionContainer
     levelSelectionContainerContainer: {
+      // ...border,
       alignSelf: 'center',
       bottom: 0,
       height: '70%',
-      left: '10%', // TODO: fix with Constants (width of screen - width of container / 2) (unless this works)
-      marginBottom: Platform.OS === 'ios' ? -35 : 0, // TODO: fix all these with Constants
+      // TODO: fix with Constants (width of screen - width of container / 2) (unless this works)
+      // this feels fragile...
+      left: '5.5%',
+      marginBottom: platformBottom,
       position: 'absolute',
-      width: '90%',
+      width: '94%',
+      overflow: 'scroll',
     },
     levelSelectionContainerSubContainer: {
       flexDirection: 'row',
-      flexWrap: 'wrap',
-      height: '100%',
-      width: '100%',
+      ...fullSize,
+      overflow: 'visible',
     },
 
     // navButton
@@ -527,17 +529,15 @@ export const useStyles = () => {
     },
     navButtonContainer: { borderRadius: 35 },
     icon: {
-      height: '100%',
-      width: '100%',
+      ...fullSize,
     },
 
     // navButtonSection
     navButtonSectionButtonsContainer: {
       alignItems: 'center',
       flexDirection: 'row',
-      height: '100%',
+      ...fullSize,
       justifyContent: 'space-evenly',
-      width: '100%',
     },
     navButtonSectionContainer: {
       alignSelf: 'center',
@@ -570,16 +570,13 @@ export const useStyles = () => {
       width: '100%',
     },
     speakerImage: {
-      height: '100%',
+      ...fullSize,
       resizeMode: 'contain',
-      width: '100%',
     },
     speakerTextContainer: {
-      alignItems: 'center',
+      ...flexCentered,
       alignSelf: 'center',
-      flex: 1,
       height: '56%',
-      justifyContent: 'center',
       position: 'absolute',
       top: -3,
       width: '96%',

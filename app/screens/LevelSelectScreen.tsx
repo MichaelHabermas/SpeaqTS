@@ -49,8 +49,7 @@ const deckOptionsTest: IGameDeck[] = [
 	},
 ];
 
-const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
-	const { navigation } = props;
+const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 
 	const { gameSettings, setGameSettings, styles } = useContext<IAppContext>(AppContext);
 
@@ -65,12 +64,7 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 		handleLevelSelection(gameSettings.currentLevel);
 		// needed because of the way the local temp data is structured
 		if (gameSettings.currentDeckName) {
-			handleDeckSelection(
-				gameSettings.currentDeckName
-					// .split('_')
-					// .map(word => word[0].toUpperCase() + word.slice(1))
-					// .join(' ')
-			);
+			handleDeckSelection(gameSettings.currentDeckName);
 		}
 	}, []);
 
@@ -102,7 +96,7 @@ const LevelSelectScreen = (props: IScreenNavigationProps): JSX.Element => {
 
 	const handleSaveCurrentGameSettings = (): void => {
 		if (gameSettings.currentDeckName) {
-			// what do i do with this?
+			// what do I do with this?
 			// dispatch(setCurrentGame(newGameSettings));
 			navigation.navigate(ScreenName.GamePlay);
 		}
