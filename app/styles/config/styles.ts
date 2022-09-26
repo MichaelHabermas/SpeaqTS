@@ -39,9 +39,7 @@ const transparentTextShadow: StyleSheetTypes = {
 // TODO: fix all these with Constants
 const platformBottom: number = Platform.OS === 'ios' ? -35 : 0;
 
-// TODO: fix this
 export const useStyles = () => {
-
   return StyleSheet.create({
     // ...startScreen,
     logo: {
@@ -497,20 +495,20 @@ export const useStyles = () => {
 
     // levelSelectionContainer
     levelSelectionContainerContainer: {
-      // ...border,
       alignSelf: 'center',
       bottom: 0,
       height: '70%',
       // TODO: fix with Constants (width of screen - width of container / 2) (unless this works)
-      // this feels fragile...
+      // these 2 feel fragile...
       left: '5.5%',
+      width: '94%',
       marginBottom: platformBottom,
       position: 'absolute',
-      width: '94%',
       overflow: 'scroll',
     },
     levelSelectionContainerSubContainer: {
       flexDirection: 'row',
+      flexWrap: 'wrap',
       ...fullSize,
       overflow: 'visible',
     },

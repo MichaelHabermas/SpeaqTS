@@ -8,21 +8,19 @@ import AppContext from '../contexts/appContext/appContext';
 import { IAppContext, IHelpCard, Language } from '../contexts/appContext/IAppContext';
 import { IScreenNavigationProps } from './screenTypes';
 
-import { decks } from '../test_data';
-
 const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	const { currentDeck, userProfile, styles } = useContext<IAppContext>(AppContext)
-	const [deck, setDeck] = useState<IHelpCard[]>([]);
+	const [helpCards, setHelpCards] = useState<IHelpCard[]>([]);
 
 	useEffect(() => {
-		const helpCards: IHelpCard[] = decks[`${currentDeck}`].deck.map(card => {
+		const helpCards: IHelpCard[] = currentDeck.map(card => {
 			return {
 				id: card.id,
 				image: card.image,
 				name: card.languages[userProfile.languageToLearn ?? Language.English],
 			};
 		});
-		setDeck(helpCards);
+		setHelpCards(helpCards);
 	}, []);
 
 	return (
@@ -36,7 +34,7 @@ const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 			<View style={styles.helpScreenContainer}>
 				<ScrollView showsVerticalScrollIndicator={false}>
 					<View style={styles.helpScreenSubContainer}>
-						{deck.map(card => (
+						{helpCards.map(card => (
 							<HelpMenuItem
 								key={card.id}
 								onPress={() => {
