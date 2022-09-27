@@ -23,9 +23,9 @@ const ScreenHeader = (props: IScreenHeader): JSX.Element => {
 		navRightIcon,
 		navLeft,
 		navRight,
-		showLeftButton = true,
-		showRightButton = true,
-		showTitle = true,
+		showLeftButton = false,
+		showRightButton = false,
+		showTitle = false,
 		title,
 		titleOffset,
 	} = props;

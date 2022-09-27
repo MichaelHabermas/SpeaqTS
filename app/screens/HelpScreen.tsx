@@ -26,9 +26,10 @@ const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 	return (
 		<Screen darkScreen style={styles.helpScreenScreen}>
 			<ScreenHeader
+				showRightButton
 				navRight={() => navigation.goBack()}
 				navRightIcon={assets.buttons.cancelIconDark}
-				showLeftButton={false}
+				showTitle
 				title={'Help'}
 			/>
 			<View style={styles.helpScreenContainer}>
@@ -44,7 +45,7 @@ const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 									}}
 									card={card}
 								/>
-								<View style={styles.helpDivider}/>
+								<View key={card.id} style={styles.helpDivider}/>
 							</>
 						))}
 					</View>

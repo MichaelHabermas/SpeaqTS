@@ -17,11 +17,10 @@ const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
     return (
         <Screen style={styles.startScreen}>
             <ScreenHeader
+                showLeftButton
                 navLeft={(): void => { navigation.navigate(OptionsReset) }}
                 navLeftIcon={assets.buttons.optionsIconLight}
                 // TODO: this is where the
-                showRightButton={false}
-                showTitle={false}
             />
             {/* TODO: look at the way style is cast, and maybe find a better way */}
             <Image source={assets.menuAssets.speaqLogo} style={styles.logo as StyleProp<ImageStyle>}/>

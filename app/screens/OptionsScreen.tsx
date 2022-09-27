@@ -14,9 +14,10 @@ const OptionsScreen = ({ navigation }: IScreenNavigationProps) => {
 	return (
 		<Screen darkScreen style={styles.optionsScreen}>
 			<ScreenHeader
+				showLeftButton
 				navLeft={() => navigation.goBack()}
 				navLeftIcon={assets.buttons.backIconDark}
-				showRightButton={false}
+				showTitle
 				title={'Options'}
 				titleOffset={80}
 			/>

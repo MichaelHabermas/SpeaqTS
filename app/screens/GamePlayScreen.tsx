@@ -73,11 +73,12 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 	return (
 		<Screen>
 			<ScreenHeader
+				showLeftButton
+				showRightButton
 				navLeft={() => handleNavButtonTap(ScreenName.Options)}
 				navLeftIcon={assets.buttons.optionsIconLight}
 				navRight={() => handleNavButtonTap(ScreenName.Help)}
 				navRightIcon={assets.buttons.helpIconLight}
-				showTitle={false}
 			/>
 			<StreakTracker streak={streak} />
 			<GameCardsContainer handleCardTap={handleCardTap} deck={currentDeck} />

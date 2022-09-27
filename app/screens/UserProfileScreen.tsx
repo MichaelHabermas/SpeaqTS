@@ -86,10 +86,11 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
                 </View>
             </Modal>
             <ScreenHeader
+                showLeftButton
                 navLeft={resetToStartScreen}
                 navLeftIcon={assets.buttons.backIconDark}
-                showRightButton={false}
-                title='User Profile'
+                showTitle
+                title={'User Profile'}
                 titleOffset={20}
             />
 

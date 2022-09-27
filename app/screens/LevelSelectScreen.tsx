@@ -105,13 +105,13 @@ const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
 	return (
 		<Screen darkScreen >
 			<ScreenHeader
+				showLeftButton
 				navLeft={handleGoBack}
 				navLeftIcon={assets.buttons.backIconDark}
-				showRightButton={
-					!!gameSettings.currentLevel && !!gameSettings.currentDeckName
-				}
+				showRightButton={!!gameSettings.currentLevel && !!gameSettings.currentDeckName}
 				navRight={handleSaveCurrentGameSettings}
 				navRightIcon={assets.buttons.forwardIconDark}
+				showTitle
 				title={'Level Select'}
 			/>
 			<View style={styles.selections}>
