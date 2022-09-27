@@ -35,15 +35,17 @@ const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
 				<ScrollView showsVerticalScrollIndicator={false}>
 					<View style={styles.helpScreenSubContainer}>
 						{helpCards.map(card => (
-							<HelpMenuItem
-								key={card.id}
-								onPress={() => {
-									// TODO: have the card audio play here
-									console.log(`Card ${card.name} pressed`)
-								}}
-								card={card}
-							/>
-							// TODO: add a divider between cards
+							<>
+								<HelpMenuItem
+									key={card.id}
+									onPress={() => {
+										// TODO: have the card audio play here
+										console.log(`Card ${card.name} pressed`)
+									}}
+									card={card}
+								/>
+								<View style={styles.helpDivider}/>
+							</>
 						))}
 					</View>
 				</ScrollView>

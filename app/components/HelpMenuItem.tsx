@@ -1,5 +1,11 @@
 import React, {useContext} from "react";
-import {View, Image, Pressable, StyleProp, ImageStyle} from "react-native";
+import {
+	View,
+	Image,
+	StyleProp,
+	ImageStyle,
+	TouchableOpacity,
+} from "react-native";
 import Text, {Font} from "./Text";
 import { assets } from "../assets";
 import {IAppContext} from "../contexts/appContext/IAppContext";
@@ -17,17 +23,13 @@ const HelpMenuItem = (props: IHelpMenuItem): JSX.Element => {
 	const {styles} = useContext<IAppContext>(AppContext);
 
 	return (
-		<Pressable onPress={onPress}>
-		{/*	Why? */}
-		{/*<TouchableOpacity underlayColor="gray" onPress={onPress}>*/}
+		<TouchableOpacity onPress={onPress}>
 			<View style={styles.helpMenuItemContainer}>
 				<View style={styles.textContainer}>
 					<Text fontFam={fontFam} style={styles.helpMenuItemText}>
 						{card.name}
 					</Text>
 				</View>
-				{/*	Why? */}
-				{/*<View onPress={onPress} style={styles.card}>*/}
 				<View style={styles.card}>
 					<Image
 						style={styles.cardImage as StyleProp<ImageStyle>}
@@ -36,7 +38,7 @@ const HelpMenuItem = (props: IHelpMenuItem): JSX.Element => {
 					<Image style={styles.cardImage as StyleProp<ImageStyle>} source={card.image}/>
 				</View>
 			</View>
-		</Pressable>
+		</TouchableOpacity>
 	);
 }
 

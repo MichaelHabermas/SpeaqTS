@@ -1,8 +1,7 @@
-import {ImageStyle, Platform, StyleSheet, TextStyle, ViewStyle} from 'react-native';
+import {ImageStyle, Platform, StyleSheet, TextStyle, useWindowDimensions, ViewStyle} from 'react-native';
 import { ITheme, useTheme } from './themes';
 import Constants from 'expo-constants';
-import MenuButton from '../../components/MenuButton';
-import GameCardsContainer from '../../components/GameCardsContainer';
+import window from "@react-navigation/native/lib/typescript/src/__mocks__/window";
 // import { startScreen, gameOverScreen, gamePlayScreen } from '../screenStyles';
 
 export type StyleSheetTypes = ViewStyle | TextStyle | ImageStyle;
@@ -312,6 +311,14 @@ export const useStyles = () => {
     helpMenuItemText: {
       color: color.white,
       fontSize: 25,
+    },
+    helpDivider: {
+      borderStyle: 'solid',
+      borderColor: color.white,
+      borderWidth: .2,
+      alignSelf: 'center',
+      height: 1,
+      width: '50%',
     },
     textContainer: {
       height: '100%',
