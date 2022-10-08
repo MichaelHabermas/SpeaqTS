@@ -6,14 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/ScreenHeader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/ScreenHeader.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/screens/GamePlayScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/GamePlayScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/HelpScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/HelpScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/LevelSelectScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/LevelSelectScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/OptionsResetScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/OptionsResetScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/OptionsScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/OptionsScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/StartScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/StartScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/UserProfileScreen.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

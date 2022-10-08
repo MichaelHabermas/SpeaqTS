@@ -1,4 +1,4 @@
-import React, {useContext, useEffect} from "react";
+import React, {useContext, useEffect, useState} from "react";
 import GameCardsContainer from "../components/GameCardsContainer";
 import Screen from "../components/Screen";
 import ScreenHeader from "../components/ScreenHeader";
@@ -32,6 +32,14 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 		remainingCardIdxs,
 		currCardToChoose,
 	} = useContext<IAppContext>(AppContext)
+
+	// const [gameState, setGameState] = useState({  });
+	console.log('gameSettings', gameSettings);
+	console.log('currentDeck', currentDeck);
+	console.log('remainingCardIdxs', remainingCardIdxs);
+	console.log('currCardToChoose', currCardToChoose);
+	console.log(' - - - - ');
+
 
 	// TODO: this will need to change when there are more than 1 options
 	const preText: string = languageLevels[userProfile.languageToLearn ?? Language.English].levels[gameSettings.currentLevel].pre;

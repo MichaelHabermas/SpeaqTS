@@ -33,7 +33,7 @@ export const AppContextProvider = ({ children }): JSX.Element => {
     const initialIndex: number = getRandomIdx(12);
 
     const [currentDeck, setCurrentDeck] = useState<ICard[]>(decks[gameSettings.currentDeckName].deck);
-    const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(deckIndices)
+    const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(deckIndices.filter((i) => i !== initialIndex))
 
     const defaultCurrCardToChoose: ICardChoice = {
         cardText: currentDeck[initialIndex].languages[userProfile.languageToLearn ?? Language.English],
