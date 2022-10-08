@@ -1,17 +1,15 @@
-import { ImageSourcePropType } from 'react-native';
-
-const card_11: ImageSourcePropType = require('./card_11.png');
-const card_12: ImageSourcePropType = require('./card_12.png');
-const card_13: ImageSourcePropType = require('./card_13.png');
-const card_14: ImageSourcePropType = require('./card_14.png');
-const card_15: ImageSourcePropType = require('./card_15.png');
-const card_16: ImageSourcePropType = require('./card_16.png');
-const card_17: ImageSourcePropType = require('./card_17.png');
-const card_18: ImageSourcePropType = require('./card_18.png');
-const card_19: ImageSourcePropType = require('./card_19.png');
-const card_20: ImageSourcePropType = require('./card_20.png');
-const card_21: ImageSourcePropType = require('./card_21.png');
-const card_22: ImageSourcePropType = require('./card_22.png');
+import card_11 from './card_11.png';
+import card_12 from './card_12.png';
+import card_13 from './card_13.png';
+import card_14 from './card_14.png';
+import card_15 from './card_15.png';
+import card_16 from './card_16.png';
+import card_17 from './card_17.png';
+import card_18 from './card_18.png';
+import card_19 from './card_19.png';
+import card_20 from './card_20.png';
+import card_21 from './card_21.png';
+import card_22 from './card_22.png';
 
 export const numbers2 = {
     card_11,

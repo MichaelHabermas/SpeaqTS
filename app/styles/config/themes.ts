@@ -1,54 +1,54 @@
-import { palette } from './palette';
-import {ColorValue} from "react-native";
+import { ColorValue } from 'react-native';
 
-type Color = Record<string, ColorValue>
+import { palette } from './palette';
+
+type Color = Record<string, ColorValue>;
 
 interface ISize {
-	S: number,
-	M: number,
-	L: number,
+    S: number;
+    M: number;
+    L: number;
 }
 
 export interface ITheme {
-	color: Color,
-	gradients: Record<string, string[]>,
-	baseUnit: number,
-	spacing: ISize,
-	font: ISize,
+    color: Color;
+    gradients: Record<string, string[]>;
+    baseUnit: number;
+    spacing: ISize;
+    font: ISize;
 }
 
-const baseUnit: number = 10;
+const baseUnit = 10;
 
 // TODO: update this
 const defaultTheme: ITheme = {
-	color: {
-		black: palette.black,
-		black_transparent: palette.black_transparent,
-		white: palette.white,
-		light_blue: palette.light_blue,
-		dodger_blue: palette.dodger_blue,
-		shocking_pink: palette.shocking_pink,
-		gold: palette.gold,
-		paris_daisy_yellow: palette.paris_daisy_yellow,
-		gorse: palette.gorse,
-		Elphaba_green: palette.Elphaba_green,
-
-	},
-	gradients: {
-		// needs to be cst as string[] for the Linear Gradient module
-		main_button_gradient: [palette.paris_daisy_yellow, palette.Elphaba_green] as string[],
-	},
-	baseUnit: baseUnit,
-	spacing: {
-		S: baseUnit*1.5, // currently unused, need?
-		M: baseUnit*2,
-		L: baseUnit*3, // currently unused, need?
-	},
-	font: {
-		S: baseUnit*1.5, // currently unused, need?
-		M: baseUnit*2, // currently unused, need?
-		L: baseUnit*3,
-	},
+    color: {
+        black: palette.black,
+        black_transparent: palette.black_transparent,
+        white: palette.white,
+        light_blue: palette.light_blue,
+        dodger_blue: palette.dodger_blue,
+        shocking_pink: palette.shocking_pink,
+        gold: palette.gold,
+        paris_daisy_yellow: palette.paris_daisy_yellow,
+        gorse: palette.gorse,
+        Elphaba_green: palette.Elphaba_green,
+    },
+    gradients: {
+        // needs to be cst as string[] for the Linear Gradient module
+        main_button_gradient: [palette.paris_daisy_yellow, palette.Elphaba_green] as string[],
+    },
+    baseUnit: baseUnit,
+    spacing: {
+        S: baseUnit * 1.5, // currently unused, need?
+        M: baseUnit * 2,
+        L: baseUnit * 3, // currently unused, need?
+    },
+    font: {
+        S: baseUnit * 1.5, // currently unused, need?
+        M: baseUnit * 2, // currently unused, need?
+        L: baseUnit * 3,
+    },
 };
 
 // this can be modified to include more themes in the future

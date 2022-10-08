@@ -1,17 +1,15 @@
-import { ImageSourcePropType } from 'react-native';
-
-const angry: ImageSourcePropType = require('./angry.png');
-const confident: ImageSourcePropType = require('./confident.png');
-const confused: ImageSourcePropType = require('./confused.png');
-const embarrassed: ImageSourcePropType = require('./embarrassed.png');
-const frightened: ImageSourcePropType = require('./frightened.png');
-const guilty: ImageSourcePropType = require('./guilty.png');
-const happy: ImageSourcePropType = require('./happy.png');
-const sad: ImageSourcePropType = require('./sad.png');
-const shy: ImageSourcePropType = require('./shy.png');
-const surprised: ImageSourcePropType = require('./surprised.png');
-const suspicious: ImageSourcePropType = require('./suspicious.png');
-const tired: ImageSourcePropType = require('./tired.png');
+import angry from './angry.png';
+import confident from './confident.png';
+import confused from './confused.png';
+import embarrassed from './embarrassed.png';
+import frightened from './frightened.png';
+import guilty from './guilty.png';
+import happy from './happy.png';
+import sad from './sad.png';
+import shy from './shy.png';
+import surprised from './surprised.png';
+import suspicious from './suspicious.png';
+import tired from './tired.png';
 
 export const feelings1 = {
     angry,

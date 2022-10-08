@@ -1,5 +1,5 @@
-import { startScreen } from './startScreen';
+import { gameOverScreen } from './gameOverScreen';
 import { gamePlayScreen } from './gamePlayScreen';
-import { gameOverScreen } from "./gameOverScreen";
+import { startScreen } from './startScreen';
 
 export { startScreen, gameOverScreen, gamePlayScreen };

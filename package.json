@@ -46,7 +46,7 @@
     "singleQuote": true,
     "parser": "typescript",
     "printWidth": 120,
-    "tabWidth": 3,
+    "tabWidth": 4,
     "trailingComma": "all",
     "jsxSingleQuote": true,
     "arrowParens": "always",

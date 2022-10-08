@@ -1,18 +1,19 @@
-import React, {useContext, useEffect, useState} from 'react';
-import {Image, ImageStyle, Modal, Pressable, StyleProp, TouchableOpacity, View} from 'react-native';
+import React, { useContext, useEffect, useState } from 'react';
+import { Image, ImageStyle, Modal, Pressable, StyleProp, TouchableOpacity, View } from 'react-native';
+
+import { assets } from '../assets';
 import ButtonMain from '../components/ButtonMain';
+import OptionsButton from '../components/OptionsButton';
 import Screen from '../components/Screen';
 import ScreenHeader from '../components/ScreenHeader';
-import OptionsButton from '../components/OptionsButton';
-import Text, {Font} from '../components/Text';
+import Text, { Font } from '../components/Text';
 import VertScrollSelector from '../components/VertScrollSelector';
-import {IScreenNavigationProps} from './screenTypes';
-import {Gender, IAppContext, IUserProfile, Language, ScreenName} from '../contexts/appContext/IAppContext';
 import AppContext from '../contexts/appContext/appContext';
-import {assets} from '../assets';
+import { Gender, IAppContext, IUserProfile, Language, ScreenName } from '../contexts/appContext/IAppContext';
+import { IScreenNavigationProps } from './screenTypes';
 
 // TODO: will need to get this from the data?
-// one for each vertScroller, and a choose null option for L2L
+// one for each vertScroll-er, and a choose null option for L2L
 // TODO: I don't love how the 2 lang scroll fields are working now....improve in the future
 const scrollOptions1: Language[] | string[] = [
     Language.English,
@@ -23,14 +24,10 @@ const scrollOptions1: Language[] | string[] = [
     Language.Russian,
 ];
 
-const scrollOptions2: Language[] | string[] = [
-    'Choose',
-    ...scrollOptions1,
-]
+const scrollOptions2: Language[] | string[] = ['Choose', ...scrollOptions1];
 
-const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element => {
-
-    const {setUserProfile, defaultUserProfile, styles} = useContext<IAppContext>(AppContext);
+const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+    const { setUserProfile, defaultUserProfile, styles } = useContext<IAppContext>(AppContext);
     const [modalVisible, setModalVisible] = useState<boolean>(false);
     const [newUserProfile, setNewUserProfile] = useState<IUserProfile>(defaultUserProfile);
     const isUserFemale: boolean = newUserProfile.gender === Gender.Female;
@@ -39,7 +36,7 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
         if (newUserProfile.languageToLearn) {
             setNewUserProfile(defaultUserProfile);
         }
-    }, [])
+    }, []);
 
     const handleSelectGender = (gender: Gender): void => {
         if (gender !== newUserProfile?.gender) {
@@ -57,13 +54,13 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
     };
 
     const resetToStartScreen = (): void => {
-        setUserProfile(defaultUserProfile)
+        setUserProfile(defaultUserProfile);
         setNewUserProfile(defaultUserProfile);
         navigation.navigate(ScreenName.Start);
-    }
+    };
 
     return (
-        <Screen darkScreen >
+        <Screen darkScreen>
             <Modal
                 animationType='slide'
                 transparent={true}
@@ -73,8 +70,8 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
                 <View style={styles.centeredView}>
                     <View style={styles.modalView}>
                         <Text style={styles.modalText}>
-                            Some languages affect the words or conjugations they use depending
-                            on the gender of the speaker and/or the responder.
+                            Some languages affect the words or conjugations they use depending on the gender of the
+                            speaker and/or the responder.
                         </Text>
                         <Pressable
                             style={[styles.button, styles.buttonClose]}
@@ -97,7 +94,7 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
             <View style={styles.optionsContainer}>
                 <View style={styles.optionContainer}>
                     <View style={styles.optionLabel}>
-                        <Text style={styles.optionText} fontFam={Font.bowlby} >
+                        <Text style={styles.optionText} fontFam={Font.bowlby}>
                             Gender
                         </Text>
                         <TouchableOpacity
@@ -129,7 +126,7 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
 
                 <View style={styles.optionContainer}>
                     <View style={styles.optionLabel}>
-                        <Text style={styles.optionText} fontFam={Font.bowlby} >
+                        <Text style={styles.optionText} fontFam={Font.bowlby}>
                             User Lang
                         </Text>
                     </View>
@@ -146,7 +143,7 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
 
                 <View style={styles.optionContainer}>
                     <View style={styles.optionLabel}>
-                        <Text style={styles.optionText} fontFam={Font.bowlby} >
+                        <Text style={styles.optionText} fontFam={Font.bowlby}>
                             Learning
                         </Text>
                     </View>
@@ -162,17 +159,13 @@ const UserProfileScreen = ({navigation}: IScreenNavigationProps): JSX.Element =>
                 </View>
 
                 <View style={styles.saveContainer}>
-                    {newUserProfile?.languageToLearn &&
-                        <ButtonMain
-                            onPress={handleSaveProfile}
-                            style={styles.saveButton}
-                            title={'Save'}
-                        />
-                    }
+                    {newUserProfile?.languageToLearn && (
+                        <ButtonMain onPress={handleSaveProfile} style={styles.saveButton} title={'Save'} />
+                    )}
                 </View>
             </View>
         </Screen>
     );
-}
+};
 
 export default UserProfileScreen;

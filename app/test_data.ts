@@ -1,5 +1,5 @@
+import { assets } from './assets';
 import { DeckName, Gender, ICharacter, IDeckSettings, ILevels, Language } from './contexts/appContext/IAppContext';
-import { assets } from "./assets";
 
 const characters: ICharacter[] = [
     {
@@ -252,7 +252,7 @@ const decks: Record<DeckName, IDeckSettings> = {
                 languages: {
                     [Language.English]: 'a glass of water',
                     [Language.Spanish]: 'una copa de agua',
-                    [Language.French]: 'un verre d\'eau',
+                    [Language.French]: "un verre d'eau",
                     [Language.Italian]: 'una tazza di acqua',
                     [Language.German]: 'ein Glas Wasser',
                     [Language.Russian]: 'стакан с водой',
@@ -1087,7 +1087,7 @@ const decks: Record<DeckName, IDeckSettings> = {
                 languages: {
                     [Language.English]: 'a ball above a box',
                     [Language.Spanish]: 'una bola encima de una caja',
-                    [Language.French]: 'un ballon au-dessus d\'une boîte',
+                    [Language.French]: "un ballon au-dessus d'une boîte",
                     [Language.Italian]: 'una pallina sopra una scatola',
                     [Language.German]: 'ein Ball über eine Kiste',
                     [Language.Russian]: 'мяч над коробкой',
@@ -1139,7 +1139,7 @@ const decks: Record<DeckName, IDeckSettings> = {
                 languages: {
                     [Language.English]: 'a ball far from a box',
                     [Language.Spanish]: 'una bola lejos de una caja',
-                    [Language.French]: 'un ballon loin d\'une boîte',
+                    [Language.French]: "un ballon loin d'une boîte",
                     [Language.Italian]: 'una pallina lontana da una scatola',
                     [Language.German]: 'ein Ball weit von einer Kiste',
                     [Language.Russian]: 'мяч далеко от коробки',
@@ -1179,7 +1179,7 @@ const decks: Record<DeckName, IDeckSettings> = {
                 languages: {
                     [Language.English]: 'a ball near a box',
                     [Language.Spanish]: 'una bola cerca de una caja',
-                    [Language.French]: 'un ballon près d\'une boîte',
+                    [Language.French]: "un ballon près d'une boîte",
                     [Language.Italian]: 'una pallina vicino a una scatola',
                     [Language.German]: 'ein Ball in der Nähe einer Kiste',
                     [Language.Russian]: 'мяч в пределах коробки',
@@ -1192,7 +1192,7 @@ const decks: Record<DeckName, IDeckSettings> = {
                 languages: {
                     [Language.English]: 'a ball next to a box',
                     [Language.Spanish]: 'una bola al lado de una caja',
-                    [Language.French]: 'un ballon à côté d\'une boîte',
+                    [Language.French]: "un ballon à côté d'une boîte",
                     [Language.Italian]: 'una pallina accanto a una scatola',
                     [Language.German]: 'ein Ball neben einer Kiste',
                     [Language.Russian]: 'мяч по боку коробки',
@@ -1441,7 +1441,7 @@ const languageLevels: Record<Language, ILevels> = {
                 completed: false,
             },
             2: {
-                pre: 'It\'s ',
+                pre: "It's ",
                 post: '.',
                 unlocked: true,
                 completed: false,
@@ -1453,7 +1453,7 @@ const languageLevels: Record<Language, ILevels> = {
                 completed: false,
             },
             4: {
-                pre: 'That\'s ',
+                pre: "That's ",
                 post: '.',
                 unlocked: true,
                 completed: false,
@@ -1543,13 +1543,13 @@ const languageLevels: Record<Language, ILevels> = {
                 completed: false,
             },
             20: {
-                pre: 'I think I\'d like ',
+                pre: "I think I'd like ",
                 post: '.',
                 unlocked: false,
                 completed: false,
             },
             21: {
-                pre: 'I believe that there\'s ',
+                pre: "I believe that there's ",
                 post: ' here somewhere...',
                 unlocked: false,
                 completed: false,
@@ -1561,7 +1561,7 @@ const languageLevels: Record<Language, ILevels> = {
                 completed: false,
             },
             23: {
-                pre: 'Why haven\'t you given me ',
+                pre: "Why haven't you given me ",
                 post: ', yet?',
                 unlocked: false,
                 completed: false,
@@ -1583,8 +1583,8 @@ const languageLevels: Record<Language, ILevels> = {
     [Language.Spanish]: {
         levels: {
             1: {
-                pre:'',
-                post:'',
+                pre: '',
+                post: '',
                 unlocked: true,
                 completed: false,
             },
@@ -1701,7 +1701,7 @@ const languageLevels: Record<Language, ILevels> = {
                 completed: false,
             },
             3: {
-                pre: 'C\'est ',
+                pre: "C'est ",
                 post: '.',
                 unlocked: true,
                 completed: false,
@@ -1774,7 +1774,7 @@ const languageLevels: Record<Language, ILevels> = {
             },
             15: {
                 pre: 'Si vous avez ',
-                post: ', donnez-le\' moi.',
+                post: ", donnez-le' moi.",
                 unlocked: false,
                 completed: false,
             },
@@ -1837,7 +1837,7 @@ const languageLevels: Record<Language, ILevels> = {
                 completed: false,
             },
             8: {
-                pre: 'C\'è ',
+                pre: "C'è ",
                 post: '?',
                 unlocked: false,
                 completed: false,

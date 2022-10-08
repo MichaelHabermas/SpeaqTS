@@ -1,24 +1,21 @@
-import React from "react";
-import {
-    TypedNavigator,
-    ParamListBase,
-    StackNavigationState,
-} from '@react-navigation/native';
+import { ParamListBase, StackNavigationState, TypedNavigator } from '@react-navigation/native';
 import {
     createNativeStackNavigator,
-    NativeStackNavigationOptions,
     NativeStackNavigationEventMap,
+    NativeStackNavigationOptions,
 } from '@react-navigation/native-stack';
 import { NativeStackNavigatorProps } from '@react-navigation/native-stack/lib/typescript/src/types';
-import GameOverScreen from "../screens/GameOverScreen";
-import GamePlayScreen from "../screens/GamePlayScreen";
-import HelpScreen from "../screens/HelpScreen";
-import LevelSelectScreen from "../screens/LevelSelectScreen";
-import OptionsScreen from "../screens/OptionsScreen";
-import OptionsResetScreen from "../screens/OptionsResetScreen";
-import StartScreen from "../screens/StartScreen";
-import UserProfileScreen from "../screens/UserProfileScreen";
-import {ScreenName} from "../contexts/appContext/IAppContext";
+import React from 'react';
+
+import { ScreenName } from '../contexts/appContext/IAppContext';
+import GameOverScreen from '../screens/GameOverScreen';
+import GamePlayScreen from '../screens/GamePlayScreen';
+import HelpScreen from '../screens/HelpScreen';
+import LevelSelectScreen from '../screens/LevelSelectScreen';
+import OptionsResetScreen from '../screens/OptionsResetScreen';
+import OptionsScreen from '../screens/OptionsScreen';
+import StartScreen from '../screens/StartScreen';
+import UserProfileScreen from '../screens/UserProfileScreen';
 
 const Navigator = (): JSX.Element => {
     const Stack: TypedNavigator<
@@ -27,17 +24,17 @@ const Navigator = (): JSX.Element => {
         NativeStackNavigationOptions,
         NativeStackNavigationEventMap,
         ({
-             id,
-             initialRouteName,
-             children,
-             screenListeners,
-             screenOptions,
-             ...rest
-         }: NativeStackNavigatorProps) => JSX.Element
+            id,
+            initialRouteName,
+            children,
+            screenListeners,
+            screenOptions,
+            ...rest
+        }: NativeStackNavigatorProps) => JSX.Element
     > = createNativeStackNavigator();
 
     const StackNavigator = (): JSX.Element => (
-        <Stack.Navigator screenOptions={{ headerShown: false }} >
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
             <Stack.Screen name={ScreenName.Start} component={StartScreen} />
             <Stack.Screen name={ScreenName.OptionsReset} component={OptionsResetScreen} />
             <Stack.Screen name={ScreenName.UserProfile} component={UserProfileScreen} />

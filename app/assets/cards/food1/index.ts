@@ -1,17 +1,15 @@
-import { ImageSourcePropType } from 'react-native';
-
-const bread: ImageSourcePropType = require('./bread.png');
-const vegetables: ImageSourcePropType = require('./vegetables.png');
-const tea: ImageSourcePropType = require('./tea.png');
-const meat: ImageSourcePropType = require('./meat.png');
-const water: ImageSourcePropType = require('./water.png');
-const egg: ImageSourcePropType = require('./egg.png');
-const cheese: ImageSourcePropType = require('./cheese.png');
-const chicken: ImageSourcePropType = require('./chicken.png');
-const rice: ImageSourcePropType = require('./rice.png');
-const coffee: ImageSourcePropType = require('./coffee.png');
-const milk: ImageSourcePropType = require('./milk.png');
-const fish: ImageSourcePropType = require('./fish.png');
+import bread from './bread.png';
+import cheese from './cheese.png';
+import chicken from './chicken.png';
+import coffee from './coffee.png';
+import egg from './egg.png';
+import fish from './fish.png';
+import meat from './meat.png';
+import milk from './milk.png';
+import rice from './rice.png';
+import tea from './tea.png';
+import vegetables from './vegetables.png';
+import water from './water.png';
 
 export const food1 = {
     bread,

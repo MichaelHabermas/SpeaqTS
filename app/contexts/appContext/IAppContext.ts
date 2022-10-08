@@ -1,5 +1,6 @@
 import { ImageSourcePropType } from 'react-native';
-import {StyleSheetTypes} from "../../styles/config/styles";
+
+import { StyleSheetTypes } from '../../styles/config/styles';
 // import { gameAudio } from '../../../assets';
 
 // const { marimba, cardFlipSound, cupBtnSound } = gameAudio.soundFX;
@@ -50,13 +51,13 @@ export interface ICard extends IImageAsset {
 }
 
 export interface IAccessStatus {
-    unlocked: boolean,
-    completed: boolean,
+    unlocked: boolean;
+    completed: boolean;
 }
 
 export interface IDeckSettings extends IAccessStatus {
-    isSelected: boolean,
-    deck: ICard[],
+    isSelected: boolean;
+    deck: ICard[];
 }
 
 export enum Gender {
@@ -83,7 +84,7 @@ export enum DeckName {
 export interface IGameSettings {
     currentGame: Games;
     currentLevel: number;
-    currentDeckName: DeckName,
+    currentDeckName: DeckName;
 }
 
 export interface IUserProfile {
@@ -116,36 +117,22 @@ export interface ISentenceParts extends IAccessStatus {
     post: string;
 }
 
-export interface ILevel extends Record<number, ISentenceParts> {}
+export type ILevel = Record<number, ISentenceParts>;
 
-export interface ILevels extends Record<'levels', ILevel> {}
+export type ILevels = Record<'levels', ILevel>;
 
 export interface IAppContext {
     // app (maybe)
-    styles: {[p: string]: StyleSheetTypes}, // TODO: do something about this
+    styles: { [p: string]: StyleSheetTypes }; // TODO: do something about this
     isProfileCreated: boolean;
     userProfile: IUserProfile;
     setUserProfile: (userProfile: IUserProfile) => void;
-    defaultUserProfile: IUserProfile,
+    defaultUserProfile: IUserProfile;
     resetProfile: () => void;
     // game (maybe)
     gameSettings: IGameSettings;
     setGameSettings: (gameSettings: IGameSettings) => void;
-    streak: number;
-    setStreak: (newStreak: number) => void;
-    speaker: ICharacter;
-    setSpeaker: (character: ICharacter) => void;
+    increaseLevel: () => void;
     currentDeck: ICard[];
     setCurrentDeck: (deck: ICard[]) => void;
-    increaseLevel: () => void;
-    shuffleAndSet: () => void;
-    // TODO: rename this parameter (array)
-    determineNextCard: (array: number[]) => void;
-    resetGame: () => void;
-    setBubbleText: () => void;
-    handleCorrectCardChoice: () => void;
-    remainingCardIdxs: number[];
-    currCardToChoose: ICardChoice;
 }
-
-

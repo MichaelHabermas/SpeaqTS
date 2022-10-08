@@ -1,6 +1,6 @@
 export const global = {
-   centerElement: {
-      alignItems: 'center',
-      justifyContent: 'center',
-   },
+    centerElement: {
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
 };

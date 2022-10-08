@@ -1,17 +1,15 @@
-import { ImageSourcePropType } from 'react-native';
-
-const above: ImageSourcePropType = require('./above.png');
-const below: ImageSourcePropType = require('./below.png');
-const in_front: ImageSourcePropType = require('./in_front.png');
-const behind: ImageSourcePropType = require('./behind.png');
-const next_to: ImageSourcePropType = require('./next_to.png');
-const between: ImageSourcePropType = require('./between.png');
-const on: ImageSourcePropType = require('./on.png');
-const near: ImageSourcePropType = require('./near.png');
-const far: ImageSourcePropType = require('./far.png');
-const inside: ImageSourcePropType = require('./in.png');
-const under: ImageSourcePropType = require('./under.png');
-const surrounded_by: ImageSourcePropType = require('./surrounded_by.png');
+import above from './above.png';
+import behind from './behind.png';
+import below from './below.png';
+import between from './between.png';
+import far from './far.png';
+import inside from './in.png';
+import in_front from './in_front.png';
+import near from './near.png';
+import next_to from './next_to.png';
+import on from './on.png';
+import surrounded_by from './surrounded_by.png';
+import under from './under.png';
 
 export const prepositions1 = {
     above,

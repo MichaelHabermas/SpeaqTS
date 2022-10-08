@@ -1,7 +1,7 @@
-import { menuAssets } from './menuAssets';
 import { buttons } from './buttons';
+import { cards } from './cards';
 import { charBubbles } from './charBubbles';
-import { cards } from "./cards";
+import { menuAssets } from './menuAssets';
 
 export const assets = {
     buttons,

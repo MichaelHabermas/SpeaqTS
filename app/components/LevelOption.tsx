@@ -1,33 +1,34 @@
-import React, {useContext} from "react";
-import { View, TouchableWithoutFeedback } from "react-native";
-import Text from "./Text";
-import {IAppContext} from "../contexts/appContext/IAppContext";
-import AppContext from "../contexts/appContext/appContext";
+import React, { useContext } from 'react';
+import { TouchableWithoutFeedback, View } from 'react-native';
+
+import AppContext from '../contexts/appContext/appContext';
+import { IAppContext } from '../contexts/appContext/IAppContext';
+import Text from './Text';
 
 interface ILevelOption {
-	handleLevelSelection: (level: number) => void;
-	level: number;
-	isSelected: boolean;
+    handleLevelSelection: (level: number) => void;
+    level: number;
+    isSelected: boolean;
 }
 
 const LevelOption = (props: ILevelOption): JSX.Element => {
-	const { handleLevelSelection, level, isSelected } = props;
-	const {styles} = useContext<IAppContext>(AppContext);
+    const { handleLevelSelection, level, isSelected } = props;
+    const { styles } = useContext<IAppContext>(AppContext);
 
-	return (
-		<TouchableWithoutFeedback onPress={() => handleLevelSelection(level)}>
-			<View>
-				<View style={[styles.levelOptionContainer, styles.levelOptionNotSelectedContainer]}>
-					<Text style={styles.levelOptionText}>{level}</Text>
-				</View>
-				{isSelected && (
-					<View style={[styles.levelOptionContainer, styles.levelOptionSelectedContainer]}>
-						<Text style={styles.levelOptionText}>{level}</Text>
-					</View>
-				)}
-			</View>
-		</TouchableWithoutFeedback>
-	);
-}
+    return (
+        <TouchableWithoutFeedback onPress={() => handleLevelSelection(level)}>
+            <View>
+                <View style={[styles.levelOptionContainer, styles.levelOptionNotSelectedContainer]}>
+                    <Text style={styles.levelOptionText}>{level}</Text>
+                </View>
+                {isSelected && (
+                    <View style={[styles.levelOptionContainer, styles.levelOptionSelectedContainer]}>
+                        <Text style={styles.levelOptionText}>{level}</Text>
+                    </View>
+                )}
+            </View>
+        </TouchableWithoutFeedback>
+    );
+};
 
 export default LevelOption;

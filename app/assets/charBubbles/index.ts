@@ -1,10 +1,8 @@
-import { ImageSourcePropType } from 'react-native';
-
-const andrea: ImageSourcePropType = require('./andrea.png');
-const jessica: ImageSourcePropType = require('./jessica.png');
-const sasha: ImageSourcePropType = require('./sasha.png');
-const steven: ImageSourcePropType = require('./steven.png');
-const toby: ImageSourcePropType = require('./toby.png');
+import andrea from './andrea.png';
+import jessica from './jessica.png';
+import sasha from './sasha.png';
+import steven from './steven.png';
+import toby from './toby.png';
 
 export const charBubbles = {
     andrea: andrea,

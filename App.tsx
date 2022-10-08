@@ -1,12 +1,13 @@
-import Navigator from './app/navigation/Navigator';
+import { AlfaSlabOne_400Regular, useFonts } from '@expo-google-fonts/alfa-slab-one';
+import { BowlbyOneSC_400Regular } from '@expo-google-fonts/bowlby-one-sc';
 import { NavigationContainer } from '@react-navigation/native';
-import { AppContextProvider } from "./app/contexts/appContext/AppContextProvider";
 import * as SplashScreen from 'expo-splash-screen';
-import { useCallback } from "react";
-import { View} from "react-native";
-import { AlfaSlabOne_400Regular, useFonts } from "@expo-google-fonts/alfa-slab-one";
-import { BowlbyOneSC_400Regular } from "@expo-google-fonts/bowlby-one-sc";
-import { assets } from './app/assets'
+import { useCallback } from 'react';
+import { View } from 'react-native';
+
+import { assets } from './app/assets';
+import { AppContextProvider } from './app/contexts/appContext/AppContextProvider';
+import Navigator from './app/navigation/Navigator';
 
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
