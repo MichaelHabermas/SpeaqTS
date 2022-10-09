@@ -83,8 +83,8 @@ export enum DeckName {
 
 export interface IGameSettings {
     currentGame: Games;
-    currentLevel: number;
-    currentDeckName: DeckName;
+    currentLevel: number | null;
+    currentDeckName: DeckName | null;
 }
 
 export interface IUserProfile {
@@ -135,7 +135,10 @@ export interface IAppContext {
     increaseLevel: () => void;
     currentDeck: ICard[];
     setCurrentDeck: (deck: ICard[]) => void;
-    deckOptions;
-    setDeckOptions;
-    handleDeckSelection;
+    deckOptions: IGameDeck[];
+    setDeckOptions: (deckOptions: IGameDeck[]) => void;
+    handleDeckSelection: (deckName: DeckName) => void;
+    levelOptions: IGameLevel[];
+    setLevelOptions: (levelOptions: IGameLevel[]) => void;
+    handleLevelSelection: (level: number) => void;
 }
