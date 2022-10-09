@@ -135,4 +135,7 @@ export interface IAppContext {
     increaseLevel: () => void;
     currentDeck: ICard[];
     setCurrentDeck: (deck: ICard[]) => void;
+    deckOptions;
+    setDeckOptions;
+    handleDeckSelection;
 }

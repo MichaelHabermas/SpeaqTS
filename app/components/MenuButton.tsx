@@ -5,18 +5,15 @@ import { assets } from '../assets';
 import Text, { Font } from '../components/Text';
 import AppContext from '../contexts/appContext/appContext';
 import { IAppContext } from '../contexts/appContext/IAppContext';
-import { StyleSheetTypes } from '../styles/config/styles';
 
 interface IMenuButton {
     chosen: boolean;
     onPress: () => void;
     title: string;
-    style?: StyleSheetTypes;
 }
 
 const MenuButton = (props: IMenuButton): JSX.Element => {
-    // TODO: use style...? (it is being passed in...)
-    const { chosen, onPress, title, style } = props;
+    const { chosen, onPress, title } = props;
     const { styles } = useContext<IAppContext>(AppContext);
 
     return (
