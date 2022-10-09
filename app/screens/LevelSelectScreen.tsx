@@ -92,8 +92,6 @@ const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
 
     const handleSaveCurrentGameSettings = (): void => {
         if (gameSettings.currentDeckName) {
-            // what do I do with this?
-            // dispatch(setCurrentGame(newGameSettings));
             navigation.navigate(ScreenName.GamePlay);
         }
     };
