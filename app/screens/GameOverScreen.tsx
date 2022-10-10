@@ -14,15 +14,17 @@ const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
     /**
      * TODO: this screen needs a LOT of work
      * 1. list needed work
-     * 2.
+     * 2. style it
+     * 3. scoring
+     * 4. ...
      **/
     return (
         <Screen darkScreen>
             <View style={styles.gameOverTextContainer}>
-                <Text style={styles.gameOverText}>`Level ${gameSettings.currentLevel} Complete!`</Text>
-                <Text style={styles.gameOverText}>`Language: ${userProfile.languageToLearn}`</Text>
-                <Text style={styles.gameOverText}>`Deck: ${gameSettings.currentDeckName}`</Text>
-                <Text style={styles.gameOverText}>`Next Level: ${gameSettings.currentLevel + 1}`</Text>
+                <Text style={styles.gameOverText}>{`Level ${gameSettings.currentLevel} Complete!`}</Text>
+                <Text style={styles.gameOverText}>{`Language: ${userProfile.languageToLearn}`}</Text>
+                <Text style={styles.gameOverText}>{`Deck: ${gameSettings.currentDeckName}`}</Text>
+                <Text style={styles.gameOverText}>{`Next Level: ${gameSettings?.currentLevel ?? 1 + 1}`}</Text>
             </View>
             <NavButtonSection navigation={navigation} />
         </Screen>

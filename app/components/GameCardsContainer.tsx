@@ -7,7 +7,7 @@ import GameCard from './GameCard';
 
 interface IGameCardsContainer {
     deck: ICard[];
-    handleCardTap: (cardText: string) => void; // TODO: fix this should be a function type
+    handleCardTap: (cardText: string) => void;
 }
 
 const GameCardsContainer = (props: IGameCardsContainer): JSX.Element => {

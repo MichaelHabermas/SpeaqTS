@@ -15,7 +15,6 @@ const NavButtonSection = ({ navigation }: IScreenNavigationProps): JSX.Element =
     const handleNavigation = (route: ScreenName, shouldProgress) => {
         if (shouldProgress) {
             increaseLevel();
-            console.log('FIX ME');
         }
         navigation.navigate(route);
     };
@@ -38,7 +37,6 @@ const NavButtonSection = ({ navigation }: IScreenNavigationProps): JSX.Element =
                 <NavButton
                     icon={next}
                     onPress={() => handleNavigation(ScreenName.GamePlay, true)}
-                    // GamePlay
                     positionAndSize={styles.navButtonSectionNavButtonPos}
                     shape={styles.navButtonSectionNavButton}
                 />

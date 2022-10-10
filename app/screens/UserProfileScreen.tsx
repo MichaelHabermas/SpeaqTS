@@ -70,8 +70,9 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 <View style={styles.centeredView}>
                     <View style={styles.modalView}>
                         <Text style={styles.modalText}>
-                            Some languages affect the words or conjugations they use depending on the gender of the
-                            speaker and/or the responder.
+                            {
+                                'Some languages affect the words or conjugations they use depending on the gender of the speaker and/or the responder.'
+                            }
                         </Text>
                         <Pressable
                             style={[styles.button, styles.buttonClose]}
@@ -95,15 +96,13 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 <View style={styles.optionContainer}>
                     <View style={styles.optionLabel}>
                         <Text style={styles.optionText} fontFam={Font.bowlby}>
-                            Gender
+                            {'Gender'}
                         </Text>
                         <TouchableOpacity
-                            // TODO: insert modal for gender info
                             onPress={() => setModalVisible(!modalVisible)}
                             style={styles.genderInfoButton}
                         >
                             <Image
-                                // TODO: do something about this?
                                 style={styles.genderHelp as StyleProp<ImageStyle>}
                                 source={assets.buttons.helpIconLight}
                             />
@@ -127,7 +126,7 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 <View style={styles.optionContainer}>
                     <View style={styles.optionLabel}>
                         <Text style={styles.optionText} fontFam={Font.bowlby}>
-                            User Lang
+                            {'User Lang'}
                         </Text>
                     </View>
                     <View style={styles.languageField}>
@@ -144,7 +143,7 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 <View style={styles.optionContainer}>
                     <View style={styles.optionLabel}>
                         <Text style={styles.optionText} fontFam={Font.bowlby}>
-                            Learning
+                            {'Learning'}
                         </Text>
                     </View>
                     <View style={styles.languageField}>

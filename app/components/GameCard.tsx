@@ -26,7 +26,8 @@ const GameCard = (props: IGameCard): JSX.Element => {
     const flipAnimation = useRef(new Animated.Value(0)).current;
 
     let flipRotation = 0;
-    flipAnimation.addListener(({ value }) => (flipRotation = value)); // TODO: this may need a removeEventListener cleanup. Ask Shawn
+    // TODO: this may need a removeEventListener cleanup. Ask Shawn
+    flipAnimation.addListener(({ value }) => (flipRotation = value));
 
     useLayoutEffect(() => {
         flipToBack(flipAnimation);
@@ -74,7 +75,6 @@ const GameCard = (props: IGameCard): JSX.Element => {
         if (!card.isFlipped) {
             flipToFront(flipAnimation);
             card.isFlipped = true;
-            // TODO: Get this working
             handleCardTap(card.languages[userProfile.languageToLearn ?? Language.English]);
         }
     };

@@ -39,6 +39,7 @@ const Navigator = (): JSX.Element => {
             <Stack.Screen name={ScreenName.OptionsReset} component={OptionsResetScreen} />
             <Stack.Screen name={ScreenName.UserProfile} component={UserProfileScreen} />
             <Stack.Screen name={ScreenName.LevelSelect} component={LevelSelectScreen} />
+            {/* TODO: make a pre-game screen for help text, 1 before, on in Help screen? */}
             <Stack.Screen name={ScreenName.GamePlay} component={GamePlayScreen} />
             <Stack.Screen name={ScreenName.Options} component={OptionsScreen} />
             <Stack.Screen name={ScreenName.Help} component={HelpScreen} />

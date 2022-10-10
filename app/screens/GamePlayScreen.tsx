@@ -7,7 +7,16 @@ import ScreenHeader from '../components/ScreenHeader';
 import SpeechBubble from '../components/SpeechBubble';
 import StreakTracker from '../components/StreakTracker';
 import AppContext from '../contexts/appContext/appContext';
-import { IAppContext, ICard, ICardChoice, ICharacter, Language, ScreenName } from '../contexts/appContext/IAppContext';
+import {
+    IAppContext,
+    ICard,
+    ICardChoice,
+    ICharacter,
+    ILevelParts,
+    ISentenceParts,
+    Language,
+    ScreenName,
+} from '../contexts/appContext/IAppContext';
 import { deckShuffle, getRandomIdx } from '../gameLogic';
 import { characters, languageLevels } from '../test_data';
 import { IScreenNavigationProps } from './screenTypes';
@@ -26,28 +35,48 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
     const deckIndices: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
     const initialIndex: number = getRandomIdx(12);
     const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(deckIndices.filter((i) => i !== initialIndex));
+    const currLanguage: Language = userProfile.languageToLearn ?? Language.English;
 
     const defaultCurrCardToChoose: ICardChoice = {
-        cardText: currentDeck[initialIndex].languages[userProfile.languageToLearn ?? Language.English],
+        cardText: currentDeck[initialIndex].languages[currLanguage],
         cardIndex: initialIndex,
     };
     const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>(defaultCurrCardToChoose);
     const [streak, setStreak] = useState<number>(12);
     const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
 
-    // TODO: this will need to change when there are more than 1 options
-    const preText: string =
-        languageLevels[userProfile.languageToLearn ?? Language.English].levels[gameSettings.currentLevel].pre;
-    const postText: string =
-        languageLevels[userProfile.languageToLearn ?? Language.English].levels[gameSettings.currentLevel].post;
+    const level: ILevelParts = languageLevels[currLanguage].levels[gameSettings.currentLevel ?? 1];
+    const [requests, setRequests] = useState<ISentenceParts[]>(level.sentences);
+    const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
+
+    const preText: string = requests[requestIdx]?.pre ?? '';
+    const postText: string = requests[requestIdx]?.post ?? '';
 
     useEffect(() => {
         resetGame();
     }, []);
+    console.log('requests', requests);
+
+    useEffect(() => {
+        setRequestIdx(getRandomIdx(requests.length));
+    }, [currCardToChoose.cardText]);
 
     useEffect(() => {
         setBubbleText();
     }, [currentDeck, remainingCardIdxs]);
+
+    useEffect(() => {
+        if (requestIdx % 5 === 0) {
+            let newRequests: ISentenceParts[] = [];
+            for (let i = 4; i > 0; i--) {
+                newRequests = [
+                    ...newRequests,
+                    ...languageLevels[currLanguage].levels[(gameSettings.currentLevel ?? 5) - i].sentences,
+                ];
+            }
+            setRequests(newRequests);
+        }
+    }, [gameSettings.currentLevel]);
 
     const shuffleAndSet = (): void => {
         const shuffledDeck: ICard[] = deckShuffle(currentDeck);
@@ -70,8 +99,7 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
         if (streak >= 0) {
             setCurrCardToChoose({
                 ...currCardToChoose,
-                cardText:
-                    currentDeck[currCardToChoose.cardIndex].languages[userProfile.languageToLearn ?? Language.English],
+                cardText: currentDeck[currCardToChoose.cardIndex].languages[currLanguage],
             });
         }
     };
@@ -84,7 +112,7 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 
         setRemainingCardIdxs(remainingCardIdxs.filter((num: number) => num !== randomCardIdx));
         setCurrCardToChoose({
-            cardText: currentDeck[randomCardIdx].languages[userProfile.languageToLearn ?? Language.English],
+            cardText: currentDeck[randomCardIdx].languages[currLanguage],
             cardIndex: randomCardIdx,
         });
     };
@@ -94,7 +122,7 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
     };
 
     const handleCardTap = (cardText: string): void => {
-        // prevent over-selecting cards on game over
+        // prevents over-selecting cards on game over
         if (streak <= 0) return;
 
         if (cardText === currCardToChoose.cardText) {

@@ -1,7 +1,5 @@
 import { ICard, Language } from './contexts/appContext/IAppContext';
 
-// TODO: fix the prettier for imports (spaces by curly braces)
-
 const getRandomIdx = (length: number): number => Math.floor(Math.random() * length);
 
 const shuffler = (deck: ICard[]): ICard[] => {

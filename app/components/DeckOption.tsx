@@ -5,7 +5,6 @@ import AppContext from '../contexts/appContext/appContext';
 import { IAppContext } from '../contexts/appContext/IAppContext';
 import Text from './Text';
 
-// TODO: change all to press-able
 const DeckOption = ({ name, handleDeckSelection, isSelected = false }): JSX.Element => {
     const { styles } = useContext<IAppContext>(AppContext);
 

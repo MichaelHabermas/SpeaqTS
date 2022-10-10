@@ -36,7 +36,6 @@
 // 	overallProgress: {
 // 		tutorialCompleted: false,
 // 		levels: {
-// 			//TODO: clear and fill through a data call?
 // 			1: { pre: "", post: "", unlocked: true, completed: false },
 // 			2: { pre: "", post: "", unlocked: false, completed: false },
 // 		},
@@ -67,7 +66,7 @@
 // 				...state,
 // 				gameSettings: {
 // 					...state.gameSettings,
-// 					currentLevel: state.gameSettings.currentLevel + 1, // TODO: prevent going over highest possible level
+// 					currentLevel: state.gameSettings.currentLevel + 1,
 // 				},
 // 			};
 // 		case SET_CURRENT_GAME:

@@ -1159,7 +1159,6 @@ const decks: Record<DeckName, IDeckSettings> = {
                 },
             },
             {
-                // TODO: change text to 'inside'?
                 id: '7',
                 image: assets.cards.prepositions1.inside,
                 isFlipped: false,
@@ -1430,257 +1429,474 @@ const decks: Record<DeckName, IDeckSettings> = {
  * TODO: pre and post should be made differently (into arrays/objects/something) to account for
  * having more than one request per level.
  * TODO: get the <multiples of 5> challenge levels working
+ * TODO: get Sandbox working
  **/
 const languageLevels: Record<Language, ILevels> = {
     [Language.English]: {
         levels: {
-            1: {
-                pre: '',
-                post: '',
+            '1': {
+                sentences: [
+                    {
+                        pre: '',
+                        post: '',
+                    },
+                ],
+                // sentences: [{}], pre:'',
+                // post: '',
                 unlocked: true,
                 completed: false,
             },
-            2: {
-                pre: "It's ",
-                post: '.',
+            '2': {
+                sentences: [
+                    {
+                        pre: "It's ",
+                        post: '.',
+                    },
+                ],
+                // sentences: [{}], pre: "It's ",
+                // post: '.',
                 unlocked: true,
                 completed: false,
             },
-            3: {
-                pre: 'I want ',
-                post: '.',
+            '3': {
+                sentences: [
+                    {
+                        pre: 'I want ',
+                        post: '.',
+                    },
+                ],
+                // sentences: [{}], pre:'I want ',
+                // post: '.',
                 unlocked: true,
                 completed: false,
             },
-            4: {
-                pre: "That's ",
-                post: '.',
+            '4': {
+                sentences: [
+                    {
+                        pre: "That's ",
+                        post: '.',
+                    },
+                ],
+                // sentences: [{}], pre: "That's ",
+                // post: '.',
                 unlocked: true,
                 completed: false,
             },
-            5: {
-                pre: 'This is ',
-                post: '.',
+            '5': {
+                sentences: [],
                 unlocked: true,
                 completed: false,
             },
-            6: {
-                pre: 'Do you have ',
-                post: '?',
+            '6': {
+                sentences: [
+                    {
+                        pre: 'This is ',
+                        post: '.',
+                    },
+                ],
+                // sentences: [{}], pre:'This is ',
+                // post: '.',
                 unlocked: true,
                 completed: false,
             },
-            7: {
-                pre: 'I would like ',
-                post: '.',
+            '7': {
+                sentences: [{ pre: 'Do you have ', post: '?' }],
+                // pre: 'Do you have ',
+                // post: '?',
+                unlocked: true,
+                completed: false,
+            },
+            '8': {
+                sentences: [{ pre: 'I would like ', post: '.' }],
                 unlocked: false,
                 completed: false,
             },
-            8: {
-                pre: 'Do you see ',
-                post: '?',
+            '9': {
+                sentences: [
+                    {
+                        pre: 'Do you see ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            9: {
-                pre: 'Is there ',
-                post: '?',
+            '10': {
+                sentences: [],
+                unlocked: true,
+                completed: false,
+            },
+            '11': {
+                sentences: [
+                    {
+                        pre: 'Is there ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            10: {
-                pre: 'Give me ',
-                post: '.',
+            '12': {
+                sentences: [
+                    {
+                        pre: 'Give me ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            11: {
-                pre: 'Pass me ',
-                post: '.',
+            '13': {
+                sentences: [
+                    {
+                        pre: 'Pass me ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            12: {
-                pre: 'Hand me',
-                post: '.',
+            '14': {
+                sentences: [
+                    {
+                        pre: 'Hand me',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            14: {
-                pre: 'Can you give me ',
-                post: '?',
+            '15': {
+                sentences: [],
+                unlocked: true,
+                completed: false,
+            },
+            '16': {
+                sentences: [
+                    {
+                        pre: 'Can you give me ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            15: {
-                pre: 'Can I have ',
-                post: '?',
+            '17': {
+                sentences: [
+                    {
+                        pre: 'Can I have ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            16: {
-                pre: 'Let me have ',
-                post: '.',
+            '18': {
+                sentences: [
+                    {
+                        pre: 'Let me have ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            17: {
-                pre: 'If you have ',
-                post: ', give it to me.',
+            '19': {
+                sentences: [
+                    {
+                        pre: 'If you have ',
+                        post: ', give it to me.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            18: {
-                pre: 'If you see one, pass me ',
-                post: '.',
+            '20': {
+                sentences: [],
+                unlocked: true,
+                completed: false,
+            },
+            '21': {
+                sentences: [
+                    {
+                        pre: 'If you see one, pass me ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            19: {
-                pre: 'Will you lend me ',
-                post: '?',
+            '22': {
+                sentences: [
+                    {
+                        pre: 'Will you lend me ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            20: {
-                pre: "I think I'd like ",
-                post: '.',
+            '23': {
+                sentences: [
+                    {
+                        pre: "I think I'd like ",
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            21: {
-                pre: "I believe that there's ",
-                post: ' here somewhere...',
+            '24': {
+                sentences: [
+                    {
+                        pre: "I believe that there's ",
+                        post: ' here somewhere...',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            22: {
-                pre: 'What about ',
-                post: '?',
+            '25': {
+                sentences: [],
+                unlocked: true,
+                completed: false,
+            },
+            '26': {
+                sentences: [
+                    {
+                        pre: 'What about ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            23: {
-                pre: "Why haven't you given me ",
-                post: ', yet?',
+            '27': {
+                sentences: [
+                    {
+                        pre: "Why haven't you given me ",
+                        post: ', yet?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            24: {
-                pre: 'Can you see ',
-                post: '?',
+            '28': {
+                sentences: [
+                    {
+                        pre: 'Can you see ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            25: {
-                pre: 'I see ',
-                post: '. Grab it, please.',
+            '29': {
+                sentences: [
+                    {
+                        pre: 'I see ',
+                        post: '. Grab it, please.',
+                    },
+                ],
                 unlocked: false,
+                completed: false,
+            },
+            '30': {
+                sentences: [],
+                unlocked: true,
                 completed: false,
             },
         },
     },
     [Language.Spanish]: {
         levels: {
-            1: {
-                pre: '',
-                post: '',
+            '1': {
+                sentences: [
+                    {
+                        pre: '',
+                        post: '',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            2: {
-                pre: 'Es ',
-                post: '.',
+            '2': {
+                sentences: [
+                    {
+                        pre: 'Es ',
+                        post: '.',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            3: {
-                pre: 'Quiero ',
-                post: '.',
+            '3': {
+                sentences: [
+                    {
+                        pre: 'Quiero ',
+                        post: '.',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            4: {
-                pre: 'Eso es ',
-                post: '.',
+            '4': {
+                sentences: [
+                    {
+                        pre: 'Eso es ',
+                        post: '.',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            5: {
-                pre: 'Esto es ',
-                post: '.',
+            '5': {
+                sentences: [],
                 unlocked: true,
                 completed: false,
             },
-            6: {
-                pre: '¿Tienes ',
-                post: '?',
+            '6': {
+                sentences: [
+                    {
+                        pre: 'Esto es ',
+                        post: '.',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            7: {
-                pre: 'Quisiera ',
-                post: '.',
+            '7': {
+                sentences: [
+                    {
+                        pre: '¿Tienes ',
+                        post: '?',
+                    },
+                ],
+                unlocked: true,
+                completed: false,
+            },
+            '8': {
+                sentences: [
+                    {
+                        pre: 'Quisiera ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            8: {
-                pre: '¿Ves ',
-                post: '?',
+            '9': {
+                sentences: [
+                    {
+                        pre: '¿Ves ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            9: {
-                pre: '¿Hay ',
-                post: '?',
+            '10': {
+                sentences: [],
+                unlocked: true,
+                completed: false,
+            },
+            '11': {
+                sentences: [
+                    {
+                        pre: '¿Hay ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            10: {
-                pre: 'Dame ',
-                post: '.',
+            '12': {
+                sentences: [
+                    {
+                        pre: 'Dame ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            11: {
-                pre: 'Pasame ',
-                post: '.',
+            '13': {
+                sentences: [
+                    {
+                        pre: 'Pasame ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            12: {
-                pre: 'Me puedes dar ',
-                post: '.',
+            '14': {
+                sentences: [
+                    {
+                        pre: 'Me puedes dar ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            13: {
-                pre: '¿Me das ',
-                post: '?',
+            '15': {
+                sentences: [],
+                unlocked: true,
+                completed: false,
+            },
+            '16': {
+                sentences: [
+                    {
+                        pre: '¿Me das ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            14: {
-                pre: 'Déjame tener ',
-                post: '.',
+            '17': {
+                sentences: [
+                    {
+                        pre: 'Déjame tener ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            15: {
-                pre: 'Si tienes ',
-                post: ', dámelo.',
+            '18': {
+                sentences: [
+                    {
+                        pre: 'Si tienes ',
+                        post: ', dámelo.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            16: {
-                pre: 'Si ves alguno pasame ',
-                post: '.',
+            '19': {
+                sentences: [
+                    {
+                        pre: 'Si ves alguno pasame ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            17: {
-                pre: '¿Me prestarás ',
-                post: '?',
+            '20': {
+                sentences: [],
+                unlocked: true,
+                completed: false,
+            },
+            '21': {
+                sentences: [
+                    {
+                        pre: '¿Me prestarás ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
@@ -1688,105 +1904,193 @@ const languageLevels: Record<Language, ILevels> = {
     },
     [Language.French]: {
         levels: {
-            1: {
-                pre: '',
-                post: '',
+            '1': {
+                sentences: [
+                    {
+                        pre: '',
+                        post: '',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            2: {
-                pre: 'Il est ',
-                post: '.',
+            '2': {
+                sentences: [
+                    {
+                        pre: 'Il est ',
+                        post: '.',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            3: {
-                pre: "C'est ",
-                post: '.',
+            '3': {
+                sentences: [
+                    {
+                        pre: "C'est ",
+                        post: '.',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            4: {
-                pre: 'Je veux ',
-                post: '.',
+            '4': {
+                sentences: [
+                    {
+                        pre: 'Je veux ',
+                        post: '.',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            5: {
-                pre: 'As-tu ',
-                post: ' ?',
-                unlocked: false,
-                completed: false,
-            },
-            6: {
-                pre: 'Avez-vous ',
-                post: ' ?',
+            '5': {
+                sentences: [],
                 unlocked: true,
                 completed: false,
             },
-            7: {
-                pre: 'Je voudrais ',
-                post: ' ?',
+            '6': {
+                sentences: [
+                    {
+                        pre: 'As-tu ',
+                        post: ' ?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            8: {
-                pre: 'Vous voyez ',
-                post: ' ?',
+            '7': {
+                sentences: [
+                    {
+                        pre: 'Avez-vous ',
+                        post: ' ?',
+                    },
+                ],
+                unlocked: true,
+                completed: false,
+            },
+            '8': {
+                sentences: [
+                    {
+                        pre: 'Je voudrais ',
+                        post: ' ?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            9: {
-                pre: 'Y a-t-il ',
-                post: ' ?',
+            '9': {
+                sentences: [
+                    {
+                        pre: 'Vous voyez ',
+                        post: ' ?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            10: {
-                pre: 'Passe moi ',
-                post: '.',
+            '10': {
+                sentences: [],
+                unlocked: true,
+                completed: false,
+            },
+            '11': {
+                sentences: [
+                    {
+                        pre: 'Y a-t-il ',
+                        post: ' ?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            11: {
-                pre: 'Donne-moi ',
-                post: '.',
+            '12': {
+                sentences: [
+                    {
+                        pre: 'Passe moi ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            12: {
-                pre: 'Pouvez-vous me donner ',
-                post: ' ?',
+            '13': {
+                sentences: [
+                    {
+                        pre: 'Donne-moi ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            13: {
-                pre: 'Puis-je avoir ',
-                post: ' ?',
+            '14': {
+                sentences: [
+                    {
+                        pre: 'Pouvez-vous me donner ',
+                        post: ' ?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            14: {
-                pre: 'Laisse moi avoir ',
-                post: '.',
+            '15': {
+                sentences: [],
+                unlocked: true,
+                completed: false,
+            },
+            '16': {
+                sentences: [
+                    {
+                        pre: 'Puis-je avoir ',
+                        post: ' ?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            15: {
-                pre: 'Si vous avez ',
-                post: ", donnez-le' moi.",
+            '17': {
+                sentences: [
+                    {
+                        pre: 'Laisse moi avoir ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            16: {
-                pre: 'Si vous en voyez un, passez-moi ',
-                post: '.',
+            '18': {
+                sentences: [
+                    {
+                        pre: 'Si vous avez ',
+                        post: ", donnez-le' moi.",
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            17: {
-                pre: 'Voulez-vous me prêter ',
-                post: ' ?',
+            '19': {
+                sentences: [
+                    {
+                        pre: 'Si vous en voyez un, passez-moi ',
+                        post: '.',
+                    },
+                ],
+                unlocked: false,
+                completed: false,
+            },
+            '20': {
+                sentences: [],
+                unlocked: true,
+                completed: false,
+            },
+            '21': {
+                sentences: [
+                    {
+                        pre: 'Voulez-vous me prêter ',
+                        post: ' ?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
@@ -1794,93 +2098,168 @@ const languageLevels: Record<Language, ILevels> = {
     },
     [Language.Italian]: {
         levels: {
-            1: {
-                pre: '',
-                post: '',
+            '1': {
+                sentences: [
+                    {
+                        pre: '',
+                        post: '',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            2: {
-                pre: 'È ',
-                post: '.',
+            '2': {
+                sentences: [
+                    {
+                        pre: 'È ',
+                        post: '.',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            3: {
-                pre: 'Voglio ',
-                post: '.',
+            '3': {
+                sentences: [
+                    {
+                        pre: 'Voglio ',
+                        post: '.',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            4: {
-                pre: 'Questa è ',
-                post: '.',
+            '4': {
+                sentences: [
+                    {
+                        pre: 'Questa è ',
+                        post: '.',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            5: {
-                pre: 'Hai ',
-                post: '?',
+            '5': {
+                sentences: [],
                 unlocked: true,
                 completed: false,
             },
-            6: {
-                pre: 'Vorrei ',
-                post: '.',
+            '6': {
+                sentences: [
+                    {
+                        pre: 'Hai ',
+                        post: '?',
+                    },
+                ],
+                unlocked: true,
+                completed: false,
+            },
+            '7': {
+                sentences: [
+                    {
+                        pre: 'Vorrei ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            7: {
-                pre: 'Vedi ',
-                post: '?',
+            '8': {
+                sentences: [
+                    {
+                        pre: 'Vedi ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            8: {
-                pre: "C'è ",
-                post: '?',
+            '9': {
+                sentences: [
+                    {
+                        pre: "C'è ",
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            9: {
-                pre: 'Dammi ',
-                post: '.',
+            '10': {
+                sentences: [],
+                unlocked: true,
+                completed: false,
+            },
+            '11': {
+                sentences: [
+                    {
+                        pre: 'Dammi ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            10: {
-                pre: 'Passami ',
-                post: '.',
+            '12': {
+                sentences: [
+                    {
+                        pre: 'Passami ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            11: {
-                pre: 'Mi dai ',
-                post: '?',
+            '13': {
+                sentences: [
+                    {
+                        pre: 'Mi dai ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            12: {
-                pre: 'Posso avere ',
-                post: '?',
+            '14': {
+                sentences: [
+                    {
+                        pre: 'Posso avere ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            13: {
-                pre: 'Se hai ',
-                post: ', dammela.',
+            '15': {
+                sentences: [],
+                unlocked: true,
+                completed: false,
+            },
+            '16': {
+                sentences: [
+                    {
+                        pre: 'Se hai ',
+                        post: ', dammela.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            14: {
-                pre: 'Se ne vedi uno, passami ',
-                post: '.',
+            '17': {
+                sentences: [
+                    {
+                        pre: 'Se ne vedi uno, passami ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            15: {
-                pre: 'Mi presti ',
-                post: '?',
+            '18': {
+                sentences: [
+                    {
+                        pre: 'Mi presti ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
@@ -1888,152 +2267,278 @@ const languageLevels: Record<Language, ILevels> = {
     },
     [Language.German]: {
         levels: {
-            1: {
-                pre: '',
-                post: '',
+            '1': {
+                sentences: [
+                    {
+                        pre: '',
+                        post: '',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            2: {
-                pre: 'Es ist ',
-                post: '.',
+            '2': {
+                sentences: [
+                    {
+                        pre: 'Es ist ',
+                        post: '.',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            3: {
-                pre: 'Ich will ',
-                post: '.',
+            '3': {
+                sentences: [
+                    {
+                        pre: 'Ich will ',
+                        post: '.',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            4: {
-                pre: 'Das ist ',
-                post: '.',
+            '4': {
+                sentences: [
+                    {
+                        pre: 'Das ist ',
+                        post: '.',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            5: {
-                pre: 'Haben Sie ',
-                post: '?',
+            '5': {
+                sentences: [],
                 unlocked: true,
                 completed: false,
             },
-            6: {
-                pre: 'Ich hätte gerne ',
-                post: '.',
+            '6': {
+                sentences: [
+                    {
+                        pre: 'Haben Sie ',
+                        post: '?',
+                    },
+                ],
+                unlocked: true,
+                completed: false,
+            },
+            '7': {
+                sentences: [
+                    {
+                        pre: 'Ich hätte gerne ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            7: {
-                pre: 'Sehen Sie ',
-                post: '?',
+            '8': {
+                sentences: [
+                    {
+                        pre: 'Sehen Sie ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            8: {
-                pre: 'Ist ',
-                post: ' vorhanden?',
+            '9': {
+                sentences: [
+                    {
+                        pre: 'Ist ',
+                        post: ' vorhanden?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            9: {
-                pre: 'Gib mir ',
-                post: '.',
+            '10': {
+                sentences: [],
+                unlocked: true,
+                completed: false,
+            },
+            '11': {
+                sentences: [
+                    {
+                        pre: 'Gib mir ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            10: {
-                pre: 'Geben Sie mir ',
-                post: '.',
+            '12': {
+                sentences: [
+                    {
+                        pre: 'Geben Sie mir ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            11: {
-                pre: 'Können Sie mir ',
-                post: ' geben?',
+            '13': {
+                sentences: [
+                    {
+                        pre: 'Können Sie mir ',
+                        post: ' geben?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            12: {
-                pre: 'Kann ich ',
-                post: ' haben?',
+            '14': {
+                sentences: [
+                    {
+                        pre: 'Kann ich ',
+                        post: ' haben?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            13: {
-                pre: 'Lass mich ',
-                post: ' haben.',
+            '15': {
+                sentences: [],
+                unlocked: true,
+                completed: false,
+            },
+            '16': {
+                sentences: [
+                    {
+                        pre: 'Lass mich ',
+                        post: ' haben.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            14: {
-                pre: 'Wenn du ',
-                post: ' hast, gib ihn mir.',
+            '17': {
+                sentences: [
+                    {
+                        pre: 'Wenn du ',
+                        post: ' hast, gib ihn mir.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            15: {
-                pre: 'Wenn du einen siehst, gib mir ',
-                post: '.',
+            '18': {
+                sentences: [
+                    {
+                        pre: 'Wenn du einen siehst, gib mir ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            16: {
-                pre: 'Leihst du mir ',
-                post: '?',
+            '19': {
+                sentences: [
+                    {
+                        pre: 'Leihst du mir ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
+                completed: false,
+            },
+            '20': {
+                sentences: [],
+                unlocked: true,
                 completed: false,
             },
         },
     },
     [Language.Russian]: {
         levels: {
-            1: {
-                pre: '',
-                post: '',
+            '1': {
+                sentences: [
+                    {
+                        pre: '',
+                        post: '',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            2: {
-                pre: 'Это ',
-                post: '.',
+            '2': {
+                sentences: [
+                    {
+                        pre: 'Это ',
+                        post: '.',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            3: {
-                pre: 'Я хочу ',
-                post: '.',
+            '3': {
+                sentences: [
+                    {
+                        pre: 'Я хочу ',
+                        post: '.',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            4: {
-                pre: 'У вас ',
-                post: '?',
+            '4': {
+                sentences: [
+                    {
+                        pre: 'У вас ',
+                        post: '?',
+                    },
+                ],
                 unlocked: true,
                 completed: false,
             },
-            5: {
-                pre: 'Дайте мне ',
-                post: '.',
+            '5': {
+                sentences: [],
+                unlocked: true,
+                completed: false,
+            },
+            '6': {
+                sentences: [
+                    {
+                        pre: 'Дайте мне ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            6: {
-                pre: 'У тебя есть ',
-                post: '?',
+            '7': {
+                sentences: [
+                    {
+                        pre: 'У тебя есть ',
+                        post: '?',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            7: {
-                pre: 'Я хотел бы ',
-                post: '.',
+            '8': {
+                sentences: [
+                    {
+                        pre: 'Я хотел бы ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
                 completed: false,
             },
-            8: {
-                pre: 'Мне нужен ',
-                post: '.',
+            '9': {
+                sentences: [
+                    {
+                        pre: 'Мне нужен ',
+                        post: '.',
+                    },
+                ],
                 unlocked: false,
+                completed: false,
+            },
+            '10': {
+                sentences: [],
+                unlocked: true,
                 completed: false,
             },
         },

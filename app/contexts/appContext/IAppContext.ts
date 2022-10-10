@@ -1,6 +1,5 @@
 import { ImageSourcePropType } from 'react-native';
 
-import { StyleSheetTypes } from '../../styles/config/styles';
 // import { gameAudio } from '../../../assets';
 
 // const { marimba, cardFlipSound, cupBtnSound } = gameAudio.soundFX;
@@ -112,18 +111,22 @@ export interface ICardChoice {
     cardIndex: number;
 }
 
-export interface ISentenceParts extends IAccessStatus {
+export interface ISentenceParts {
     pre: string;
     post: string;
 }
 
-export type ILevel = Record<number, ISentenceParts>;
+export interface ILevelParts extends IAccessStatus {
+    sentences: ISentenceParts[];
+}
+
+export type ILevel = Record<string, ILevelParts>;
 
 export type ILevels = Record<'levels', ILevel>;
 
 export interface IAppContext {
     // app (maybe)
-    styles: { [p: string]: StyleSheetTypes }; // TODO: do something about this
+    styles;
     isProfileCreated: boolean;
     userProfile: IUserProfile;
     setUserProfile: (userProfile: IUserProfile) => void;

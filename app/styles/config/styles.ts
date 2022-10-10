@@ -39,6 +39,7 @@ const transparentTextShadow: StyleSheetTypes = {
 // TODO: fix all these with Constants
 const platformBottom: number = Platform.OS === 'ios' ? -35 : 0;
 
+// TODO: type this maybe, maybe StyleProp<StyleSheetTypes>
 export const useStyles = () => {
     return StyleSheet.create({
         // ...startScreen,

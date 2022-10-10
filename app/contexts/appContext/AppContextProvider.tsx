@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import { StyleSheetTypes, useStyles } from '../../styles/config/styles';
+import { useStyles } from '../../styles/config/styles';
 import { decks, languageLevels } from '../../test_data';
 import AppContext from './appContext';
 import {
@@ -18,7 +18,7 @@ import {
 export const AppContextProvider = ({ children }): JSX.Element => {
     // const [state, dispatch] = useReducer(appReducer, {});
 
-    const styles: { [p: string]: StyleSheetTypes } = useStyles();
+    const styles = useStyles();
 
     const defaultUserProfile: IUserProfile = {
         gender: Gender.Female,
