@@ -55,7 +55,6 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
     useEffect(() => {
         resetGame();
     }, []);
-    console.log('requests', requests);
 
     useEffect(() => {
         setRequestIdx(getRandomIdx(requests.length));
