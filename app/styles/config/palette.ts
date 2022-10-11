@@ -11,4 +11,5 @@ export const palette: Record<string, ColorValue> = {
     paris_daisy_yellow: '#F0FF49',
     Elphaba_green: '#FFF494',
     gorse: '#FFEB5C',
+    red: '#FF0000',
 };

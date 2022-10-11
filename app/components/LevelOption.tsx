@@ -19,11 +19,13 @@ const LevelOption = (props: ILevelOption): JSX.Element => {
         <TouchableWithoutFeedback onPress={() => handleLevelSelection(level)}>
             <View>
                 <View style={[styles.levelOptionContainer, styles.levelOptionNotSelectedContainer]}>
-                    <Text style={styles.levelOptionText}>{level}</Text>
+                    <Text style={[styles.levelOptionText, level % 5 === 0 && styles.redText]}>{level}</Text>
+                    {/* TODO: 3 stars, countdown if challenge level */}
                 </View>
                 {isSelected && (
                     <View style={[styles.levelOptionContainer, styles.levelOptionSelectedContainer]}>
-                        <Text style={styles.levelOptionText}>{level}</Text>
+                        <Text style={[styles.levelOptionText, level % 5 === 0 && styles.redText]}>{level}</Text>
+                        {/* TODO: 3 stars, countdown if challenge level */}
                     </View>
                 )}
             </View>

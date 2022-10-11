@@ -256,6 +256,9 @@ export const useStyles = () => {
             ...transparentTextShadow,
             width: '100%',
         },
+        redText: {
+            color: color.red,
+        },
 
         // optionsResetScreen
         buttonText: {

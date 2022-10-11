@@ -33,6 +33,7 @@ const defaultTheme: ITheme = {
         paris_daisy_yellow: palette.paris_daisy_yellow,
         gorse: palette.gorse,
         Elphaba_green: palette.Elphaba_green,
+        red: palette.red,
     },
     gradients: {
         // needs to be cst as string[] for the Linear Gradient module
