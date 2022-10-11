@@ -4,7 +4,7 @@ import { assets } from '../assets';
 import ButtonMain from '../components/ButtonMain';
 import Screen from '../components/Screen';
 import ScreenHeader from '../components/ScreenHeader';
-import Text, { Font } from '../components/Text';
+import Text from '../components/Text';
 import AppContext from '../contexts/appContext/appContext';
 import { IAppContext, ScreenName } from '../contexts/appContext/IAppContext';
 import { IScreenNavigationProps } from './screenTypes';

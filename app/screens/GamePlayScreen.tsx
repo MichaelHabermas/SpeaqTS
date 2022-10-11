@@ -65,12 +65,12 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
     }, [currentDeck, remainingCardIdxs]);
 
     useEffect(() => {
-        if (requestIdx % 5 === 0) {
+        if (gameSettings.currentLevel && gameSettings.currentLevel % 5 === 0) {
             let newRequests: ISentenceParts[] = [];
             for (let i = 4; i > 0; i--) {
                 newRequests = [
                     ...newRequests,
-                    ...languageLevels[currLanguage].levels[(gameSettings.currentLevel ?? 5) - i].sentences,
+                    ...languageLevels[currLanguage].levels[((gameSettings.currentLevel ?? 5) - i).toString()].sentences,
                 ];
             }
             setRequests(newRequests);
