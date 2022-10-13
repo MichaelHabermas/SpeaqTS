@@ -494,6 +494,12 @@ export const useStyles = () => {
             backfaceVisibility: 'hidden',
         },
 
+        hiddenCard: {
+            opacity: 0,
+            backfaceVisibility: 'hidden',
+        },
+        
+
         // gameCardsContainer
         gameCardsContainerContainer: {
             alignSelf: 'center',

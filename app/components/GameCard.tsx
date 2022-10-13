@@ -1,5 +1,5 @@
-import React, { useContext, useLayoutEffect, useRef } from 'react';
-import { Animated, ImageStyle, Pressable, RegisteredStyle } from 'react-native';
+import React, { useContext, useEffect, useLayoutEffect, useRef } from 'react';
+import { Animated, ImageStyle, Pressable, RegisteredStyle, Platform } from 'react-native';
 
 import { assets } from '../assets';
 import AppContext from '../contexts/appContext/appContext';
@@ -9,6 +9,13 @@ interface IGameCard {
     card: ICard;
     handleCardTap: (cardText: string) => void;
     deck: ICard[];
+}
+
+interface IAnimationConfig {
+    friction: number;
+    tension: number;
+    useNativeDriver: boolean;
+    toValue: number;
 }
 
 type AnimatedStyle =
@@ -24,9 +31,11 @@ const GameCard = (props: IGameCard): JSX.Element => {
     const { card, handleCardTap, deck } = props;
     const { styles, userProfile } = useContext<IAppContext>(AppContext);
     const flipAnimation = useRef(new Animated.Value(0)).current;
+    // TODO: type me please
+    const isHidden = Platform.OS === 'android' && card.isFlipped && styles.hiddenCard;
 
     let flipRotation = 0;
-    // TODO: this may need a removeEventListener cleanup. Ask Shawn
+    // TODO: this may need a removeEventListener cleanup. Ask Shawn Shawn: console log then see if it stops
     flipAnimation.addListener(({ value }) => (flipRotation = value));
 
     useLayoutEffect(() => {
@@ -44,7 +53,9 @@ const GameCard = (props: IGameCard): JSX.Element => {
         ],
     };
 
-    const flipToBackStyle: { transform: { rotateY: Animated.AnimatedInterpolation }[] } = {
+    const flipToBackStyle: {
+        transform: { rotateY: Animated.AnimatedInterpolation }[];
+    } = {
         transform: [
             {
                 rotateY: flipAnimation.interpolate({
@@ -71,7 +82,7 @@ const GameCard = (props: IGameCard): JSX.Element => {
         }).start();
     };
 
-    const handleCardPress = (): void => {
+    const handleValidCardFlip = (): void => {
         if (!card.isFlipped) {
             flipToFront(flipAnimation);
             card.isFlipped = true;
@@ -80,17 +91,31 @@ const GameCard = (props: IGameCard): JSX.Element => {
     };
 
     return (
-        <Pressable style={styles.gameCardContainer} onPress={handleCardPress}>
+        <Pressable style={styles.gameCardContainer} onPress={handleValidCardFlip}>
             <Animated.Image
                 style={{ ...styles.gameCardCard, ...flipToBackStyle } as AnimatedStyle}
                 source={assets.cards.otherCards.cBack}
             />
             <Animated.Image
-                style={{ ...styles.gameCardCard, ...styles.gameCardCardFront, ...flipToFrontStyle } as AnimatedStyle}
+                style={
+                    {
+                        ...styles.gameCardCard,
+                        ...styles.gameCardCardFront,
+                        ...flipToFrontStyle,
+                        ...isHidden,
+                    } as AnimatedStyle
+                }
                 source={assets.cards.otherCards.cFront}
             />
             <Animated.Image
-                style={{ ...styles.gameCardCard, ...styles.gameCardCardFront, ...flipToFrontStyle } as AnimatedStyle}
+                style={
+                    {
+                        ...styles.gameCardCard,
+                        ...styles.gameCardCardFront,
+                        ...flipToFrontStyle,
+                        ...isHidden,
+                    } as AnimatedStyle
+                }
                 source={card.image}
             />
         </Pressable>
