@@ -23,7 +23,7 @@ const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
                     navigation.navigate(OptionsReset);
                 }}
                 navLeftIcon={assets.buttons.optionsIconLight}
-                // TODO: this is where the stor btn will go
+                // TODO: this is where the store btn will go
             />
             {/* TODO: 1 look at the way style is cast, and maybe find a better way */}
             <Image source={assets.menuAssets.speaqLogo} style={styles.logo as StyleProp<ImageStyle>} />
