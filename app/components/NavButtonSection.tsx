@@ -21,26 +21,24 @@ const NavButtonSection = ({ navigation }: IScreenNavigationProps): JSX.Element =
 
     return (
         <View style={styles.navButtonSectionContainer}>
-            <View style={styles.navButtonSectionButtonsContainer}>
-                <NavButton
-                    icon={home}
-                    onPress={() => handleNavigation(ScreenName.Start, true)}
-                    positionAndSize={styles.navButtonSectionNavButtonPos}
-                    shape={styles.navButtonSectionNavButton}
-                />
-                <NavButton
-                    icon={replay}
-                    onPress={() => handleNavigation(ScreenName.GamePlay, false)}
-                    positionAndSize={styles.navButtonSectionNavButtonPos}
-                    shape={styles.navButtonSectionNavButton}
-                />
-                <NavButton
-                    icon={next}
-                    onPress={() => handleNavigation(ScreenName.GamePlay, true)}
-                    positionAndSize={styles.navButtonSectionNavButtonPos}
-                    shape={styles.navButtonSectionNavButton}
-                />
-            </View>
+            <NavButton
+                icon={home}
+                onPress={() => handleNavigation(ScreenName.Start, true)}
+                positionAndSize={styles.navButtonSectionNavButtonPos}
+                shape={styles.navButtonSectionNavButton}
+            />
+            <NavButton
+                icon={replay}
+                onPress={() => handleNavigation(ScreenName.GamePlay, false)}
+                positionAndSize={styles.navButtonSectionNavButtonPos}
+                shape={styles.navButtonSectionNavButton}
+            />
+            <NavButton
+                icon={next}
+                onPress={() => handleNavigation(ScreenName.GamePlay, true)}
+                positionAndSize={styles.navButtonSectionNavButtonPos}
+                shape={styles.navButtonSectionNavButton}
+            />
         </View>
     );
 };

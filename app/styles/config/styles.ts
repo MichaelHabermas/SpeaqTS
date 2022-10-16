@@ -55,13 +55,106 @@ export const useStyles = () => {
         },
 
         // ...gameOverScreen,
-        gameOverTextContainer: {
-            // flexDirection: 'column',
+        gameOverInfoContainer: {
             ...flexCentered,
+            height: '80%',
+        },
+        gameOverTextContainer: {
+            ...flexCentered,
+            height: '45%',
+            width: '100%',
         },
         gameOverText: {
             fontSize: font.L,
             marginVertical: spacing.M,
+        },
+        bannerContainer: {
+            width: '100%',
+            height: '35%',
+            marginTop: '5%',
+        },
+        blueBanner: {
+            position: 'absolute',
+            width: '100%',
+            height: '80%',
+            bottom: 0,
+            shadowColor: color.black,
+            shadowOffset: {
+                width: 0,
+                height: 0,
+            },
+            shadowOpacity: 0.25,
+            shadowRadius: 15,
+            elevation: 5,
+            overflow: 'visible',
+        },
+        bannerTextContainer: {
+            ...centered,
+            width: '100%',
+            height: '100%',
+            marginTop: '5%',
+        },
+        bannerText: {
+            position: 'relative',
+            textAlign: 'center',
+            fontSize: font.XL,
+        },
+        starsContainer: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            height: '25%',
+            width: '100%',
+        },
+        starSocketContainer: {},
+        star: {
+            zIndex: 4,
+            position: 'absolute',
+            shadowColor: color.black,
+            shadowOffset: {
+                width: 10,
+                height: 10,
+            },
+            shadowOpacity: 0.25,
+            shadowRadius: 5,
+            elevation: 5,
+            overflow: 'visible',
+        },
+        starSocket: {
+            position: 'relative',
+        },
+        leftStarSocket: {
+            zIndex: 2,
+            top: baseUnit,
+            left: baseUnit * 2,
+            transform: [{ rotate: '-10deg' }],
+        },
+        rightStarSocket: {
+            zIndex: 2,
+            top: baseUnit,
+            right: baseUnit * 2,
+            transform: [{ rotate: '10deg' }],
+        },
+
+        // navButtonSection
+        navButtonSectionContainer: {
+            height: '20%',
+            alignItems: 'flex-start',
+            flexDirection: 'row',
+            justifyContent: 'space-evenly',
+        },
+        navButtonSectionNavButton: {
+            borderRadius: 50,
+        },
+        navButtonSectionNavButtonPos: {
+            height: 90,
+            shadowOffset: {
+                width: 3,
+                height: 3,
+            },
+            shadowOpacity: 0.3,
+            shadowRadius: 5,
+            width: 90,
         },
 
         // ...userProfileScreen,
@@ -395,6 +488,7 @@ export const useStyles = () => {
         screenHeaderContainer: {
             alignItems: 'center',
             width: '100%',
+            marginTop: -10,
         },
         buttonPos: {
             position: 'absolute',
@@ -498,7 +592,7 @@ export const useStyles = () => {
             opacity: 0,
             backfaceVisibility: 'hidden',
         },
-        
+
         // gameCardsContainer
         gameCardsContainerContainer: {
             alignSelf: 'center',
@@ -547,38 +641,10 @@ export const useStyles = () => {
             ...fullSize,
         },
 
-        // navButtonSection
-        navButtonSectionButtonsContainer: {
-            alignItems: 'center',
-            flexDirection: 'row',
-            ...fullSize,
-            justifyContent: 'space-evenly',
-        },
-        navButtonSectionContainer: {
-            alignSelf: 'center',
-            bottom: 0,
-            height: '20%',
-            position: 'absolute',
-            width: '90%',
-        },
-        navButtonSectionNavButton: {
-            borderRadius: 50,
-        },
-        navButtonSectionNavButtonPos: {
-            height: 100,
-            shadowOffset: {
-                width: 3,
-                height: 3,
-            },
-            shadowOpacity: 0.3,
-            shadowRadius: 5,
-            width: 100,
-        },
-
         // speechBubble
         speaker: {
             alignSelf: 'center',
-            bottom: 0,
+            bottom: -10,
             height: 170,
             marginBottom: Platform.OS === 'ios' ? -40 : 0, // adjust to Constant
             position: 'absolute',

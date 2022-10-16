@@ -8,6 +8,7 @@ interface ISize {
     S: number;
     M: number;
     L: number;
+    XL: number;
 }
 
 export interface ITheme {
@@ -44,11 +45,13 @@ const defaultTheme: ITheme = {
         S: baseUnit * 1.5, // currently unused, need?
         M: baseUnit * 2,
         L: baseUnit * 3, // currently unused, need?
+        XL: baseUnit * 5,
     },
     font: {
         S: baseUnit * 1.5, // currently unused, need?
         M: baseUnit * 2, // currently unused, need?
         L: baseUnit * 3,
+        XL: baseUnit * 5,
     },
 };
 
