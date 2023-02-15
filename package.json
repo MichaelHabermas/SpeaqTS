@@ -17,6 +17,8 @@
     "@expo-google-fonts/bowlby-one-sc": "^0.2.2",
     "@react-navigation/native": "^6.0.12",
     "@react-navigation/native-stack": "^6.8.0",
+    "aws-amplify": "^5.0.14",
+    "aws-sdk": "^2.1315.0",
     "dotenv": "^16.0.1",
     "eslint-config-prettier": "^8.5.0",
     "expo": "~46.0.9",
