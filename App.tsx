@@ -1,6 +1,5 @@
-import { AlfaSlabOne_400Regular, useFonts } from '@expo-google-fonts/alfa-slab-one';
-import { BowlbyOneSC_400Regular } from '@expo-google-fonts/bowlby-one-sc';
 import { NavigationContainer } from '@react-navigation/native';
+import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { useCallback } from 'react';
 import { View } from 'react-native';
@@ -12,10 +11,11 @@ import Navigator from './app/navigation/Navigator';
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
 
-const App = () => {
+const App = (): JSX.Element => {
+
     const [fontsLoaded] = useFonts({
-        AlfaSlabOne_400Regular,
-        BowlbyOneSC_400Regular,
+        AlfaSlabOne_400Regular: require('./app/assets/fonts/AlfaSlabOne-Regular.ttf'),
+        BowlbyOneSC_400Regular: require('./app/assets/fonts/BowlbyOneSC-Regular.ttf'),
     });
 
     const onLayoutRootView = useCallback(async () => {
@@ -26,7 +26,7 @@ const App = () => {
 
     onLayoutRootView();
 
-    if (!fontsLoaded && !assets?.menuAssets?.screenBGOverlay) {
+    if (!fontsLoaded || !assets?.menuAssets?.screenBGOverlay) {
         // TODO: this is *bad* UX. Make a proper <AppLoading /> component
         return <View />;
     }

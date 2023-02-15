@@ -1,9 +1,9 @@
 import React from 'react';
 import { Pressable, View } from 'react-native';
 
-import { StyleSheetTypes } from '../../styles/config/styles';
-import Text, { Font } from '../Text';
 import s from './styles';
+import { StyleSheetTypes } from '../../styles/config/styles';
+import Text, { FontEnum } from '../Text';
 
 interface IOptionsButton {
     isSelected?: boolean;
@@ -18,12 +18,12 @@ const OptionsButton = (props: IOptionsButton): JSX.Element => {
     return (
         <Pressable onPress={onPress}>
             <View style={[s.options_button_container, style]}>
-                <Text fontFam={Font.alfa} style={s.options_button_text}>
+                <Text fontFam={FontEnum.alfa} style={s.options_button_text}>
                     {btnText}
                 </Text>
                 {isSelected && (
                     <View style={[s.options_button_container, s.options_button_selected_container, style]}>
-                        <Text fontFam={Font.alfa} style={s.options_button_text}>
+                        <Text fontFam={FontEnum.alfa} style={s.options_button_text}>
                             {btnText}
                         </Text>
                     </View>

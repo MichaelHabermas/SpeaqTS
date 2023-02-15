@@ -1,20 +1,20 @@
 import React from 'react';
 import { Image, ImageStyle, StyleProp, TouchableOpacity, View } from 'react-native';
 
+import s from './styles';
 import { assets } from '../../assets';
 import { IHelpCard } from '../../contexts/appContext/IAppContext';
-import Text, { Font } from '../Text';
-import s from './styles';
+import Text, { FontEnum } from '../Text';
 
 interface IHelpMenuItem {
     card: IHelpCard;
     // this may change
     onPress: () => void;
-    fontFam?: Font;
+    fontFam?: FontEnum;
 }
 
 const HelpMenuItem = (props: IHelpMenuItem): JSX.Element => {
-    const { card, onPress, fontFam = Font.bowlby } = props;
+    const { card, onPress, fontFam = FontEnum.bowlby } = props;
 
     return (
         <TouchableOpacity onPress={onPress}>

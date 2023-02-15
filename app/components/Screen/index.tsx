@@ -1,9 +1,9 @@
 import React, { ReactNode } from 'react';
 import { ImageBackground, SafeAreaView, View } from 'react-native';
 
+import s from './styles';
 import { assets } from '../../assets';
 import { StyleSheetTypes } from '../../styles/config/styles';
-import s from './styles';
 
 interface IScreenProps {
     children: ReactNode;
@@ -17,7 +17,7 @@ const Screen = (props: IScreenProps): JSX.Element => {
     return (
         <ImageBackground source={assets.menuAssets.screenBG} style={s.background}>
             {darkScreen ? (
-                <ImageBackground source={assets.menuAssets.screenBGOverlay} style={b.background}>
+                <ImageBackground source={assets.menuAssets.screenBGOverlay} style={s.background}>
                     <SafeAreaView style={[s.screen, style]}>
                         <View style={[s.view, style]}>{children}</View>
                     </SafeAreaView>

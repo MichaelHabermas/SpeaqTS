@@ -1,9 +1,9 @@
 import React from 'react';
 import { ImageSourcePropType, View } from 'react-native';
 
-import NavButton from '../NavButton';
-import Text, { Font } from '../Text';
 import s from './styles';
+import NavButton from '../NavButton';
+import Text, { FontEnum } from '../Text';
 
 interface IScreenHeader {
     navLeftIcon?: ImageSourcePropType;
@@ -33,7 +33,7 @@ const ScreenHeader = (props: IScreenHeader): JSX.Element => {
     return (
         <View style={s.screen_header_container}>
             {showTitle && (
-                <Text style={[s.header_text, { marginTop: titleOffset }]} fontFam={Font.bowlby}>
+                <Text style={[s.header_text, { marginTop: titleOffset }]} fontFam={FontEnum.bowlby}>
                     {title}
                 </Text>
             )}

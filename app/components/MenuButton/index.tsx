@@ -1,9 +1,9 @@
 import React from 'react';
 import { Image, ImageStyle, Pressable, StyleProp, View } from 'react-native';
 
-import { assets } from '../../assets';
-import Text, { Font } from '../Text';
 import s from './styles';
+import { assets } from '../../assets';
+import Text, { FontEnum } from '../Text';
 
 interface IMenuButton {
     chosen: boolean;
@@ -18,7 +18,7 @@ const MenuButton = (props: IMenuButton): JSX.Element => {
         <Pressable onPress={onPress}>
             <View style={s.menu_button_container}>
                 {chosen && <Image style={s.club as StyleProp<ImageStyle>} source={assets.menuAssets.orangeClub} />}
-                <Text style={s.selection_item} fontFam={Font.bowlby}>
+                <Text style={s.selection_item} fontFam={FontEnum.bowlby}>
                     {title}
                 </Text>
             </View>

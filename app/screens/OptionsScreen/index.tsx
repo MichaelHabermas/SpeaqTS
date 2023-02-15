@@ -4,7 +4,7 @@ import { assets } from '../../assets';
 import OptionsButton from '../../components/OptionsButton';
 import Screen from '../../components/Screen';
 import ScreenHeader from '../../components/ScreenHeader';
-import Text, { Font } from '../../components/Text';
+import Text, { FontEnum } from '../../components/Text';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ScreenName } from '../../contexts/appContext/IAppContext';
 import { IScreenNavigationProps } from '../screenTypes';
@@ -23,7 +23,7 @@ const OptionsScreen = ({ navigation }: IScreenNavigationProps) => {
                 titleOffset={80}
             />
             <Text style={styles.optionsScreenMessage}>{'Exit to Home?'}</Text>
-            <Text fontFam={Font.alfa} style={styles.optionsScreenSubMessage}>
+            <Text fontFam={FontEnum.alfa} style={styles.optionsScreenSubMessage}>
                 {'all progress this session will be lost'}
             </Text>
             <OptionsButton

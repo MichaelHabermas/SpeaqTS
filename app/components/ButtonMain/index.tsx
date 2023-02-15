@@ -2,10 +2,10 @@ import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import { ColorValue, Pressable } from 'react-native';
 
+import s from './styles';
 import { StyleSheetTypes } from '../../styles/config/styles';
 import { ITheme, useTheme } from '../../styles/config/themes';
-import Text, { Font } from '../Text';
-import s from './styles';
+import Text, { FontEnum } from '../Text';
 
 export interface IButtonProps {
     color?: ColorValue;
@@ -21,7 +21,7 @@ const ButtonMain = (props: IButtonProps): JSX.Element => {
     return (
         <Pressable style={[s.main_button, { backgroundColor: color }, style]} onPress={onPress}>
             <LinearGradient colors={[...th.gradients.main_button_gradient]} style={s.button}>
-                <Text style={s.text} fontFam={Font.alfa}>
+                <Text style={s.text} fontFam={FontEnum.alfa}>
                     {title}
                 </Text>
             </LinearGradient>
