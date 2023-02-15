@@ -6,7 +6,7 @@ import AppContext from '../contexts/appContext/appContext';
 import { IAppContext } from '../contexts/appContext/IAppContext';
 import { StyleSheetTypes } from '../styles/config/styles';
 import { ITheme, useTheme } from '../styles/config/themes';
-import Text, { Font } from './Text';
+import Text, { FontEnum } from './Text';
 
 export interface IButtonProps {
     color?: ColorValue;
@@ -24,7 +24,7 @@ const ButtonMain = (props: IButtonProps): JSX.Element => {
     return (
         <Pressable style={[styles.mainButton, { backgroundColor: color }, style]} onPress={onPress}>
             <LinearGradient colors={[...theme.gradients.main_button_gradient]} style={styles.button}>
-                <Text style={styles.text} fontFam={Font.alfa}>
+                <Text style={styles.text} fontFam={FontEnum.alfa}>
                     {title}
                 </Text>
             </LinearGradient>

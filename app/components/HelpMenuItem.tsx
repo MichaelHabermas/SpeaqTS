@@ -4,17 +4,17 @@ import { Image, ImageStyle, StyleProp, TouchableOpacity, View } from 'react-nati
 import { assets } from '../assets';
 import AppContext from '../contexts/appContext/appContext';
 import { IAppContext, IHelpCard } from '../contexts/appContext/IAppContext';
-import Text, { Font } from './Text';
+import Text, { FontEnum } from './Text';
 
 interface IHelpMenuItem {
     card: IHelpCard;
     // this ma change
     onPress: () => void;
-    fontFam?: Font;
+    fontFam?: FontEnum;
 }
 
 const HelpMenuItem = (props: IHelpMenuItem): JSX.Element => {
-    const { card, onPress, fontFam = Font.bowlby } = props;
+    const { card, onPress, fontFam = FontEnum.bowlby } = props;
 
     const { styles } = useContext<IAppContext>(AppContext);
 

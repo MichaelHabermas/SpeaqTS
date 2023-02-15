@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 import { Image, ImageStyle, Pressable, StyleProp, View } from 'react-native';
 
 import { assets } from '../assets';
-import Text, { Font } from '../components/Text';
+import Text, { FontEnum } from '../components/Text';
 import AppContext from '../contexts/appContext/appContext';
 import { IAppContext } from '../contexts/appContext/IAppContext';
 
@@ -20,7 +20,7 @@ const MenuButton = (props: IMenuButton): JSX.Element => {
         <Pressable onPress={onPress}>
             <View style={styles.menuButtonContainer}>
                 {chosen && <Image style={styles.club as StyleProp<ImageStyle>} source={assets.menuAssets.orangeClub} />}
-                <Text style={styles.selectionItem} fontFam={Font.bowlby}>
+                <Text style={styles.selectionItem} fontFam={FontEnum.bowlby}>
                     {title}
                 </Text>
             </View>

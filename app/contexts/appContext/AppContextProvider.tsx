@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
 
-import { useStyles } from '../../styles/config/styles';
-import { decks, languageLevels } from '../../test_data';
 import AppContext from './appContext';
 import {
     DeckName,
@@ -14,6 +12,8 @@ import {
     IUserProfile,
     Language,
 } from './IAppContext';
+import { useStyles } from '../../styles/config/styles';
+import { decks, languageLevels } from '../../test_data';
 
 export const AppContextProvider = ({ children }): JSX.Element => {
     // const [state, dispatch] = useReducer(appReducer, {});

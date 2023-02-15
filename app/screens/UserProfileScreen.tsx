@@ -6,7 +6,7 @@ import ButtonMain from '../components/ButtonMain';
 import OptionsButton from '../components/OptionsButton';
 import Screen from '../components/Screen';
 import ScreenHeader from '../components/ScreenHeader';
-import Text, { Font } from '../components/Text';
+import Text, { FontEnum } from '../components/Text';
 import VertScrollSelector from '../components/VertScrollSelector';
 import AppContext from '../contexts/appContext/appContext';
 import { Gender, IAppContext, IUserProfile, Language, ScreenName } from '../contexts/appContext/IAppContext';
@@ -95,7 +95,7 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
             <View style={styles.optionsContainer}>
                 <View style={styles.optionContainer}>
                     <View style={styles.optionLabel}>
-                        <Text style={styles.optionText} fontFam={Font.bowlby}>
+                        <Text style={styles.optionText} fontFam={FontEnum.bowlby}>
                             {'Gender'}
                         </Text>
                         <TouchableOpacity
@@ -125,7 +125,7 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
 
                 <View style={styles.optionContainer}>
                     <View style={styles.optionLabel}>
-                        <Text style={styles.optionText} fontFam={Font.bowlby}>
+                        <Text style={styles.optionText} fontFam={FontEnum.bowlby}>
                             {'User Lang'}
                         </Text>
                     </View>
@@ -142,7 +142,7 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
 
                 <View style={styles.optionContainer}>
                     <View style={styles.optionLabel}>
-                        <Text style={styles.optionText} fontFam={Font.bowlby}>
+                        <Text style={styles.optionText} fontFam={FontEnum.bowlby}>
                             {'Learning'}
                         </Text>
                     </View>

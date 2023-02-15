@@ -20,7 +20,9 @@
     "importHelpers": true,
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
-    "inlineSources": true
+    "inlineSources": true,
+
+    "forceConsistentCasingInFileNames": true
   },
 //  "include": ["typings/**/*.d.ts"], // TODO: Figure this out
   "exclude": [
