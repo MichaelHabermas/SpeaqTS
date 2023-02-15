@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
+import { useStyles } from '../../styles/config/styles';
+import { decks, languageLevels } from '../../test_data';
 import {
     DeckName,
     Games,
@@ -12,8 +14,6 @@ import {
     Language,
 } from './IAppContext';
 import { IAppContext } from './IAppContext';
-import { useStyles } from '../../styles/config/styles';
-import { decks, languageLevels } from '../../test_data';
 
 const AppContext = createContext<IAppContext>({} as IAppContext);
 

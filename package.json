@@ -13,6 +13,9 @@
     "lint:fix": "eslint . --ext .js,.jsx,.ts.tsx --fix"
   },
   "dependencies": {
+    "@aws-sdk/client-cognito-identity": "^3.272.0",
+    "@aws-sdk/client-s3": "^3.272.0",
+    "@aws-sdk/credential-provider-cognito-identity": "^3.272.0",
     "@expo-google-fonts/alfa-slab-one": "^0.2.2",
     "@expo-google-fonts/bowlby-one-sc": "^0.2.2",
     "@react-navigation/native": "^6.0.12",
