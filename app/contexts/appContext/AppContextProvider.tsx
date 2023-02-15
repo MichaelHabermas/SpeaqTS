@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 
-import AppContext from './appContext';
 import {
     DeckName,
     Games,
@@ -12,10 +11,13 @@ import {
     IUserProfile,
     Language,
 } from './IAppContext';
+import { IAppContext } from './IAppContext';
 import { useStyles } from '../../styles/config/styles';
 import { decks, languageLevels } from '../../test_data';
 
-export const AppContextProvider = ({ children }): JSX.Element => {
+const AppContext = createContext<IAppContext>({} as IAppContext);
+
+const useProvideApp = (): IAppContext => {
     // const [state, dispatch] = useReducer(appReducer, {});
 
     const styles = useStyles();
@@ -128,31 +130,35 @@ export const AppContextProvider = ({ children }): JSX.Element => {
         }
     };
 
-    return (
-        <AppContext.Provider
-            value={{
-                // app (maybe)
-                styles,
-                userProfile,
-                setUserProfile,
-                defaultUserProfile,
-                isProfileCreated,
-                resetProfile,
-                // game (maybe)
-                gameSettings,
-                setGameSettings,
-                increaseLevel,
-                currentDeck,
-                setCurrentDeck,
-                deckOptions,
-                setDeckOptions,
-                handleDeckSelection,
-                levelOptions,
-                setLevelOptions,
-                handleLevelSelection,
-            }}
-        >
-            {children}
-        </AppContext.Provider>
-    );
+    return {
+        // app (maybe)
+        styles,
+        userProfile,
+        setUserProfile,
+        defaultUserProfile,
+        isProfileCreated,
+        resetProfile,
+
+        // game (maybe)
+        gameSettings,
+        setGameSettings,
+        increaseLevel,
+        currentDeck,
+        setCurrentDeck,
+        deckOptions,
+        setDeckOptions,
+        handleDeckSelection,
+        levelOptions,
+        setLevelOptions,
+        handleLevelSelection,
+    };
 };
+
+export function useAppContext(): IAppContext {
+    return useContext(AppContext);
+}
+
+export function ProvideAppContext({ children }): JSX.Element {
+    const fact: IAppContext = useProvideApp();
+    return <AppContext.Provider value={fact}>{children}</AppContext.Provider>;
+}

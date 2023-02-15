@@ -1,6 +1,5 @@
-import window from '@react-navigation/native/lib/typescript/src/__mocks__/window';
 import Constants from 'expo-constants';
-import { ImageStyle, Platform, StyleSheet, TextStyle, useWindowDimensions, ViewStyle } from 'react-native';
+import { ImageStyle, Platform, StyleSheet, TextStyle, ViewStyle } from 'react-native';
 
 import { ITheme, useTheme } from './themes';
 // import { startScreen, gameOverScreen, gamePlayScreen } from '../screenStyles';
@@ -11,24 +10,24 @@ export type StyleSheetTypes = ViewStyle | TextStyle | ImageStyle;
 const theme: ITheme = useTheme();
 const { baseUnit, font, spacing, color } = theme;
 
-const border: StyleSheetTypes = {
+export const border: StyleSheetTypes = {
     borderStyle: 'solid',
     borderColor: 'red',
     borderWidth: 1,
 };
-const centered: StyleSheetTypes = {
+export const centered: StyleSheetTypes = {
     alignItems: 'center',
     justifyContent: 'center',
 };
-const flexCentered: StyleSheetTypes = {
+export const flexCentered: StyleSheetTypes = {
     ...centered,
     flex: 1,
 };
-const fullSize: StyleSheetTypes = {
+export const fullSize: StyleSheetTypes = {
     height: '100%',
     width: '100%',
 };
-const transparentTextShadow: StyleSheetTypes = {
+export const transparentTextShadow: StyleSheetTypes = {
     textShadowColor: color.black_transparent,
     textShadowOffset: {
         height: 0,
@@ -36,8 +35,15 @@ const transparentTextShadow: StyleSheetTypes = {
     },
     textShadowRadius: 0,
 };
+export const baseContainer: StyleSheetTypes = {
+    borderRadius: 15,
+    height: 70,
+    justifyContent: 'center',
+    marginBottom: baseUnit,
+    width: '100%',
+};
 // TODO: fix all these with Constants
-const platformBottom: number = Platform.OS === 'ios' ? -35 : 0;
+export const platformBottom: number = Platform.OS === 'ios' ? -35 : 0;
 
 // TODO: type this maybe, maybe StyleProp<StyleSheetTypes>
 export const useStyles = () => {
