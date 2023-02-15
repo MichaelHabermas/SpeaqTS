@@ -6,7 +6,7 @@ import { useCallback } from 'react';
 import { View } from 'react-native';
 
 import { assets } from './app/assets';
-import { AppContextProvider } from './app/contexts/appContext/AppContextProvider';
+import { ProvideAppContext } from './app/contexts/appContext/AppContextProvider';
 import Navigator from './app/navigation/Navigator';
 
 // Keep the splash screen visible while we fetch resources
@@ -33,9 +33,9 @@ const App = () => {
 
     return (
         <NavigationContainer>
-            <AppContextProvider>
+            <ProvideAppContext>
                 <Navigator />
-            </AppContextProvider>
+            </ProvideAppContext>
         </NavigationContainer>
     );
 };

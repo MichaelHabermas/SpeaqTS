@@ -1,0 +1,35 @@
+import React from 'react';
+import { Image, View } from 'react-native';
+
+import { assets } from '../../assets';
+import s from './styles';
+
+// why optional
+interface IStarSocket {
+    isFilled?: boolean;
+    isLeft?: boolean;
+    isRight?: boolean;
+}
+
+const StarSocket = (props: IStarSocket): JSX.Element => {
+    const { isFilled = false, isLeft, isRight } = props;
+
+    const socketStyle = () => {
+        if (isLeft) {
+            return s.left_star_socket;
+        } else if (isRight) {
+            return s.right_star_socket;
+        } else {
+            return;
+        }
+    };
+
+    return (
+        <View style={[s.star_socket_container, socketStyle()]}>
+            <Image source={assets.menuAssets.starSocket} style={s.star_socket} />
+            {isFilled && <Image source={assets.menuAssets.star} style={s.star} />}
+        </View>
+    );
+};
+
+export default StarSocket;
