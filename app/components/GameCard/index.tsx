@@ -50,9 +50,7 @@ const GameCard = (props: IGameCard): JSX.Element => {
         ],
     };
 
-    const flipToBackStyle: {
-        transform: { rotateY: Animated.AnimatedInterpolation }[];
-    } = {
+    const flipToBackStyle: { transform: { rotateY: Animated.AnimatedInterpolation }[] } = {
         transform: [
             {
                 rotateY: flipAnimation.interpolate({
