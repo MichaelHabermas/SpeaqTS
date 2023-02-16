@@ -10,7 +10,6 @@ import { StyleSheetTypes } from '../../styles/config/styles';
 interface IGameCard {
     card: ICard;
     handleCardTap: (cardText: string) => void;
-    deck: ICard[];
 }
 
 type AnimatedStyle =
@@ -23,8 +22,10 @@ type AnimatedStyle =
     | undefined;
 
 const GameCard = (props: IGameCard): JSX.Element => {
-    const { card, handleCardTap, deck } = props;
-    const { userProfile } = useAppContext();
+    const { card, handleCardTap } = props;
+
+    const { userProfile, currentDeck } = useAppContext();
+
     const flipAnimation = useRef(new Animated.Value(0)).current;
     // TODO: type me please
     const isHidden: StyleSheetTypes | boolean = Platform.OS === 'android' && card.isFlipped && s.hidden_card;
@@ -36,7 +37,7 @@ const GameCard = (props: IGameCard): JSX.Element => {
 
     useLayoutEffect(() => {
         flipToBack(flipAnimation);
-    }, [deck]);
+    }, [currentDeck]);
 
     const flipToFrontStyle: { transform: { rotateY: Animated.AnimatedInterpolation }[] } = {
         transform: [

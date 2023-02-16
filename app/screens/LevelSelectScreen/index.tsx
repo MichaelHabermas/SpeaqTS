@@ -13,7 +13,7 @@ import { ScreenName } from '../../contexts/appContext/IAppContext';
 import { IScreenNavigationProps } from '../screenTypes';
 
 const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { gameSettings, deckOptions, handleDeckSelection, handleLevelSelection, levelOptions } = useAppContext();
+    const { gameSettings } = useAppContext();
 
     // Level or Deck (TODO: coming soon game choice, will need to change)
     const [menuChoice, setMenuChoice] = useState<boolean>(true);
@@ -39,8 +39,8 @@ const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 <MenuButton chosen={!menuChoice} onPress={() => setMenuChoice(false)} title={'Deck'} />
             </View>
             {menuChoice
-                ? <LevelSelectionContainer levelCards={levelOptions} handleLevelSelection={handleLevelSelection} />
-                : <DeckSelectionContainer deckCards={deckOptions} handleDeckSelection={handleDeckSelection} />
+                ? <LevelSelectionContainer />
+                : <DeckSelectionContainer />
             }
         </Screen>
     );

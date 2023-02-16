@@ -2,6 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 
 import s from './styles';
+import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ICard } from '../../contexts/appContext/IAppContext';
 import GameCard from '../GameCard';
 
@@ -11,12 +12,14 @@ interface IGameCardsContainer {
 }
 
 const GameCardsContainer = (props: IGameCardsContainer): JSX.Element => {
-    const { deck, handleCardTap } = props;
+    const { handleCardTap } = props;
+    
+    const { currentDeck } = useAppContext();
 
     return (
         <View style={s.game_cards_container}>
-            {deck.map((card) => (
-                <GameCard key={card.id} card={card} deck={deck} handleCardTap={handleCardTap} />
+            {currentDeck.map((card) => (
+                <GameCard key={card.id} card={card} handleCardTap={handleCardTap} />
             ))}
         </View>
     );

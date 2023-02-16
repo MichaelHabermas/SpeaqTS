@@ -6,7 +6,6 @@ import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import DeckOption from '../DeckOption';
 
 const DeckSelectionContainer = (): JSX.Element => {
-
     const { deckOptions, handleDeckSelection } = useAppContext();
 
     return (
