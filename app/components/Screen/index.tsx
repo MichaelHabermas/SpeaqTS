@@ -16,17 +16,17 @@ const Screen = (props: IScreenProps): JSX.Element => {
 
     return (
         <ImageBackground source={assets.menuAssets.screenBG} style={s.background}>
-            {darkScreen ? (
-                <ImageBackground source={assets.menuAssets.screenBGOverlay} style={s.background}>
+            { darkScreen
+                ? <ImageBackground source={assets.menuAssets.screenBGOverlay} style={s.background}>
                     <SafeAreaView style={[s.screen, style]}>
                         <View style={[s.view, style]}>{children}</View>
                     </SafeAreaView>
                 </ImageBackground>
-            ) : (
-                <SafeAreaView style={[s.screen, style]}>
+                
+                : <SafeAreaView style={[s.screen, style]}>
                     <View style={[s.view, style]}>{children}</View>
                 </SafeAreaView>
-            )}
+            }
         </ImageBackground>
     );
 };

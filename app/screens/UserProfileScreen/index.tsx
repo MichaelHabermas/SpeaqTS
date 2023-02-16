@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Image, ImageStyle, Modal, Pressable, StyleProp, TouchableOpacity, View } from 'react-native';
 
+import s from './styles';
 import { assets } from '../../assets';
 import ButtonMain from '../../components/ButtonMain';
 import OptionsButton from '../../components/OptionsButton';
@@ -27,9 +28,11 @@ const scrollOptions1: Language[] | string[] = [
 const scrollOptions2: Language[] | string[] = ['Choose', ...scrollOptions1];
 
 const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { setUserProfile, defaultUserProfile, styles } = useAppContext();
+    const { setUserProfile, defaultUserProfile } = useAppContext();
+
     const [modalVisible, setModalVisible] = useState<boolean>(false);
     const [newUserProfile, setNewUserProfile] = useState<IUserProfile>(defaultUserProfile);
+
     const isUserFemale: boolean = newUserProfile.gender === Gender.Female;
 
     useEffect(() => {
@@ -67,18 +70,18 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 visible={modalVisible}
                 onRequestClose={() => setModalVisible(!modalVisible)}
             >
-                <View style={styles.centeredView}>
-                    <View style={styles.modalView}>
-                        <Text style={styles.modalText}>
+                <View style={s.centered_view}>
+                    <View style={s.modal_view}>
+                        <Text style={s.modal_text}>
                             {
                                 'Some languages affect the words or conjugations they use depending on the gender of the speaker and/or the responder.'
                             }
                         </Text>
                         <Pressable
-                            style={[styles.button, styles.buttonClose]}
+                            style={[s.button, s.button_close]}
                             onPress={() => setModalVisible(!modalVisible)}
                         >
-                            <Text style={styles.textStyle}>Close</Text>
+                            <Text style={s.text_style}>Close</Text>
                         </Pressable>
                     </View>
                 </View>
@@ -92,24 +95,24 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 titleOffset={20}
             />
 
-            <View style={styles.optionsContainer}>
-                <View style={styles.optionContainer}>
-                    <View style={styles.optionLabel}>
-                        <Text style={styles.optionText} fontFam={FontEnum.bowlby}>
+            <View style={s.options_container}>
+                <View style={s.option_container}>
+                    <View>
+                        <Text style={s.option_text} fontFam={FontEnum.bowlby}>
                             {'Gender'}
                         </Text>
                         <TouchableOpacity
                             onPress={() => setModalVisible(!modalVisible)}
-                            style={styles.genderInfoButton}
+                            style={s.gender_info_button}
                         >
                             <Image
-                                style={styles.genderHelp as StyleProp<ImageStyle>}
+                                style={s.gender_help as StyleProp<ImageStyle>}
                                 source={assets.buttons.helpIconLight}
                             />
                         </TouchableOpacity>
                     </View>
 
-                    <View style={styles.genderButtons}>
+                    <View style={s.gender_buttons}>
                         <OptionsButton
                             isSelected={isUserFemale}
                             onPress={() => handleSelectGender(Gender.Female)}
@@ -123,16 +126,16 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                     </View>
                 </View>
 
-                <View style={styles.optionContainer}>
-                    <View style={styles.optionLabel}>
-                        <Text style={styles.optionText} fontFam={FontEnum.bowlby}>
+                <View style={s.option_container}>
+                    <View>
+                        <Text style={s.option_text} fontFam={FontEnum.bowlby}>
                             {'User Lang'}
                         </Text>
                     </View>
-                    <View style={styles.languageField}>
+                    <View style={s.language_field}>
                         <VertScrollSelector
                             scrollOptions={scrollOptions1}
-                            style={styles.languageSelector}
+                            style={s.language_selector}
                             setNewProfile={setNewUserProfile}
                             profile={newUserProfile}
                             value={'userLanguage'} // TODO: change to enum
@@ -140,16 +143,16 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                     </View>
                 </View>
 
-                <View style={styles.optionContainer}>
-                    <View style={styles.optionLabel}>
-                        <Text style={styles.optionText} fontFam={FontEnum.bowlby}>
+                <View style={s.option_container}>
+                    <View>
+                        <Text style={s.option_text} fontFam={FontEnum.bowlby}>
                             {'Learning'}
                         </Text>
                     </View>
-                    <View style={styles.languageField}>
+                    <View style={s.language_field}>
                         <VertScrollSelector
                             scrollOptions={scrollOptions2}
-                            style={styles.languageSelector}
+                            style={s.language_selector}
                             setNewProfile={setNewUserProfile}
                             profile={newUserProfile}
                             value={'languageToLearn'}
@@ -157,10 +160,10 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                     </View>
                 </View>
 
-                <View style={styles.saveContainer}>
-                    {newUserProfile?.languageToLearn && (
-                        <ButtonMain onPress={handleSaveProfile} style={styles.saveButton} title={'Save'} />
-                    )}
+                <View style={s.save_container}>
+                    {newUserProfile?.languageToLearn &&
+                        <ButtonMain onPress={handleSaveProfile} title={'Save'} />
+                    }
                 </View>
             </View>
         </Screen>

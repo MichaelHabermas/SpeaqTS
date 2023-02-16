@@ -1,19 +1,18 @@
 import React from 'react';
 
+import s from './styles';
 import { assets } from '../../assets';
 import OptionsButton from '../../components/OptionsButton';
 import Screen from '../../components/Screen';
 import ScreenHeader from '../../components/ScreenHeader';
 import Text, { FontEnum } from '../../components/Text';
-import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ScreenName } from '../../contexts/appContext/IAppContext';
 import { IScreenNavigationProps } from '../screenTypes';
 
 const OptionsScreen = ({ navigation }: IScreenNavigationProps) => {
-    const { styles } = useAppContext();
 
     return (
-        <Screen darkScreen style={styles.optionsScreen}>
+        <Screen darkScreen style={s.options_screen}>
             <ScreenHeader
                 showLeftButton
                 navLeft={() => navigation.goBack()}
@@ -22,13 +21,13 @@ const OptionsScreen = ({ navigation }: IScreenNavigationProps) => {
                 title={'Options'}
                 titleOffset={80}
             />
-            <Text style={styles.optionsScreenMessage}>{'Exit to Home?'}</Text>
-            <Text fontFam={FontEnum.alfa} style={styles.optionsScreenSubMessage}>
+            <Text style={s.options_screen_message}>{'Exit to Home?'}</Text>
+            <Text fontFam={FontEnum.alfa} style={s.options_screen_sub_message}>
                 {'all progress this session will be lost'}
             </Text>
             <OptionsButton
                 onPress={() => navigation.navigate(ScreenName.Start)}
-                style={styles.buttonText}
+                style={s.button_text}
                 btnText={'EXIT'}
             />
         </Screen>

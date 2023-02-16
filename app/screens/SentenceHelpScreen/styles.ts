@@ -1,3 +1,27 @@
 import { StyleSheet } from 'react-native';
 
-export default StyleSheet.create({});
+import { centered, transparentTextShadow } from '../../styles/config/styles';
+import { useTheme } from '../../styles/config/themes';
+
+const { color } = useTheme();
+
+export default StyleSheet.create({
+    options_screen: {
+        alignItems: 'center',
+        width: '100%',
+    },
+    options_screen_message: {
+        color: color.white,
+        fontSize: 60,
+        lineHeight: 60,
+        marginTop: 80,
+        paddingTop: 20,
+        textAlign: 'center',
+    },
+    button_text: {
+        ...centered,
+        ...transparentTextShadow,
+        color: color.light_blue,
+        fontSize: 30,
+    },
+});

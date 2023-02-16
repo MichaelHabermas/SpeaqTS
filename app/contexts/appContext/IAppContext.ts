@@ -126,12 +126,13 @@ export type ILevels = Record<'levels', ILevel>;
 
 export interface IAppContext {
     // app (maybe)
-    styles;
+    // styles;
     isProfileCreated: boolean;
     userProfile: IUserProfile;
     setUserProfile: (userProfile: IUserProfile) => void;
     defaultUserProfile: IUserProfile;
     resetProfile: () => void;
+
     // game (maybe)
     gameSettings: IGameSettings;
     setGameSettings: (gameSettings: IGameSettings) => void;

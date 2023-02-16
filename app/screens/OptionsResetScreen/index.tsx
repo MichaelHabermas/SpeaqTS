@@ -1,5 +1,6 @@
 import React from 'react';
 
+import s from './styles';
 import { assets } from '../../assets';
 import OptionsButton from '../../components/OptionsButton';
 import Screen from '../../components/Screen';
@@ -10,7 +11,7 @@ import { ScreenName } from '../../contexts/appContext/IAppContext';
 import { IScreenNavigationProps } from '../screenTypes';
 
 const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { resetProfile, styles } = useAppContext();
+    const { resetProfile } = useAppContext();
 
     const handleReset = (): void => {
         resetProfile();
@@ -18,7 +19,7 @@ const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element
     };
 
     return (
-        <Screen darkScreen style={styles.optionsScreen}>
+        <Screen darkScreen style={s.options_screen}>
             <ScreenHeader
                 showLeftButton
                 navLeft={() => navigation.navigate(ScreenName.Start)}
@@ -27,11 +28,11 @@ const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element
                 title={'Options'}
                 titleOffset={80}
             />
-            <Text style={styles.message}>{'Reset Profile and Progress?'}</Text>
-            <Text fontFam={FontEnum.alfa} style={styles.subMessage}>
+            <Text style={s.message}>{'Reset Profile and Progress?'}</Text>
+            <Text fontFam={FontEnum.alfa} style={s.sub_message}>
                 {'WARNING: This will reset all progress and achievements, and cannot be undone.'}
             </Text>
-            <OptionsButton onPress={handleReset} style={styles.buttonText} btnText={'RESET'} />
+            <OptionsButton onPress={handleReset} style={s.button_text} btnText={'RESET'} />
         </Screen>
     );
 };

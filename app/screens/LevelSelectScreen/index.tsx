@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
 
+import s from './styles';
 import { assets } from '../../assets';
 import DeckSelectionContainer from '../../components/DeckSelectionContainer';
 import LevelSelectionContainer from '../../components/LevelSelectionContainer';
@@ -12,7 +13,7 @@ import { ScreenName } from '../../contexts/appContext/IAppContext';
 import { IScreenNavigationProps } from '../screenTypes';
 
 const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { gameSettings, styles, deckOptions, handleDeckSelection, handleLevelSelection, levelOptions } =
+    const { gameSettings, deckOptions, handleDeckSelection, handleLevelSelection, levelOptions } =
         useAppContext();
 
     // Level or Deck (TODO: coming soon game choice, will need to change)
@@ -34,7 +35,7 @@ const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 showTitle
                 title={'Level Select'}
             />
-            <View style={styles.selections}>
+            <View style={s.selections}>
                 <MenuButton chosen={menuChoice} onPress={() => setMenuChoice(true)} title={'Level'} />
                 <MenuButton chosen={!menuChoice} onPress={() => setMenuChoice(false)} title={'Deck'} />
             </View>
