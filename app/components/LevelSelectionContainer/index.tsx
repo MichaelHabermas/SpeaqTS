@@ -1,25 +1,21 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
 
-import { IGameLevel } from '../../contexts/appContext/IAppContext';
-import LevelOption from '../LevelOption';
 import s from './styles';
+import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import LevelOption from '../LevelOption';
 
-interface ILevelSelectionContainer {
-    handleLevelSelection: (level: number) => void;
-    levelCards: IGameLevel[];
-}
 
-const LevelSelectionContainer = (props: ILevelSelectionContainer): JSX.Element => {
-    const { handleLevelSelection, levelCards } = props;
+const LevelSelectionContainer = (): JSX.Element => {
+    const { handleLevelSelection, levelOptions } = useAppContext();
 
     return (
         <View style={s.level_selection_container}>
             <ScrollView showsVerticalScrollIndicator={false}>
                 <View style={s.level_selection_container_sub_container}>
-                    {levelCards.map((levelCard, index) => (
+                    {levelOptions.map((levelCard) => (
                         <LevelOption
-                            key={index}
+                            key={levelCard.level}
                             isSelected={levelCard.isSelected}
                             handleLevelSelection={handleLevelSelection}
                             level={levelCard.level}

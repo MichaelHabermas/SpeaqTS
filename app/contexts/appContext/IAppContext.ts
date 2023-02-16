@@ -82,7 +82,7 @@ export enum DeckName {
 
 export interface IGameSettings {
     currentGame: Games;
-    currentLevel: number | null;
+    currentLevel: number;
     currentDeckName: DeckName | null;
 }
 

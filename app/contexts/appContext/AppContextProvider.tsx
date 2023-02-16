@@ -27,7 +27,7 @@ const useProvideApp = (): IAppContext => {
 
     const defaultGameSettings: IGameSettings = {
         currentGame: Games.MatchAndMemory,
-        currentLevel: null,
+        currentLevel: 1,
         currentDeckName: null,
     };
 
@@ -36,7 +36,7 @@ const useProvideApp = (): IAppContext => {
     const [currentDeck, setCurrentDeck] = useState<ICard[]>([]);
     const [deckOptions, setDeckOptions] = useState<IGameDeck[]>([]);
     const [levelOptions, setLevelOptions] = useState<IGameLevel[]>([]);
-
+    console.log('gameSettings', gameSettings);
     const deckOptionsArray: string[] = Object.keys(DeckName);
     const isProfileCreated = !!userProfile.languageToLearn;
 
