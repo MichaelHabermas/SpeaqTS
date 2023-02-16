@@ -11,7 +11,9 @@ import { IScreenNavigationProps } from '../screenTypes';
 
 const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
     const { navigation } = props;
+
     const { isProfileCreated, styles } = useAppContext();
+    
     const { OptionsReset, UserProfile, LevelSelect } = ScreenName;
 
     return (
