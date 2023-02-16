@@ -1,9 +1,9 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
 
+import s from './styles';
 import { DeckName, IGameDeck } from '../../contexts/appContext/IAppContext';
 import DeckOption from '../DeckOption';
-import s from './styles';
 
 interface IDeckSelectionContainer {
     handleDeckSelection: (deckName: DeckName) => void;

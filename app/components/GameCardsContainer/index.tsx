@@ -1,9 +1,9 @@
 import React from 'react';
 import { View } from 'react-native';
 
+import s from './styles';
 import { ICard } from '../../contexts/appContext/IAppContext';
 import GameCard from '../GameCard';
-import s from './styles';
 
 interface IGameCardsContainer {
     deck: ICard[];

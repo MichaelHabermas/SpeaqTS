@@ -1,17 +1,17 @@
 import React from 'react';
 import { View } from 'react-native';
 
+import s from './styles';
 import next from '../../assets/buttons/forward_icon_dark.png';
 import home from '../../assets/buttons/home_icon_dark.png';
 import replay from '../../assets/buttons/replay_icon_dark.png';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
-import { IAppContext, ScreenName } from '../../contexts/appContext/IAppContext';
+import { ScreenName } from '../../contexts/appContext/IAppContext';
 import { IScreenNavigationProps } from '../../screens/screenTypes';
 import NavButton from '../NavButton';
-import s from './styles';
 
 const NavButtonSection = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { increaseLevel }: IAppContext = useAppContext();
+    const { increaseLevel } = useAppContext();
 
     const handleNavigation = (route: ScreenName, shouldProgress) => {
         if (shouldProgress) {

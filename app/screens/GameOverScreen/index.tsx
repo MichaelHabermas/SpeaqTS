@@ -33,7 +33,7 @@ const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
                 <TriStarContainer />
                 <View style={s.game_over_text_container}>
                     <Text style={s.game_over_text}>{`Deck: ${gameSettings.currentDeckName}`}</Text>
-                    <Text style={s.game_over_text}>{`Next Level: ${gameSettings?.currentLevel ?? 1 + 1}`}</Text>
+                    <Text style={s.game_over_text}>{`Next Level: ${(gameSettings?.currentLevel ?? 1) + 1}`}</Text>
                 </View>
             </View>
             <NavButtonSection navigation={navigation} />

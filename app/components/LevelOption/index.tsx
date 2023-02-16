@@ -1,8 +1,8 @@
 import React from 'react';
 import { TouchableWithoutFeedback, View } from 'react-native';
 
-import Text from '../Text';
 import s from './styles';
+import Text from '../Text';
 
 interface ILevelOption {
     handleLevelSelection: (level: number) => void;

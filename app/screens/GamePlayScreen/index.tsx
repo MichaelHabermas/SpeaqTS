@@ -28,23 +28,24 @@ import { IScreenNavigationProps } from '../screenTypes';
  * 4. Get LanguageLevels and decks from (the server? dynamically? etc?)
  **/
 
+const INIT_STREAK = 12;
+
 const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+
     const { userProfile, gameSettings, currentDeck, setCurrentDeck } = useAppContext();
 
     const deckIndices: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-    const initialIndex: number = getRandomIdx(12);
-    const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(deckIndices.filter((i) => i !== initialIndex));
+    const initialIndex: number = getRandomIdx(INIT_STREAK);
     const currLanguage: Language = userProfile.languageToLearn ?? Language.English;
-
     const defaultCurrCardToChoose: ICardChoice = {
         cardText: currentDeck[initialIndex].languages[currLanguage],
         cardIndex: initialIndex,
     };
-    const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>(defaultCurrCardToChoose);
-    const [streak, setStreak] = useState<number>(12);
-    const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
-
     const level: ILevelParts = languageLevels[currLanguage].levels[gameSettings.currentLevel ?? 1];
+    const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(deckIndices.filter((i) => i !== initialIndex));
+    const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>(defaultCurrCardToChoose);
+    const [streak, setStreak] = useState<number>(INIT_STREAK);
+    const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
     const [requests, setRequests] = useState<ISentenceParts[]>(level.sentences);
     const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
 
@@ -73,6 +74,8 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
                 ];
             }
             setRequests(newRequests);
+        } else {
+            setRequests(level.sentences);
         }
     }, [gameSettings.currentLevel]);
 

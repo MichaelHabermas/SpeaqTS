@@ -126,7 +126,6 @@ export type ILevels = Record<'levels', ILevel>;
 
 export interface IAppContext {
     // app (maybe)
-    // styles;
     isProfileCreated: boolean;
     userProfile: IUserProfile;
     setUserProfile: (userProfile: IUserProfile) => void;

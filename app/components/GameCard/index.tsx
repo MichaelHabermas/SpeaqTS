@@ -1,11 +1,11 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { Animated, ImageStyle, Platform, Pressable, RegisteredStyle } from 'react-native';
 
+import s from './styles';
 import { assets } from '../../assets';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ICard, Language } from '../../contexts/appContext/IAppContext';
 import { StyleSheetTypes } from '../../styles/config/styles';
-import s from './styles';
 
 interface IGameCard {
     card: ICard;

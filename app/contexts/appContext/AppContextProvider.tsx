@@ -123,14 +123,13 @@ const useProvideApp = (): IAppContext => {
         if (gameSettings.currentLevel) {
             setGameSettings({
                 ...gameSettings,
-                currentLevel: gameSettings.currentLevel++,
+                currentLevel: gameSettings.currentLevel + 1,
             });
         }
     };
 
     return {
         // app (maybe)
-        // styles,
         userProfile,
         setUserProfile,
         defaultUserProfile,

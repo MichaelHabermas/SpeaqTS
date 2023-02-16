@@ -1,8 +1,8 @@
 import React from 'react';
 import { Pressable, View } from 'react-native';
 
-import Text from '../Text';
 import s from './styles';
+import Text from '../Text';
 
 // TODO: add interface for props
 const DeckOption = ({ name, handleDeckSelection, isSelected = false }): JSX.Element => {
