@@ -12,16 +12,12 @@ import {
     IUserProfile,
     Language,
 } from './IAppContext';
-// import { useStyles } from '../../styles/config/styles';
 import { decks, languageLevels } from '../../test_data';
 
 const AppContext = createContext<IAppContext>({} as IAppContext);
 
 const useProvideApp = (): IAppContext => {
     // const [state, dispatch] = useReducer(appReducer, {});
-
-    // TODO: get rid of this, do locally
-    // const styles = useStyles();
 
     const defaultUserProfile: IUserProfile = {
         gender: Gender.Female,

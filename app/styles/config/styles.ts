@@ -46,7 +46,6 @@ export const baseContainer: StyleSheetTypes = {
 export const platformBottom: number = Platform.OS === 'ios' ? -35 : 0;
 
 // TODO: DELETE THIS, by 4/2023
-// TODO: type this maybe, maybe StyleProp<StyleSheetTypes>
 // export const useStyles = () => {
 //     return StyleSheet.create({
 //         // ...startScreen,
