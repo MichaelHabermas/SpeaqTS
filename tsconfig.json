@@ -25,7 +25,6 @@
     "typeRoots": ["./app/types"],
     "forceConsistentCasingInFileNames": true
   },
-//  "include": ["typings/**/*.d.ts"], // TODO: Figure this out
   "exclude": [
     "node_modules"
   ],

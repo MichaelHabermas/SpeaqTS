@@ -49,6 +49,7 @@ const App = (): JSX.Element => {
         // TODO: this is *bad* UX. Make a proper <AppLoading /> component
         return <View />;
     }
+    console.log('1', process.env.REGION);
 
     const handlePress3 = async () => {
         console.log('hi');
