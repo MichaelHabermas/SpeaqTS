@@ -8,15 +8,7 @@ const { color, baseUnit } = useTheme();
 export default StyleSheet.create({
     button: {
         borderRadius: baseUnit * 2,
-        padding: baseUnit,
         elevation: 2,
-    },
-    main_button: {
-        ...centered,
-        backgroundColor: color.gold,
-        borderRadius: baseUnit,
-        marginVertical: baseUnit,
-        width: '80%',
         shadowColor: color.black,
         shadowOffset: {
             width: 2,
@@ -24,11 +16,20 @@ export default StyleSheet.create({
         },
         shadowOpacity: 0.2,
         shadowRadius: 8,
+        width: '70%',
+    },
+    main_button: {
+        ...centered,
+        width: '100%',
+        borderRadius: baseUnit,
+        marginVertical: baseUnit,
     },
     text: {
+        ...transparentTextShadow,
         color: color.light_blue,
         fontSize: baseUnit * 5,
         paddingHorizontal: baseUnit * 4,
-        ...transparentTextShadow,
+        paddingBottom: 3,
+        textAlign: 'center',
     },
 });

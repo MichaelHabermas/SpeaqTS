@@ -19,7 +19,7 @@ const ButtonMain = (props: IButtonProps): JSX.Element => {
     const { color = th.color.gold, onPress, style, title = 'PRESS' } = props;
 
     return (
-        <Pressable style={[s.main_button, { backgroundColor: color }, style]} onPress={onPress}>
+        <Pressable style={[s.main_button, style]} onPress={onPress}>
             <LinearGradient colors={[...th.gradients.main_button_gradient]} style={s.button}>
                 <Text style={s.text} fontFam={FontEnum.alfa}>
                     {title}
