@@ -1,4 +1,5 @@
 // import { DeleteLexiconCommand, PollyClient } from '@aws-sdk/client-polly';
+// import { ACCESS_KEY_ID, REGION, SECRET_ACCESS_KEY } from '@env';
 import AWS from 'aws-sdk';
 // import { NavigationContainer } from '@react-navigation/native';
 // import Amplify from 'aws-amplify';
@@ -24,7 +25,7 @@ const params = {
     Text: 'Hello World!',
     OutputFormat: 'mp3',
     VoiceId: 'Joanna',
-    TextType: 'text'
+    TextType: 'text',
 };
 
 // Keep the splash screen visible while we fetch resources
@@ -49,25 +50,65 @@ const App = (): JSX.Element => {
         return <View />;
     }
 
+    const handlePress3 = async () => {
+        console.log('hi');
+        await polly.synthesizeSpeech(params, async (err, data) => {
+            if (err) {
+                console.log(err, err.stack);
+            } else if (data) {
+                if (data.AudioStream instanceof Uint8Array) {
+                    // const newBlob = new Blob([data.AudioStream.buffer], { type: 'audio/mpeg' });
+                    // const url = URL.createObjectURL(newBlob);
+                    // const audio = new Audio.Sound();
+                    // audio.loadAsync({ uri: url }).then(() => {
+                    //     audio.playAsync();
+                    // });
+                } else {
+                    console.log('nope');
+                }
+            }
+        });
+    };
+
+    const handlePress2 = async () => {
+        try {
+            const params = {
+                Text: 'Hello, World!',
+                OutputFormat: 'mp3',
+                VoiceId: 'Joanna',
+            };
+
+            const { AudioStream } = await polly.synthesizeSpeech(params).promise();
+
+            // if (AudioStream) {
+            //     const audioBlob = new Blob([AudioStream], { type: 'audio/mpeg' });
+            //     const audioUri = URL.createObjectURL(audioBlob);
+
+            //     const audio = new Audio.Sound();
+            //     await audio.loadAsync({ uri: audioUri });
+            //     await audio.playAsync();
+            // }
+        } catch (error) {
+            console.log(error);
+        }
+    };
+
     const handlePress = async () => {
         console.log('hi');
         await polly.synthesizeSpeech(params, async (err, data) => {
             if (err) {
                 console.log(err, err.stack);
             } else if (data) {
-
-
                 // const response = await polly.synthesizeSpeech(params).promise();
                 // const audioData = response.AudioStream;
                 // const soundObj = new Audio.Sound();
                 // await soundObj.loadAsync({ uri: 'data:audio/mpeg;base64,' + audioData?.toString('base64') });
                 // // await soundObj.exportAsync({ format: Audio.RECORDING_OPTION_IOS_OUTPUT_FORMAT_MPEGLAYER3, filePath: 'test.mp3' });
                 // await soundObj.playAsync();
-                
+
                 console.log('hi', data);
                 // if (data.AudioStream instanceof Buffer|Uint8Array|Blob|string|Readable) {
                 if (data.AudioStream instanceof Uint8Array) {
-
                     console.log('hello');
                     const newBlob = new Blob([data.AudioStream as BlobPart], { type: 'audio/mpeg' });
                     const url = URL.createObjectURL(newBlob);
@@ -86,10 +127,7 @@ const App = (): JSX.Element => {
     return (
         <View>
             <Text>Test</Text>
-            <ButtonMain
-                title={'TRY ME'}
-                onPress={handlePress}
-            />
+            <ButtonMain title={'TRY ME'} onPress={handlePress3} />
         </View>
     );
 
