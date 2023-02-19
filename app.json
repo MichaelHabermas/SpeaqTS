@@ -6,6 +6,11 @@
     "orientation": "portrait",
     "icon": "./app/assets/icon.png",
     "userInterfaceStyle": "light",
+    "extra": {
+      "eas": {
+        "projectId": "f889922b-00b2-46b4-a150-9788d06c056e"
+      }
+    },
     "splash": {
       "image": "./app/assets/menuAssets/splash.png",
       "resizeMode": "contain",
