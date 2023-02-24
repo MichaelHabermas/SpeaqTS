@@ -1,0 +1,45 @@
+{
+    "bail": true,
+    "verbose": true,
+    "testMatch": [
+        "**/__tests__/**/*.js?(x)",
+        "**/?(*.)(spec|test).js?(x)"
+    ],
+    "transform": {
+        "^.+\\.ts$": "ts-jest",
+        "^.+\\.tsx$": "ts-jest"
+    },
+    "collectCoverage": true,
+    "testEnvironment": "jsdom",
+    "cache": true,
+    "moduleFileExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "json",
+        "node"
+    ],
+
+    "devtool": "source-map",
+    "mode": "development",
+    "performance": {
+        "hints": true
+    },
+    "resolve": {
+        "alias": {
+            "vue$": "vue/dist/vue.esm.js"
+        },
+        "extensions": [
+            ".js",
+            ".vue",
+            ".json"
+        ]
+    },
+    "resolveLoader": {
+        "modules": [
+            "C:\\Users\\user\\AppData\\Roaming\\npm\\node_modules",
+            "node_modules"
+        ]
+    }
+}

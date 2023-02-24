@@ -1,0 +1,11 @@
+reviewers:
+	# The default reviewers
+	defaults:
+		- MichaelHabermas		# Michael Habermas
+	
+options:
+	ignore_draft: true
+	ignored_keywords:
+		- DO NOT REVIEW
+	enable_group_assignments: true
+	
