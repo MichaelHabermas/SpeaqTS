@@ -20,10 +20,6 @@
         "plugin:jsx-a11y/recommended",
         "plugin:prettier/recommended",
         "plugin:i18next/recommended",
-        "prettier/@typescript-eslint",
-        "prettier/react",
-        "prettier/standard",
-        "prettier/unicorn",
         "prettier"
     ],
     "parser": "@typescript-eslint/parser",
@@ -95,17 +91,6 @@
         "key-spacing": "warn",
         "keyword-spacing": "warn",
         "linebreak-style": ["warn", "windows"],
-        "max-len": [
-            "warn",
-            {
-                "code": 140,
-                "ignorePatterns": "^import.*",
-                "ignoreUrls": true,
-                "ignoreStrings": true,
-                "ignoreTemplateLiterals": true,
-                "ignoreRegExpLiterals": true
-            }
-        ],
         "multiline-ternary": ["warn", "always-multiline"],
         "no-await-in-loop": "warn",
         "no-bitwise": "warn",
@@ -120,7 +105,7 @@
         "no-duplicate-imports": "warn",
         "no-empty-pattern": "warn",
         "no-extra-boolean-cast": "warn",
-        "no-implicit-coercion": ["warn", { "allow": "!!" }],
+        "no-implicit-coercion": ["warn", { "allow": ["!!"] }],
         "no-implicit-globals": "warn",
         "no-lonely-if": "warn",
         "no-mixed-operators": "warn",
@@ -138,7 +123,7 @@
         "object-curly-spacing": ["warn", "always"],
         "object-shorthand": "warn",
         "operator-linebreak": ["warn", "after", { "overrides": { "?": "before", ":": "before" } }],
-        "prefer-const": "warn",
+        "prefer-const": "off",
         "prefer-destructuring": "warn",
         "prefer-object-spread": "warn",
         "prefer-promise-reject-errors": "warn",

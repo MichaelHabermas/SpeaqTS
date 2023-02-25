@@ -9,7 +9,6 @@ export default StyleSheet.create({
     button: {
         borderRadius: baseUnit * 2,
         padding: baseUnit,
-        elevation: 2,
     },
     button_close: {
         backgroundColor: color.dodger_blue,
@@ -31,7 +30,6 @@ export default StyleSheet.create({
         },
         shadowOpacity: 0.25,
         shadowRadius: 4,
-        elevation: 5,
     },
     modal_text: {
         marginBottom: baseUnit * 1.5,

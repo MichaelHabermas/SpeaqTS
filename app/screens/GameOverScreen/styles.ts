@@ -34,7 +34,6 @@ export default StyleSheet.create({
         },
         shadowOpacity: 0.25,
         shadowRadius: 15,
-        elevation: 5,
         overflow: 'visible',
     },
     game_over_info_container: {

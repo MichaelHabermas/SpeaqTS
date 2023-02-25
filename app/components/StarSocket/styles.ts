@@ -31,7 +31,6 @@ export default StyleSheet.create({
         },
         shadowOpacity: 0.25,
         shadowRadius: 5,
-        elevation: 5,
         overflow: 'visible',
     },
 });

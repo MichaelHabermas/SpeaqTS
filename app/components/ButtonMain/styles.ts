@@ -8,7 +8,6 @@ const { color, baseUnit } = useTheme();
 export default StyleSheet.create({
     button: {
         borderRadius: baseUnit * 2,
-        elevation: 2,
         shadowColor: color.black,
         shadowOffset: {
             width: 2,
