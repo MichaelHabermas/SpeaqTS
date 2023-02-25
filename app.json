@@ -6,6 +6,11 @@
     "orientation": "portrait",
     "icon": "./app/assets/icon.png",
     "userInterfaceStyle": "light",
+    "extra": {
+      "eas": {
+        "projectId": "f889922b-00b2-46b4-a150-9788d06c056e"
+      }
+    },
     "splash": {
       "image": "./app/assets/menuAssets/splash.png",
       "resizeMode": "contain",
@@ -18,13 +23,15 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.habermoose.SpeaqTS"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./app/assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
-      }
+      },
+      "package": "com.habermoose.SpeaqTS"
     },
     "web": {
       "favicon": "./app/assets/menuAssets/favicon.png"

@@ -1,5 +1,17 @@
 {
+    "presets": [
+        // "module:metro-react-native-babel-preset",
+        // "module:react-native-dotenv",
+        // "@babel/preset-typescript",
+        // "@babel/preset-react",
+        // "@babel/preset-env"
+    ],
     "plugins": [
-        ["module:react-native-dotenv"]
+        [
+            "module:react-native-dotenv"
+            // "@babel/plugin-proposal-class-properties",
+            // "@babel/plugin-proposal-object-rest-spread",
+            // "@babel/plugin-proposal-optional-chaining"
+        ]
     ]
 }

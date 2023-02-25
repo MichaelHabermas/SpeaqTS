@@ -1,0 +1,17 @@
+name: Auto Request Review
+
+on:
+  pull_request:
+    types: [opened, ready_for_review, reopened]
+
+jobs:
+  auto-request-review:
+    name: Auto Request Review
+    runs-on: ubuntu-20.04
+    steps:
+      - name: Request review based on file changes and/or groups the author belongs to
+      uses: necojackarc/auto-request-review@v0.9.0
+      with:
+        # token: ${{ }}
+        config: .github/reviewers.yml # Config file location override
+        use_local: true

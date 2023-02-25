@@ -6,23 +6,19 @@ const { color, baseUnit } = useTheme();
 
 export default StyleSheet.create({
     left_star_socket: {
-        zIndex: 2,
-        top: baseUnit,
         left: baseUnit * 2,
+        top: baseUnit,
         transform: [{ rotate: '-10deg' }],
+        zIndex: 2,
     },
     right_star_socket: {
-        zIndex: 2,
-        top: baseUnit,
         right: baseUnit * 2,
+        top: baseUnit,
         transform: [{ rotate: '10deg' }],
-    },
-    star_socket_container: {},
-    star_socket: {
-        position: 'relative',
+        zIndex: 2,
     },
     star: {
-        zIndex: 4,
+        overflow: 'visible',
         position: 'absolute',
         shadowColor: color.black,
         shadowOffset: {
@@ -31,7 +27,10 @@ export default StyleSheet.create({
         },
         shadowOpacity: 0.25,
         shadowRadius: 5,
-        elevation: 5,
-        overflow: 'visible',
+        zIndex: 4,
     },
+    star_socket: {
+        position: 'relative',
+    },
+    star_socket_container: {},
 });

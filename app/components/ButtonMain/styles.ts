@@ -8,7 +8,6 @@ const { color, baseUnit } = useTheme();
 export default StyleSheet.create({
     button: {
         borderRadius: baseUnit * 2,
-        elevation: 2,
         shadowColor: color.black,
         shadowOffset: {
             width: 2,
@@ -20,16 +19,16 @@ export default StyleSheet.create({
     },
     main_button: {
         ...centered,
-        width: '100%',
         borderRadius: baseUnit,
         marginVertical: baseUnit,
+        width: '100%',
     },
     text: {
         ...transparentTextShadow,
         color: color.light_blue,
         fontSize: baseUnit * 5,
-        paddingHorizontal: baseUnit * 4,
         paddingBottom: 3,
+        paddingHorizontal: baseUnit * 4,
         textAlign: 'center',
     },
 });

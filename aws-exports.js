@@ -1,4 +1,5 @@
-// This may not be it
+/*
+This may not be it
 
 export default {
     aws_project_region: 'YOUR_AWS_REGION',
@@ -7,3 +8,4 @@ export default {
     aws_user_pools_id: 'YOUR_USER_POOLS_ID',
     aws_user_pools_web_client_id: 'YOUR_USER_POOLS_WEB_CLIENT_ID',
 };
+*/

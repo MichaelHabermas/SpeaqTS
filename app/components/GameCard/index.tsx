@@ -69,13 +69,13 @@ const GameCard = (props: IGameCard): JSX.Element => {
         }).start();
     };
 
-    const flipToBack = (flipAnimationProp: Animated.Value): void => {
+    function flipToBack(flipAnimationProp: Animated.Value): void {
         Animated.timing(flipAnimationProp, {
             toValue: 0,
             duration: 200,
             useNativeDriver: true,
         }).start();
-    };
+    }
 
     const handleValidCardFlip = (): void => {
         if (!card.isFlipped) {

@@ -1,15 +1,50 @@
 {
+    "search.exclude": {
+        "node_modules/*.*": true,
+        "**/*.csv": true,
+        "**/*.svg": true,
+        "**/bower_components": true,
+        "**/node_modules": true,
+        "package-lock.json": true,
+        "**/*.code-search": true
+    },
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/CVS": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        ".github": true,
+        ".vscode": true,
+        ".vs": true,
+        "node_modules": true,
+        "dist": true,
+        "dist-code": true,
+    },
+    "stylelint.enable": true,
+    "files.associations": {
+        ".stylelint.json": "jsonc",
+    },
     "cSpell.words": [
         "Elphaba",
+        "favore",
         "Habermas",
         "Idxs",
+        "isnotdefined",
         "José",
+        "linebreak",
         "Mattia",
+        "multilines",
+        "paren",
         "Parens",
         "Pressable",
         "Sacha",
         "speaq",
+        "stylelint",
         "Борис",
         "Наташа"
-    ]
+    ],
+    "expo.appManifest.fileReferences.showHiddenFiles": true,
+    "path-intellisense.showHiddenFiles": true
 }

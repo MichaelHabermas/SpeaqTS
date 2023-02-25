@@ -1,0 +1,192 @@
+{
+    "env": {
+        "browser": true,
+        "es2021": true,
+        "node": true,
+        "jest": true
+    },
+    "globals": {},
+    "extends": [
+        "eslint:recommended",
+        "plugin:@typescript-eslint/eslint-recommended",
+        "plugin:@typescript-eslint/recommended",
+        "plugin:react-hooks/recommended",
+
+        "plugin:react/recommended",
+        "plugin:react-native/all",
+        "plugin:import/errors",
+        "plugin:import/warnings",
+        "plugin:import/typescript",
+        "plugin:jsx-a11y/recommended",
+        "plugin:prettier/recommended",
+        "plugin:i18next/recommended",
+        "prettier"
+    ],
+    "parser": "@typescript-eslint/parser",
+    "parserOptions": {
+        "ecmaFeatures": {
+            "jsx": true
+        },
+        "ecmaVersion": "latest",
+        "sourceType": "module"
+    },
+    "plugins": [
+        "@typescript-eslint",
+        "react",
+        "react-native",
+        "prettier",
+        "i18next"
+    ],
+    "settings": {
+        "react": {
+            "version": "detect"
+        }
+    },
+    "ignorePatterns": [],
+    "rules": {
+        "array-bracket-spacing": ["warn", "never"],
+        "array-callback-return": "warn",
+        "arrow-parens": ["warn", "always"],
+        "consistent-return": "warn",
+        "curly": "warn",
+        "default-param-last": "warn",
+        "dot-notation": "warn",
+        "eol-last": "warn",
+        "eqeqeq": ["warn", "always"],
+        "import/order": [
+            "error",
+            {
+                "groups": [["external", "builtin"], "internal", ["sibling", "parent"], "index"],
+                "pathGroups": [
+                    {
+                        "pattern": "@(react|react-native)",
+                        "group": "external",
+                        "position": "before"
+                    },
+                    {
+                        "pattern": "@src/**",
+                        "group": "internal"
+                    }
+                ],
+                "newlines-between": "always",
+                "alphabetize": {
+                    "order": "asc",
+                    "caseInsensitive": true
+                }
+            }
+        ],
+        "indent": [
+            "warn",
+            4,
+            {
+                "SwitchCase": 1,
+                "FunctionDeclaration": {
+                    "parameters": "first"
+                },
+                "FunctionExpression": {
+                    "parameters": "first"
+                }
+            }
+        ],
+        "key-spacing": "warn",
+        "keyword-spacing": "warn",
+        "linebreak-style": ["warn", "windows"],
+        "multiline-ternary": ["warn", "always-multiline"],
+        "no-await-in-loop": "warn",
+        "no-bitwise": "warn",
+        "no-case-declarations": "warn",
+        "no-console": [
+            "warn",
+            {
+                "allow": ["warn", "error"]
+            }
+        ],
+        "no-constructor-return": "warn",
+        "no-duplicate-imports": "warn",
+        "no-empty-pattern": "warn",
+        "no-extra-boolean-cast": "warn",
+        "no-implicit-coercion": ["warn", { "allow": ["!!"] }],
+        "no-implicit-globals": "warn",
+        "no-lonely-if": "warn",
+        "no-mixed-operators": "warn",
+        "no-multi-assign": "warn",
+        "no-multi-spaces": ["warn", { "ignoreEOLComments": true }],
+        "no-multiple-empty-lines": "warn",
+        "no-nested-ternary": "warn",
+        "no-promise-executor-return": "warn",
+        "no-self-compare": "warn",
+        "no-undef": "warn",
+        "no-unused-vars": "off", // use @typescript-eslint/no-unused-vars instead
+        "no-useless-escape": "warn",
+        "no-var": "warn",
+        "no-whitespace-before-property": "warn",
+        "object-curly-spacing": ["warn", "always"],
+        "object-shorthand": "warn",
+        "operator-linebreak": ["warn", "after", { "overrides": { "?": "before", ":": "before" } }],
+        "prefer-const": "off",
+        "prefer-destructuring": "warn",
+        "prefer-object-spread": "warn",
+        "prefer-promise-reject-errors": "warn",
+        "prettier/prettier": "warn",
+        "quotes": ["warn", "single"],
+        "radix": "warn",
+        "require-await": "warn",
+        "semi": ["warn", "always"],
+        "semi-spacing": ["warn", { "before": false, "after": true }],
+        "sort-imports": [
+            "error",
+            {
+                "ignoreCase": true,
+                "ignoreDeclarationSort": true
+            }
+        ],
+        "space-before-blocks": "warn",
+        "space-in-parens": ["warn", "never"],
+        "template-curly-spacing": ["warn", "never"],
+
+        "react-hooks/exhaustive-deps": "off",
+        "react-hooks/rules-of-hooks": "error",
+        "react/jsx-key": "warn",
+        "react/jsx-max-props-per-line": ["warn", { "maximum": 3 }],
+        "react/jsx-no-duplicate-props": "warn",
+        "react/jsx-no-undef": "warn",
+        "react/jsx-tag-spacing": ["warn", { "beforeSelfClosing": "always" }],
+        "react/jsx-uses-react": "warn",
+        "react/jsx-uses-vars": "warn",
+        "react/jsx-wrap-multilines": "warn",
+        "react/no-direct-mutation-state": "warn",
+        "react/no-typos": "warn",
+        "react/no-unescaped-entities": "warn",
+        "react/no-unused-prop-types": "warn",
+        "react/prop-types": ["warn", { "skipUndeclared": true }],
+        "react/self-closing-comp": "warn",
+        "react/state-in-constructor": "warn",
+
+        "react-native/no-unused-styles": "warn",
+        "react-native/no-inline-styles": "off",
+        "react-native/no-color-literals": "off",
+
+        "@typescript-eslint/no-empty-function": "warn",
+        "@typescript-eslint/no-empty-interface": "off",
+        "@typescript-eslint/no-explicit-any": "warn",
+        "@typescript-eslint/no-extra-semi": "warn",
+        "@typescript-eslint/no-inferrable-types": "off",
+        "@typescript-eslint/no-unused-vars": "warn",
+        "@typescript-eslint/no-use-before-define": "warn",
+        "@typescript-eslint/no-var-requires": "warn",
+        "@typescript-eslint/ban-types": "warn",
+        "@typescript-eslint/consistent-type-assertions": "warn",
+        "@typescript-eslint/consistent-type-definitions": "warn",
+        "@typescript-eslint/explicit-function-return-type": "off"
+    },
+    "overrides": [
+        {
+            // enable the rule specifically for TypeScript files
+            "files": ["*.ts", "*.tsx"],
+            "rules": {
+                "@typescript-eslint/explicit-function-return-type": "warn",
+                "prettier/prettier": ["error", { "endOfLine": "auto" }]
+            }
+        }
+    ]
+}
