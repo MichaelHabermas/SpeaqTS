@@ -17,44 +17,14 @@ export default StyleSheet.create({
         ...flexCentered,
         marginTop: 22,
     },
-    modal_view: {
-        margin: baseUnit * 2,
-        backgroundColor: color.gorse,
-        borderRadius: baseUnit * 2,
-        padding: 15,
-        alignItems: 'center',
-        shadowColor: color.black,
-        shadowOffset: {
-            width: 0,
-            height: 2,
-        },
-        shadowOpacity: 0.25,
-        shadowRadius: 4,
+    gender_buttons: {
+        flexDirection: 'row',
+        justifyContent: 'space-evenly',
+        width: '100%',
     },
-    modal_text: {
-        marginBottom: baseUnit * 1.5,
-        fontSize: baseUnit * 3,
-    },
-    text_style: {
-        color: color.white,
-        fontWeight: 'bold',
-        textAlign: 'center',
-        fontSize: baseUnit * 2,
-        paddingHorizontal: baseUnit,
-    },
-    options_container: {
-        position: 'absolute',
-        bottom: 10,
-        height: '75%',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-    },
-    option_container: {
-        alignItems: 'center',
-    },
-    option_text: {
-        color: color.white,
-        fontSize: font.L,
+    gender_help: {
+        ...fullSize,
+        resizeMode: 'contain',
     },
     gender_info_button: {
         backgroundColor: color.gold,
@@ -65,24 +35,54 @@ export default StyleSheet.create({
         top: 0,
         width: 26,
     },
-    gender_help: {
-        ...fullSize,
-        resizeMode: 'contain',
-    },
-    gender_buttons: {
-        flexDirection: 'row',
-        justifyContent: 'space-evenly',
-        width: '100%',
-    },
     language_field: {
         width: '80%',
     },
     language_selector: {
         width: '100%',
     },
+    modal_text: {
+        fontSize: baseUnit * 3,
+        marginBottom: baseUnit * 1.5,
+    },
+    modal_view: {
+        alignItems: 'center',
+        backgroundColor: color.gorse,
+        borderRadius: baseUnit * 2,
+        margin: baseUnit * 2,
+        padding: 15,
+        shadowColor: color.black,
+        shadowOffset: {
+            width: 0,
+            height: 2,
+        },
+        shadowOpacity: 0.25,
+        shadowRadius: 4,
+    },
+    option_container: {
+        alignItems: 'center',
+    },
+    option_text: {
+        color: color.white,
+        fontSize: font.L,
+    },
+    options_container: {
+        alignItems: 'center',
+        bottom: 10,
+        height: '75%',
+        justifyContent: 'space-between',
+        position: 'absolute',
+    },
     save_container: {
         ...centered,
         height: '27%',
         width: '100%',
+    },
+    text_style: {
+        color: color.white,
+        fontSize: baseUnit * 2,
+        fontWeight: 'bold',
+        paddingHorizontal: baseUnit,
+        textAlign: 'center',
     },
 });

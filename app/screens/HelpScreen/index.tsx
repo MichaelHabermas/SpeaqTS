@@ -30,7 +30,7 @@ const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
         <Screen darkScreen style={s.help_screen_screen}>
             <ScreenHeader
                 showRightButton
-                navRight={() => navigation.goBack()}
+                navRight={(): boolean => navigation.goBack()}
                 navRightIcon={assets.buttons.cancelIconDark}
                 showTitle
                 title={'Help'}
@@ -42,7 +42,7 @@ const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
                             <View key={card.id}>
                                 <HelpMenuItem
                                     card={card}
-                                    onPress={() => {
+                                    onPress={(): void => {
                                         // TODO: have the card audio play here
                                         console.log(`Card ${card.name} pressed`);
                                     }}

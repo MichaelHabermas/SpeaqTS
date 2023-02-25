@@ -9,13 +9,22 @@
         "@isnotdefined/stylelint-plugins"
     ],
     "rules": {
-        "indentation": 4,
-        "number-leading-zero": "always",
-        "no-empty-source": true,
-        "string-quotes": "single",
+        "@isnotdefined/no-obsolete": true,
+        "alpha-value-notation": null,
+        "color-function-notation": "modern",
         "color-hex-case": "lower",
         "color-hex-length": null,
-        "color-function-notation": "modern",
+        "declaration-block-semicolon-newline-before": "never-multi-line",
+        "declaration-no-important": true,
+        "indentation": 4,
+        "max-line-length": [
+            150,
+            {
+                "ignore": ["comments"]
+            }
+        ],
+        "no-empty-source": true,
+        "number-leading-zero": "always",
         "order/order": [
             "custom-properties",
             "dollar-variables",
@@ -25,28 +34,19 @@
             "at-rules",
             "less-mixins"
         ],
-        "selector-pseudo-element-colon-notation": "double",
-        "alpha-value-notation": null,
-        "max-line-length": [
-            150,
-            {
-                "ignore": ["comments"]
-            }
-        ],
-        "declaration-block-semicolon-newline-before": "never-multi-line",
-        "declaration-no-important": true,
+        "plugin/declaration-block-no-ignored-properties": true,
+        "scale-unlimited/declaration-strict-value": "color",
         "selector-class-pattern": null,
         "selector-id-pattern": null,
+        "selector-max-universal": 0,
         "selector-no-qualifying-type": [
             true,
             {
                 "ignore": ["attribute"]
             }
         ],
-        "selector-max-universal": 0,
-        "plugin/declaration-block-no-ignored-properties": true,
-        "@isnotdefined/no-obsolete": true,
-        "scale-unlimited/declaration-strict-value": "color",
+        "selector-pseudo-element-colon-notation": "double",
+        "string-quotes": "single",
         "value-no-vendor-prefix": [
             true,
             {

@@ -1,8 +1,8 @@
 import React from 'react';
 import { Image, View } from 'react-native';
 
-import { assets } from '../../assets';
 import s from './styles';
+import { assets } from '../../assets';
 
 // why optional
 interface IStarSocket {

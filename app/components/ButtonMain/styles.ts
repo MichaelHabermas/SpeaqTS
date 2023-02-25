@@ -19,16 +19,16 @@ export default StyleSheet.create({
     },
     main_button: {
         ...centered,
-        width: '100%',
         borderRadius: baseUnit,
         marginVertical: baseUnit,
+        width: '100%',
     },
     text: {
         ...transparentTextShadow,
         color: color.light_blue,
         fontSize: baseUnit * 5,
-        paddingHorizontal: baseUnit * 4,
         paddingBottom: 3,
+        paddingHorizontal: baseUnit * 4,
         textAlign: 'center',
     },
 });

@@ -7,26 +7,26 @@ const { color, spacing, font } = useTheme();
 
 export default StyleSheet.create({
     banner_container: {
-        width: '100%',
         height: '35%',
         marginTop: '5%',
+        width: '100%',
     },
     banner_text: {
+        fontSize: font.XL,
         position: 'relative',
         textAlign: 'center',
-        fontSize: font.XL,
     },
     banner_text_container: {
         ...centered,
-        width: '100%',
         height: '100%',
         marginTop: '5%',
+        width: '100%',
     },
     blue_banner: {
-        position: 'absolute',
-        width: '100%',
-        height: '80%',
         bottom: 0,
+        height: '80%',
+        overflow: 'visible',
+        position: 'absolute',
         shadowColor: color.black,
         shadowOffset: {
             width: 0,
@@ -34,7 +34,7 @@ export default StyleSheet.create({
         },
         shadowOpacity: 0.25,
         shadowRadius: 15,
-        overflow: 'visible',
+        width: '100%',
     },
     game_over_info_container: {
         ...flexCentered,
