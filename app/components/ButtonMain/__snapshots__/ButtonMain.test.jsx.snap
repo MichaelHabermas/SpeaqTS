@@ -43,6 +43,7 @@ exports[`<ButtonMain /> renders correctly 1`] = `
       undefined,
     ]
   }
+  testID="Foo"
 >
   <ViewManagerAdapter_ExpoLinearGradient
     proxiedProperties={

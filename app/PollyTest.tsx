@@ -1,12 +1,6 @@
-
-
 import { CognitoIdentityClient } from '@aws-sdk/client-cognito-identity';
 import { PollyClient, StartSpeechSynthesisTaskCommand, SynthesizeSpeechCommand } from '@aws-sdk/client-polly';
-import {
-	  CreateBucketCommand,
-	  DeleteBucketCommand,
-	  S3Client,
-} from '@aws-sdk/client-s3';
+import { CreateBucketCommand, DeleteBucketCommand, S3Client } from '@aws-sdk/client-s3';
 import { fromCognitoIdentityPool } from '@aws-sdk/credential-provider-cognito-identity';
 import { Polly } from 'aws-sdk';
 import { Audio } from 'expo-av';
@@ -15,7 +9,7 @@ import { Button, StyleSheet, Text, TextInput, View } from 'react-native';
 import 'react-native-url-polyfill/auto';
 import 'react-native-get-random-values';
 import { v4 as uuidv4 } from 'uuid'; // this looks unused, but actually required for the polyfill to work
-	
+
 const App = () => {
     const [bucketName, setBucketName] = useState<string>('speaq-bucket');
     const [createdBucket, setCreatedBucket] = useState<string>(''); // not needed
@@ -27,7 +21,7 @@ const App = () => {
     const region = '';
     const accessKeyId = '';
     const secretAccessKey = '';
-	
+
     const creds = {
         accessKeyId,
         secretAccessKey,
@@ -91,7 +85,7 @@ const App = () => {
         if (!bucketName) {
             return;
         }
-    	const command = new StartSpeechSynthesisTaskCommand(params);
+        const command = new StartSpeechSynthesisTaskCommand(params);
 
         const audio = new Audio.Sound();
         try {
@@ -104,7 +98,8 @@ const App = () => {
                 console.log('uri', data.SynthesisTask?.OutputUri);
 
                 setTheUri(data.SynthesisTask.OutputUri);
-                await audio.loadAsync({ uri: data.SynthesisTask.OutputUri })
+                await audio
+                    .loadAsync({ uri: data.SynthesisTask.OutputUri })
                     .then(() => {
                         audio.playAsync();
                     })
@@ -115,16 +110,17 @@ const App = () => {
         }
     };
 
-    const handlePress = async (): Promise<void> => {
+    const handlePress = (): void => {
         run();
     };
 
-    const playAudio = async () => {
+    const playAudio = async (): Promise<void> => {
         console.log('playAudio', theUri);
 
         const audio = new Audio.Sound();
         // await audio.loadAsync({ uri: 'https://freetestdata.com/wp-content/uploads/2021/09/Free_Test_Data_100KB_OGG.ogg' }) // works
-        await audio.loadAsync({ uri: theUri })
+        await audio
+            .loadAsync({ uri: theUri })
             .then(() => {
                 audio.playAsync();
             })
@@ -133,18 +129,14 @@ const App = () => {
 
     return (
         <View style={styles.container}>
-            <Text style={{ color: 'green' }}>
-                {successMsg ? `Success: ${successMsg}` : ''}
-            </Text>
-            <Text style={{ color: 'red' }}>
-                {errorMsg ? `Error: ${errorMsg}` : ''}
-            </Text>
+            <Text style={{ color: 'green' }}>{successMsg ? `Success: ${successMsg}` : ''}</Text>
+            <Text style={{ color: 'red' }}>{errorMsg ? `Error: ${errorMsg}` : ''}</Text>
             <View>
-                <Button title={'Get Audio'} onPress={handlePress}/>
+                <Button title={'Get Audio'} onPress={handlePress} />
             </View>
             <View>
-                <Text> - - - </Text>
-                <Button title={'Play Audio'} onPress={playAudio}/>
+                <Text>{' - - - '}</Text>
+                <Button title={'Play Audio'} onPress={playAudio} />
             </View>
         </View>
     );
@@ -152,12 +144,9 @@ const App = () => {
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
         alignItems: 'center',
+        flex: 1,
         justifyContent: 'center',
-    },
-    btn:{
-        backgroundColor: '#68a0cf',
     },
 });
 

@@ -24,7 +24,7 @@ export const SentenceHelpScreen = ({ navigation }: IScreenNavigationProps): JSX.
             <ButtonMain
                 onPress={(): boolean => navigation.navigate(ScreenName.Start)}
                 // style={s.button_text}
-                title={'Continue'}
+                text={'Continue'}
             />
         </Screen>
     );

@@ -10,19 +10,19 @@ import Text, { FontEnum } from '../Text';
 export interface IButtonProps {
     color?: ColorValue;
     onPress: () => void;
-    title: string;
+    text: string;
     style?: StyleSheetTypes;
 }
 
 export const ButtonMain = (props: IButtonProps): JSX.Element => {
     const th: ITheme = useTheme();
-    const { color = th.color.gold, onPress, style, title = 'PRESS' } = props;
+    const { color = th.color.gold, onPress, style, text = 'PRESS' } = props;
 
     return (
-        <Pressable style={[s.main_button, style]} onPress={onPress}>
+        <Pressable style={[s.main_button, style]} onPress={onPress} testID={'Foo'}>
             <LinearGradient colors={[...th.gradients.main_button_gradient]} style={s.button}>
                 <Text style={s.text} fontFam={FontEnum.alfa}>
-                    {title}
+                    {text}
                 </Text>
             </LinearGradient>
         </Pressable>

@@ -161,7 +161,7 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                 </View>
 
                 <View style={s.save_container}>
-                    {newUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} title={'Save'} />}
+                    {newUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} text={'Save'} />}
                 </View>
             </View>
         </Screen>
