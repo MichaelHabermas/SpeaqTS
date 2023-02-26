@@ -42,7 +42,7 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
     };
     const level: ILevelParts = languageLevels[currLanguage].levels[gameSettings.currentLevel ?? 1];
 
-    const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(deckIndices.filter((i) => i !== initialIndex));
+    const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(deckIndices);
     const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>(defaultCurrCardToChoose);
     const [streak, setStreak] = useState<number>(INIT_STREAK);
     const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
