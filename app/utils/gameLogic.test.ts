@@ -3,7 +3,7 @@ import { assets } from '../assets/';
 import { ICard, Language } from '../contexts/appContext/IAppContext';
 
 describe('Sanity Test: Utils', () => {
-    test('Is Running', () => {
+    it('Is Running', () => {
         const test1 = 1;
         expect(test1).toBe(1);
         expect(test1).not.toBe(2);

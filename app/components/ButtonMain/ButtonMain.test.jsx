@@ -4,7 +4,7 @@ import renderer from 'react-test-renderer';
 import { ButtonMain } from './index';
 
 describe('<ButtonMain />', () => {
-    test('Sanity Test: Is Running', () => {
+    it('Sanity Test: Is Running', () => {
         const test1 = 1;
         expect(test1).toBe(1);
         expect(test1).not.toBe(2);
@@ -20,7 +20,7 @@ describe('<ButtonMain />', () => {
         expect(tree.children.length).toBe(1);
     });
 
-    // test('calls onPress prop when clicked', () => {
+    // it('calls onPress prop when clicked', () => {
     //     render(<ButtonMain title='Click me' onPress={() => 1} />);
 
     //     waitFor(() => {
@@ -42,7 +42,7 @@ describe('<ButtonMain />', () => {
 //     // const inst = wrapper.getInstance();
 //     expect(wrapper).toMatchSnapshot();
 // });
-// test('renders correctly', () => {
+// it('renders correctly', () => {
 //     const tree = renderer.create(<ButtonMain title='Test' onPress={() => 1} />).toJSON();
 //     expect(tree).toMatchSnapshot();
 // });

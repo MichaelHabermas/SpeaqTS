@@ -6,7 +6,7 @@
 // import { GameOverScreen } from './index';
 
 describe('<GameOverScreen />', () => {
-    test('Sanity Test: Is Running', () => {
+    it('Sanity Test: Is Running', () => {
         const test1 = 1;
         expect(test1).toBe(1);
         expect(test1).not.toBe(2);
