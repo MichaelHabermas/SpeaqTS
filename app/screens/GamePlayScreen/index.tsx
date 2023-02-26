@@ -116,7 +116,6 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
     };
 
     useEffect(() => {
-        console.log('hits');
         resetGame();
     }, []);
 

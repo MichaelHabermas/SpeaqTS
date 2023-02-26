@@ -22,16 +22,7 @@ describe('<ButtonMain />', () => {
         const tree = renderer.create(<ButtonMain text='Click' onPress={() => 1} testID={'Foo'} />).toJSON();
         expect(tree.children.length).toBe(1);
     });
-
-    // it('waitFor text', async () => {
-    //     render(<ButtonMain text='Click' onPress={() => 1} testID={'Foo'} />);
-
-    //     await waitFor(() => {
-    //         const placeholder = screen.queryAllByText('Click');
-    //         console.log('PH', placeholder);
-    //     });
-    // });
-
+    
     it('calls onPress prop when clicked 2', async () => {
         const onPressEvent = jest.fn();
         onPressEvent.mockReturnValue('Link on press invoked');
