@@ -1,12 +1,8 @@
-import { ParamListBase, StackNavigationState, TypedNavigator } from '@react-navigation/native';
-import {
-    createNativeStackNavigator,
-    NativeStackNavigationEventMap,
-    NativeStackNavigationOptions,
-} from '@react-navigation/native-stack';
-import { NativeStackNavigatorProps } from '@react-navigation/native-stack/lib/typescript/src/types';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React from 'react';
+import { enableScreens } from 'react-native-screens';
 
+import { RootStackParamList } from './RootStackParams';
 import { ScreenName } from '../contexts/appContext/IAppContext';
 import GameOverScreen from '../screens/GameOverScreen';
 import GamePlayScreen from '../screens/GamePlayScreen';
@@ -18,20 +14,10 @@ import StartScreen from '../screens/StartScreen';
 import UserProfileScreen from '../screens/UserProfileScreen';
 
 const Navigator = (): JSX.Element => {
-    const Stack: TypedNavigator<
-        ParamListBase,
-        StackNavigationState<ParamListBase>,
-        NativeStackNavigationOptions,
-        NativeStackNavigationEventMap,
-        ({
-            id,
-            initialRouteName,
-            children,
-            screenListeners,
-            screenOptions,
-            ...rest
-        }: NativeStackNavigatorProps) => JSX.Element
-    > = createNativeStackNavigator();
+    // Enable screens for better performance
+    enableScreens();
+
+    const Stack = createNativeStackNavigator<RootStackParamList>();
 
     const StackNavigator = (): JSX.Element => (
         <Stack.Navigator screenOptions={{ headerShown: false }}>
