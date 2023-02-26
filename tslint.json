@@ -1,0 +1,12 @@
+// {
+//     "extends": [
+//     "tslint:recommended",
+//     "tslint-react"
+//   ],
+//   "jsRules": {},
+//   "rules": {
+
+//     "whitespace": [true, "check-module", "check-branch", "check-operator", "check-typecast"]
+//   },
+//   "rulesDirectory": []
+// }

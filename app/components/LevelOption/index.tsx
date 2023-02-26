@@ -15,7 +15,7 @@ const LevelOption = (props: ILevelOption): JSX.Element => {
     const textStyle = level % 5 === 0 ? [s.level_option_text, s.red_text] : [s.level_option_text];
 
     return (
-        <TouchableWithoutFeedback onPress={() => handleLevelSelection(level)}>
+        <TouchableWithoutFeedback onPress={(): void => handleLevelSelection(level)}>
             <View>
                 <View style={[s.level_option_container, s.level_option_not_selected_container]}>
                     <Text style={textStyle}>{level}</Text>

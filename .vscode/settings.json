@@ -1,6 +1,5 @@
 {
     "search.exclude": {
-        "node_modules/*.*": true,
         "**/*.csv": true,
         "**/*.svg": true,
         "**/bower_components": true,
@@ -9,18 +8,12 @@
         "**/*.code-search": true
     },
     "files.exclude": {
-        "**/.git": true,
         "**/.svn": true,
         "**/.hg": true,
         "**/CVS": true,
         "**/.DS_Store": true,
         "**/Thumbs.db": true,
-        ".github": true,
-        ".vscode": true,
         ".vs": true,
-        "node_modules": true,
-        "dist": true,
-        "dist-code": true,
     },
     "stylelint.enable": true,
     "files.associations": {

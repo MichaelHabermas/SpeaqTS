@@ -14,7 +14,7 @@ export interface IButtonProps {
     style?: StyleSheetTypes;
 }
 
-const ButtonMain = (props: IButtonProps): JSX.Element => {
+export const ButtonMain = (props: IButtonProps): JSX.Element => {
     const th: ITheme = useTheme();
     const { color = th.color.gold, onPress, style, title = 'PRESS' } = props;
 
@@ -28,5 +28,3 @@ const ButtonMain = (props: IButtonProps): JSX.Element => {
         </Pressable>
     );
 };
-
-export default ButtonMain;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, View } from 'react-native';
+import { Image, View, ViewStyle } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -14,14 +14,13 @@ interface IStarSocket {
 const StarSocket = (props: IStarSocket): JSX.Element => {
     const { isFilled = false, isLeft, isRight } = props;
 
-    const socketStyle = () => {
+    const socketStyle = (): ViewStyle | null => {
         if (isLeft) {
             return s.left_star_socket;
         } else if (isRight) {
             return s.right_star_socket;
-        } else {
-            return;
         }
+        return null;
     };
 
     return (

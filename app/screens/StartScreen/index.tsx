@@ -3,7 +3,7 @@ import { Image, ImageStyle, StyleProp } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
-import ButtonMain from '../../components/ButtonMain';
+import { ButtonMain } from '../../components/ButtonMain';
 import Screen from '../../components/Screen';
 import ScreenHeader from '../../components/ScreenHeader';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
@@ -12,6 +12,7 @@ import { IScreenNavigationProps } from '../screenTypes';
 
 const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
     const { navigation } = props;
+    s;
 
     const { isProfileCreated } = useAppContext();
 
@@ -21,7 +22,9 @@ const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
         <Screen style={s.start_screen}>
             <ScreenHeader
                 showLeftButton
-                navLeft={(): void => { navigation.navigate(OptionsReset); }}
+                navLeft={(): void => {
+                    navigation.navigate(OptionsReset);
+                }}
                 navLeftIcon={assets.buttons.optionsIconLight}
                 // TODO: this is where the store btn will go
             />

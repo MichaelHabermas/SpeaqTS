@@ -1,8 +1,7 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
-import * as React from 'react';
-import { useCallback } from 'react';
+import React, { useCallback } from 'react';
 import { View } from 'react-native';
 
 import { assets } from './app/assets';
@@ -12,7 +11,7 @@ import Navigator from './app/navigation/Navigator';
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
 
-const App = () => {
+const App = (): JSX.Element => {
     const [fontsLoaded] = useFonts({
         AlfaSlabOne_400Regular: require('./app/assets/fonts/AlfaSlabOne-Regular.ttf'),
         BowlbyOneSC_400Regular: require('./app/assets/fonts/BowlbyOneSC-Regular.ttf'),

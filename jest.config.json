@@ -1,17 +1,19 @@
 {
     "bail": true,
-    "verbose": true,
-    "testMatch": [
-        "**/__tests__/**/*.js?(x)",
-        "**/?(*.)(spec|test).js?(x)"
-    ],
-    "transform": {
-        "^.+\\.ts$": "ts-jest",
-        "^.+\\.tsx$": "ts-jest"
-    },
-    "collectCoverage": true,
-    "testEnvironment": "jsdom",
     "cache": true,
+    "collectCoverage": true,
+    "collectCoverageFrom": [
+      "**/*.{js,jsx,ts,tsx}",
+      "!**/coverage/**",
+      "!**/node_modules/**",
+      "!**/babel.config.js",
+      "!**/jest.setup.js"
+    ],
+    "globals": {
+      "ts-jest": {
+        "tsconfig": "tsconfig.json"
+      }
+    },
     "moduleFileExtensions": [
         "ts",
         "tsx",
@@ -20,26 +22,21 @@
         "json",
         "node"
     ],
-
-    "devtool": "source-map",
-    "mode": "development",
-    "performance": {
-        "hints": true
+    "preset": "jest-expo",
+    "testEnvironment": "jsdom",
+    "testMatch": [
+        "**/__tests__/**/*.js?(x)",
+        "**/?(*.)(spec|test).js?(x)",
+        "**/tests/**/*.test.(ts|js|tsx|jsx)",
+        "<rootDir?/app/**/*.test.(ts|js|tsx|jsx)"
+    ],
+    "transform": {
+        "^.+\\.ts?$": "ts-jest",
+        "^.+\\.tsx?$": "ts-jest",
+        "^.+\\.(js|jsx|mjs)$": "<rootDir>/node_modules/babel-jest" 
     },
-    "resolve": {
-        "alias": {
-            "vue$": "vue/dist/vue.esm.js"
-        },
-        "extensions": [
-            ".js",
-            ".vue",
-            ".json"
-        ]
-    },
-    "resolveLoader": {
-        "modules": [
-            "C:\\Users\\user\\AppData\\Roaming\\npm\\node_modules",
-            "node_modules"
-        ]
-    }
+    "transformIgnorePatterns": [
+      "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg)"
+    ],
+    "verbose": true
 }

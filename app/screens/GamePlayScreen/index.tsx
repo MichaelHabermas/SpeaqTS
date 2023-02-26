@@ -16,8 +16,8 @@ import {
     Language,
     ScreenName,
 } from '../../contexts/appContext/IAppContext';
-import { deckShuffle, getRandomIdx } from '../../gameLogic';
 import { characters, languageLevels } from '../../test_data';
+import { deckShuffle, getRandomIdx } from '../../utils/gameLogic';
 import { IScreenNavigationProps } from '../screenTypes';
 
 /**
@@ -31,7 +31,6 @@ import { IScreenNavigationProps } from '../screenTypes';
 const INIT_STREAK = 12;
 
 const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-
     const { userProfile, gameSettings, currentDeck, setCurrentDeck } = useAppContext();
 
     const deckIndices: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
@@ -51,6 +50,70 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
 
     const preText: string = requests[requestIdx]?.pre ?? '';
     const postText: string = requests[requestIdx]?.post ?? '';
+
+    const shuffleAndSet = (): void => {
+        const shuffledDeck: ICard[] = deckShuffle(currentDeck);
+        setCurrentDeck(shuffledDeck);
+        setStreak(12);
+    };
+
+    const determineNextCard = (remainingCardIdxs: number[] = deckIndices): void => {
+        const randomCardIdx: number =
+            remainingCardIdxs.length === 12
+                ? getRandomIdx(remainingCardIdxs.length)
+                : remainingCardIdxs[getRandomIdx(remainingCardIdxs.length)];
+
+        setRemainingCardIdxs(remainingCardIdxs.filter((num: number) => num !== randomCardIdx));
+        setCurrCardToChoose({
+            cardText: currentDeck[randomCardIdx].languages[currLanguage],
+            cardIndex: randomCardIdx,
+        });
+    };
+
+    const resetGame = (): void => {
+        shuffleAndSet();
+        determineNextCard();
+    };
+
+    const handleCorrectCardChoice = (): void => {
+        determineNextCard(remainingCardIdxs);
+        setStreak(streak - 1);
+        setSpeaker(characters[getRandomIdx(characters.length)]);
+    };
+
+    const setBubbleText = (): void => {
+        if (streak >= 0) {
+            setCurrCardToChoose({
+                ...currCardToChoose,
+                cardText: currentDeck[currCardToChoose.cardIndex].languages[currLanguage],
+            });
+        }
+    };
+
+    const handleNavButtonTap = (screen: ScreenName): void => {
+        streak > 0 && navigation.navigate(screen);
+    };
+
+    const handleGameOver = (): void => {
+        setStreak(streak - 1);
+        setTimeout(() => {
+            navigation.navigate(ScreenName.GameOver);
+            resetGame();
+        }, 500);
+    };
+
+    const handleCardTap = (cardText: string): void => {
+        // prevents over-selecting cards on game over
+        if (streak <= 0) {
+            return;
+        }
+
+        if (cardText === currCardToChoose.cardText) {
+            streak <= 1 ? handleGameOver() : handleCorrectCardChoice();
+        } else {
+            resetGame();
+        }
+    };
 
     useEffect(() => {
         resetGame();
@@ -79,80 +142,18 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
         }
     }, [gameSettings.currentLevel]);
 
-    const shuffleAndSet = (): void => {
-        const shuffledDeck: ICard[] = deckShuffle(currentDeck);
-        setCurrentDeck(shuffledDeck);
-        setStreak(12);
-    };
-
-    const resetGame = (): void => {
-        shuffleAndSet();
-        determineNextCard();
-    };
-
-    const handleCorrectCardChoice = (): void => {
-        determineNextCard(remainingCardIdxs);
-        setStreak(streak - 1);
-        setSpeaker(characters[getRandomIdx(characters.length)]);
-    };
-
-    const setBubbleText = (): void => {
-        if (streak >= 0) {
-            setCurrCardToChoose({
-                ...currCardToChoose,
-                cardText: currentDeck[currCardToChoose.cardIndex].languages[currLanguage],
-            });
-        }
-    };
-
-    const determineNextCard = (remainingCardIdxs: number[] = deckIndices): void => {
-        const randomCardIdx: number =
-            remainingCardIdxs.length === 12
-                ? getRandomIdx(remainingCardIdxs.length)
-                : remainingCardIdxs[getRandomIdx(remainingCardIdxs.length)];
-
-        setRemainingCardIdxs(remainingCardIdxs.filter((num: number) => num !== randomCardIdx));
-        setCurrCardToChoose({
-            cardText: currentDeck[randomCardIdx].languages[currLanguage],
-            cardIndex: randomCardIdx,
-        });
-    };
-
-    const handleNavButtonTap = (screen: ScreenName): void => {
-        streak > 0 && navigation.navigate(screen);
-    };
-
-    const handleCardTap = (cardText: string): void => {
-        // prevents over-selecting cards on game over
-        if (streak <= 0) return;
-
-        if (cardText === currCardToChoose.cardText) {
-            streak <= 1 ? handleGameOver() : handleCorrectCardChoice();
-        } else {
-            resetGame();
-        }
-    };
-
-    const handleGameOver = (): void => {
-        setStreak(streak - 1);
-        setTimeout(() => {
-            navigation.navigate(ScreenName.GameOver);
-            resetGame();
-        }, 500);
-    };
-
     return (
         <Screen>
             <ScreenHeader
                 showLeftButton
                 showRightButton
-                navLeft={() => handleNavButtonTap(ScreenName.Options)}
+                navLeft={(): void => handleNavButtonTap(ScreenName.Options)}
                 navLeftIcon={assets.buttons.optionsIconLight}
-                navRight={() => handleNavButtonTap(ScreenName.Help)}
+                navRight={(): void => handleNavButtonTap(ScreenName.Help)}
                 navRightIcon={assets.buttons.helpIconLight}
             />
             <StreakTracker streak={streak} />
-            <GameCardsContainer handleCardTap={handleCardTap} deck={currentDeck} />
+            <GameCardsContainer handleCardTap={handleCardTap} />
             <SpeechBubble character={speaker} text={`${preText}${currCardToChoose.cardText}${postText}`} />
         </Screen>
     );

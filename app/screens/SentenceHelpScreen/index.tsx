@@ -2,7 +2,7 @@ import React from 'react';
 
 import s from './styles';
 import { assets } from '../../assets';
-import ButtonMain from '../../components/ButtonMain';
+import { ButtonMain } from '../../components/ButtonMain';
 import Screen from '../../components/Screen';
 import ScreenHeader from '../../components/ScreenHeader';
 import Text from '../../components/Text';

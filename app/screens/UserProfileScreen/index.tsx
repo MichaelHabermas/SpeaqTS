@@ -3,7 +3,7 @@ import { Image, ImageStyle, Modal, Pressable, StyleProp, TouchableOpacity, View 
 
 import s from './styles';
 import { assets } from '../../assets';
-import ButtonMain from '../../components/ButtonMain';
+import { ButtonMain } from '../../components/ButtonMain';
 import OptionsButton from '../../components/OptionsButton';
 import Screen from '../../components/Screen';
 import ScreenHeader from '../../components/ScreenHeader';
