@@ -1,5 +1,3 @@
-import { fireEvent, screen, userEvent, waitFor } from '@testing-library/react';
-import { onPress, render } from '@testing-library/react-native';
 import React from 'react';
 import renderer from 'react-test-renderer';
 
