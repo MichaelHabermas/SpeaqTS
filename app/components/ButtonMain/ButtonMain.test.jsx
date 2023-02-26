@@ -1,25 +1,41 @@
-import { fireEvent, render } from '@testing-library/react';
-// import { render } from '@testing-library/react-native';
+import { fireEvent, screen, userEvent, waitFor } from '@testing-library/react';
+import { onPress, render } from '@testing-library/react-native';
 import React from 'react';
 import renderer from 'react-test-renderer';
 
 import { ButtonMain } from './index';
 
-describe('Sanity Test: ButtonMain', () => {
-    test('Is Running', () => {
+describe('<ButtonMain />', () => {
+    test('Sanity Test: Is Running', () => {
         const test1 = 1;
         expect(test1).toBe(1);
         expect(test1).not.toBe(2);
     });
-});
 
-test('calls onClick prop when clicked', () => {
-    // const handleClick = jest.fn();
-    const { getByText } = render(<ButtonMain title='Click' onPress={() => 1} />);
+    it('renders correctly', () => {
+        const tree = renderer.create(<ButtonMain title='Click' onPress={() => 1} />).toJSON();
+        expect(tree).toMatchSnapshot();
+    });
 
-    expect(getByText(/Click/i)).toBeTruthy();
-    // fireEvent.click(getByText(/click me/i));
-    // expect(handleClick).toHaveBeenCalledTimes(1);
+    it('has 1 child', () => {
+        const tree = renderer.create(<ButtonMain title='Click' onPress={() => 1} />).toJSON();
+        expect(tree.children.length).toBe(1);
+    });
+
+    // test('calls onPress prop when clicked', () => {
+    //     render(<ButtonMain title='Click me' onPress={() => 1} />);
+
+    //     waitFor(() => {
+    //         const placeholder = screen.queryAllByPlaceholderText('Click');
+    //         console.log('PH', placeholder);
+    //     });
+    //     const handleClick = jest.fn();
+    //     const { getByText } = render(<ButtonMain title='Click' onPress={() => 1} />);
+
+    //     expect(getByText(/Click/i)).toBeTruthy();
+    //     fireEvent.click(getByText(/click/i));
+    //     expect(handleClick).toHaveBeenCalledTimes(1);
+    // });
 });
 
 // describe('ButtonMain', () => {

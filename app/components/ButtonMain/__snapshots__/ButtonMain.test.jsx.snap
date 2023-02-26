@@ -1,0 +1,109 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`<ButtonMain /> renders correctly 1`] = `
+<View
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": undefined,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onBlur={[Function]}
+  onClick={[Function]}
+  onFocus={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    [
+      {
+        "alignItems": "center",
+        "borderRadius": 10,
+        "justifyContent": "center",
+        "marginVertical": 10,
+        "width": "100%",
+      },
+      undefined,
+    ]
+  }
+>
+  <ViewManagerAdapter_ExpoLinearGradient
+    proxiedProperties={
+      {
+        "colors": [
+          4293984073,
+          4294964372,
+        ],
+        "endPoint": undefined,
+        "locations": undefined,
+        "startPoint": undefined,
+      }
+    }
+    style={
+      {
+        "borderRadius": 20,
+        "shadowColor": "#000",
+        "shadowOffset": {
+          "height": 2,
+          "width": 2,
+        },
+        "shadowOpacity": 0.2,
+        "shadowRadius": 8,
+        "width": "70%",
+      }
+    }
+  >
+    <Text
+      numberOfLines={4}
+      style={
+        [
+          {
+            "color": "#fff",
+            "textShadowColor": "rgba(0, 0, 0, 0.25)",
+            "textShadowOffset": {
+              "height": 2,
+              "width": 2,
+            },
+            "textShadowRadius": 8,
+          },
+          {
+            "color": "#00CEDD",
+            "fontSize": 50,
+            "paddingBottom": 3,
+            "paddingHorizontal": 40,
+            "textAlign": "center",
+            "textShadowColor": "rgba(0, 0, 0, 0.0)",
+            "textShadowOffset": {
+              "height": 0,
+              "width": 0,
+            },
+            "textShadowRadius": 0,
+          },
+          {
+            "fontFamily": "AlfaSlabOne_400Regular",
+          },
+        ]
+      }
+    >
+      Click
+    </Text>
+  </ViewManagerAdapter_ExpoLinearGradient>
+</View>
+`;

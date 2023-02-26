@@ -11,13 +11,12 @@ import { compilerOptions } from './tsconfig.json';
 // import { jsWithBabelESM as tsjPreset } from 'ts-jest/presets';
 
 const jestConfig: JestConfigWithTsJest = {
-    roots: ['<rootDir>'],
+    roots: ['./'],
     modulePaths: [compilerOptions.baseUrl], // <-- This will be set to 'baseUrl' value
-    moduleNameMapper: pathsToModuleNameMapper(compilerOptions.paths /*, { prefix: '<rootDir>/' } */),
+    moduleNameMapper: pathsToModuleNameMapper(compilerOptions.paths /*, { prefix: './' } */),
 
     bail: true,
     cache: true,
-    collectCoverage: true,
     collectCoverageFrom: [
         '**/*.{js,jsx,ts,tsx}',
         '!**/coverage/**',
@@ -25,6 +24,8 @@ const jestConfig: JestConfigWithTsJest = {
         '!**/babel.config.js',
         '!**/jest.setup.js',
     ],
+    collectCoverage: true,
+    coveragePathIgnorePatterns: ['/node_modules/', '/app/assets/'],
     globals: {},
     moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
     preset: 'jest-expo',
@@ -50,10 +51,9 @@ const jestConfig: JestConfigWithTsJest = {
                 tsconfig: 'tsconfig.spec.json',
             },
         ],
-        '^.+\\.(js|jsx|mjs)$': '<rootDir>/node_modules/babel-jest',
+        '^.+\\.(js|jsx|mjs)$': './node_modules/babel-jest',
     },
     transformIgnorePatterns: [
-        '<rootDir>/node_modules/',
         'node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg)',
     ],
     verbose: true,

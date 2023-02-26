@@ -33,7 +33,7 @@
       "node_modules/@types",
       "node_modules/expo__*",
       "node_modules/@expo/*",
-      "node_modules/@react-native-community/*",
+      "node_modules/@react-native-community/*"
     ],
     "types": [
       "jest",
@@ -42,7 +42,8 @@
     ]
   },
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "./app/assets"
   ],
   "extends": "expo/tsconfig.base"
 }
