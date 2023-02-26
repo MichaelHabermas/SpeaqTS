@@ -10,6 +10,7 @@ module.exports = function (api) {
                 {
                     forceAllTransforms: true,
                     useBuiltIns: 'usage',
+                    corejs: '3',
                     modules: false,
                     exclude: ['transform-typeof-symbol'],
                     targets: {
