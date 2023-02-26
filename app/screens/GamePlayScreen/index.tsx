@@ -41,6 +41,7 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
         cardIndex: initialIndex,
     };
     const level: ILevelParts = languageLevels[currLanguage].levels[gameSettings.currentLevel ?? 1];
+
     const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(deckIndices.filter((i) => i !== initialIndex));
     const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>(defaultCurrCardToChoose);
     const [streak, setStreak] = useState<number>(INIT_STREAK);
@@ -116,6 +117,7 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
     };
 
     useEffect(() => {
+        console.log('hits');
         resetGame();
     }, []);
 
