@@ -3,7 +3,7 @@ import { ScrollView, View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
-import HelpMenuItem from '../../components/HelpMenuItem';
+import { HelpMenuItem } from '../../components/HelpMenuItem';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';

@@ -12,6 +12,7 @@
     ],
     "compilerOptions": {
         "module": "CommonJS",
+        "jsx": "react",
         "forceConsistentCasingInFileNames": true,
         "strict": true,
         "types": [

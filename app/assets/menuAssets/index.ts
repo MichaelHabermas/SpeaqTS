@@ -6,7 +6,7 @@ import menuItemMarker from './lang_marker.png';
 import speaqLogo from './speaq_logo.png';
 import splashImage from './splash.png';
 import star from './star.png';
-import {StarSocket} from './star_socket.png';
+import starSocket from './star_socket.png';
 
 export const menuAssets = {
     screenBG,
