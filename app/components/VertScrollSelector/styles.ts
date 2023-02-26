@@ -7,8 +7,8 @@ const { color, font } = useTheme();
 
 export default StyleSheet.create({
     indicator: {
-        position: 'absolute',
         alignSelf: 'center',
+        position: 'absolute',
     },
     option: {
         ...centered,

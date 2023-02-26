@@ -7,6 +7,8 @@
         "package-lock.json": true,
         "**/*.code-search": true
     },
+    "editor.codeActionsOnSave": { "source.fixAll": true },
+    "editor.formatOnSave": false,
     "files.exclude": {
         "**/.svn": true,
         "**/.hg": true,
@@ -15,7 +17,6 @@
         "**/Thumbs.db": true,
         ".vs": true,
     },
-    "stylelint.enable": true,
     "files.associations": {
         ".stylelint.json": "jsonc",
     },

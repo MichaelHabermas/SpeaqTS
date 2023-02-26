@@ -10,8 +10,8 @@
     "eject": "expo eject",
     "test": "jest --watchAll",
     "testV": "jest --watchAll --verbose",
-    "lint": "eslint . --ext .js,.jsx,.ts.tsx",
-    "lint:fix": "eslint . --ext .js,.jsx,.ts.tsx --fix"
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx,.md",
+    "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx,.md --fix"
   },
   "dependencies": {
     "@aws-sdk/client-cognito-identity": "^3.272.0",

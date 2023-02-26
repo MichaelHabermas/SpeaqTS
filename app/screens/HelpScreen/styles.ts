@@ -6,8 +6,13 @@ import { useTheme } from '../../styles/config/themes';
 const { color } = useTheme();
 
 export default StyleSheet.create({
-    help_screen_screen: {
-        width: '100%',
+    help_divider: {
+        alignSelf: 'center',
+        borderColor: color.white,
+        borderStyle: 'solid',
+        borderWidth: 0.2,
+        height: 1,
+        width: '50%',
     },
     help_screen_container: {
         alignSelf: 'center',
@@ -17,15 +22,10 @@ export default StyleSheet.create({
         position: 'absolute',
         width: '90%',
     },
+    help_screen_screen: {
+        width: '100%',
+    },
     help_screen_sub_container: {
         ...fullSize,
-    },
-    help_divider: {
-        borderStyle: 'solid',
-        borderColor: color.white,
-        borderWidth: 0.2,
-        alignSelf: 'center',
-        height: 1,
-        width: '50%',
     },
 });

@@ -17,16 +17,16 @@ export default StyleSheet.create({
         width: '80%',
     },
     left_button: {
-        top: 0,
         left: 20,
+        top: 0,
     },
     right_button: {
-        top: 0,
         right: 20,
+        top: 0,
     },
     screen_header_container: {
         alignItems: 'center',
-        width: '100%',
         marginTop: -10,
+        width: '100%',
     },
 });

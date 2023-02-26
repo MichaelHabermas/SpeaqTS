@@ -6,11 +6,11 @@ import { useTheme } from '../../styles/config/themes';
 const { color } = useTheme();
 
 export default StyleSheet.create({
-    menu_button_container: {
-        ...centered,
-    },
     club: {
         position: 'absolute',
+    },
+    menu_button_container: {
+        ...centered,
     },
     selection_item: {
         color: color.white,

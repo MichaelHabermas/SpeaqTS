@@ -59,8 +59,8 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
     };
 
     const determineNextCard = (remainingCardIdxs: number[] = deckIndices): void => {
-        const randomCardIdx: number =
-            remainingCardIdxs.length === 12
+        const randomCardIdx: number
+            = remainingCardIdxs.length === 12
                 ? getRandomIdx(remainingCardIdxs.length)
                 : remainingCardIdxs[getRandomIdx(remainingCardIdxs.length)];
 

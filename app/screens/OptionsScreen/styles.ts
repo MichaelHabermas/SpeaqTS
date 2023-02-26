@@ -6,6 +6,12 @@ import { useTheme } from '../../styles/config/themes';
 const { color } = useTheme();
 
 export default StyleSheet.create({
+    button_text: {
+        ...centered,
+        ...transparentTextShadow,
+        color: color.light_blue,
+        fontSize: 30,
+    },
     options_screen: {
         alignItems: 'center',
         width: '100%',
@@ -23,11 +29,5 @@ export default StyleSheet.create({
         fontSize: 19,
         marginBottom: 100,
         textAlign: 'center',
-    },
-    button_text: {
-        ...centered,
-        ...transparentTextShadow,
-        color: color.light_blue,
-        fontSize: 30,
     },
 });

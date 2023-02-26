@@ -24,11 +24,11 @@ export default StyleSheet.create({
         width: '33%',
     },
     game_card_front: {
-        position: 'absolute',
         backfaceVisibility: 'hidden',
+        position: 'absolute',
     },
     hidden_card: {
-        opacity: 0,
         backfaceVisibility: 'hidden',
+        opacity: 0,
     },
 });

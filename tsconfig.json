@@ -6,7 +6,6 @@
       "@App/*": ["app/*"],
       "lib/*": ["common/*"]
     },
-
     "allowJs": true,
     "allowSyntheticDefaultImports": true,
     "checkJs": false,
@@ -17,12 +16,12 @@
     "forceConsistentCasingInFileNames": true,
     "importHelpers": true,
     "inlineSources": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "lib": [
       "dom",
       "es2021"
     ],
-    "module": "commonjs",
+    // "module": "commonjs",
     "moduleResolution": "node",
     "noImplicitAny": false,
     "skipLibCheck": true,

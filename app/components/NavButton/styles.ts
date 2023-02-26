@@ -6,6 +6,12 @@ import { useTheme } from '../../styles/config/themes';
 const { color } = useTheme();
 
 export default StyleSheet.create({
+    icon: {
+        ...fullSize,
+    },
+    nav_button_container: {
+        borderRadius: 35,
+    },
     nav_button_over_container: {
         height: 69,
         shadowColor: color.black,
@@ -16,11 +22,5 @@ export default StyleSheet.create({
         shadowOpacity: 0.2,
         shadowRadius: 3,
         width: 69,
-    },
-    nav_button_container: {
-        borderRadius: 35,
-    },
-    icon: {
-        ...fullSize,
     },
 });

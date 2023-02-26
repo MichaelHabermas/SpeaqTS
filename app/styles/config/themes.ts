@@ -39,7 +39,7 @@ const defaultTheme: ITheme = {
         // needs to be cst as string[] for the Linear Gradient module
         main_button_gradient: [palette.paris_daisy_yellow, palette.Elphaba_green] as string[],
     },
-    baseUnit: baseUnit,
+    baseUnit,
     spacing: {
         S: baseUnit * 1.5, // currently unused, need?
         M: baseUnit * 2,

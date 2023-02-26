@@ -31,8 +31,7 @@
             // enable the rule specifically for TypeScript files
             "files": ["*.ts", "*.tsx"],
             "rules": {
-                "@typescript-eslint/explicit-function-return-type": "warn",
-                "prettier/prettier": ["error", { "endOfLine": "auto" }]
+                "@typescript-eslint/explicit-function-return-type": "warn"
             }
         }
     ],
@@ -89,13 +88,13 @@
                 },
                 "FunctionExpression": {
                     "parameters": "first"
-                }
+                },
+                "offsetTernaryExpressions": false
             }
         ],
         "key-spacing": "warn",
         "keyword-spacing": "warn",
         "linebreak-style": "off",
-        "multiline-ternary": ["warn", "always-multiline"],
         "no-await-in-loop": "warn",
         "no-bitwise": "warn",
         "no-case-declarations": "warn",
@@ -126,13 +125,13 @@
         "no-whitespace-before-property": "warn",
         "object-curly-spacing": ["warn", "always"],
         "object-shorthand": "warn",
-        "operator-linebreak": ["warn", "after", { "overrides": { "?": "before", ":": "before" } }],
+        "operator-linebreak": ["warn", "before", { "overrides": { "?": "before", ":": "before" } }],
         "prefer-const": "off",
         "prefer-destructuring": "warn",
         "prefer-object-spread": "warn",
         "prefer-promise-reject-errors": "warn",
         "prettier/prettier": ["warn", { "endOfLine": "auto" }],
-        "quotes": ["warn", "single"],
+        "quotes": "off",
         "radix": "warn",
         "require-await": "warn",
         "semi": ["warn", "always"],
@@ -156,7 +155,10 @@
         "react/jsx-tag-spacing": ["warn", { "beforeSelfClosing": "always" }],
         "react/jsx-uses-react": "warn",
         "react/jsx-uses-vars": "warn",
-        "react/jsx-wrap-multilines": "warn",
+        "react/jsx-wrap-multilines": [
+            "warn",
+            { "arrow": true, "return": true, "declaration": true }
+        ],
         "react/no-direct-mutation-state": "warn",
         "react/no-typos": "warn",
         "react/no-unescaped-entities": "warn",
@@ -180,7 +182,15 @@
         "@typescript-eslint/ban-types": "warn",
         "@typescript-eslint/consistent-type-assertions": "warn",
         "@typescript-eslint/consistent-type-definitions": "warn",
-        "@typescript-eslint/explicit-function-return-type": "off"
+        "@typescript-eslint/explicit-function-return-type": "off",
+        "@typescript-eslint/quotes": [
+            "warn",
+            "single",
+            {
+              "avoidEscape": true,
+              "allowTemplateLiterals": true
+            }
+          ]
     },
     "settings": {
         "import/ignore": ["react-native"],
