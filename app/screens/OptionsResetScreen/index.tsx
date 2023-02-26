@@ -2,15 +2,15 @@ import React from 'react';
 
 import s from './styles';
 import { assets } from '../../assets';
-import OptionsButton from '../../components/OptionsButton';
-import Screen from '../../components/Screen';
-import ScreenHeader from '../../components/ScreenHeader';
+import { OptionsButton } from '../../components/OptionsButton';
+import { Screen } from '../../components/Screen';
+import { ScreenHeader } from '../../components/ScreenHeader';
 import Text, { FontEnum } from '../../components/Text';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ScreenName } from '../../contexts/appContext/IAppContext';
 import { IScreenNavigationProps } from '../screenTypes';
 
-const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { resetProfile } = useAppContext();
 
     const handleReset = (): void => {
@@ -22,7 +22,7 @@ const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element
         <Screen darkScreen style={s.options_screen}>
             <ScreenHeader
                 showLeftButton
-                navLeft={() => navigation.navigate(ScreenName.Start)}
+                navLeft={(): boolean => navigation.navigate(ScreenName.Start)}
                 navLeftIcon={assets.buttons.backIconDark}
                 showTitle
                 title={'Options'}
@@ -36,5 +36,3 @@ const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element
         </Screen>
     );
 };
-
-export default OptionsResetScreen;

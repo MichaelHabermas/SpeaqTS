@@ -11,7 +11,7 @@ interface IStarSocket {
     isRight?: boolean;
 }
 
-const StarSocket = (props: IStarSocket): JSX.Element => {
+export const StarSocket = (props: IStarSocket): JSX.Element => {
     const { isFilled = false, isLeft, isRight } = props;
 
     const socketStyle = (): ViewStyle | null => {
@@ -30,5 +30,3 @@ const StarSocket = (props: IStarSocket): JSX.Element => {
         </View>
     );
 };
-
-export default StarSocket;

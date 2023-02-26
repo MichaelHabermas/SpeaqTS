@@ -3,14 +3,13 @@ import { View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
-import { ICard } from '../../contexts/appContext/IAppContext';
-import GameCard from '../GameCard';
+import { GameCard } from '../GameCard';
 
 interface IGameCardsContainer {
     handleCardTap: (cardText: string) => void;
 }
 
-const GameCardsContainer = (props: IGameCardsContainer): JSX.Element => {
+export const GameCardsContainer = (props: IGameCardsContainer): JSX.Element => {
     const { handleCardTap } = props;
 
     const { currentDeck } = useAppContext();
@@ -23,5 +22,3 @@ const GameCardsContainer = (props: IGameCardsContainer): JSX.Element => {
         </View>
     );
 };
-
-export default GameCardsContainer;

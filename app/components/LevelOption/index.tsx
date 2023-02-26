@@ -10,7 +10,7 @@ interface ILevelOption {
     isSelected: boolean;
 }
 
-const LevelOption = (props: ILevelOption): JSX.Element => {
+export const LevelOption = (props: ILevelOption): JSX.Element => {
     const { handleLevelSelection, level, isSelected } = props;
     const textStyle = level % 5 === 0 ? [s.level_option_text, s.red_text] : [s.level_option_text];
 
@@ -31,5 +31,3 @@ const LevelOption = (props: ILevelOption): JSX.Element => {
         </TouchableWithoutFeedback>
     );
 };
-
-export default LevelOption;

@@ -11,7 +11,7 @@ interface IMenuButton {
     title: string;
 }
 
-const MenuButton = (props: IMenuButton): JSX.Element => {
+export const MenuButton = (props: IMenuButton): JSX.Element => {
     const { chosen, onPress, title } = props;
 
     return (
@@ -25,5 +25,3 @@ const MenuButton = (props: IMenuButton): JSX.Element => {
         </Pressable>
     );
 };
-
-export default MenuButton;

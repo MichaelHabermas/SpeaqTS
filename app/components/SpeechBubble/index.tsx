@@ -1,16 +1,16 @@
 import React from 'react';
 import { Image, ImageStyle, StyleProp, View } from 'react-native';
 
+import s from './styles';
 import { ICharacter } from '../../contexts/appContext/IAppContext';
 import Text from '../Text';
-import s from './styles';
 
 interface ISpeechBubble {
     character: ICharacter;
     text: string;
 }
 
-const SpeechBubble = (props: ISpeechBubble): JSX.Element => {
+export const SpeechBubble = (props: ISpeechBubble): JSX.Element => {
     const { character, text } = props;
 
     return (
@@ -22,5 +22,3 @@ const SpeechBubble = (props: ISpeechBubble): JSX.Element => {
         </View>
     );
 };
-
-export default SpeechBubble;

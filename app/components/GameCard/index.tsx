@@ -21,7 +21,7 @@ type AnimatedStyle =
     | null
     | undefined;
 
-const GameCard = (props: IGameCard): JSX.Element => {
+export const GameCard = (props: IGameCard): JSX.Element => {
     const { card, handleCardTap } = props;
 
     const { userProfile, currentDeck } = useAppContext();
@@ -116,5 +116,3 @@ const GameCard = (props: IGameCard): JSX.Element => {
         </Pressable>
     );
 };
-
-export default GameCard;

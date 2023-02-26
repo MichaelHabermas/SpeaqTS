@@ -4,14 +4,14 @@ import { enableScreens } from 'react-native-screens';
 
 import { RootStackParamList } from './RootStackParams';
 import { ScreenName } from '../contexts/appContext/IAppContext';
-import GameOverScreen from '../screens/GameOverScreen';
-import GamePlayScreen from '../screens/GamePlayScreen';
-import HelpScreen from '../screens/HelpScreen';
-import LevelSelectScreen from '../screens/LevelSelectScreen';
-import OptionsResetScreen from '../screens/OptionsResetScreen';
-import OptionsScreen from '../screens/OptionsScreen';
-import StartScreen from '../screens/StartScreen';
-import UserProfileScreen from '../screens/UserProfileScreen';
+import { GameOverScreen } from '../screens/GameOverScreen';
+import { GamePlayScreen } from '../screens/GamePlayScreen';
+import { HelpScreen } from '../screens/HelpScreen';
+import { LevelSelectScreen } from '../screens/LevelSelectScreen';
+import { OptionsResetScreen } from '../screens/OptionsResetScreen';
+import { OptionsScreen } from '../screens/OptionsScreen';
+import { StartScreen } from '../screens/StartScreen';
+import { UserProfileScreen } from '../screens/UserProfileScreen';
 
 const Navigator = (): JSX.Element => {
     // Enable screens for better performance

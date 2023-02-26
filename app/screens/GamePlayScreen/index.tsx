@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 
 import { assets } from '../../assets';
-import GameCardsContainer from '../../components/GameCardsContainer';
-import Screen from '../../components/Screen';
-import ScreenHeader from '../../components/ScreenHeader';
-import SpeechBubble from '../../components/SpeechBubble';
-import StreakTracker from '../../components/StreakTracker';
+import { GameCardsContainer } from '../../components/GameCardsContainer';
+import { Screen } from '../../components/Screen';
+import { ScreenHeader } from '../../components/ScreenHeader';
+import { SpeechBubble } from '../../components/SpeechBubble';
+import { StreakTracker } from '../../components/StreakTracker';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import {
     ICard,
@@ -30,7 +30,7 @@ import { IScreenNavigationProps } from '../screenTypes';
 
 const INIT_STREAK = 12;
 
-const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { userProfile, gameSettings, currentDeck, setCurrentDeck } = useAppContext();
 
     const deckIndices: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
@@ -158,5 +158,3 @@ const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
         </Screen>
     );
 };
-
-export default GamePlayScreen;

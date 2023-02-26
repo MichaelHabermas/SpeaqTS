@@ -4,13 +4,13 @@ import { Image, View } from 'react-native';
 import s from './styles';
 import { assets } from '../../assets';
 import NavButtonSection from '../../components/NavButtonSection';
-import Screen from '../../components/Screen';
+import { Screen } from '../../components/Screen';
 import Text from '../../components/Text';
 import TriStarContainer from '../../components/TriStarContainer';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { IScreenNavigationProps } from '../screenTypes';
 
-const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { gameSettings } = useAppContext();
 
     /**
@@ -40,5 +40,3 @@ const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => 
         </Screen>
     );
 };
-
-export default GameOverScreen;

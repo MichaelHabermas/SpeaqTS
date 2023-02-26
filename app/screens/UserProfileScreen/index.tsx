@@ -4,11 +4,11 @@ import { Image, ImageStyle, Modal, Pressable, StyleProp, TouchableOpacity, View 
 import s from './styles';
 import { assets } from '../../assets';
 import { ButtonMain } from '../../components/ButtonMain';
-import OptionsButton from '../../components/OptionsButton';
-import Screen from '../../components/Screen';
-import ScreenHeader from '../../components/ScreenHeader';
+import { OptionsButton } from '../../components/OptionsButton';
+import { Screen } from '../../components/Screen';
+import { ScreenHeader } from '../../components/ScreenHeader';
 import Text, { FontEnum } from '../../components/Text';
-import VertScrollSelector from '../../components/VertScrollSelector';
+import { VertScrollSelector } from '../../components/VertScrollSelector';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { Gender, IUserProfile, Language, ScreenName } from '../../contexts/appContext/IAppContext';
 import { IScreenNavigationProps } from '../screenTypes';
@@ -27,7 +27,7 @@ const scrollOptions1: Language[] | string[] = [
 
 const scrollOptions2: Language[] | string[] = ['Choose', ...scrollOptions1];
 
-const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { setUserProfile, defaultUserProfile } = useAppContext();
 
     const [modalVisible, setModalVisible] = useState<boolean>(false);
@@ -45,7 +45,7 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
         if (gender !== newUserProfile?.gender) {
             setNewUserProfile({
                 ...newUserProfile,
-                gender: gender,
+                gender,
             });
         }
     };
@@ -68,7 +68,7 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 animationType='slide'
                 transparent={true}
                 visible={modalVisible}
-                onRequestClose={() => setModalVisible(!modalVisible)}
+                onRequestClose={(): void => setModalVisible(!modalVisible)}
             >
                 <View style={s.centered_view}>
                     <View style={s.modal_view}>
@@ -79,9 +79,9 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                         </Text>
                         <Pressable
                             style={[s.button, s.button_close]}
-                            onPress={() => setModalVisible(!modalVisible)}
+                            onPress={(): void => setModalVisible(!modalVisible)}
                         >
-                            <Text style={s.text_style}>Close</Text>
+                            <Text style={s.text_style}>{'Close'}</Text>
                         </Pressable>
                     </View>
                 </View>
@@ -102,7 +102,7 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                             {'Gender'}
                         </Text>
                         <TouchableOpacity
-                            onPress={() => setModalVisible(!modalVisible)}
+                            onPress={(): void => setModalVisible(!modalVisible)}
                             style={s.gender_info_button}
                         >
                             <Image
@@ -115,12 +115,12 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                     <View style={s.gender_buttons}>
                         <OptionsButton
                             isSelected={isUserFemale}
-                            onPress={() => handleSelectGender(Gender.Female)}
+                            onPress={(): void => handleSelectGender(Gender.Female)}
                             btnText={'Female'}
                         />
                         <OptionsButton
                             isSelected={!isUserFemale}
-                            onPress={() => handleSelectGender(Gender.Male)}
+                            onPress={(): void => handleSelectGender(Gender.Male)}
                             btnText={'Male'}
                         />
                     </View>
@@ -161,13 +161,9 @@ const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 </View>
 
                 <View style={s.save_container}>
-                    {newUserProfile?.languageToLearn &&
-                        <ButtonMain onPress={handleSaveProfile} title={'Save'} />
-                    }
+                    {newUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} title={'Save'} />}
                 </View>
             </View>
         </Screen>
     );
 };
-
-export default UserProfileScreen;

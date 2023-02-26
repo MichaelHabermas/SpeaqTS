@@ -1,10 +1,10 @@
 import React from 'react';
 import { View } from 'react-native';
 
-import StarSocket from '../StarSocket';
 import s from './styles';
+import { StarSocket } from '../StarSocket';
 
-const TriStarContainer = (): JSX.Element => {
+export const TriStarContainer = (): JSX.Element => {
     return (
         <View style={s.stars_container}>
             <StarSocket isLeft isFilled />
@@ -13,5 +13,3 @@ const TriStarContainer = (): JSX.Element => {
         </View>
     );
 };
-
-export default TriStarContainer;

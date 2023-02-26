@@ -2,12 +2,19 @@ import React from 'react';
 import { Pressable, View } from 'react-native';
 
 import s from './styles';
+import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { DeckName } from '../../contexts/appContext/IAppContext';
 import Text from '../Text';
 
-// TODO: add interface for props
-const DeckOption = ({ name, handleDeckSelection, isSelected = false }): JSX.Element => {
+interface DeckOptionProps {
+    name: DeckName;
+    isSelected?: boolean;
+}
+
+export const DeckOption = ({ name, isSelected = false }: DeckOptionProps): JSX.Element => {
+    const { handleDeckSelection } = useAppContext();
     return (
-        <Pressable onPress={() => handleDeckSelection(name)}>
+        <Pressable onPress={(): void => handleDeckSelection(name)}>
             <View style={{ marginHorizontal: 10 }}>
                 <View style={[s.container, s.not_selected_container]}>
                     <Text style={s.deck_option_text}>{name}</Text>
@@ -21,5 +28,3 @@ const DeckOption = ({ name, handleDeckSelection, isSelected = false }): JSX.Elem
         </Pressable>
     );
 };
-
-export default DeckOption;

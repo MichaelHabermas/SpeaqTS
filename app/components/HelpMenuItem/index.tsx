@@ -13,7 +13,7 @@ interface IHelpMenuItem {
     fontFam?: FontEnum;
 }
 
-const HelpMenuItem = (props: IHelpMenuItem): JSX.Element => {
+export const HelpMenuItem = (props: IHelpMenuItem): JSX.Element => {
     const { card, onPress, fontFam = FontEnum.bowlby } = props;
 
     return (
@@ -32,5 +32,3 @@ const HelpMenuItem = (props: IHelpMenuItem): JSX.Element => {
         </TouchableOpacity>
     );
 };
-
-export default HelpMenuItem;

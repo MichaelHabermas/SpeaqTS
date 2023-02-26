@@ -2,9 +2,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import { Image, ImageSourcePropType, ImageStyle, StyleProp, TouchableOpacity } from 'react-native';
 
+import s from './styles';
 import { StyleSheetTypes } from '../../styles/config/styles';
 import { useTheme } from '../../styles/config/themes';
-import s from './styles';
 
 interface INavButton {
     icon: ImageSourcePropType | undefined;
@@ -13,7 +13,7 @@ interface INavButton {
     shape?: StyleSheetTypes | StyleSheetTypes[];
 }
 
-const NavButton = (props: INavButton): JSX.Element => {
+export const NavButton = (props: INavButton): JSX.Element => {
     const { gradients } = useTheme();
     const { icon, onPress, positionAndSize, shape } = props;
 
@@ -25,5 +25,3 @@ const NavButton = (props: INavButton): JSX.Element => {
         </TouchableOpacity>
     );
 };
-
-export default NavButton;

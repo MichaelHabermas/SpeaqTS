@@ -4,13 +4,13 @@ import { ScrollView, View } from 'react-native';
 import s from './styles';
 import { assets } from '../../assets';
 import HelpMenuItem from '../../components/HelpMenuItem';
-import Screen from '../../components/Screen';
-import ScreenHeader from '../../components/ScreenHeader';
+import { Screen } from '../../components/Screen';
+import { ScreenHeader } from '../../components/ScreenHeader';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { IHelpCard, Language } from '../../contexts/appContext/IAppContext';
 import { IScreenNavigationProps } from '../screenTypes';
 
-const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { currentDeck, userProfile } = useAppContext();
 
     const [helpCards, setHelpCards] = useState<IHelpCard[]>([]);
@@ -56,5 +56,3 @@ const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
         </Screen>
     );
 };
-
-export default HelpScreen;

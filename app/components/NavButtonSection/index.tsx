@@ -8,12 +8,12 @@ import replay from '../../assets/buttons/replay_icon_dark.png';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ScreenName } from '../../contexts/appContext/IAppContext';
 import { IScreenNavigationProps } from '../../screens/screenTypes';
-import NavButton from '../NavButton';
+import { NavButton } from '../NavButton';
 
-const NavButtonSection = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const NavButtonSection = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { increaseLevel } = useAppContext();
 
-    const handleNavigation = (route: ScreenName, shouldProgress) => {
+    const handleNavigation = (route: ScreenName, shouldProgress: boolean): void => {
         if (shouldProgress) {
             increaseLevel();
         }
@@ -24,24 +24,22 @@ const NavButtonSection = ({ navigation }: IScreenNavigationProps): JSX.Element =
         <View style={s.nav_button_section_container}>
             <NavButton
                 icon={home}
-                onPress={() => handleNavigation(ScreenName.Start, true)}
+                onPress={(): void => handleNavigation(ScreenName.Start, true)}
                 positionAndSize={s.nav_button_section_nav_button_pos}
                 shape={s.nav_button_section_nav_button}
             />
             <NavButton
                 icon={replay}
-                onPress={() => handleNavigation(ScreenName.GamePlay, false)}
+                onPress={(): void => handleNavigation(ScreenName.GamePlay, false)}
                 positionAndSize={s.nav_button_section_nav_button_pos}
                 shape={s.nav_button_section_nav_button}
             />
             <NavButton
                 icon={next}
-                onPress={() => handleNavigation(ScreenName.GamePlay, true)}
+                onPress={(): void => handleNavigation(ScreenName.GamePlay, true)}
                 positionAndSize={s.nav_button_section_nav_button_pos}
                 shape={s.nav_button_section_nav_button}
             />
         </View>
     );
 };
-
-export default NavButtonSection;

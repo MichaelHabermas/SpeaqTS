@@ -2,7 +2,7 @@ import React from 'react';
 import { ImageSourcePropType, View } from 'react-native';
 
 import s from './styles';
-import NavButton from '../NavButton';
+import { NavButton } from '../NavButton';
 import Text, { FontEnum } from '../Text';
 
 interface IScreenHeader {
@@ -17,7 +17,7 @@ interface IScreenHeader {
     titleOffset?: number;
 }
 
-const ScreenHeader = (props: IScreenHeader): JSX.Element => {
+export const ScreenHeader = (props: IScreenHeader): JSX.Element => {
     const {
         navLeftIcon,
         navRightIcon,
@@ -46,5 +46,3 @@ const ScreenHeader = (props: IScreenHeader): JSX.Element => {
         </View>
     );
 };
-
-export default ScreenHeader;

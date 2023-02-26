@@ -3,10 +3,9 @@ import { ScrollView, View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
-import LevelOption from '../LevelOption';
+import { LevelOption } from '../LevelOption';
 
-
-const LevelSelectionContainer = (): JSX.Element => {
+export const LevelSelectionContainer = (): JSX.Element => {
     const { handleLevelSelection, levelOptions } = useAppContext();
 
     return (
@@ -26,5 +25,3 @@ const LevelSelectionContainer = (): JSX.Element => {
         </View>
     );
 };
-
-export default LevelSelectionContainer;

@@ -1,11 +1,11 @@
 import React from 'react';
 import { Image, ImageStyle, Platform, ScrollView, StyleProp, View } from 'react-native';
 
+import s from './styles';
 import { assets } from '../../assets';
 import { IUserProfile, Language } from '../../contexts/appContext/IAppContext';
 import { StyleSheetTypes } from '../../styles/config/styles';
 import Text from '../Text';
-import s from './styles';
 
 interface IVertScrollSelector {
     profile: IUserProfile;
@@ -19,7 +19,7 @@ interface IVertScrollSelector {
 const SELECTION_WIDTH = 190;
 const SPACING_FOR_SELECTION_INSET = 60;
 
-const VertScrollSelector = (props: IVertScrollSelector): JSX.Element => {
+export const VertScrollSelector = (props: IVertScrollSelector): JSX.Element => {
     const { profile, scrollOptions, setNewProfile, style, value } = props;
 
     const handleScroll = (e): void => {
@@ -74,5 +74,3 @@ const VertScrollSelector = (props: IVertScrollSelector): JSX.Element => {
         </View>
     );
 };
-
-export default VertScrollSelector;

@@ -12,7 +12,7 @@ interface IOptionsButton {
     style?: StyleSheetTypes;
 }
 
-const OptionsButton = (props: IOptionsButton): JSX.Element => {
+export const OptionsButton = (props: IOptionsButton): JSX.Element => {
     const { isSelected = false, onPress, style, btnText = 'TEST' } = props;
 
     return (
@@ -32,5 +32,3 @@ const OptionsButton = (props: IOptionsButton): JSX.Element => {
         </Pressable>
     );
 };
-
-export default OptionsButton;
