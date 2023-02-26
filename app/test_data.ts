@@ -3,7 +3,7 @@ import { DeckName, Gender, ICharacter, IDeckSettings, ILevels, Language } from '
 
 const characters: ICharacter[] = [
     {
-        id: 'char1',
+        id: 'Toby',
         name: {
             [Language.English]: 'Toby',
             [Language.Spanish]: 'José',
@@ -16,7 +16,7 @@ const characters: ICharacter[] = [
         gender: Gender.Male,
     },
     {
-        id: 'char2',
+        id: 'Sasha',
         name: {
             [Language.English]: 'Sasha',
             [Language.Spanish]: 'Guadalupe',
@@ -29,7 +29,7 @@ const characters: ICharacter[] = [
         gender: Gender.Female,
     },
     {
-        id: 'char3',
+        id: 'Steven',
         name: {
             [Language.English]: 'Steven',
             [Language.Spanish]: 'Manuel',
@@ -42,7 +42,7 @@ const characters: ICharacter[] = [
         gender: Gender.Male,
     },
     {
-        id: 'char4',
+        id: 'Andrea',
         name: {
             [Language.English]: 'Andrea',
             [Language.Spanish]: 'Andrea',
@@ -55,7 +55,7 @@ const characters: ICharacter[] = [
         gender: Gender.Female,
     },
     {
-        id: 'char5',
+        id: 'Jessica',
         name: {
             [Language.English]: 'Jessica',
             [Language.Spanish]: 'Lucia',
