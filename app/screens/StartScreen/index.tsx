@@ -22,9 +22,7 @@ const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
         <Screen style={s.start_screen}>
             <ScreenHeader
                 showLeftButton
-                navLeft={(): void => {
-                    navigation.navigate(OptionsReset);
-                }}
+                navLeft={(): boolean => navigation.navigate(OptionsReset)}
                 navLeftIcon={assets.buttons.optionsIconLight}
                 // TODO: this is where the store btn will go
             />

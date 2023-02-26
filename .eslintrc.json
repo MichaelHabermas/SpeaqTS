@@ -8,7 +8,6 @@
     "extends": [
         // "react-app",
         // "react-app/jest",
-        "plugin:react-native-a11y/all",
         "eslint:recommended",
         "plugin:@typescript-eslint/eslint-recommended",
         "plugin:@typescript-eslint/recommended",
@@ -19,7 +18,6 @@
         "plugin:import/errors",
         "plugin:import/warnings",
         "plugin:import/typescript",
-        "plugin:jsx-a11y/recommended",
         "plugin:prettier/recommended",
         "plugin:i18next/recommended",
         "prettier"
