@@ -1,0 +1,74 @@
+{
+    "characters": [
+        {
+            "id": "Toby",
+            "name": {
+                "ENGLISH": "Toby",
+                "SPANISH": "José",
+                "FRENCH": "François",
+                "ITALIAN": "Mattia",
+                "GERMAN": "Siegfried",
+                "RUSSIAN": "Борис"
+            },
+            "image": null,
+            "gender": "MALE",
+            "voice": null
+        },
+        {
+            "id": "Sasha",
+            "name": {
+                "ENGLISH": "Sasha",
+                "SPANISH": "Guadalupe",
+                "FRENCH": "Sacha",
+                "ITALIAN": "Francesca",
+                "GERMAN": "Zelda",
+                "RUSSIAN": "Наташа"
+            },
+            "image": null,
+            "gender": "FEMALE",
+            "voice": null
+        },
+        {
+            "id": "Steven",
+            "name": {
+                "ENGLISH": "Steven",
+                "SPANISH": "Manuel",
+                "FRENCH": "Pierre",
+                "ITALIAN": "Giovanni",
+                "GERMAN": "Jürgen",
+                "RUSSIAN": "Гриша"
+            },
+            "image": null,
+            "gender": "MALE",
+            "voice": null
+        },
+        {
+            "id": "Andrea",
+            "name": {
+                "ENGLISH": "Andrea",
+                "SPANISH": "Andrea",
+                "FRENCH": "Amélie",
+                "ITALIAN": "Bella",
+                "GERMAN": "Hilde",
+                "RUSSIAN": "Anastassia"
+            },
+            "image": null,
+            "gender": "FEMALE",
+            "voice": null
+        },
+        {
+            "id": "Jessica",
+            "name": {
+                "ENGLISH": "Jessica",
+                "SPANISH": "Lucia",
+                "FRENCH": "Camille",
+                "ITALIAN": "Giorgia",
+                "GERMAN": "Gretchen",
+                "RUSSIAN": "Оксана"
+            },
+            "image": null,
+            "gender": "FEMALE",
+            "voice": null
+        }
+    ]
+}

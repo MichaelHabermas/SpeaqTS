@@ -35,13 +35,15 @@ export enum ScreenName {
     UserProfile = 'USER_PROFILE',
 }
 
+// TODO: make names map so the languages show up as their native form in the app 
+// TODO: change values to CAPITAL_CASE
 export enum Language {
-    English = 'English',
-    Spanish = 'Spanish',
-    French = 'French',
-    Italian = 'Italian',
-    German = 'German',
-    Russian = 'Russian',
+    English = 'ENGLISH',
+    Spanish = 'SPANISH',
+    French = 'FRENCH',
+    Italian = 'ITALIAN',
+    German = 'GERMAN',
+    Russian = 'RUSSIAN',
 }
 
 export interface ICard extends IImageAsset {
