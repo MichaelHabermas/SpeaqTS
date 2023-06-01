@@ -1,3 +1,4 @@
+import betaTitle from './beta_title.png';
 import screenBG from './bg.png';
 import screenBGOverlay from './bg_screen.png';
 import blueBanner from './blue_banner.png';
@@ -18,4 +19,5 @@ export const menuAssets = {
     star,
     starSocket,
     blueBanner,
+    betaTitle,
 };

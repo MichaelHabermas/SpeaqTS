@@ -28,7 +28,7 @@ export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
 
             {/* TODO: 1 look at the way style is cast, and maybe find a better way */}
 
-            <Image source={assets.menuAssets.speaqLogo} style={s.logo as StyleProp<ImageStyle>} />
+            <Image source={assets.menuAssets.betaTitle} style={s.logo as StyleProp<ImageStyle>} />
             <ButtonMain
                 text={'Start'}
                 onPress={(): boolean => navigation.navigate(isProfileCreated ? LevelSelect : UserProfile)}
