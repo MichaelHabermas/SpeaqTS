@@ -17,7 +17,7 @@ import {
     ScreenName,
 } from '../../contexts/appContext/IAppContext';
 import { characters, languageLevels } from '../../test_data';
-import { deckShuffle, getRandomIdx } from '../../utils/gameLogic';
+import { deckShuffle, getRandomIdx } from '../../utils/gameLogic/gameLogic';
 import { IScreenNavigationProps } from '../screenTypes';
 
 /**
@@ -29,11 +29,11 @@ import { IScreenNavigationProps } from '../screenTypes';
  **/
 
 const INIT_STREAK = 12;
+const DECK_INDICES: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
 export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { userProfile, gameSettings, currentDeck, setCurrentDeck } = useAppContext();
 
-    const deckIndices: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
     const initialIndex: number = getRandomIdx(INIT_STREAK);
     const currLanguage: Language = userProfile.languageToLearn ?? Language.English;
     const defaultCurrCardToChoose: ICardChoice = {
@@ -42,7 +42,7 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
     };
     const level: ILevelParts = languageLevels[currLanguage].levels[gameSettings.currentLevel ?? 1];
 
-    const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(deckIndices);
+    const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(DECK_INDICES);
     const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>(defaultCurrCardToChoose);
     const [streak, setStreak] = useState<number>(INIT_STREAK);
     const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
@@ -58,7 +58,7 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
         setStreak(12);
     };
 
-    const determineNextCard = (remainingCardIdxs: number[] = deckIndices): void => {
+    const determineNextCard = (remainingCardIdxs: number[] = DECK_INDICES): void => {
         const randomCardIdx: number = remainingCardIdxs.length === 12 
             ? getRandomIdx(remainingCardIdxs.length)
             : remainingCardIdxs[getRandomIdx(remainingCardIdxs.length)];

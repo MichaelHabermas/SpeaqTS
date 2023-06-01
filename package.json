@@ -75,7 +75,7 @@
   "prettier": {
     "singleQuote": true,
     "parser": "typescript",
-    "printWidth": 120,
+    "printWidth": 140,
     "tabWidth": 4,
     "trailingComma": "all",
     "jsxSingleQuote": true,

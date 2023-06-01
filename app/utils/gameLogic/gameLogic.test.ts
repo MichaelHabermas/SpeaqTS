@@ -1,6 +1,6 @@
 import { deckShuffle } from './gameLogic';
-import { assets } from '../assets/';
-import { ICard, Language } from '../contexts/appContext/IAppContext';
+import { assets } from '../../assets';
+import { ICard, Language } from '../../contexts/appContext/IAppContext';
 
 describe('Sanity Test: Utils', () => {
     it('Is Running', () => {
