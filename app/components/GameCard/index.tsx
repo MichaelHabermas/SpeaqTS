@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef } from 'react';
-import { Animated, ImageStyle, Platform, Pressable, RegisteredStyle } from 'react-native';
+import { Animated, ImageStyle, Platform, Pressable, RegisteredStyle, View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -86,33 +86,35 @@ export const GameCard = (props: IGameCard): JSX.Element => {
     };
 
     return (
-        <Pressable style={s.game_card_container} onPress={handleValidCardFlip}>
-            <Animated.Image
-                style={{ ...s.game_card, ...flipToBackStyle } as AnimatedStyle}
-                source={assets.cards.otherCards.cBack}
-            />
-            <Animated.Image
-                style={
+        <View style={s.game_card_container} >
+            <Pressable onPress={handleValidCardFlip}>
+                <Animated.Image
+                    style={{ ...s.game_card, ...flipToBackStyle } as AnimatedStyle}
+                    source={assets.cards.otherCards.cBack}
+                />
+                <Animated.Image
+                    style={
                     {
                         ...s.game_card,
                         ...s.game_card_front,
                         ...flipToFrontStyle,
                         ...isHidden,
                     } as AnimatedStyle
-                }
-                source={assets.cards.otherCards.cFront}
-            />
-            <Animated.Image
-                style={
+                    }
+                    source={assets.cards.otherCards.cFront}
+                />
+                <Animated.Image
+                    style={
                     {
                         ...s.game_card,
                         ...s.game_card_front,
                         ...flipToFrontStyle,
                         ...isHidden,
                     } as AnimatedStyle
-                }
-                source={card.image}
-            />
-        </Pressable>
+                    }
+                    source={card.image}
+                />
+            </Pressable>
+        </View>
     );
 };

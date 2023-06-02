@@ -21,7 +21,7 @@ export interface ITheme {
 
 const baseUnit = 10;
 
-const defaultTheme: ITheme = {
+export const defaultTheme: ITheme = {
     color: {
         black: palette.black,
         black_transparent: palette.black_transparent,

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { FlatList, View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
@@ -16,9 +16,14 @@ export const GameCardsContainer = (props: IGameCardsContainer): JSX.Element => {
 
     return (
         <View style={s.game_cards_container}>
-            {currentDeck.map((card) => (
-                <GameCard key={card.id} card={card} handleCardTap={handleCardTap} />
-            ))}
+            <FlatList 
+                data={currentDeck}
+                renderItem={({ item }): JSX.Element => <GameCard card={item} key={item.id} handleCardTap={handleCardTap} />}
+                keyExtractor={(item): string => String(item.id)} 
+                numColumns={3}
+                contentContainerStyle={s.contentContainerStyle}
+                columnWrapperStyle={s.columnWrapper}
+            />
         </View>
     );
 };

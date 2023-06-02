@@ -16,7 +16,8 @@ export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
     const { isProfileCreated } = useAppContext();
 
     const { OptionsReset, UserProfile, LevelSelect } = ScreenName;
-
+    
+    /* TODO: 1 look at the way style is cast (as StyleProp<ImageStyle>), and maybe find a better way? */
     return (
         <Screen style={s.start_screen}>
             <ScreenHeader
@@ -25,8 +26,6 @@ export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
                 navLeftIcon={assets.buttons.optionsIconLight}
                 // TODO: this is where the store btn will go
             />
-
-            {/* TODO: 1 look at the way style is cast, and maybe find a better way */}
 
             <Image source={assets.menuAssets.betaTitle} style={s.logo as StyleProp<ImageStyle>} />
             <ButtonMain
