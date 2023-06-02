@@ -10,7 +10,7 @@ export default StyleSheet.create({
     },
     screen: {
         flex: 1,
-        paddingTop: Constants.statusBarHeight,
+        paddingTop: Constants.statusBarHeight + 10,
         width: '100%',
     },
     view: {
