@@ -15,7 +15,7 @@ export default StyleSheet.create({
     },
     centered_view: {
         ...flexCentered,
-        marginTop: 22,
+        marginBottom: 22,
     },
     gender_buttons: {
         flexDirection: 'row',
@@ -32,7 +32,7 @@ export default StyleSheet.create({
         height: 26,
         position: 'absolute',
         right: -20,
-        top: 0,
+        top: -5,
         width: 26,
     },
     language_field: {
@@ -42,8 +42,10 @@ export default StyleSheet.create({
         width: '100%',
     },
     modal_text: {
-        fontSize: baseUnit * 3,
+        fontSize: baseUnit * 2.5,
         marginBottom: baseUnit * 1.5,
+        paddingHorizontal: 10,
+        paddingVertical: 15,
     },
     modal_view: {
         alignItems: 'center',
@@ -81,7 +83,6 @@ export default StyleSheet.create({
     text_style: {
         color: color.white,
         fontSize: baseUnit * 2,
-        fontWeight: 'bold',
         paddingHorizontal: baseUnit,
         textAlign: 'center',
     },

@@ -72,9 +72,9 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
             >
                 <View style={s.centered_view}>
                     <View style={s.modal_view}>
-                        <Text style={s.modal_text}>
+                        <Text style={s.modal_text} maxLines={10}>
                             {
-                                'Some languages affect the words or conjugations they use depending on the gender of the speaker and/or the responder.'
+                                'Some languages affect the words or conjugations they use, depending on the gender of the speaker and/or the responder.'
                             }
                         </Text>
                         <Pressable

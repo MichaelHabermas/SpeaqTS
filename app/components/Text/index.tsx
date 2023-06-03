@@ -12,15 +12,18 @@ export enum FontEnum {
 
 interface IAppText {
     children: ReactNode;
+    maxLines?: number;
     fontFam?: FontEnum;
     style?: StyleSheetTypes | StyleSheetTypes[];
 }
 
 const AppText = (props: IAppText): JSX.Element => {
-    const { children, fontFam = FontEnum.alfa, style } = props;
+    const { children, fontFam = FontEnum.alfa, style, maxLines } = props;
+
+    const numberOfLines = maxLines ?? 4;
 
     return (
-        <Text numberOfLines={4} style={[s.base_text, style, { fontFamily: fontFam }]}>
+        <Text numberOfLines={numberOfLines} style={[s.base_text, style, { fontFamily: fontFam }]}>
             {children}
         </Text>
     );
