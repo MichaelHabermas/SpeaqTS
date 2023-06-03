@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
@@ -10,13 +10,12 @@ export const DeckSelectionContainer = (): JSX.Element => {
 
     return (
         <View style={s.deck_selection_container}>
-            <ScrollView showsVerticalScrollIndicator={false}>
-                <View style={s.deck_selection_sub_container}>
-                    {deckOptions.map((deck) => (
-                        <DeckOption key={deck.name} name={deck.name} isSelected={deck.isSelected} />
-                    ))}
-                </View>
-            </ScrollView>
+            <FlatList 
+                keyExtractor={({ name }): string => name}
+                data={deckOptions}
+                showsVerticalScrollIndicator={false}
+                renderItem={({ item }): JSX.Element => <DeckOption name={item.name} isSelected={item.isSelected} />}
+            />
         </View>
     );
 };

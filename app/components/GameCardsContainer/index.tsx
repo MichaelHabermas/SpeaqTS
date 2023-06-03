@@ -17,12 +17,12 @@ export const GameCardsContainer = (props: IGameCardsContainer): JSX.Element => {
     return (
         <View style={s.game_cards_container}>
             <FlatList 
+                keyExtractor={({ id }): string => id} 
                 data={currentDeck}
-                renderItem={({ item }): JSX.Element => <GameCard card={item} key={item.id} handleCardTap={handleCardTap} />}
-                keyExtractor={(item): string => String(item.id)} 
                 numColumns={3}
                 contentContainerStyle={s.contentContainerStyle}
                 columnWrapperStyle={s.columnWrapper}
+                renderItem={({ item }): JSX.Element => <GameCard card={item} key={item.id} handleCardTap={handleCardTap} />}
             />
         </View>
     );

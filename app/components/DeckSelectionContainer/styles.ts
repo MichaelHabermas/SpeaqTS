@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { fullSize, platformBottom } from '../../styles/config/styles';
+import { platformBottom } from '../../styles/config/styles';
 
 export default StyleSheet.create({
     deck_selection_container: {
@@ -10,8 +10,5 @@ export default StyleSheet.create({
         marginBottom: platformBottom,
         position: 'absolute',
         width: '80%',
-    },
-    deck_selection_sub_container: {
-        ...fullSize,
     },
 });

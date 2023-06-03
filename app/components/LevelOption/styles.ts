@@ -5,12 +5,11 @@ import { useTheme } from '../../styles/config/themes';
 
 const { color, baseUnit } = useTheme();
 
+// TODO: use "gap" instead of "margin" for spacing
 export default StyleSheet.create({
     level_option_container: {
         borderRadius: baseUnit * 1.5,
         height: baseUnit * 15,
-        marginBottom: baseUnit,
-        marginRight: baseUnit,
         width: baseUnit * 10.5,
     },
     level_option_not_selected_container: {
@@ -28,10 +27,10 @@ export default StyleSheet.create({
         shadowRadius: baseUnit / 2,
     },
     level_option_text: {
+        ...transparentTextShadow,
         color: color.light_blue,
         fontSize: baseUnit * 6,
         textAlign: 'center',
-        ...transparentTextShadow,
         width: '100%',
     },
     red_text: {

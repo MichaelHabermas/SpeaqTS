@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
@@ -10,18 +10,20 @@ export const LevelSelectionContainer = (): JSX.Element => {
 
     return (
         <View style={s.level_selection_container}>
-            <ScrollView showsVerticalScrollIndicator={false}>
-                <View style={s.level_selection_container_sub_container}>
-                    {levelOptions.map((levelCard) => (
-                        <LevelOption
-                            key={levelCard.level}
-                            isSelected={levelCard.isSelected}
-                            handleLevelSelection={handleLevelSelection}
-                            level={levelCard.level}
-                        />
-                    ))}
-                </View>
-            </ScrollView>
+            <FlatList 
+                keyExtractor={(item): string => String(item.level)} 
+                data={levelOptions}
+                numColumns={3}
+                showsVerticalScrollIndicator={false}
+                columnWrapperStyle={s.column_wrapper}
+                renderItem={({ item }): JSX.Element => (
+                    <LevelOption
+                        isSelected={item.isSelected}
+                        handleLevelSelection={handleLevelSelection}
+                        level={item.level}
+                    />
+                )}
+            />
         </View>
     );
 };

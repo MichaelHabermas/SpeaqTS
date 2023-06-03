@@ -86,24 +86,20 @@ const useProvideApp = (): IAppContext => {
     };
 
     const handleLevelSelection = (level: number): void => {
-        setLevelOptions(
-            levelOptions.map((levelOption) =>
-                levelOption.level === level
-                    ? { ...levelOption, isSelected: true }
-                    : { ...levelOption, isSelected: false },
-            ),
-        );
+        setLevelOptions((prev) => prev.map((levelOption) =>
+            levelOption.level === level
+                ? { ...levelOption, isSelected: true }
+                : { ...levelOption, isSelected: false },
+        ));
         setGameSettings({ ...gameSettings, currentLevel: level });
     };
 
     const handleDeckSelection = (deckName: DeckName): void => {
-        setDeckOptions(
-            deckOptions.map((deckOption) =>
-                deckOption.name === deckName
-                    ? { ...deckOption, isSelected: true }
-                    : { ...deckOption, isSelected: false },
-            ),
-        );
+        setDeckOptions((prev) => prev.map((deckOption) =>
+            deckOption.name === deckName
+                ? { ...deckOption, isSelected: true }
+                : { ...deckOption, isSelected: false },
+        ));
         setGameSettings({ ...gameSettings, currentDeckName: deckName });
     };
 

@@ -37,31 +37,22 @@ export const VertScrollSelector = (props: IVertScrollSelector): JSX.Element => {
         <View style={[s.vertScrollSelectorContainer, style]}>
             <Image source={assets.menuAssets.menuItemMarker} style={s.indicator as StyleProp<ImageStyle>} />
             <ScrollView
-                contentContainerStyle={{
-                    // contentInset alternative for Android
-                    paddingHorizontal:
-                        // Horizontal spacing before and after the ScrollView
-                        Platform.OS === 'android' ? SPACING_FOR_SELECTION_INSET : 0,
+                contentContainerStyle={{ // contentInset alternative for Android
+                    paddingHorizontal: Platform.OS === 'android' ? SPACING_FOR_SELECTION_INSET : 0, // Horizontal spacing before and after the ScrollView
                 }}
-                contentInset={{
-                    // iOS ONLY
+                contentInset={{ // iOS ONLY
                     top: 0,
-                    // Left spacing for the very first card
-                    left: SPACING_FOR_SELECTION_INSET,
+                    left: SPACING_FOR_SELECTION_INSET, // Left spacing for the very first card
                     bottom: 0,
-                    // Right spacing for the very last card
-                    right: SPACING_FOR_SELECTION_INSET,
+                    right: SPACING_FOR_SELECTION_INSET, // Right spacing for the very last card
                 }}
-                decelerationRate='fast'
-                // Change the direction to horizontal
+                decelerationRate={'fast'}
                 horizontal
                 onScroll={(e): void => handleScroll(e)}
-                // Reduce the number of events fired
-                scrollEventThrottle={16000}
+                scrollEventThrottle={16000} // Reduce the number of events fired
                 showsHorizontalScrollIndicator={false}
                 snapToAlignment='center'
-                // Calculate the size for a card including marginLeft and marginRight
-                snapToInterval={SELECTION_WIDTH + 10}
+                snapToInterval={SELECTION_WIDTH + 10} // Calculate the size for a card including marginLeft and marginRight
             >
                 {scrollOptions.map((option, index) => {
                     return (

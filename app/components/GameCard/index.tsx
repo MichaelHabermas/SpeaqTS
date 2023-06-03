@@ -5,7 +5,6 @@ import s from './styles';
 import { assets } from '../../assets';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ICard, Language } from '../../contexts/appContext/IAppContext';
-import { StyleSheetTypes } from '../../styles/config/styles';
 
 interface IGameCard {
     card: ICard;
@@ -28,7 +27,7 @@ export const GameCard = (props: IGameCard): JSX.Element => {
 
     const flipAnimation = useRef(new Animated.Value(0)).current;
     // TODO: type me please
-    const isHidden: StyleSheetTypes | boolean = Platform.OS === 'android' && card.isFlipped && s.hidden_card;
+    const isHidden: boolean = card.isFlipped;
 
     let flipRotation = 0;
 
@@ -89,7 +88,7 @@ export const GameCard = (props: IGameCard): JSX.Element => {
         <View style={s.game_card_container} >
             <Pressable onPress={handleValidCardFlip}>
                 <Animated.Image
-                    style={{ ...s.game_card, ...flipToBackStyle } as AnimatedStyle}
+                    style={{ ...flipToBackStyle } as AnimatedStyle}
                     source={assets.cards.otherCards.cBack}
                 />
                 <Animated.Image
@@ -98,7 +97,7 @@ export const GameCard = (props: IGameCard): JSX.Element => {
                         ...s.game_card,
                         ...s.game_card_front,
                         ...flipToFrontStyle,
-                        ...isHidden,
+                        ...(isHidden && s.hidden_card),
                     } as AnimatedStyle
                     }
                     source={assets.cards.otherCards.cFront}
@@ -109,7 +108,7 @@ export const GameCard = (props: IGameCard): JSX.Element => {
                         ...s.game_card,
                         ...s.game_card_front,
                         ...flipToFrontStyle,
-                        ...isHidden,
+                        ...(isHidden && s.hidden_card),
                     } as AnimatedStyle
                     }
                     source={card.image}

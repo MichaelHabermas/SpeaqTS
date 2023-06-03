@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -36,22 +36,19 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 title={'Help'}
             />
             <View style={s.help_screen_container}>
-                <ScrollView showsVerticalScrollIndicator={false}>
-                    <View style={s.help_screen_sub_container}>
-                        {helpCards.map((card) => (
-                            <View key={card.id}>
-                                <HelpMenuItem
-                                    card={card}
-                                    onPress={(): void => {
-                                        // TODO: have the card audio play here
-                                        console.log(`Card ${card.name} pressed`);
-                                    }}
-                                />
-                                <View style={s.help_divider} />
-                            </View>
-                        ))}
-                    </View>
-                </ScrollView>
+                <FlatList 
+                    data={helpCards}
+                    keyExtractor={({ id }): string => id} 
+                    renderItem={({ item }): JSX.Element =>
+                        (<HelpMenuItem
+                            card={item}
+                            onPress={(): void => {
+                                // TODO: have the card audio play here
+                                console.log(`Card ${item.name} pressed`);
+                            }}
+                        />)
+                    }
+                />
             </View>
         </Screen>
     );

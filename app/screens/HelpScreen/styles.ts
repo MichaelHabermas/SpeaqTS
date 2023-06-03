@@ -1,19 +1,8 @@
 import { StyleSheet } from 'react-native';
 
-import { fullSize, platformBottom } from '../../styles/config/styles';
-import { useTheme } from '../../styles/config/themes';
-
-const { color } = useTheme();
+import { platformBottom } from '../../styles/config/styles';
 
 export default StyleSheet.create({
-    help_divider: {
-        alignSelf: 'center',
-        borderColor: color.white,
-        borderStyle: 'solid',
-        borderWidth: 0.2,
-        height: 1,
-        width: '50%',
-    },
     help_screen_container: {
         alignSelf: 'center',
         bottom: 0,
@@ -24,8 +13,5 @@ export default StyleSheet.create({
     },
     help_screen_screen: {
         width: '100%',
-    },
-    help_screen_sub_container: {
-        ...fullSize,
     },
 });
