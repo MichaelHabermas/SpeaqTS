@@ -25,7 +25,6 @@ import { IScreenNavigationProps } from '../screenTypes';
  * 1. Make sure progress is saved to (local data?) so can persist between sessions
  * 2. Determine need and uses of, if/then design and implement a scoring system
  * 3. Create working game session with (local state? Reducer?)
- * 4. Get LanguageLevels and decks from (the server? dynamically? etc?)
  **/
 
 const INIT_STREAK = 12;
@@ -42,7 +41,7 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
     };
     const level: ILevelParts = languageLevels[currLanguage].levels[gameSettings.currentLevel ?? 1];
 
-    const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(DECK_INDICES);
+    const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(DECK_INDICES.filter((idx) => idx !== initialIndex));
     const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>(defaultCurrCardToChoose);
     const [streak, setStreak] = useState<number>(INIT_STREAK);
     const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
@@ -116,26 +115,25 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
     };
 
     useEffect(() => {
-        resetGame();
-    }, []);
-
-    useEffect(() => {
         setRequestIdx(getRandomIdx(requests.length));
-    }, [currCardToChoose.cardText]);
+    }, [currCardToChoose?.cardText]);
 
     useEffect(() => {
         setBubbleText();
     }, [currentDeck, remainingCardIdxs]);
 
     useEffect(() => {
+        // handles challenge levels
         if (gameSettings.currentLevel && gameSettings.currentLevel % 5 === 0) {
             let newRequests: ISentenceParts[] = [];
+
             for (let i = 4; i > 0; i--) {
                 newRequests = [
                     ...newRequests,
                     ...languageLevels[currLanguage].levels[((gameSettings.currentLevel ?? 5) - i).toString()].sentences,
                 ];
             }
+
             setRequests(newRequests);
         } else {
             setRequests(level.sentences);

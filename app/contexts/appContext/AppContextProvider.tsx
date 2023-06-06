@@ -16,20 +16,20 @@ import { decks, languageLevels } from '../../test_data';
 
 const AppContext = createContext<IAppContext>({} as IAppContext);
 
+const defaultUserProfile: IUserProfile = {
+    gender: Gender.Female,
+    userLanguage: Language.English, // TODO: make Translator and change this
+    languageToLearn: null,
+};
+
+const defaultGameSettings: IGameSettings = {
+    currentGame: Games.MatchAndMemory,
+    currentLevel: 1,
+    currentDeckName: null,
+};
+
 const useProvideApp = (): IAppContext => {
     // const [state, dispatch] = useReducer(appReducer, {});
-
-    const defaultUserProfile: IUserProfile = {
-        gender: Gender.Female,
-        userLanguage: Language.English, // TODO: make Translator and change this
-        languageToLearn: null,
-    };
-
-    const defaultGameSettings: IGameSettings = {
-        currentGame: Games.MatchAndMemory,
-        currentLevel: 1,
-        currentDeckName: null,
-    };
 
     const [userProfile, setUserProfile] = useState<IUserProfile>(defaultUserProfile);
     const [gameSettings, setGameSettings] = useState<IGameSettings>(defaultGameSettings);
@@ -38,21 +38,6 @@ const useProvideApp = (): IAppContext => {
     const [levelOptions, setLevelOptions] = useState<IGameLevel[]>([]);
     const deckOptionsArray: string[] = Object.keys(DeckName);
     const isProfileCreated = !!userProfile.languageToLearn;
-
-    useEffect(() => {
-        setLevelOptions(createLevelOptions());
-        setDeckOptions(createDeckOptions());
-    }, []);
-
-    useEffect(() => {
-        setLevelOptions(createLevelOptions());
-    }, [userProfile.languageToLearn]);
-
-    useEffect(() => {
-        if (gameSettings.currentDeckName) {
-            setCurrentDeck(decks[gameSettings.currentDeckName].deck);
-        }
-    }, [gameSettings.currentDeckName]);
 
     const createLevelOptions = (): IGameLevel[] => {
         const currLevelOptions: IGameLevel[] = [];
@@ -122,6 +107,21 @@ const useProvideApp = (): IAppContext => {
             });
         }
     };
+
+    useEffect(() => {
+        setLevelOptions(createLevelOptions());
+        setDeckOptions(createDeckOptions());
+    }, []);
+
+    useEffect(() => {
+        setLevelOptions(createLevelOptions());
+    }, [userProfile.languageToLearn]);
+
+    useEffect(() => {
+        if (gameSettings.currentDeckName) {
+            setCurrentDeck(decks[gameSettings.currentDeckName].deck);
+        }
+    }, [gameSettings.currentDeckName]);
 
     return {
         // app (maybe)
