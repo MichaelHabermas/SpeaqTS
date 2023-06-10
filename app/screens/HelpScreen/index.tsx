@@ -15,16 +15,20 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
 
     const [helpCards, setHelpCards] = useState<IHelpCard[]>([]);
 
-    useEffect(() => {
-        const helpCards: IHelpCard[] = currentDeck.map((card) => {
-            return {
-                id: card.id,
-                image: card.image,
-                name: card.languages[userProfile.languageToLearn ?? Language.English],
-            };
-        });
+    const updateHelpCards = (): void => {
+        const currLanguageToLearn: Language = userProfile.languageToLearn ?? Language.English;
+        const helpCards: IHelpCard[] = currentDeck.map((card) => ({
+            id: card.id,
+            image: card.image,
+            name: card.languages[currLanguageToLearn],
+        }));
+
         setHelpCards(helpCards);
-    }, []);
+    };
+
+    useEffect(() => {
+        updateHelpCards();
+    }, [currentDeck]);
 
     return (
         <Screen darkScreen style={s.help_screen_screen}>
