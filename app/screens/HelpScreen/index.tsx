@@ -38,7 +38,8 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
             <View style={s.help_screen_container}>
                 <FlatList 
                     data={helpCards}
-                    keyExtractor={({ id }): string => id} 
+                    keyExtractor={({ id }): string => id}
+                    showsVerticalScrollIndicator={false}
                     renderItem={({ item }): JSX.Element =>
                         (<HelpMenuItem
                             card={item}
