@@ -20,13 +20,6 @@ import { characters, languageLevels } from '../../test_data';
 import { deckShuffle, getRandomIdx } from '../../utils/gameLogic/gameLogic';
 import { IScreenNavigationProps } from '../screenTypes';
 
-/**
- * TODO list: (currently unordered)
- * 1. Make sure progress is saved to (local data?) so can persist between sessions
- * 2. Determine need and uses of, if/then design and implement a scoring system
- * 3. Create working game session with (local state? Reducer?)
- **/
-
 const INIT_STREAK = 12;
 const DECK_INDICES: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
@@ -106,9 +99,13 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
         if (streak <= 0) {
             return;
         }
+        const isCorrectChoice = cardText === currCardToChoose.cardText;
+        const isLastCard = streak <= 1;
 
-        if (cardText === currCardToChoose.cardText) {
-            streak <= 1 ? handleGameOver() : handleCorrectCardChoice();
+        if (isCorrectChoice && isLastCard) {
+            handleGameOver();
+        } else if (isCorrectChoice) {
+            handleCorrectCardChoice();
         } else {
             resetGame();
         }
@@ -132,7 +129,7 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
                     ...newRequests,
                     ...languageLevels[currLanguage].levels[((gameSettings.currentLevel ?? 5) - i).toString()].sentences,
                 ];
-            }
+            } 
 
             setRequests(newRequests);
         } else {
