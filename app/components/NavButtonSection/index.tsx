@@ -15,9 +15,9 @@ export const NavButtonSection = ({ navigation }: IScreenNavigationProps): JSX.El
 
     const handleNavigation = (route: ScreenName, shouldProgress: boolean): void => {
         if (shouldProgress) {
-            resetGame();
             incrementGameLevel();
         }
+        resetGame();
         navigation.navigate(route);
     };
 
