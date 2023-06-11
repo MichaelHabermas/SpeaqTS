@@ -30,7 +30,7 @@ const defaultUserProfile: IUserProfile = {
 
 const defaultGameSettings: IGameSettings = {
     currentGame: Games.MatchAndMemory,
-    currentLevel: LEVEL_MIN,
+    currentLevel: null,
     currentDeckName: null,
 };
 
@@ -48,13 +48,15 @@ const useProvideApp = (): IAppContext => {
     const [deckOptions, setDeckOptions] = useState<IGameDeck[]>([]);
     const [levelOptions, setLevelOptions] = useState<IGameLevel[]>([]);
 
-    // TODO: Refactor to gameContext?
-    const initialIndex: number = getRandomIdx(INIT_STREAK);
+    const isProfileCreated = !!userProfile.languageToLearn;
     const currLanguage: Language = userProfile.languageToLearn ?? Language.English;
     const currLvl: number = gameSettings.currentLevel ?? LEVEL_MIN;
+
+
+    // TODO: Refactor to gameContext?
+    const initialIndex: number = getRandomIdx(INIT_STREAK);
     const currLevelsByLang = languageLevels[currLanguage];
     const level: ILevelParts = currLevelsByLang[currLvl];
-    const isProfileCreated = !!userProfile.languageToLearn;
     
     const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(FULL_DECK_INDICES.filter((idx) => idx !== initialIndex));
     const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>(defaultCurrCardToChoose);
@@ -84,6 +86,9 @@ const useProvideApp = (): IAppContext => {
     const resetProfile = (): void => {
         setUserProfile(defaultUserProfile);
         setGameSettings(defaultGameSettings);
+        setCurrentDeck([]);
+        setDeckOptions(createDeckOptions());
+        setLevelOptions([]);
     };
     
     const incrementGameLevel = (): void => {
@@ -185,24 +190,27 @@ const useProvideApp = (): IAppContext => {
     }, []);
 
     useEffect(() => {
-        setRequestIdx(getRandomIdx(requests.length));
-    }, [currCardToChoose?.cardText]);
-
-    useEffect(() => {
-        setBubbleText();
-    }, [currentDeck, remainingCardIdxs]);
+        setLevelOptions(createLevelOptions(userProfile.languageToLearn));
+    }, [userProfile.languageToLearn]);
 
     useEffect(() => {
         updateLevelRequests();
     }, [currLvl]);
 
     useEffect(() => {
-        setLevelOptions(createLevelOptions(userProfile.languageToLearn));
-    }, [userProfile.languageToLearn]);
-
-    useEffect(() => {
         updateCurrDeck();
     }, [gameSettings.currentDeckName]);
+
+    /**
+     * Game Play Effects
+     */
+    useEffect(() => {
+        setRequestIdx(getRandomIdx(requests.length));
+    }, [currCardToChoose?.cardText]);
+
+    useEffect(() => {
+        setBubbleText();
+    }, [currentDeck, remainingCardIdxs]);
 
     return {
         // app (maybe)
