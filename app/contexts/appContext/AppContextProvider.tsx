@@ -18,7 +18,7 @@ import { ILevelParts } from '../../ts/interfaces/ILevelParts';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { CHALLENGE_LEVEL_MULTIPLE, FULL_DECK_INDICES, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
-import { deckShuffle, getRandomIdx } from '../../utils/gameLogic';
+import { createDeckOptions, createLevelOptions, deckShuffle, getRandomIdx } from '../../utils/gameLogic';
 
 const AppContext = createContext<IAppContext>({} as IAppContext);
 
@@ -48,7 +48,7 @@ const useProvideApp = (): IAppContext => {
     const [deckOptions, setDeckOptions] = useState<IGameDeck[]>([]);
     const [levelOptions, setLevelOptions] = useState<IGameLevel[]>([]);
 
-    // TODO: Refactor to gameContext
+    // TODO: Refactor to gameContext?
     const initialIndex: number = getRandomIdx(INIT_STREAK);
     const currLanguage: Language = userProfile.languageToLearn ?? Language.English;
     const currLvl: number = gameSettings.currentLevel ?? LEVEL_MIN;
@@ -62,42 +62,6 @@ const useProvideApp = (): IAppContext => {
     const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
     const [requests, setRequests] = useState<ISentenceParts[]>(level.sentences);
     const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
-
-    const createLevelOptions = (): IGameLevel[] => {
-        const currLevelOptions: IGameLevel[] = [];
-        if (!userProfile.languageToLearn) {
-            return currLevelOptions;
-        }
-
-        const languageLevel = languageLevels[userProfile.languageToLearn];
-        let levelIndex = 1;
-
-        while (languageLevel[levelIndex]) {
-            currLevelOptions.push({
-                level: levelIndex,
-                unlocked: true,
-                completed: false,
-                isSelected: false,
-            });
-            levelIndex++;
-        }
-        return currLevelOptions;
-    };
-
-    const createDeckOptions = (): IGameDeck[] => {
-        const deckOptionsArray: string[] = Object.keys(DeckName);
-        const currDeckOptions: IGameDeck[] = [];
-        
-        deckOptionsArray.forEach((deckOption) => {
-            currDeckOptions.push({
-                name: DeckName[deckOption],
-                unlocked: true,
-                completed: false,
-                isSelected: false,
-            });
-        });
-        return currDeckOptions;
-    };
 
     const handleLevelSelection = (level: number): void => {
         setLevelOptions((prev) => prev.map((levelOption) => levelOption.level === level
@@ -201,12 +165,28 @@ const useProvideApp = (): IAppContext => {
 
         setRequests(cumulativeRequests);
     };
+
+    const updateLevelRequests = (): void => {
+        const isChallengeLevel: boolean = !!currLvl && currLvl % CHALLENGE_LEVEL_MULTIPLE === 0;
+ 
+        if (isChallengeLevel) {
+            constructChallengeLevel();
+        } else {
+            setRequests(level.sentences);
+        }
+    };
+
+    const updateCurrDeck = (): void => {
+        if (gameSettings.currentDeckName) {
+            setCurrentDeck(decks[gameSettings.currentDeckName].deck);
+        }
+    };
         
     /**
-     * USE EFFECTS
+     * EFFECTS
      */
-
     useEffect(() => {
+        setDeckOptions(createDeckOptions());
         resetGame();
     }, []);
 
@@ -219,29 +199,15 @@ const useProvideApp = (): IAppContext => {
     }, [currentDeck, remainingCardIdxs]);
 
     useEffect(() => {
-        // handles challenge levels
-        const isChallengeLevel: boolean = !!currLvl && currLvl % CHALLENGE_LEVEL_MULTIPLE === 0;
- 
-        if (isChallengeLevel) {
-            constructChallengeLevel();
-        } else {
-            setRequests(level.sentences);
-        }
+        updateLevelRequests();
     }, [currLvl]);
 
     useEffect(() => {
-        setLevelOptions(createLevelOptions());
-        setDeckOptions(createDeckOptions());
-    }, []);
-
-    useEffect(() => {
-        setLevelOptions(createLevelOptions());
+        setLevelOptions(createLevelOptions(userProfile.languageToLearn));
     }, [userProfile.languageToLearn]);
 
     useEffect(() => {
-        if (gameSettings.currentDeckName) {
-            setCurrentDeck(decks[gameSettings.currentDeckName].deck);
-        }
+        updateCurrDeck();
     }, [gameSettings.currentDeckName]);
 
     return {

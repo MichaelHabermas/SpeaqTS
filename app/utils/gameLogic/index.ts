@@ -1,5 +1,10 @@
+import { languageLevels } from '../../test_data';
+import { DeckName } from '../../ts/enums/DeckName';
 import { Language } from '../../ts/enums/Language';
 import { ICard } from '../../ts/interfaces/ICard';
+import { IGameDeck } from '../../ts/interfaces/IGameDeck';
+import { IGameLevel } from '../../ts/interfaces/IGameLevel';
+
 
 export const getRandomIdx = (length: number): number => Math.floor(Math.random() * length);
 
@@ -26,3 +31,38 @@ export const selectCardsFromDecks = (language: Language, deck: ICard[], ...args)
     console.log(deck);
 };
 
+export const createDeckOptions = (): IGameDeck[] => {
+    const deckOptionsArray: string[] = Object.keys(DeckName);
+    const currDeckOptions: IGameDeck[] = [];
+    
+    deckOptionsArray.forEach((deckOption) => {
+        currDeckOptions.push({
+            name: DeckName[deckOption],
+            unlocked: true,
+            completed: false,
+            isSelected: false,
+        });
+    });
+    return currDeckOptions;
+};
+
+export const createLevelOptions = (languageToLearn: Language | null): IGameLevel[] => {
+    const currLevelOptions: IGameLevel[] = [];
+    if (!languageToLearn) {
+        return currLevelOptions;
+    }
+
+    const languageLevel = languageLevels[languageToLearn];
+    let levelIndex = 1;
+
+    while (languageLevel[levelIndex]) {
+        currLevelOptions.push({
+            level: levelIndex,
+            unlocked: true,
+            completed: false,
+            isSelected: false,
+        });
+        levelIndex++;
+    }
+    return currLevelOptions;
+};
