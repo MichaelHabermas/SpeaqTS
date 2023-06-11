@@ -86,11 +86,6 @@ const useProvideApp = (): IAppContext => {
         setGameSettings(defaultGameSettings);
     };
     
-    /**
-     * TODO: prevent from going over maximum. Need to setup:
-     * 1. a maximum level
-     * 2. a final level, Sandbox
-     **/
     const incrementGameLevel = (): void => {
         if (gameSettings.currentLevel) {
             setGameSettings((prev) => ({
@@ -136,7 +131,7 @@ const useProvideApp = (): IAppContext => {
         setSpeaker(randomChar);
     };
 
-    const setBubbleText = (): void => { // LOOK AT ME
+    const setBubbleText = (): void => {
         if (streak >= 0) {
             setCurrCardToChoose((prev) => ({
                 ...prev,
@@ -145,7 +140,6 @@ const useProvideApp = (): IAppContext => {
         }
     };
 
-    // this may be a thing
     const handleGameOver = (navigation: Navigation): void => {
         decrementStreak();
         resetGame();
