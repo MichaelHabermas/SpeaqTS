@@ -30,7 +30,7 @@ const defaultUserProfile: IUserProfile = {
 
 const defaultGameSettings: IGameSettings = {
     currentGame: Games.MatchAndMemory,
-    currentLevel: 1,
+    currentLevel: LEVEL_MIN,
     currentDeckName: null,
 };
 
@@ -223,12 +223,9 @@ const useProvideApp = (): IAppContext => {
         setGameSettings,
         incrementGameLevel,
         currentDeck,
-        setCurrentDeck,
         deckOptions,
-        setDeckOptions,
         handleDeckSelection,
         levelOptions,
-        setLevelOptions,
         handleLevelSelection,
 
         streak,

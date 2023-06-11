@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, ImageStyle, Platform, ScrollView, StyleProp, View } from 'react-native';
+import { Image, ImageStyle, NativeScrollEvent, NativeSyntheticEvent, Platform, ScrollView, StyleProp, View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -23,7 +23,7 @@ const SPACING_FOR_SELECTION_INSET = 60;
 export const VertScrollSelector = (props: IVertScrollSelectorProps): JSX.Element => {
     const { profile, scrollOptions, setNewProfile, style, value } = props;
 
-    const handleScroll = (e): void => {
+    const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>): void => {
         const { contentOffset } = e.nativeEvent;
         const { x } = contentOffset;
         const index: number = Math.round(x / SELECTION_WIDTH);
@@ -49,7 +49,7 @@ export const VertScrollSelector = (props: IVertScrollSelectorProps): JSX.Element
                 }}
                 decelerationRate={'fast'}
                 horizontal
-                onScroll={(e): void => handleScroll(e)}
+                onScroll={(e: NativeSyntheticEvent<NativeScrollEvent>): void => handleScroll(e)}
                 scrollEventThrottle={16000} // Reduce the number of events fired
                 showsHorizontalScrollIndicator={false}
                 snapToAlignment='center'

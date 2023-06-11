@@ -30,12 +30,9 @@ export interface IAppContext {
     setGameSettings: (gameSettings: IGameSettings) => void;
     incrementGameLevel: () => void;
     currentDeck: ICard[];
-    setCurrentDeck: (deck: ICard[]) => void;
     deckOptions: IGameDeck[];
-    setDeckOptions: (deckOptions: IGameDeck[]) => void;
     handleDeckSelection: (deckName: DeckName) => void;
     levelOptions: IGameLevel[];
-    setLevelOptions: (levelOptions: IGameLevel[]) => void;
     handleLevelSelection: (level: number) => void;
 
     streak: number;
