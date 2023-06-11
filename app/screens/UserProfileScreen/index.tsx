@@ -10,6 +10,7 @@ import { ScreenHeader } from '../../components/ScreenHeader';
 import Text, { FontEnum } from '../../components/Text';
 import { VertScrollSelector } from '../../components/VertScrollSelector';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { defaultUserProfile } from '../../contexts/appContext/defaultAppData';
 import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
@@ -29,37 +30,39 @@ const scrollOptions1: Language[] | string[] = [
 const scrollOptions2: Language[] | string[] = [CHOOSE_OPTION, ...scrollOptions1];
 
 export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { setUserProfile, defaultUserProfile } = useAppContext();
+    const { updateUserProfile } = useAppContext();
 
     const [modalVisible, setModalVisible] = useState<boolean>(false);
-    const [newUserProfile, setNewUserProfile] = useState<IUserProfile>(defaultUserProfile);
+    const [tempUserProfile, setTempUserProfile] = useState<IUserProfile>(defaultUserProfile);
 
-    const isUserFemale: boolean = newUserProfile.gender === Gender.Female;
+    const isUserFemale: boolean = tempUserProfile.gender === Gender.Female;
 
     useEffect(() => {
-        if (newUserProfile.languageToLearn) {
-            setNewUserProfile(defaultUserProfile);
+        if (tempUserProfile.languageToLearn) {
+            setTempUserProfile(defaultUserProfile);
         }
     }, []);
 
     const handleSelectGender = (gender: Gender): void => {
-        if (gender !== newUserProfile?.gender) {
-            setNewUserProfile({
-                ...newUserProfile,
+        if (gender !== tempUserProfile?.gender) {
+            setTempUserProfile({
+                ...tempUserProfile,
                 gender,
             });
         }
     };
 
+    const resetTempUserProfile = (): void => setTempUserProfile(defaultUserProfile);
+
     const handleSaveProfile = (): void => {
-        setUserProfile(newUserProfile);
-        setNewUserProfile(defaultUserProfile);
+        updateUserProfile(tempUserProfile);
+        resetTempUserProfile();
         navigation.navigate(ScreenName.LevelSelect);
     };
 
     const resetToStartScreen = (): void => {
-        setUserProfile(defaultUserProfile);
-        setNewUserProfile(defaultUserProfile);
+        updateUserProfile(defaultUserProfile);
+        resetTempUserProfile();
         navigation.navigate(ScreenName.Start);
     };
 
@@ -136,8 +139,8 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                     <View style={s.language_field}>
                         <VertScrollSelector
                             scrollOptions={scrollOptions1}
-                            setNewProfile={setNewUserProfile}
-                            profile={newUserProfile}
+                            setNewProfile={setTempUserProfile}
+                            profile={tempUserProfile}
                             value={'userLanguage'} // TODO: change to enum
                         />
                     </View>
@@ -152,15 +155,15 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                     <View style={s.language_field}>
                         <VertScrollSelector
                             scrollOptions={scrollOptions2}
-                            setNewProfile={setNewUserProfile}
-                            profile={newUserProfile}
+                            setNewProfile={setTempUserProfile}
+                            profile={tempUserProfile}
                             value={'languageToLearn'}
                         />
                     </View>
                 </View>
 
                 <View style={s.save_container}>
-                    {newUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} text={'Save'} />}
+                    {tempUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} text={'Save'} />}
                 </View>
             </View>
         </Screen>

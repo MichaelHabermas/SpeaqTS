@@ -23,7 +23,7 @@ interface IGameCardProps {
 export const GameCard = (props: IGameCardProps): JSX.Element => {
     const { card, handleCardTap } = props;
 
-    const { currentDeck, currLanguage } = useAppContext();
+    const { currentDeck, currLearningLanguage } = useAppContext();
 
     const flipAnimation = useRef(new Animated.Value(0)).current;
 
@@ -80,7 +80,7 @@ export const GameCard = (props: IGameCardProps): JSX.Element => {
         if (!card.isFlipped) {
             flipToFront(flipAnimation);
             card.isFlipped = true;
-            handleCardTap(card.languages[currLanguage]);
+            handleCardTap(card.languages[currLearningLanguage]);
         }
     };
 

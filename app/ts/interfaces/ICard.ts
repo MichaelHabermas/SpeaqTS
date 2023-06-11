@@ -1,7 +1,7 @@
 import { IImageAsset } from './IImageAsset';
-import { Language } from '../enums/Language';
+import { LanguageMap } from '../types';
 
 export interface ICard extends IImageAsset {
     isFlipped: boolean;
-    languages: Record<Language, string>;
+    languages: LanguageMap;
 }

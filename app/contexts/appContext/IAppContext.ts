@@ -22,18 +22,16 @@ import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 export interface IAppContext {
     isProfileCreated: boolean;
     userProfile: IUserProfile;
-    setUserProfile: (userProfile: IUserProfile) => void;
-    defaultUserProfile: IUserProfile;
     resetProfile: () => void;
 
     gameSettings: IGameSettings;
-    setGameSettings: (gameSettings: IGameSettings) => void;
     incrementGameLevel: () => void;
     currentDeck: ICard[];
     deckOptions: IGameDeck[];
     handleDeckSelection: (deckName: DeckName) => void;
     levelOptions: IGameLevel[];
     handleLevelSelection: (level: number) => void;
+    updateUserProfile: (userProfile: IUserProfile) => void;
 
     streak: number;
     speaker: ICharacter;
@@ -43,5 +41,5 @@ export interface IAppContext {
     requestIdx: number;
     handleGameOver: (navigation: Navigation) => void;
     handleCorrectCardChoice: () => void;
-    currLanguage: Language;
+    currLearningLanguage: Language;
 }
