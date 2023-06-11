@@ -1,31 +1,34 @@
 import { StyleSheet } from 'react-native';
 
+import { ITEM_WIDTH } from './constants';
 import { centered, transparentTextShadow } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
 const { color, font } = defaultTheme;
 
 export default StyleSheet.create({
+    container: {
+        backgroundColor: color.white,
+        borderRadius: 50,
+        height: 60,
+        justifyContent: 'center',
+        width: '100%',
+    },
+    contentContainer: {
+        alignItems: 'center',
+    },
     indicator: {
         alignSelf: 'center',
         position: 'absolute',
     },
     option: {
         ...centered,
-        backgroundColor: 'transparent',
-        marginHorizontal: 5,
-        width: 190,
+        width: ITEM_WIDTH,
     },
-    vertScrollSelectorContainer: {
-        backgroundColor: color.white,
-        borderRadius: 50,
-        height: 60,
-        justifyContent: 'center',
-        width: 100,
-    },
-    vertScrollSelectorOptionText: {
+    optionText: {
+        ...transparentTextShadow,
         color: color.light_blue,
         fontSize: font.L,
-        ...transparentTextShadow,
+        textAlign: 'center',
     },
 });

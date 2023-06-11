@@ -14,11 +14,9 @@ import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
+import { CHOOSE_OPTION } from '../../utils/constants';
 import { IScreenNavigationProps } from '../screenTypes';
 
-// TODO: will need to get this from the data?
-// one for each vertScroll-er, and a choose null option for L2L
-// TODO: I don't love how the 2 lang scroll fields are working now....improve in the future
 const scrollOptions1: Language[] | string[] = [
     Language.English,
     Language.Spanish,
@@ -28,7 +26,7 @@ const scrollOptions1: Language[] | string[] = [
     Language.Russian,
 ];
 
-const scrollOptions2: Language[] | string[] = ['Choose', ...scrollOptions1];
+const scrollOptions2: Language[] | string[] = [CHOOSE_OPTION, ...scrollOptions1];
 
 export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { setUserProfile, defaultUserProfile } = useAppContext();
@@ -138,7 +136,6 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                     <View style={s.language_field}>
                         <VertScrollSelector
                             scrollOptions={scrollOptions1}
-                            style={s.language_selector}
                             setNewProfile={setNewUserProfile}
                             profile={newUserProfile}
                             value={'userLanguage'} // TODO: change to enum
@@ -155,7 +152,6 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                     <View style={s.language_field}>
                         <VertScrollSelector
                             scrollOptions={scrollOptions2}
-                            style={s.language_selector}
                             setNewProfile={setNewUserProfile}
                             profile={newUserProfile}
                             value={'languageToLearn'}

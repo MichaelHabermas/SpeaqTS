@@ -38,9 +38,6 @@ export default StyleSheet.create({
     language_field: {
         width: '80%',
     },
-    language_selector: {
-        width: '100%',
-    },
     modal_text: {
         fontSize: baseUnit * 2.5,
         marginBottom: baseUnit * 1.5,
