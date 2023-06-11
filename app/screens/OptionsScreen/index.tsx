@@ -6,7 +6,7 @@ import { OptionsButton } from '../../components/OptionsButton';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import Text, { FontEnum } from '../../components/Text';
-import { ScreenName } from '../../contexts/appContext/IAppContext';
+import { ScreenName } from '../../ts/enums/ScreenName';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const OptionsScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {

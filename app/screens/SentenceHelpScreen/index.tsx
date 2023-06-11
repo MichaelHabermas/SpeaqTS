@@ -6,7 +6,7 @@ import { ButtonMain } from '../../components/ButtonMain';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import Text from '../../components/Text';
-import { ScreenName } from '../../contexts/appContext/IAppContext';
+import { ScreenName } from '../../ts/enums/ScreenName';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const SentenceHelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {

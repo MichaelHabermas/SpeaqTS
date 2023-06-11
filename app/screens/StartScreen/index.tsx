@@ -7,7 +7,7 @@ import { ButtonMain } from '../../components/ButtonMain';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
-import { ScreenName } from '../../contexts/appContext/IAppContext';
+import { ScreenName } from '../../ts/enums/ScreenName';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {

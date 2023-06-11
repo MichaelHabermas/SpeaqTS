@@ -7,7 +7,7 @@ import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import Text, { FontEnum } from '../../components/Text';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
-import { ScreenName } from '../../contexts/appContext/IAppContext';
+import { ScreenName } from '../../ts/enums/ScreenName';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {

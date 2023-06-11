@@ -1,6 +1,6 @@
 import { Platform, StyleSheet } from 'react-native';
 
-import { flexCentered, fullSize } from '../../styles/config/styles';
+import { flexCentered, fullSize } from '../../styles/styles';
 
 export default StyleSheet.create({
     speaker: {

@@ -4,7 +4,7 @@ import { ImageBackground, SafeAreaView, View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
-import { StyleSheetTypes } from '../../styles/config/styles';
+import { StyleSheetTypes } from '../../styles/styles';
 
 interface IScreenProps {
     children: ReactNode;

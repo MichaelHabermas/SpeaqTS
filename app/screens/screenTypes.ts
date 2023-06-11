@@ -5,6 +5,8 @@ interface RouteParams {
     id: number;
 }
 
+export type Navigation = NavigationScreenProp<NavigationRoute<RouteParams>>;
+
 export interface IScreenNavigationProps {
-    navigation: NavigationScreenProp<NavigationRoute<RouteParams>>;
+    navigation: Navigation;
 }

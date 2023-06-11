@@ -7,7 +7,8 @@ import { HelpMenuItem } from '../../components/HelpMenuItem';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
-import { IHelpCard, Language } from '../../contexts/appContext/IAppContext';
+import { Language } from '../../ts/enums/Language';
+import { IHelpCard } from '../../ts/interfaces/IHelpCard';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {

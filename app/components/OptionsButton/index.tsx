@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, View } from 'react-native';
 
 import s from './styles';
-import { StyleSheetTypes } from '../../styles/config/styles';
+import { StyleSheetTypes } from '../../styles/styles';
 import Text, { FontEnum } from '../Text';
 
 interface IOptionsButton {

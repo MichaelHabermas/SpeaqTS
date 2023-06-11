@@ -1,8 +1,9 @@
-import { ICard, Language } from '../../contexts/appContext/IAppContext';
+import { Language } from '../../ts/enums/Language';
+import { ICard } from '../../ts/interfaces/ICard';
 
-const getRandomIdx = (length: number): number => Math.floor(Math.random() * length);
+export const getRandomIdx = (length: number): number => Math.floor(Math.random() * length);
 
-const shuffler = (deck: ICard[]): ICard[] => {
+export const shuffler = (deck: ICard[]): ICard[] => {
     for (let i = deck.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [deck[i], deck[j]] = [deck[j], deck[i]];
@@ -10,7 +11,7 @@ const shuffler = (deck: ICard[]): ICard[] => {
     return deck;
 };
 
-const deckShuffle = (deck: ICard[]): ICard[] => {
+export const deckShuffle = (deck: ICard[]): ICard[] => {
     const newDeck = deck.map((card) => {
         card.isFlipped = false;
         return card;
@@ -21,8 +22,7 @@ const deckShuffle = (deck: ICard[]): ICard[] => {
 /**
  * TODO: this will be a function to create a deck of random cards from...(selected or random decks?)
  **/
-const selectCardsFromDecks = (language: Language, deck: ICard[], ...args): void => {
+export const selectCardsFromDecks = (language: Language, deck: ICard[], ...args): void => {
     console.log(deck);
 };
 
-export { deckShuffle, getRandomIdx, selectCardsFromDecks };

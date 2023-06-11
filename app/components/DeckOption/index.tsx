@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
-import { DeckName } from '../../contexts/appContext/IAppContext';
+import { DeckName } from '../../ts/enums/DeckName';
 import Text from '../Text';
 
 interface DeckOptionProps {

@@ -3,8 +3,8 @@ import React from 'react';
 import { Image, ImageSourcePropType, ImageStyle, StyleProp, TouchableOpacity } from 'react-native';
 
 import s from './styles';
-import { StyleSheetTypes } from '../../styles/config/styles';
-import { useTheme } from '../../styles/config/themes';
+import { StyleSheetTypes } from '../../styles/styles';
+import { useTheme } from '../../styles/themes';
 
 interface INavButton {
     icon: ImageSourcePropType | undefined;

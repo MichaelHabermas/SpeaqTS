@@ -3,7 +3,7 @@ import * as React from 'react';
 import { Text } from 'react-native';
 
 import s from './styles';
-import { StyleSheetTypes } from '../../styles/config/styles';
+import { StyleSheetTypes } from '../../styles/styles';
 
 export enum FontEnum {
     alfa = 'AlfaSlabOne_400Regular',

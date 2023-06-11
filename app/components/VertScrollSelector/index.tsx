@@ -3,8 +3,9 @@ import { Image, ImageStyle, Platform, ScrollView, StyleProp, View } from 'react-
 
 import s from './styles';
 import { assets } from '../../assets';
-import { IUserProfile, Language } from '../../contexts/appContext/IAppContext';
-import { StyleSheetTypes } from '../../styles/config/styles';
+import { StyleSheetTypes } from '../../styles/styles';
+import { Language } from '../../ts/enums/Language';
+import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import Text from '../Text';
 
 interface IVertScrollSelectorProps {

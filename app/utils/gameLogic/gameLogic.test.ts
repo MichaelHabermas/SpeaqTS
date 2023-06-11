@@ -1,6 +1,9 @@
-import { deckShuffle } from './gameLogic';
 import { assets } from '../../assets';
-import { ICard, Language } from '../../contexts/appContext/IAppContext';
+import { Language } from '../../ts/enums/Language';
+import { ICard } from '../../ts/interfaces/ICard';
+
+import { deckShuffle } from '.';
+
 
 describe('Sanity Test: Utils', () => {
     it('Is Running', () => {
@@ -57,6 +60,6 @@ describe('deckShuffle', () => {
     it('should return a new array with all cards un-flipped and shuffled by the shuffler function', () => {
         const shuffledDeck = deckShuffle(sampleDeck);
         expect(shuffledDeck).not.toBe(sampleDeck); // check that a new array is returned
-        expect(shuffledDeck.every((card) => !card.isFlipped)).toBe(true); // check that all cards are unflipped
+        expect(shuffledDeck.every((card) => !card.isFlipped)).toBe(true); // check that all cards are un-flipped
     });
 });

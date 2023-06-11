@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { platformBottom } from '../../styles/config/styles';
+import { platformBottom } from '../../styles/styles';
 
 export default StyleSheet.create({
     deck_selection_container: {

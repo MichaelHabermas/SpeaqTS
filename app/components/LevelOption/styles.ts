@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
-import { transparentTextShadow } from '../../styles/config/styles';
-import { defaultTheme } from '../../styles/config/themes';
+import { transparentTextShadow } from '../../styles/styles';
+import { defaultTheme } from '../../styles/themes';
 
 const { color, baseUnit } = defaultTheme;
 

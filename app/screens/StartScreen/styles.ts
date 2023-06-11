@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { centered, fullSize } from '../../styles/config/styles';
+import { centered, fullSize } from '../../styles/styles';
 
 export default StyleSheet.create({
     logo: {

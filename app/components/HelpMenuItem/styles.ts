@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
-import { fullSize } from '../../styles/config/styles';
-import { defaultTheme } from '../../styles/config/themes';
+import { fullSize } from '../../styles/styles';
+import { defaultTheme } from '../../styles/themes';
 
 const { color } = defaultTheme;
 

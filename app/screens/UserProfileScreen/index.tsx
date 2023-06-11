@@ -10,7 +10,10 @@ import { ScreenHeader } from '../../components/ScreenHeader';
 import Text, { FontEnum } from '../../components/Text';
 import { VertScrollSelector } from '../../components/VertScrollSelector';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
-import { Gender, IUserProfile, Language, ScreenName } from '../../contexts/appContext/IAppContext';
+import { Gender } from '../../ts/enums/Gender';
+import { Language } from '../../ts/enums/Language';
+import { ScreenName } from '../../ts/enums/ScreenName';
+import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { IScreenNavigationProps } from '../screenTypes';
 
 // TODO: will need to get this from the data?

@@ -4,12 +4,7 @@ import { Animated, ImageStyle, Pressable, RegisteredStyle, View } from 'react-na
 import s from './styles';
 import { assets } from '../../assets';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
-import { ICard, Language } from '../../contexts/appContext/IAppContext';
-
-interface IGameCard {
-    card: ICard;
-    handleCardTap: (cardText: string) => void;
-}
+import { ICard } from '../../ts/interfaces/ICard';
 
 type AnimatedStyle =
     | false
@@ -20,15 +15,20 @@ type AnimatedStyle =
     | null
     | undefined;
 
-export const GameCard = (props: IGameCard): JSX.Element => {
+interface IGameCardProps {
+    card: ICard;
+    handleCardTap: (cardText: string) => void;
+}
+
+export const GameCard = (props: IGameCardProps): JSX.Element => {
     const { card, handleCardTap } = props;
 
-    const { userProfile, currentDeck } = useAppContext();
+    const { currentDeck, currLanguage } = useAppContext();
 
     const flipAnimation = useRef(new Animated.Value(0)).current;
+
     // TODO: type me please
     const isHidden: boolean = card.isFlipped;
-
     let flipRotation = 0;
 
     // TODO: this may need a removeEventListener cleanup. Ask Shawn Shawn: console log then see if it stops
@@ -80,7 +80,7 @@ export const GameCard = (props: IGameCard): JSX.Element => {
         if (!card.isFlipped) {
             flipToFront(flipAnimation);
             card.isFlipped = true;
-            handleCardTap(card.languages[userProfile.languageToLearn ?? Language.English]);
+            handleCardTap(card.languages[currLanguage]);
         }
     };
 

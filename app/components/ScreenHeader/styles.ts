@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { defaultTheme } from '../../styles/config/themes';
+import { defaultTheme } from '../../styles/themes';
 
 const { color } = defaultTheme;
 

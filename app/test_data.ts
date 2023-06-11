@@ -1,5 +1,9 @@
 import { assets } from './assets';
-import { DeckName, Decks, Gender, ICharacter, Language, MatchAndMemLevels } from './contexts/appContext/IAppContext';
+import { DeckName } from './ts/enums/DeckName';
+import { Gender } from './ts/enums/Gender';
+import { Language } from './ts/enums/Language';
+import { ICharacter } from './ts/interfaces/ICharacter';
+import { Decks, MatchAndMemLevels } from './ts/types';
 
 const characters: ICharacter[] = [
     {

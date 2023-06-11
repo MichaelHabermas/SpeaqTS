@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-// import { border } from '../../styles/config/styles';
+// import { border } from '../../styles/styles';
 // TODO: Use "gap"  here when changing to rn>=0.70"
 
 export default StyleSheet.create({

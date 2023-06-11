@@ -3,7 +3,6 @@
 
     "baseUrl": ".",
     "paths": {
-      "@App/*": ["app/*"],
       "lib/*": ["common/*"]
     },
     "allowJs": true,
@@ -40,8 +39,7 @@
     ]
   },
   "exclude": [
-    "node_modules",
-    "./app/assets"
+    "node_modules"
   ],
   "extends": "expo/tsconfig.base"
 }

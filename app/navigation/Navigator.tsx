@@ -3,7 +3,6 @@ import React from 'react';
 import { enableScreens } from 'react-native-screens';
 
 import { RootStackParamList } from './RootStackParams';
-import { ScreenName } from '../contexts/appContext/IAppContext';
 import { GameOverScreen } from '../screens/GameOverScreen';
 import { GamePlayScreen } from '../screens/GamePlayScreen';
 import { HelpScreen } from '../screens/HelpScreen';
@@ -12,6 +11,7 @@ import { OptionsResetScreen } from '../screens/OptionsResetScreen';
 import { OptionsScreen } from '../screens/OptionsScreen';
 import { StartScreen } from '../screens/StartScreen';
 import { UserProfileScreen } from '../screens/UserProfileScreen';
+import { ScreenName } from '../ts/enums/ScreenName';
 
 const Navigator = (): JSX.Element => {
     // Enable screens for better performance

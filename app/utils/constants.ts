@@ -1,4 +1,3 @@
-
 export const INIT_STREAK = 12;
 export const FULL_DECK_INDICES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 export const CHALLENGE_LEVEL_MULTIPLE = 5;

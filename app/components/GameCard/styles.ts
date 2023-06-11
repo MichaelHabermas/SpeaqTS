@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { fullSize } from '../../styles/config/styles';
+import { fullSize } from '../../styles/styles';
 // TODO: Remove margin when "gap" used on parent FlatList
 
 export default StyleSheet.create({

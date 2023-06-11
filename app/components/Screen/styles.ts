@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { StyleSheet } from 'react-native';
 
-import { flexCentered } from '../../styles/config/styles';
+import { flexCentered } from '../../styles/styles';
 
 export default StyleSheet.create({
     background: {
