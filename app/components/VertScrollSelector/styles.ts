@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
 
 import { centered, transparentTextShadow } from '../../styles/config/styles';
-import { useTheme } from '../../styles/config/themes';
+import { defaultTheme } from '../../styles/config/themes';
 
-const { color, font } = useTheme();
+const { color, font } = defaultTheme;
 
 export default StyleSheet.create({
     indicator: {

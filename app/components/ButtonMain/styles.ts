@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
 
 import { centered, transparentTextShadow } from '../../styles/config/styles';
-import { useTheme } from '../../styles/config/themes';
+import { defaultTheme } from '../../styles/config/themes';
 
-const { color, baseUnit } = useTheme();
+const { color, baseUnit } = defaultTheme;
 
 export default StyleSheet.create({
     button: {

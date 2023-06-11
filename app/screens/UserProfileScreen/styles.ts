@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
 
 import { centered, flexCentered, fullSize } from '../../styles/config/styles';
-import { useTheme } from '../../styles/config/themes';
+import { defaultTheme } from '../../styles/config/themes';
 
-const { color, baseUnit, font } = useTheme();
+const { color, baseUnit, font } = defaultTheme;
 
 export default StyleSheet.create({
     button: {

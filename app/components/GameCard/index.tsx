@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef } from 'react';
-import { Animated, ImageStyle, Platform, Pressable, RegisteredStyle, View } from 'react-native';
+import { Animated, ImageStyle, Pressable, RegisteredStyle, View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';

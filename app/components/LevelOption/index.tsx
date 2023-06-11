@@ -2,6 +2,7 @@ import React from 'react';
 import { TouchableWithoutFeedback, View } from 'react-native';
 
 import s from './styles';
+import { CHALLENGE_LEVEL_MULTIPLE } from '../../utils/constants';
 import Text from '../Text';
 
 interface ILevelOption {
@@ -12,7 +13,8 @@ interface ILevelOption {
 
 export const LevelOption = (props: ILevelOption): JSX.Element => {
     const { handleLevelSelection, level, isSelected } = props;
-    const textStyle = level % 5 === 0 ? [s.level_option_text, s.red_text] : [s.level_option_text];
+
+    const textStyle = level % CHALLENGE_LEVEL_MULTIPLE === 0 ? [s.level_option_text, s.red_text] : [s.level_option_text];
 
     return (
         <TouchableWithoutFeedback onPress={(): void => handleLevelSelection(level)}>

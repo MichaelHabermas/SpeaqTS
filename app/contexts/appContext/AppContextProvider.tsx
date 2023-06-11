@@ -36,6 +36,7 @@ const useProvideApp = (): IAppContext => {
     const [currentDeck, setCurrentDeck] = useState<ICard[]>([]);
     const [deckOptions, setDeckOptions] = useState<IGameDeck[]>([]);
     const [levelOptions, setLevelOptions] = useState<IGameLevel[]>([]);
+
     const deckOptionsArray: string[] = Object.keys(DeckName);
     const isProfileCreated = !!userProfile.languageToLearn;
 
@@ -44,8 +45,11 @@ const useProvideApp = (): IAppContext => {
         if (!userProfile.languageToLearn) {
             return currLevelOptions;
         }
+
+        const languageLevel = languageLevels[userProfile.languageToLearn];
         let levelIndex = 1;
-        while (languageLevels[userProfile.languageToLearn].levels[levelIndex]) {
+
+        while (languageLevel[levelIndex]) {
             currLevelOptions.push({
                 level: levelIndex,
                 unlocked: true,
@@ -59,6 +63,7 @@ const useProvideApp = (): IAppContext => {
 
     const createDeckOptions = (): IGameDeck[] => {
         const currDeckOptions: IGameDeck[] = [];
+        
         deckOptionsArray.forEach((deckOption) => {
             currDeckOptions.push({
                 name: DeckName[deckOption],
@@ -71,20 +76,20 @@ const useProvideApp = (): IAppContext => {
     };
 
     const handleLevelSelection = (level: number): void => {
-        setLevelOptions((prev) => prev.map((levelOption) =>
-            levelOption.level === level
-                ? { ...levelOption, isSelected: true }
-                : { ...levelOption, isSelected: false },
+        setLevelOptions((prev) => prev.map((levelOption) => levelOption.level === level
+            ? { ...levelOption, isSelected: true }
+            : { ...levelOption, isSelected: false },
         ));
+
         setGameSettings({ ...gameSettings, currentLevel: level });
     };
 
     const handleDeckSelection = (deckName: DeckName): void => {
-        setDeckOptions((prev) => prev.map((deckOption) =>
-            deckOption.name === deckName
-                ? { ...deckOption, isSelected: true }
-                : { ...deckOption, isSelected: false },
+        setDeckOptions((prev) => prev.map((deckOption) => deckOption.name === deckName
+            ? { ...deckOption, isSelected: true }
+            : { ...deckOption, isSelected: false },
         ));
+
         setGameSettings({ ...gameSettings, currentDeckName: deckName });
     };
 
@@ -92,33 +97,38 @@ const useProvideApp = (): IAppContext => {
         setUserProfile(defaultUserProfile);
         setGameSettings(defaultGameSettings);
     };
-
+    
+    /**
+     * TODO: prevent from going over maximum. Need to setup:
+     * 1. a maximum level
+     * 2. a final level, Sandbox
+     **/
     const increaseLevel = (): void => {
-        /**
-         * TODO: prevent from going over maximum. Need to setup:
-         * a maximum level
-         * a final level, Sandbox
-         * (challenge levels?)
-         **/
         if (gameSettings.currentLevel) {
-            setGameSettings({
-                ...gameSettings,
-                currentLevel: gameSettings.currentLevel + 1,
-            });
+            setGameSettings((prev) => ({
+                ...prev,
+                currentLevel: prev.currentLevel + 1,
+            }));
         }
     };
 
+    /**
+     * EFFECTS
+     */
     useEffect(() => {
+        console.log('A');
         setLevelOptions(createLevelOptions());
         setDeckOptions(createDeckOptions());
     }, []);
 
     useEffect(() => {
+        console.log('B');
         setLevelOptions(createLevelOptions());
     }, [userProfile.languageToLearn]);
 
     useEffect(() => {
         if (gameSettings.currentDeckName) {
+            console.log('C');
             setCurrentDeck(decks[gameSettings.currentDeckName].deck);
         }
     }, [gameSettings.currentDeckName]);

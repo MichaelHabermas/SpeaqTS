@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
 
 import { baseContainer, transparentTextShadow } from '../../styles/config/styles';
-import { useTheme } from '../../styles/config/themes';
+import { defaultTheme } from '../../styles/config/themes';
 
-const { color, font, baseUnit } = useTheme();
+const { color, font, baseUnit } = defaultTheme;
 
 export default StyleSheet.create({
     container: {

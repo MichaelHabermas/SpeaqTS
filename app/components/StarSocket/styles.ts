@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
 
-import { useTheme } from '../../styles/config/themes';
+import { defaultTheme } from '../../styles/config/themes';
 
-const { color, baseUnit } = useTheme();
+const { color, baseUnit } = defaultTheme;
 
 export default StyleSheet.create({
     left_star_socket: {

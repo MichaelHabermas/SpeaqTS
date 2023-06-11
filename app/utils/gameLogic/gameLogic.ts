@@ -1,4 +1,4 @@
-import { ICard, Language } from '../contexts/appContext/IAppContext';
+import { ICard, Language } from '../../contexts/appContext/IAppContext';
 
 const getRandomIdx = (length: number): number => Math.floor(Math.random() * length);
 

@@ -14,16 +14,13 @@ import {
     ILevelParts,
     ISentenceParts,
     Language,
+    Level,
     ScreenName,
 } from '../../contexts/appContext/IAppContext';
 import { characters, languageLevels } from '../../test_data';
+import { CHALLENGE_LEVEL_MULTIPLE, FULL_DECK_INDICES, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
 import { deckShuffle, getRandomIdx } from '../../utils/gameLogic/gameLogic';
 import { IScreenNavigationProps } from '../screenTypes';
-
-const INIT_STREAK = 12;
-const DECK_INDICES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-const CHALLENGE_LEVEL_MULTIPLE = 5;
-const LEVEL_BLOCK_MIN = 1;
 
 export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { userProfile, gameSettings, currentDeck, setCurrentDeck } = useAppContext();
@@ -34,15 +31,16 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
         cardText: currentDeck[initialIndex].languages[currLanguage],
         cardIndex: initialIndex,
     };
-    const currLvl: number = gameSettings.currentLevel;
-    const level: ILevelParts = languageLevels[currLanguage].levels[currLvl ?? LEVEL_BLOCK_MIN];
+    const currLvl: number = gameSettings.currentLevel ?? LEVEL_MIN;
+    const level: ILevelParts = languageLevels[currLanguage][currLvl];
 
-    const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(DECK_INDICES.filter((idx) => idx !== initialIndex));
+    const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(FULL_DECK_INDICES.filter((idx) => idx !== initialIndex));
     const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>(defaultCurrCardToChoose);
     const [streak, setStreak] = useState<number>(INIT_STREAK);
     const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
     const [requests, setRequests] = useState<ISentenceParts[]>(level.sentences);
     const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
+    console.log('A remainingCardIdxs', remainingCardIdxs);
 
     const preText: string = requests[requestIdx]?.pre ?? '';
     const postText: string = requests[requestIdx]?.post ?? '';
@@ -54,25 +52,34 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
     const shuffleAndSet = (): void => {
         const shuffledDeck: ICard[] = deckShuffle(currentDeck);
         setCurrentDeck(shuffledDeck);
+        setRemainingCardIdxs(FULL_DECK_INDICES);
         resetStreak();
     };
 
+    const shuffleAndSet2 = new Promise((myResolve) => {
+        myResolve(shuffleAndSet());
+    });
+
     const determineNextCard = (): void => {
+        console.log(' - - determineNextCard - -');
+        console.log('remainingCardIdxs', remainingCardIdxs);
         const numOfCards: number = remainingCardIdxs.length;
         const randomIdx: number = getRandomIdx(numOfCards);
+        console.log('numOfCards === INIT_STREAK', numOfCards === INIT_STREAK);
         const randomCardIdx: number = numOfCards === INIT_STREAK ? randomIdx : remainingCardIdxs[randomIdx];
+
+        console.log('numOfCards', numOfCards);
+        console.log('randomIdx', randomIdx);
 
         setRemainingCardIdxs((prev) => prev.filter((num) => num !== randomCardIdx));
         setCurrCardToChoose({
-            cardText: currentDeck[randomCardIdx].languages[currLanguage],
+            cardText: currentDeck[randomCardIdx]?.languages[currLanguage] ?? '', // PROBLEM
             cardIndex: randomCardIdx,
         });
     };
 
     const resetGame = (): void => {
-        shuffleAndSet();
-        setRemainingCardIdxs(DECK_INDICES);
-        determineNextCard();
+        shuffleAndSet2.then(() => determineNextCard());
     };
 
     const handleCorrectCardChoice = (): void => {
@@ -99,7 +106,7 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
         decrementStreak();
         setTimeout(() => {
             navigation.navigate(ScreenName.GameOver);
-            resetGame();
+            // resetGame();
         }, 500);
     };
 
@@ -121,16 +128,18 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
     };
 
     const constructChallengeLevel = (): void => {
-        let newRequests: ISentenceParts[] = [];
+        let cumulativeRequests: ISentenceParts[] = [];
 
-        for (let i = CHALLENGE_LEVEL_MULTIPLE; LEVEL_BLOCK_MIN > 1; i--) {
-            newRequests = [
-                ...newRequests,
-                ...languageLevels[currLanguage].levels[((currLvl ?? CHALLENGE_LEVEL_MULTIPLE) - i).toString()].sentences,
-            ];
+        for (let i = CHALLENGE_LEVEL_MULTIPLE; LEVEL_MIN > 1; i--) {
+            const levelToAddIdx: string = ((currLvl ?? CHALLENGE_LEVEL_MULTIPLE) - i).toString();
+            const levelsByLanguage: Level = languageLevels[currLanguage];
+            const level: ILevelParts = levelsByLanguage[levelToAddIdx];
+            const newRequests: ISentenceParts[] = level.sentences;
+            
+            cumulativeRequests = [...cumulativeRequests, ...newRequests];
         }
 
-        setRequests(newRequests);
+        setRequests(cumulativeRequests);
     };
         
     /**
@@ -138,14 +147,22 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
      */
 
     useEffect(() => {
+        console.log('1 HITS USE EFFECT');
+        resetGame();
+    }, []);
+
+    useEffect(() => {
+        console.log('2 HITS USE EFFECT');
         setRequestIdx(getRandomIdx(requests.length));
     }, [currCardToChoose?.cardText]);
 
     useEffect(() => {
+        console.log('3 HITS USE EFFECT');
         setBubbleText();
     }, [currentDeck, remainingCardIdxs]);
 
     useEffect(() => {
+        console.log('4 HITS USE EFFECT');
         // handles challenge levels
         const isChallengeLevel: boolean = !!currLvl && currLvl % CHALLENGE_LEVEL_MULTIPLE === 0;
  

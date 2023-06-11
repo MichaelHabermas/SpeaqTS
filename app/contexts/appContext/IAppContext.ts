@@ -36,15 +36,15 @@ export enum ScreenName {
 }
 
 export enum Language {
-    English = 'English',
-    Spanish = 'Spanish',
-    French = 'French',
-    Italian = 'Italian',
-    German = 'German',
-    Russian = 'Russian',
+    English = 'ENGLISH',
+    Spanish = 'SPANISH',
+    French = 'FRENCH',
+    Italian = 'ITALIAN',
+    German = 'GERMAN',
+    Russian = 'RUSSIAN',
 }
 
-export interface ICard extends IImageAsset {
+export interface ICard extends IImageAsset { //
     isFlipped: boolean;
     languages: Record<Language, string>;
 }
@@ -66,27 +66,27 @@ export enum Gender {
 }
 
 export enum Games {
-    MatchAndMemory = 'Match and Memory',
+    MatchAndMemory = 'MATCH_AND_MEMORY',
 }
 
-export enum DeckName {
-    Numbers1 = 'Numbers 1',
-    Numbers2 = 'Numbers 2',
-    Numbers3 = 'Numbers 3',
-    Food1 = 'Food 1',
-    Animals1 = 'Animals 1',
-    Feelings1 = 'Feelings',
-    Prepositions1 = 'Prepositions',
-    ShapesAndColors1 = 'Shapes & Colors',
+export enum DeckName { //
+    Numbers1 = 'NUMBERS_1',
+    Numbers2 = 'NUMBERS_2',
+    Numbers3 = 'NUMBERS_3',
+    Food1 = 'FOOD_1',
+    Animals1 = 'ANIMALS_1',
+    Feelings1 = 'FEELINGS_1',
+    Prepositions1 = 'PREPOSITIONS_1',
+    ShapesAndColors1 = 'SHAPES_AND_COLORS_1',
 }
 
-export interface IGameSettings {
+export interface IGameSettings { //
     currentGame: Games;
     currentLevel: number;
     currentDeckName: DeckName | null;
 }
 
-export interface IUserProfile {
+export interface IUserProfile { //
     gender: Gender;
     userLanguage: Language;
     languageToLearn: Language | null;
@@ -98,11 +98,11 @@ export interface IGameOptionsSettings {
     isSelected: boolean;
 }
 
-export interface IGameDeck extends IGameOptionsSettings {
+export interface IGameDeck extends IGameOptionsSettings { //
     name: DeckName;
 }
 
-export interface IGameLevel extends IGameOptionsSettings {
+export interface IGameLevel extends IGameOptionsSettings { //
     level: number;
 }
 
@@ -120,9 +120,10 @@ export interface ILevelParts extends IAccessStatus {
     sentences: ISentenceParts[];
 }
 
-export type ILevel = Record<string, ILevelParts>;
-
-export type ILevels = Record<'levels', ILevel>;
+// TODO: change string to number?
+export type Level = Record<string, ILevelParts>;
+export type MatchAndMemLevels = Record<Language, Level>;
+export type Decks = Record<DeckName, IDeckSettings>;
 
 export interface IAppContext {
     // app (maybe)

@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
 
 import { centered, flexCentered } from '../../styles/config/styles';
-import { useTheme } from '../../styles/config/themes';
+import { defaultTheme } from '../../styles/config/themes';
 
-const { color, spacing, font } = useTheme();
+const { color, spacing, font } = defaultTheme;
 
 export default StyleSheet.create({
     banner_container: {

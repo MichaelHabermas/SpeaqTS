@@ -1,14 +1,11 @@
 // import Constants from 'expo-constants';
 import { ImageStyle, Platform, TextStyle, ViewStyle } from 'react-native';
 
-import { ITheme, useTheme } from './themes';
-// import { startScreen, gameOverScreen, gamePlayScreen } from '../screenStyles';
+import { defaultTheme } from './themes';
 
 export type StyleSheetTypes = ViewStyle | TextStyle | ImageStyle;
-// export interface IStyles extends Record<string, StyleSheetTypes>{}
 
-const theme: ITheme = useTheme();
-const { baseUnit, color } = theme;
+const { baseUnit, color } = defaultTheme;
 
 export const border: StyleSheetTypes = {
     borderStyle: 'solid',

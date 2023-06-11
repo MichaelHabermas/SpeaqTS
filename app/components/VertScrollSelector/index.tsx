@@ -7,7 +7,7 @@ import { IUserProfile, Language } from '../../contexts/appContext/IAppContext';
 import { StyleSheetTypes } from '../../styles/config/styles';
 import Text from '../Text';
 
-interface IVertScrollSelector {
+interface IVertScrollSelectorProps {
     profile: IUserProfile;
     scrollOptions: Language[] | string[];
     setNewProfile: (profile: IUserProfile) => void;
@@ -19,7 +19,7 @@ interface IVertScrollSelector {
 const SELECTION_WIDTH = 190;
 const SPACING_FOR_SELECTION_INSET = 60;
 
-export const VertScrollSelector = (props: IVertScrollSelector): JSX.Element => {
+export const VertScrollSelector = (props: IVertScrollSelectorProps): JSX.Element => {
     const { profile, scrollOptions, setNewProfile, style, value } = props;
 
     const handleScroll = (e): void => {

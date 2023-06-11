@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
 
-import { useTheme } from '../../styles/config/themes';
+import { defaultTheme } from '../../styles/config/themes';
 
-const { color } = useTheme();
+const { color } = defaultTheme;
 
 export default StyleSheet.create({
     button_pos: {
