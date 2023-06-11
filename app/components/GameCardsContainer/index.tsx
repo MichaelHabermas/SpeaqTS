@@ -14,7 +14,6 @@ export const GameCardsContainer = (props: IGameCardsContainer): JSX.Element => {
 
     const { currentDeck } = useAppContext();
 
-    // prevent game board scroll. Remove View?
     return (
         <View style={s.game_cards_container}>
             <FlatList 
@@ -23,6 +22,7 @@ export const GameCardsContainer = (props: IGameCardsContainer): JSX.Element => {
                 numColumns={3}
                 contentContainerStyle={s.contentContainerStyle}
                 columnWrapperStyle={s.columnWrapper}
+                scrollEnabled={false}
                 renderItem={({ item }): JSX.Element => <GameCard card={item} handleCardTap={handleCardTap} />}
             />
         </View>
