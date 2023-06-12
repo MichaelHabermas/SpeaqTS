@@ -4,7 +4,7 @@ import { ITEM_WIDTH } from './constants';
 import { centered } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
-const { color, font } = defaultTheme;
+const { color } = defaultTheme;
 
 export default StyleSheet.create({
     container: {
@@ -28,9 +28,13 @@ export default StyleSheet.create({
     optionText: {
         alignContent: 'center',
         color: color.light_blue,
-        fontSize: font.XL,
-        marginTop: -14,
+        fontSize: 35,
         textAlign: 'center',
-        textShadowColor: color.white,
+        textShadowColor: color.black,
+        textShadowOffset: {
+            height: 0,
+            width: 0,
+        },
+        textShadowRadius: 1,
     },
 });

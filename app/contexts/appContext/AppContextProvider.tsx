@@ -7,7 +7,7 @@ import { IAppContext } from './IAppContext';
 import { retrieveAppDataFromStorage } from './storage/retrieveStateFromStorage';
 import { saveAppDataToStorage } from './storage/saveStateToStorage';
 import { Navigation } from '../../screens/screenTypes';
-import { characters, decks, languageLevels } from '../../test_data';
+import { characters, languageLevels } from '../../test_data';
 import { DeckName } from '../../ts/enums/DeckName';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
@@ -188,7 +188,7 @@ const useProvideApp = (): IAppContext => {
         if (gameSettings.currentDeckName) {
             appDataDispatch({
                 type: AppDataActionType.UpdateCurrDeck,
-                payload: decks[gameSettings.currentDeckName].deck
+                payload: appData.decks[gameSettings.currentDeckName].deck
             });
         }
     };

@@ -5,6 +5,7 @@ import { IGameDeck } from '../../ts/interfaces/IGameDeck';
 import { IGameLevel } from '../../ts/interfaces/IGameLevel';
 import { IGameSettings } from '../../ts/interfaces/IGameSettings';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
+import { Decks } from '../../ts/types';
 import { deckShuffle } from '../../utils/gameLogic';
 
 export interface IAppData {
@@ -13,6 +14,7 @@ export interface IAppData {
     currentDeck: ICard[];
     deckOptions: IGameDeck[];
     levelOptions: IGameLevel[];
+    decks: Decks;
 }
 
 export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData => {
