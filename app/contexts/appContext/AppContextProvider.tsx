@@ -184,7 +184,6 @@ const useProvideApp = (): IAppContext => {
     };
 
     const updateCurrDeck = (): void => {
-        console.log(' - - - - - -updateCurrDeck - - - - - - ');
         if (gameSettings.currentDeckName) {
             appDataDispatch({
                 type: AppDataActionType.UpdateCurrDeck,

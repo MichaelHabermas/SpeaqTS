@@ -15,7 +15,7 @@ export const LevelOption = (props: ILevelOption): JSX.Element => {
     const { handleLevelSelection, level, isSelected } = props;
 
     const textStyle = level % CHALLENGE_LEVEL_MULTIPLE === 0 ? [s.level_option_text, s.red_text] : [s.level_option_text];
-    isSelected && console.log('isSelected', level, isSelected);
+
     return (
         <TouchableWithoutFeedback onPress={(): void => handleLevelSelection(level)}>
             <View>
