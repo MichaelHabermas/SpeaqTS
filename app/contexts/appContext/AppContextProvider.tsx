@@ -1,9 +1,11 @@
 import React, { createContext, useContext, useEffect, useReducer, useState } from 'react';
 
 import { AppDataActionType } from './AppDataAction';
-import { appDataReducer } from './appDataReducer';
+import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';
 import { IAppContext } from './IAppContext';
+import { retrieveAppDataFromStorage } from './storage/retrieveStateFromStorage';
+import { saveAppDataToStorage } from './storage/saveStateToStorage';
 import { Navigation } from '../../screens/screenTypes';
 import { characters, decks, languageLevels } from '../../test_data';
 import { DeckName } from '../../ts/enums/DeckName';
@@ -45,6 +47,13 @@ const useProvideApp = (): IAppContext => {
     const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
     const [requests, setRequests] = useState<ISentenceParts[]>(level.sentences);
     const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
+
+    const updateAppData = (newAppData: IAppData): void => {
+        appDataDispatch({
+            type: AppDataActionType.SetAppData,
+            payload: newAppData,
+        });
+    };
 
     const handleLevelSelection = (level: number): void => {
         const updatedLevels: IGameLevel[] = levelOptions.map((levelOption) => levelOption.level === level
@@ -175,6 +184,7 @@ const useProvideApp = (): IAppContext => {
     };
 
     const updateCurrDeck = (): void => {
+        console.log(' - - - - - -updateCurrDeck - - - - - - ');
         if (gameSettings.currentDeckName) {
             appDataDispatch({
                 type: AppDataActionType.UpdateCurrDeck,
@@ -208,9 +218,23 @@ const useProvideApp = (): IAppContext => {
      * EFFECTS
      */
     useEffect(() => {
-        resetDeckOptions();
-        resetGame();
+        const fetchData = async (): Promise<void> => {
+            const storedState = await retrieveAppDataFromStorage();
+            if (storedState) {
+                updateAppData(storedState);
+            }
+        };
+      
+        fetchData().then(() => {
+            // resetDeckOptions();
+            resetGame();
+        });
+
     }, []);
+
+    useEffect(() => {
+        saveAppDataToStorage(appData);
+    }, [appData]);
 
     useEffect(() => {
         updateLevelOptions();

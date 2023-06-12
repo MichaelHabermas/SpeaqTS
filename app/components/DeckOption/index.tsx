@@ -22,12 +22,12 @@ interface DeckOptionProps {
     isSelected?: boolean;
 }
 
-export const DeckOption = ({ name, isSelected = false }: DeckOptionProps): JSX.Element => {
+export const DeckOption = ({ name, isSelected }: DeckOptionProps): JSX.Element => {
     const { handleDeckSelection } = useAppContext();
 
     const deckName = DeckNamesMap[name];
     const textStyle = name === DeckName.ShapesAndColors1 ? { ...s.deck_option_text, ...s.small_text } : s.deck_option_text;
-
+    
     return (
         <Pressable onPress={(): void => handleDeckSelection(name)}>
             <View style={{ marginHorizontal: 10 }}>

@@ -1,0 +1,19 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+import { LocalStorageKey } from '../../../utils/LocalStorageKey';
+import { IAppData } from '../appDataReducer';
+
+export const retrieveAppDataFromStorage = async (): Promise<IAppData | null> => {
+    try {
+        const serializedState = await AsyncStorage.getItem(LocalStorageKey.AppData);
+        const returnVal = serializedState !== null ? JSON.parse(serializedState) : null;
+        
+        if (returnVal) {
+            console.log('AppData retrieved from storage', returnVal);
+        }
+        return returnVal;
+    } catch (error) {
+        console.error('Error retrieving AppData from storage:', error);
+        return null;
+    }
+};
