@@ -46,7 +46,6 @@ interface IUpdateCurrDeck {
 }
 interface IResetProfile {
     type: AppDataActionType.ResetProfile;
-    payload: IGameDeck[];
 }
 interface IShuffleDeck {
     type: AppDataActionType.ShuffleDeck;

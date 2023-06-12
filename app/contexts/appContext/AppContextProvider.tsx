@@ -88,8 +88,9 @@ const useProvideApp = (): IAppContext => {
     const resetProfile = (): void => {
         appDataDispatch({
             type: AppDataActionType.ResetProfile,
-            payload: createDeckOptions(),
         });
+        resetDeckOptions();
+        resetLevelOptions();
     };
     
     const incrementGameLevel = (): void => {
@@ -199,7 +200,7 @@ const useProvideApp = (): IAppContext => {
         });
     };
 
-    const updateLevelOptions = (): void => {
+    const resetLevelOptions = (): void => {
         appDataDispatch({
             type: AppDataActionType.UpdateLevelOptions,
             payload: createLevelOptions(userProfile.languageToLearn),
@@ -235,9 +236,6 @@ const useProvideApp = (): IAppContext => {
         saveAppDataToStorage(appData);
     }, [appData]);
 
-    useEffect(() => {
-        updateLevelOptions();
-    }, [userProfile.languageToLearn]);
 
     useEffect(() => {
         updateLevelRequests();

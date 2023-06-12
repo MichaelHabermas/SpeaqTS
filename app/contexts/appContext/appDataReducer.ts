@@ -58,7 +58,6 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
             return {
                 ...state,
                 ...defaultAppData,
-                deckOptions: action.payload,
             };
         }
         case AppDataActionType.ShuffleDeck: {
