@@ -18,8 +18,6 @@ export interface IAppData {
 }
 
 export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData => {
-    console.log('levelOptions:', state.levelOptions);
-    console.log('levelOption * * * *:', state.levelOptions.find((level) => level.isSelected));
     switch (action.type) {
         case AppDataActionType.SetAppData: {
             return {
