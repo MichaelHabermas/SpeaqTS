@@ -10,11 +10,11 @@ export default StyleSheet.create({
         ...baseContainer,
     },
     deck_option_text: {
+        ...transparentTextShadow,
         color: color.light_blue,
         fontSize: font.L,
         paddingHorizontal: baseUnit,
         textAlign: 'center',
-        ...transparentTextShadow,
     },
     not_selected_container: {
         backgroundColor: color.white,
@@ -29,5 +29,8 @@ export default StyleSheet.create({
         },
         shadowOpacity: 0.2,
         shadowRadius: 5,
+    },
+    small_text: {
+        fontSize: 25,
     },
 });

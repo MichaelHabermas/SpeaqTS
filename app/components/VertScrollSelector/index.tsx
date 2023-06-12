@@ -14,11 +14,11 @@ interface IVertScrollSelectorProps {
     scrollOptions: string[];
     setNewProfile: (profile: IUserProfile) => void;
     style?: StyleSheetTypes;
-    value: string;
+    property: string;
 }
 
 export const VertScrollSelector = (props: IVertScrollSelectorProps): JSX.Element => {
-    const { profile, scrollOptions, setNewProfile, style, value } = props;
+    const { profile, scrollOptions, setNewProfile, style, property } = props;
 
     const contentWidth: number = (scrollOptions.length * ITEM_WIDTH);
 
@@ -28,7 +28,7 @@ export const VertScrollSelector = (props: IVertScrollSelectorProps): JSX.Element
         
         setNewProfile({
             ...profile,
-            [value]: scrollOptions[index] !== CHOOSE_OPTION ? scrollOptions[index] : null,
+            [property]: scrollOptions[index] !== CHOOSE_OPTION ? scrollOptions[index] : null,
         });
     };
 
@@ -56,4 +56,4 @@ export const VertScrollSelector = (props: IVertScrollSelectorProps): JSX.Element
             />
         </View>
     );
-}
+};

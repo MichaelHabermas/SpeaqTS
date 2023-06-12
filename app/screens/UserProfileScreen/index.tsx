@@ -40,6 +40,9 @@ const LanguageNamesMap: Record<Language | string, string> = {
     [Language.Russian]: 'Русский',
 };
 
+const userLanguage: keyof Pick<IUserProfile, 'userLanguage'> = 'userLanguage';
+const languageToLearn: keyof Pick<IUserProfile, 'languageToLearn'> = 'languageToLearn';
+
 export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { updateUserProfile } = useAppContext();
 
@@ -160,7 +163,7 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                             scrollOptions={scrollOptions1.map((lang) => LanguageNamesMap[lang])}
                             setNewProfile={setTempUserProfile}
                             profile={tempUserProfile}
-                            value={'userLanguage'}
+                            property={userLanguage}
                         />
                     </View>
                 </View>
@@ -176,7 +179,7 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                             scrollOptions={scrollOptions2.map((lang) => LanguageNamesMap[lang])}
                             setNewProfile={setTempUserProfile}
                             profile={tempUserProfile}
-                            value={'languageToLearn'}
+                            property={languageToLearn}
                         />
                     </View>
                 </View>
