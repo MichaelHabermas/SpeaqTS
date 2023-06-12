@@ -5,14 +5,13 @@ import { ITEM_WIDTH } from './constants';
 import s from './styles';
 import { assets } from '../../assets';
 import { StyleSheetTypes } from '../../styles/styles';
-import { Language } from '../../ts/enums/Language';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { CHOOSE_OPTION } from '../../utils/constants';
 import Text from '../Text';
 
 interface IVertScrollSelectorProps {
     profile: IUserProfile;
-    scrollOptions: Language[] | string[];
+    scrollOptions: string[];
     setNewProfile: (profile: IUserProfile) => void;
     style?: StyleSheetTypes;
     value: string;
@@ -57,4 +56,4 @@ export const VertScrollSelector = (props: IVertScrollSelectorProps): JSX.Element
             />
         </View>
     );
-};
+}

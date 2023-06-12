@@ -15,6 +15,7 @@ import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
+import { getKeyByValue } from '../../ts/types/PickFromEnum';
 import { CHOOSE_OPTION } from '../../utils/constants';
 import { IScreenNavigationProps } from '../screenTypes';
 
@@ -29,6 +30,16 @@ const scrollOptions1: Language[] | string[] = [
 
 const scrollOptions2: Language[] | string[] = [CHOOSE_OPTION, ...scrollOptions1];
 
+const LanguageNamesMap: Record<Language | string, string> = {
+    [CHOOSE_OPTION]: CHOOSE_OPTION,
+    [Language.English]: 'English',
+    [Language.Spanish]: 'Español',
+    [Language.French]: 'Français',
+    [Language.Italian]: 'Italiano',
+    [Language.German]: 'Deutsch',
+    [Language.Russian]: 'Русский',
+};
+
 export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { updateUserProfile } = useAppContext();
 
@@ -36,12 +47,6 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
     const [tempUserProfile, setTempUserProfile] = useState<IUserProfile>(defaultUserProfile);
 
     const isUserFemale: boolean = tempUserProfile.gender === Gender.Female;
-
-    useEffect(() => {
-        if (tempUserProfile.languageToLearn) {
-            setTempUserProfile(defaultUserProfile);
-        }
-    }, []);
 
     const handleSelectGender = (gender: Gender): void => {
         if (gender !== tempUserProfile?.gender) {
@@ -55,7 +60,15 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
     const resetTempUserProfile = (): void => setTempUserProfile(defaultUserProfile);
 
     const handleSaveProfile = (): void => {
-        updateUserProfile(tempUserProfile);
+        const tempUserLang = getKeyByValue(LanguageNamesMap, tempUserProfile.userLanguage) as Language;
+        const tempLearnLang = getKeyByValue(LanguageNamesMap, tempUserProfile?.languageToLearn) as Language;
+
+        const updatedUserProfile: IUserProfile = {
+            ...tempUserProfile,
+            userLanguage: tempUserLang ?? Language.English,
+            languageToLearn: tempLearnLang ?? Language.English,
+        };
+        updateUserProfile(updatedUserProfile);
         resetTempUserProfile();
         navigation.navigate(ScreenName.LevelSelect);
     };
@@ -65,6 +78,12 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
         resetTempUserProfile();
         navigation.navigate(ScreenName.Start);
     };
+
+    useEffect(() => {
+        if (tempUserProfile.languageToLearn) {
+            setTempUserProfile(defaultUserProfile);
+        }
+    }, []);
 
     return (
         <Screen darkScreen>
@@ -138,10 +157,10 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                     </View>
                     <View style={s.language_field}>
                         <VertScrollSelector
-                            scrollOptions={scrollOptions1}
+                            scrollOptions={scrollOptions1.map((lang) => LanguageNamesMap[lang])}
                             setNewProfile={setTempUserProfile}
                             profile={tempUserProfile}
-                            value={'userLanguage'} // TODO: change to enum
+                            value={'userLanguage'}
                         />
                     </View>
                 </View>
@@ -154,7 +173,7 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                     </View>
                     <View style={s.language_field}>
                         <VertScrollSelector
-                            scrollOptions={scrollOptions2}
+                            scrollOptions={scrollOptions2.map((lang) => LanguageNamesMap[lang])}
                             setNewProfile={setTempUserProfile}
                             profile={tempUserProfile}
                             value={'languageToLearn'}
