@@ -7,7 +7,7 @@ import { IAppContext } from './IAppContext';
 import { retrieveAppDataFromStorage } from './storage/retrieveStateFromStorage';
 import { saveAppDataToStorage } from './storage/saveStateToStorage';
 import { Navigation } from '../../screens/screenTypes';
-import { characters, languageLevels } from '../../test_data';
+import { characters, languageLevels } from '../../base_data';
 import { DeckName } from '../../ts/enums/DeckName';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';

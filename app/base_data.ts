@@ -1,9 +1,11 @@
+/* eslint-disable */
 import { assets } from './assets';
 import { DeckName } from './ts/enums/DeckName';
 import { Gender } from './ts/enums/Gender';
 import { Language } from './ts/enums/Language';
 import { ICharacter } from './ts/interfaces/ICharacter';
 import { Decks, MatchAndMemLevels } from './ts/types';
+import { PollyVoice } from './utils/audioLogic/PollyVoice';
 
 const characters: ICharacter[] = [
     {
@@ -18,6 +20,14 @@ const characters: ICharacter[] = [
         },
         image: assets.charBubbles.toby,
         gender: Gender.Male,
+        voice: {
+            [Language.English]: PollyVoice.Stephen,
+            [Language.French]: PollyVoice.Rémi,
+            [Language.German]: PollyVoice.Daniel,
+            [Language.Italian]: PollyVoice.Adriano,
+            [Language.Russian]: PollyVoice.Maxim,
+            [Language.Spanish]: PollyVoice.Andrés,
+        }
     },
     {
         id: 'Sasha',
@@ -31,6 +41,14 @@ const characters: ICharacter[] = [
         },
         image: assets.charBubbles.sasha,
         gender: Gender.Female,
+        voice: {
+            [Language.English]: PollyVoice.Joanna,
+            [Language.French]: PollyVoice.Léa,
+            [Language.German]: PollyVoice.Vicki,
+            [Language.Italian]: PollyVoice.Bianca,
+            [Language.Russian]: PollyVoice.Tatyana,
+            [Language.Spanish]: PollyVoice.Mia,
+        }
     },
     {
         id: 'Steven',
@@ -44,6 +62,14 @@ const characters: ICharacter[] = [
         },
         image: assets.charBubbles.steven,
         gender: Gender.Male,
+        voice: {
+            [Language.English]: PollyVoice.Stephen,
+            [Language.French]: PollyVoice.Rémi,
+            [Language.German]: PollyVoice.Daniel,
+            [Language.Italian]: PollyVoice.Adriano,
+            [Language.Russian]: PollyVoice.Maxim,
+            [Language.Spanish]: PollyVoice.Andrés,
+        }
     },
     {
         id: 'Andrea',
@@ -57,6 +83,14 @@ const characters: ICharacter[] = [
         },
         image: assets.charBubbles.andrea,
         gender: Gender.Female,
+        voice: {
+            [Language.English]: PollyVoice.Joanna,
+            [Language.French]: PollyVoice.Léa,
+            [Language.German]: PollyVoice.Vicki,
+            [Language.Italian]: PollyVoice.Bianca,
+            [Language.Russian]: PollyVoice.Tatyana,
+            [Language.Spanish]: PollyVoice.Mia,
+        }
     },
     {
         id: 'Jessica',
@@ -70,6 +104,14 @@ const characters: ICharacter[] = [
         },
         image: assets.charBubbles.jessica,
         gender: Gender.Female,
+        voice: {
+            [Language.English]: PollyVoice.Joanna,
+            [Language.French]: PollyVoice.Léa,
+            [Language.German]: PollyVoice.Vicki,
+            [Language.Italian]: PollyVoice.Bianca,
+            [Language.Russian]: PollyVoice.Tatyana,
+            [Language.Spanish]: PollyVoice.Mia,
+        }
     },
 ];
 

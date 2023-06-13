@@ -1,4 +1,4 @@
-import { languageLevels } from '../../test_data';
+import { languageLevels } from '../../base_data';
 import { DeckName } from '../../ts/enums/DeckName';
 import { Language } from '../../ts/enums/Language';
 import { ICard } from '../../ts/interfaces/ICard';

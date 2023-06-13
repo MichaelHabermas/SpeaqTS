@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-
     "baseUrl": ".",
     "paths": {
       "lib/*": ["common/*"]
@@ -27,6 +26,7 @@
     "strict": true,
     "target": "es6",
     "typeRoots": [
+      "./app/types",
       "node_modules/@types",
       "node_modules/expo__*",
       "node_modules/@expo/*",
@@ -41,5 +41,11 @@
   "exclude": [
     "node_modules"
   ],
-  "extends": "expo/tsconfig.base"
+  "extends": "expo/tsconfig.base",
+  "include": [
+    "./app/utils/audioLogic/usePolly.tsx",
+    "**/*.ts*",
+    "**/*.d.ts*",
+    "./app/types/env.d.ts"
+  ]
 }
