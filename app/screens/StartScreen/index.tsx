@@ -15,7 +15,8 @@ export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
 
     const { isProfileCreated } = useAppContext();
 
-    const { OptionsReset, UserProfile, LevelSelect } = ScreenName;
+    const showTestScreen = true;
+    const { OptionsReset, UserProfile, LevelSelect, Test } = ScreenName;
     
     /* TODO: 1 look at the way style is cast (as StyleProp<ImageStyle>), and maybe find a better way? */
     return (
@@ -32,6 +33,7 @@ export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
                 text={'Start'}
                 onPress={(): boolean => navigation.navigate(isProfileCreated ? LevelSelect : UserProfile)}
             />
+            {showTestScreen && <ButtonMain text={'TEST'} onPress={(): boolean => navigation.navigate(Test)} />}
         </Screen>
     );
 };

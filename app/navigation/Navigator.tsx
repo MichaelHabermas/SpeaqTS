@@ -10,11 +10,12 @@ import { LevelSelectScreen } from '../screens/LevelSelectScreen';
 import { OptionsResetScreen } from '../screens/OptionsResetScreen';
 import { OptionsScreen } from '../screens/OptionsScreen';
 import { StartScreen } from '../screens/StartScreen';
+import { TestScreen } from '../screens/TestScreen';
 import { UserProfileScreen } from '../screens/UserProfileScreen';
 import { ScreenName } from '../ts/enums/ScreenName';
 
-const Navigator = (): JSX.Element => {
-    // Enable screens for better performance
+export const Navigator = (): JSX.Element => {
+    // Enable screens for better performance // When the hell did this happen?
     enableScreens();
 
     const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -22,6 +23,7 @@ const Navigator = (): JSX.Element => {
     const StackNavigator = (): JSX.Element => (
         <Stack.Navigator screenOptions={{ headerShown: false }}>
             <Stack.Screen name={ScreenName.Start} component={StartScreen} />
+            <Stack.Screen name={ScreenName.Test} component={TestScreen} />
             <Stack.Screen name={ScreenName.OptionsReset} component={OptionsResetScreen} />
             <Stack.Screen name={ScreenName.UserProfile} component={UserProfileScreen} />
             <Stack.Screen name={ScreenName.LevelSelect} component={LevelSelectScreen} />
@@ -35,5 +37,3 @@ const Navigator = (): JSX.Element => {
 
     return <StackNavigator />;
 };
-
-export default Navigator;

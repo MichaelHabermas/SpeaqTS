@@ -43,7 +43,7 @@
   ],
   "extends": "expo/tsconfig.base",
   "include": [
-    "./app/utils/audioLogic/usePolly.tsx",
+    "app/utils/audioLogic/useAudio.tsx",
     "**/*.ts*",
     "**/*.d.ts*",
     "./app/types/env.d.ts"

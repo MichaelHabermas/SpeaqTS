@@ -10,7 +10,7 @@ import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { IHelpCard } from '../../ts/interfaces/IHelpCard';
-import { usePolly } from '../../utils/audioLogic/usePolly';
+import { useAudio } from '../../utils/audioLogic/useAudio';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
@@ -18,7 +18,7 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
 
     const [helpCards, setHelpCards] = useState<IHelpCard[]>([]);
     
-    const { generateAudioFile } = usePolly();
+    const { playAudio } = useAudio();
     
     const updateHelpCards = (): void => {
         const currLanguageToLearn: Language = userProfile.languageToLearn ?? Language.English;
@@ -35,8 +35,9 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
         // TODO: have the card audio play here
         // Randomize name and gender
         console.log(`Card ${item.name} pressed`);
-        if (userProfile.languageToLearn) {
-            generateAudioFile('Hello David, How are you?', userProfile.languageToLearn, Gender.Female);
+
+        if (userProfile.languageToLearn) { // ??
+            // playAudio(item.name);
         }
     };
 

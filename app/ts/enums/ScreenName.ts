@@ -7,4 +7,5 @@ export enum ScreenName {
     OptionsReset = 'OPTIONS_RESET',
     Start = 'START',
     UserProfile = 'USER_PROFILE',
+    Test = 'TEST', // access to test screen
 }
