@@ -1,5 +1,5 @@
-import { Audio } from 'expo-av';
-import React from 'react';
+import { Audio, Sound } from 'expo-av';
+import React, { useEffect } from 'react';
 
 import { usePolly } from './usePolly';
 import { useStorage } from './useStorage';
@@ -11,45 +11,38 @@ interface IUseAudio {
 }
 
 export const useAudio = (): IUseAudio => {
-
     const { generateMP3FromText } = usePolly();
-    const { saveMP3ToLocalStorage, constructAudioFileUri, checkIfAudioFileExists } = useStorage();
-
-    const soundObject = new Audio.Sound();
+    const { checkForAudioFile } = useStorage();
 
     const handlePlayAudio = async (text: string, gender: Gender): Promise<void> => {
-        const audioFileExists = await checkIfAudioFileExists(text);
-        const audioFileUri: string = constructAudioFileUri(text);
+        let audioFileUri = await checkForAudioFile(text);
 
-        if (!audioFileExists) {
+        if (!audioFileUri) {
             generateMP3FromText(text, gender)
-                .then((blob: Blob | undefined) => {
-                    if (!blob) {
-                        throw new Error('No blob returned from generateMP3FromText');
+                .then((fileUri: string | undefined) => {
+                    if (!fileUri) {
+                        throw new Error('No fileUri returned from generateMP3FromText');
                     }
-                    saveMP3ToLocalStorage(audioFileUri, blob);
+                    playAudio(fileUri);
                 })
-                .then(() => playAudio(audioFileUri))
                 .catch((error: Error) => console.error('Error generating MP3 from text:', error));
+        } else {
+            console.log('Already exists in storage, playing audio...');
+            playAudio(audioFileUri);
         }
-        // await playAudio(audioFileUri);
     };
 
     /**
      * This works with TEST_AUDIO_WEB .mp3 for both iOS and Android
      **/
-    const playAudio = async (fileUri: string): Promise<void> => {
-
-        // const audioImport = require(fileUri);
-        // console.log('audioImport', audioImport);
-
-        // try {
-        //     await soundObject.loadAsync(require(audioImport));
-        //     await soundObject.playAsync();
-        //     await soundObject.unloadAsync(); // need this?
-        // } catch (error) {
-        //     console.error('Error playing audio:', error);
-        // }
+    const playAudio = async (uri: string): Promise<void> => {
+        const soundObject = new Audio.Sound();
+        try {
+            await soundObject.loadAsync({ uri });
+            await soundObject.playAsync();
+        } catch (error) {
+            console.error('Error playing audio:', error);
+        }
     };
 
     return {

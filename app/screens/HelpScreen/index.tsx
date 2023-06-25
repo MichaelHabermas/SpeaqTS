@@ -18,7 +18,7 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
 
     const [helpCards, setHelpCards] = useState<IHelpCard[]>([]);
     
-    const { playAudio } = useAudio();
+    const { handlePlayAudio } = useAudio();
     
     const updateHelpCards = (): void => {
         const currLanguageToLearn: Language = userProfile.languageToLearn ?? Language.English;
@@ -37,7 +37,9 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
         console.log(`Card ${item.name} pressed`);
 
         if (userProfile.languageToLearn) { // ??
-            // playAudio(item.name);
+            const randNum = Math.floor(Math.random() * 2);  
+            const gender = [Gender.Female, Gender.Male][randNum];
+            handlePlayAudio(item.name, gender);
         }
     };
 

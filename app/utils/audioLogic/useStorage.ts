@@ -15,7 +15,7 @@ const AUDIO_DIR_URI: string | null = BASE_SAVE_DIR_URI ? `${BASE_SAVE_DIR_URI}${
 interface IUseStorage {
     saveMP3ToLocalStorage: (fileUri: string, data: string) => Promise<void>;
     constructAudioFileUri: (text: string) => string;
-    checkIfAudioFileExists: (text: string) => Promise<boolean>;
+    checkForAudioFile: (text: string) => Promise<string | undefined>;
     createDirectory: (directory: SaveDirectory) => Promise<void>;
 }
 
@@ -71,18 +71,22 @@ export const useStorage = (): IUseStorage => {
         return `${AUDIO_DIR_URI}${userProfile.languageToLearn}_${formatTextForUri(text)}.mp3`;
     };
 
-    const checkIfAudioFileExists = (text: string): Promise<boolean> => {
+    const checkForAudioFile = (text: string): Promise<string | undefined> => {
         if (!AUDIO_DIR_URI) {
             throw new Error('Audio directory does not exist');
         }
-
         const fileUri: string = constructAudioFileUri(text);
         
         return FileSystem.getInfoAsync(fileUri)
-            .then((result) => result.exists)
+            .then((result) => {
+                if (result.exists) {
+                    return fileUri;
+                } 
+                return undefined;
+            })
             .catch((error: Error) => {
-                console.error('checkIfAudioFileExists error', error);
-                return false;
+                console.error('checkForAudioFile error', error);
+                return undefined;
             });
     };
 
@@ -91,23 +95,24 @@ export const useStorage = (): IUseStorage => {
      **/
     const readfile = async (fileUri: string): Promise<void> => {
         await FileSystem.readAsStringAsync(fileUri)
-            .catch((error: Error) => console.error('FileSystem.readAsStringAsync error', error));
+            .then((result) => console.log(fileUri, ': ', result.slice(0, 20)))
+            .catch((error: Error) => console.error('readfile() error', error));
     };
 
     /**
      * Writes string data to provided file name. Currently only works with strings.
      **/
-    const writeDataToFile = async (fileUri: string, data: Blob, encoding: EncodingType = EncodingType.UTF8): Promise<void> => {
+    const writeDataToFile = async (fileUri: string, data: string, encoding: EncodingType = EncodingType.Base64): Promise<void> => {
         await FileSystem.writeAsStringAsync(fileUri, data, { encoding })
-            .catch((error: Error) => console.error('FileSystem.writeAsStringAsync error', error));
+            .catch((error: Error) => console.error('writeDataToFile() error: ', error));
 
-        await readfile(fileUri); // optional
+        await readfile(fileUri); // optional, for testing
     };
 
-    const saveMP3ToLocalStorage = async (fileUri: string, data: Blob): Promise<void> => {
-        const fileExists: boolean = await checkIfAudioFileExists(fileUri);
+    const saveMP3ToLocalStorage = async (fileUri: string, data: string): Promise<void> => {
+        const audioFile = await checkForAudioFile(fileUri);
 
-        if (!fileExists) {
+        if (!audioFile) {
             writeDataToFile(fileUri, data);
         } else {
             console.warn('File already exists', fileUri);
@@ -117,7 +122,7 @@ export const useStorage = (): IUseStorage => {
     return {
         saveMP3ToLocalStorage,
         constructAudioFileUri,
-        checkIfAudioFileExists,
+        checkForAudioFile,
         createDirectory,
     };
 };

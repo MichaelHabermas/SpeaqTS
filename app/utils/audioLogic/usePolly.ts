@@ -8,11 +8,13 @@ import 'react-native-url-polyfill/auto';
 import 'react-native-get-random-values';
 import { AWSError, Polly } from 'aws-sdk';
 import { PromiseResult } from 'aws-sdk/lib/request';
-import { useState } from 'react';
-import { v4 as uuidv4 } from 'uuid'; // this looks unused, but actually required for the polyfill to work
+import { Audio, Sound } from 'expo-av';
+import * as FileSystem from 'expo-file-system';
+import { useState } from 'react'; import { v4 as uuidv4 } from 'uuid'; // this looks unused, but actually required for the polyfill to work
 
 import { useAppContext } from './../../contexts/appContext/AppContextProvider';
 import { pollyVoiceMap } from './pollyVoiceMap';
+import { useStorage } from './useStorage';
 import { Gender } from '../../ts/enums/Gender';
 
 interface IAwsCredentials {
@@ -26,29 +28,30 @@ const speaqCredentials: IAwsCredentials = {
 };
     
 interface IUsePolly {
-    generateMP3FromText: (text: string, gender: Gender) => Promise<Blob | undefined>;
-}
+    generateMP3FromText: (text: string, gender: Gender) => Promise<string | undefined>;
+} 
 
 export const usePolly = (): IUsePolly => {
     const { userProfile } = useAppContext();
+    const { saveMP3ToLocalStorage, constructAudioFileUri, checkForAudioFile } = useStorage();
 
     const [createdBucket, setCreatedBucket] = useState<string>(''); // not needed
     const [successMsg, setSuccessMsg] = useState<string>(''); // not needed
     const [errorMsg, setErrorMsg] = useState<string>(''); // not needed
     const [theUri, setTheUri] = useState<string>('');
 
-    // Configure AWS Polly with credentials
-    const polly = new Polly({
-        ...speaqCredentials,
-        region: REGION,
-    });
-
+    // used for buckets
     const client = new S3Client({
         region: REGION,
         credentials: fromCognitoIdentityPool({
             client: new CognitoIdentityClient({ region: REGION }),
             identityPoolId: IDENTITY_POOL_ID,
         }),
+    });
+    // Configure AWS Polly with credentials
+    const polly = new Polly({
+        ...speaqCredentials,
+        region: REGION,
     });
 
     const createBucket = async (bucketName: string): Promise<void> => {
@@ -78,7 +81,7 @@ export const usePolly = (): IUsePolly => {
         }
     };
 
-    // experimental, w/ downloadAllAudioFilesFromBucketToDisk
+    // experimental, untested, w/ downloadAllAudioFilesFromBucketToDisk
     const readableStreamToArray = (stream: ReadableStream): Promise<Uint8Array[]> => {
         const reader = stream.getReader();
         const chunks: Uint8Array[] = [];
@@ -96,7 +99,7 @@ export const usePolly = (): IUsePolly => {
         return Promise.all(chunks);
     };
 
-    // experimental, w/ readableStreamToArray
+    // experimental, untested, used w/ readableStreamToArray
     const downloadAllAudioFilesFromBucketToDisk = async (bucketName: string): Promise<void> => {
         setSuccessMsg('');
         setErrorMsg('');
@@ -118,7 +121,8 @@ export const usePolly = (): IUsePolly => {
         }
     };
 
-    const generateMP3FromText = async (text: string, gender: Gender): Promise<Blob | undefined> => {
+
+    const generateMP3FromText = async (text: string, gender: Gender): Promise<string | undefined> => {
         if (!userProfile?.languageToLearn) {
             throw new Error('Language To Learn is undefined');
         }
@@ -127,19 +131,26 @@ export const usePolly = (): IUsePolly => {
             OutputFormat: 'mp3',
             Text: text,
             VoiceId: pollyVoiceMap[userProfile.languageToLearn][gender],
+
+            // optional params
+            Engine: 'neural',
+            LanguageCode: undefined,
+            LexiconNames: undefined,
+            SampleRate: undefined,
+            SpeechMarkTypes: undefined,
+            TextType: undefined,
         };
       
         const data: PromiseResult<Polly.SynthesizeSpeechOutput, AWSError> = await polly.synthesizeSpeech(pollyParams).promise();
-        // console.log('data', JSON.stringify(data, null, 4));
 
         if (data.AudioStream instanceof Uint8Array) {
-            const blob = new Blob([data.AudioStream], { type: 'audio/mpeg' });
-            console.log('blob', JSON.stringify(blob, null, 4));
-            return blob;
-            // works up to here
-            // const url = URL.createObjectURL(blob);
-            // console.log('url', url);
-            // setTheUri(url);
+            const base64 = data.AudioStream.toString('base64'); // this works
+            
+            const fileUri = constructAudioFileUri(text);
+            await FileSystem.writeAsStringAsync(fileUri, base64, {
+                encoding: FileSystem.EncodingType.Base64,
+            });
+            return fileUri;
         } else {
             console.error('data.AudioStream is not a Uint8Array');
             return undefined;
@@ -150,3 +161,14 @@ export const usePolly = (): IUsePolly => {
         generateMP3FromText,
     };
 };
+
+
+//     // Create the parameters
+//     const params = { // StartSpeechSynthesisTaskCommandInput
+//         OutputFormat: 'ogg_vorbis',
+//         OutputS3BucketName: bucketName,
+//         Text: 'Hello David, How are you?',
+//         TextType: 'text',
+//         VoiceId: 'Joanna',
+//         SampleRate: '22050',
+//     };
