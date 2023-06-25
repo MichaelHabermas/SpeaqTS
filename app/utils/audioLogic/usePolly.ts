@@ -8,13 +8,14 @@ import 'react-native-url-polyfill/auto';
 import 'react-native-get-random-values';
 import { AWSError, Polly } from 'aws-sdk';
 import { PromiseResult } from 'aws-sdk/lib/request';
-import { Audio, Sound } from 'expo-av';
 import * as FileSystem from 'expo-file-system';
-import { useState } from 'react'; import { v4 as uuidv4 } from 'uuid'; // this looks unused, but actually required for the polyfill to work
+import { useState } from 'react'
+; import { v4 as uuidv4 } from 'uuid'; // this looks unused, but actually required for the polyfill to work
 
 import { useAppContext } from './../../contexts/appContext/AppContextProvider';
 import { pollyVoiceMap } from './pollyVoiceMap';
 import { useStorage } from './useStorage';
+import { useFirebase } from '../../firebase/useFirebase';
 import { Gender } from '../../ts/enums/Gender';
 
 interface IAwsCredentials {
@@ -34,11 +35,12 @@ interface IUsePolly {
 export const usePolly = (): IUsePolly => {
     const { userProfile } = useAppContext();
     const { saveMP3ToLocalStorage, constructAudioFileUri, checkForAudioFile } = useStorage();
+    const { uploadAudioFile } = useFirebase();
 
     const [createdBucket, setCreatedBucket] = useState<string>(''); // not needed
     const [successMsg, setSuccessMsg] = useState<string>(''); // not needed
     const [errorMsg, setErrorMsg] = useState<string>(''); // not needed
-    const [theUri, setTheUri] = useState<string>('');
+    const [theUri, setTheUri] = useState<string>(''); // not needed
 
     // used for buckets
     const client = new S3Client({
@@ -150,6 +152,7 @@ export const usePolly = (): IUsePolly => {
             await FileSystem.writeAsStringAsync(fileUri, base64, {
                 encoding: FileSystem.EncodingType.Base64,
             });
+            uploadAudioFile(fileUri, base64);
             return fileUri;
         } else {
             console.error('data.AudioStream is not a Uint8Array');

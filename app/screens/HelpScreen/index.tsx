@@ -32,11 +32,7 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
     };
 
     const handlePress = (item: IHelpCard): void => {
-        // TODO: have the card audio play here
-        // Randomize name and gender
-        console.log(`Card ${item.name} pressed`);
-
-        if (userProfile.languageToLearn) { // ??
+        if (userProfile.languageToLearn) {
             const randNum = Math.floor(Math.random() * 2);  
             const gender = [Gender.Female, Gender.Male][randNum];
             handlePlayAudio(item.name, gender);
