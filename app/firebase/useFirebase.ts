@@ -1,24 +1,39 @@
-import { addDoc, collection, getDocs, getFirestore } from 'firebase/firestore';
+import { collection, doc, getDocs, setDoc } from 'firebase/firestore';
 
 import { db } from './firebase';
 
 interface IFirebase {
-    uploadAudioFile: (filename: string, data: string) => Promise<void>
+    handleFirebase: (fileName: string, data: string) => Promise<void>
 }
 
 export const useFirebase = (): IFirebase => {
+    const audioCollection = 'audio';
 
-    const uploadAudioFile = async (filename: string, data: string): Promise<void> => {
+    const setAudioFile = async (fileName: string, data: string): Promise<void> => {
         try {
-            const docRef = await addDoc(collection(db, 'audioFiles'), {
-                filename,
-                data,
-            });
-            console.log('Document written with ID: ', docRef);
+            await setDoc(doc(db, audioCollection, fileName), { data });
         } catch (e) {
             console.error('Error adding document: ', e);
         }
     };
 
-    return { uploadAudioFile };
+    const getAudioDocumentNames = async (): Promise<string[]> => {
+        const audioFilesQuery = await getDocs(collection(db, audioCollection));
+        return audioFilesQuery.docs.map((doc) => doc.id);
+    };
+
+    const checkFirebaseForFile = async (fileName: string): Promise<boolean> => {
+        const docNames = await getAudioDocumentNames();
+        const audioFile = docNames.find((file) => file === fileName);
+        return !!audioFile;
+    };
+
+    const handleFirebase = async (fileName: string, data: string): Promise<void> => {
+        const audioFileExists = await checkFirebaseForFile(fileName);
+        if (!audioFileExists) {
+            await setAudioFile(fileName, data);
+        }
+    };
+
+    return { handleFirebase };
 };

@@ -51,7 +51,7 @@
         "consistent-return": "warn",
         "curly": "warn",
         "default-param-last": "warn",
-        "dot-notation": "warn",
+        "dot-notation": "off",
         "eol-last": "warn",
         "eqeqeq": ["warn", "always"],
         "import/order": [

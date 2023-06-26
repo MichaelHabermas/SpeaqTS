@@ -1,47 +1,57 @@
-import { Audio, Sound } from 'expo-av';
-import React, { useEffect } from 'react';
+import { Audio } from 'expo-av';
+import React, { useEffect, useRef, useState } from 'react';
 
+import { PollyVoice } from './PollyVoice';
 import { usePolly } from './usePolly';
 import { useStorage } from './useStorage';
-import { Gender } from '../../ts/enums/Gender';
 
 interface IUseAudio {
-    playAudio: (text: string) => Promise<void>;
-    handlePlayAudio: (text: string, gender: Gender) => Promise<void>
+    playAudio: (fileName: string) => Promise<void>;
+    handlePlayAudio: (text: string, voiceId: PollyVoice) => Promise<void>
 }
 
 export const useAudio = (): IUseAudio => {
     const { generateMP3FromText } = usePolly();
-    const { checkForAudioFile } = useStorage();
+    const { checkForAudioFile, constructLocalStorageUri } = useStorage();
 
-    const handlePlayAudio = async (text: string, gender: Gender): Promise<void> => {
-        let audioFileUri = await checkForAudioFile(text);
+    const [isPlaying, setIsPlaying] = useState<boolean>(false);
+    const soundObject = useRef(new Audio.Sound());
 
-        if (!audioFileUri) {
-            generateMP3FromText(text, gender)
-                .then((fileUri: string | undefined) => {
-                    if (!fileUri) {
-                        throw new Error('No fileUri returned from generateMP3FromText');
+    useEffect(() => {
+        soundObject.current.setOnPlaybackStatusUpdate((status) => {
+            if (status['didJustFinish']) {
+                soundObject.current.unloadAsync();
+                setIsPlaying(false);
+            }
+        });
+    }, []);
+
+    const handlePlayAudio = async (text: string, voiceId: PollyVoice): Promise<void> => {
+        let audioFileName = await checkForAudioFile(text, voiceId);
+
+        if (!audioFileName) {
+            await generateMP3FromText(text, voiceId)
+                .then((fileName: string | undefined) => {
+                    if (!fileName) {
+                        throw new Error('No fileName returned from generateMP3FromText');
                     }
-                    playAudio(fileUri);
+                    playAudio(fileName);
                 })
                 .catch((error: Error) => console.error('Error generating MP3 from text:', error));
         } else {
-            console.log('Already exists in storage, playing audio...');
-            playAudio(audioFileUri);
-        }
+            await playAudio(audioFileName);
+        } 
     };
 
-    /**
-     * This works with TEST_AUDIO_WEB .mp3 for both iOS and Android
-     **/
-    const playAudio = async (uri: string): Promise<void> => {
-        const soundObject = new Audio.Sound();
-        try {
-            await soundObject.loadAsync({ uri });
-            await soundObject.playAsync();
-        } catch (error) {
-            console.error('Error playing audio:', error);
+    const playAudio = async (fileName: string): Promise<void> => {
+        if (!isPlaying) {
+            setIsPlaying(true);
+            try {
+                await soundObject.current.loadAsync({ uri: constructLocalStorageUri(fileName) });
+                await soundObject.current.playAsync();
+            } catch (error) {
+                console.error('Error playing audio:', error);
+            }
         }
     };
 

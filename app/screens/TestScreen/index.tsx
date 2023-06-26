@@ -14,7 +14,7 @@ import s from './../StartScreen/styles';
 export const TestScreen = (props: IScreenNavigationProps): JSX.Element => {
     const { navigation } = props;
 
-    const { handlePlayAudio } = useAudio();
+    // const { handlePlayAudio } = useAudio();
 
     const { Start } = ScreenName;
     
@@ -26,10 +26,10 @@ export const TestScreen = (props: IScreenNavigationProps): JSX.Element => {
                 navLeftIcon={assets.buttons.optionsIconLight}
             />
             <View style={{ marginTop: 100 }}>
-                <ButtonMain
+                {/* <ButtonMain
                     text={'TEST'}
                     onPress={(): Promise<void> => handlePlayAudio('Hello, this is just test.', Gender.Female)}
-                />
+                /> */}
             </View>
             
         </Screen>

@@ -1,3 +1,4 @@
+import { PollyVoice } from 'app/utils/audioLogic/PollyVoice';
 import React, { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
@@ -11,6 +12,7 @@ import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { IHelpCard } from '../../ts/interfaces/IHelpCard';
 import { useAudio } from '../../utils/audioLogic/useAudio';
+import { usePolly } from '../../utils/audioLogic/usePolly';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
@@ -19,6 +21,7 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
     const [helpCards, setHelpCards] = useState<IHelpCard[]>([]);
     
     const { handlePlayAudio } = useAudio();
+    const { getVoiceId } = usePolly();
     
     const updateHelpCards = (): void => {
         const currLanguageToLearn: Language = userProfile.languageToLearn ?? Language.English;
@@ -35,7 +38,10 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
         if (userProfile.languageToLearn) {
             const randNum = Math.floor(Math.random() * 2);  
             const gender = [Gender.Female, Gender.Male][randNum];
-            handlePlayAudio(item.name, gender);
+            const voiceId: PollyVoice | null = getVoiceId(gender);
+            if (voiceId) {
+                handlePlayAudio(item.name, voiceId);
+            }
         }
     };
 

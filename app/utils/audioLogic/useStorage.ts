@@ -1,26 +1,26 @@
 import * as FileSystem from 'expo-file-system';
-import React, { useEffect } from 'react';
+import React from 'react';
 
 import { useAppContext } from './../../contexts/appContext/AppContextProvider';
+import { PollyVoice } from './PollyVoice';
 import { SaveDirectory } from './SaveDirectory';
-
-enum EncodingType {
-    UTF8 = FileSystem.EncodingType.UTF8,
-    Base64 = FileSystem.EncodingType.Base64,
-}    
+import { useFirebase } from '../../firebase/useFirebase';
+import { EncodingType } from '../EncodingType';
 
 const BASE_SAVE_DIR_URI: string | null = FileSystem.documentDirectory;
 const AUDIO_DIR_URI: string | null = BASE_SAVE_DIR_URI ? `${BASE_SAVE_DIR_URI}${SaveDirectory.Audio}` : null;
 
 interface IUseStorage {
-    saveMP3ToLocalStorage: (fileUri: string, data: string) => Promise<void>;
-    constructAudioFileUri: (text: string) => string;
-    checkForAudioFile: (text: string) => Promise<string | undefined>;
+    saveAudioToStorage: (fileUri: string, data: string, voiceId: PollyVoice) => Promise<void>;
+    constructAudioFileKey: (text: string, speaker: PollyVoice) => string;
+    checkForAudioFile: (text: string, voiceId: PollyVoice | null) => Promise<string | undefined>;
     createDirectory: (directory: SaveDirectory) => Promise<void>;
+    constructLocalStorageUri: (fileName: string) => string;
 }
 
 export const useStorage = (): IUseStorage => {
     const { userProfile } = useAppContext();
+    const { handleFirebase } = useFirebase();
 
     const directoryExists = (directory: SaveDirectory): Promise<boolean> => {
         if (!AUDIO_DIR_URI) {
@@ -37,9 +37,7 @@ export const useStorage = (): IUseStorage => {
             });
     };
 
-    /**
-     * Checks if directory exists. If not, creates it.
-     */
+    /** Checks if directory exists. If not, creates it. */
     const createDirectory = async (directory: SaveDirectory): Promise<void> => {
         const directoryToCheckExists = await directoryExists(directory);
 
@@ -57,72 +55,62 @@ export const useStorage = (): IUseStorage => {
             .catch((error: Error) => console.error('FileSystem.readDirectoryAsync error', error));
     };
 
+    // TODO: need to handle special chars and other langs for file name?
     const formatTextForUri = (text: string): string => text.replace(/[^a-zA-Z0-9]/g, '');
 
-    // const constructAudioFileUri = (text: string, gender: Gender): string => {
-    const constructAudioFileUri = (text: string): string => {
-        if (!AUDIO_DIR_URI) {
-            throw new Error('Audio directory does not exist.');
-        } else if (!userProfile.languageToLearn) {
-            throw new Error('Language to learn not set.');
+    const constructAudioFileKey = (text: string, speaker: PollyVoice): string => {
+        if (!AUDIO_DIR_URI || !userProfile.languageToLearn) {
+            throw new Error('Cannot construct audio file key');
         }
-        // add gender? Pass from character?
-        // return `${AUDIO_DIR_URI}${userProfile.languageToLearn}_${gender}_${formatTextForUri(text)}.mp3`;
-        return `${AUDIO_DIR_URI}${userProfile.languageToLearn}_${formatTextForUri(text)}.mp3`;
+        return `${speaker}_${formatTextForUri(text)}`;
     };
 
-    const checkForAudioFile = (text: string): Promise<string | undefined> => {
+    const constructLocalStorageUri = (fileName: string): string => `${AUDIO_DIR_URI}${fileName}`;
+
+    const checkForAudioFile = (text: string, voiceId: PollyVoice | null): Promise<string | undefined> => {
         if (!AUDIO_DIR_URI) {
             throw new Error('Audio directory does not exist');
         }
-        const fileUri: string = constructAudioFileUri(text);
+        if (!voiceId) {
+            throw new Error('Must Provide VoiceId');
+        }
+        const fileName: string = constructAudioFileKey(text, voiceId);
         
-        return FileSystem.getInfoAsync(fileUri)
-            .then((result) => {
-                if (result.exists) {
-                    return fileUri;
-                } 
-                return undefined;
-            })
+        return FileSystem.getInfoAsync(constructLocalStorageUri(fileName))
+            .then((result) => result.exists ? fileName : undefined)
             .catch((error: Error) => {
                 console.error('checkForAudioFile error', error);
                 return undefined;
             });
     };
 
-    /**
-     * Logs out the file contents.
-     **/
-    const readfile = async (fileUri: string): Promise<void> => {
+    /** Logs out the file contents. **/
+    const readLocalFile = async (fileUri: string): Promise<void> => {
         await FileSystem.readAsStringAsync(fileUri)
             .then((result) => console.log(fileUri, ': ', result.slice(0, 20)))
-            .catch((error: Error) => console.error('readfile() error', error));
+            .catch((error: Error) => console.error('readLocalFile() error', error));
     };
 
-    /**
-     * Writes string data to provided file name. Currently only works with strings.
-     **/
-    const writeDataToFile = async (fileUri: string, data: string, encoding: EncodingType = EncodingType.Base64): Promise<void> => {
+    /** Writes string data to provided file name. Strings only **/
+    const writeDataToLocalStorage = async (fileUri: string, data: string, encoding: EncodingType = EncodingType.Base64): Promise<void> => {
         await FileSystem.writeAsStringAsync(fileUri, data, { encoding })
-            .catch((error: Error) => console.error('writeDataToFile() error: ', error));
-
-        await readfile(fileUri); // optional, for testing
+            .catch((error: Error) => console.error('writeDataToLocalStorage() error: ', error));
     };
 
-    const saveMP3ToLocalStorage = async (fileUri: string, data: string): Promise<void> => {
-        const audioFile = await checkForAudioFile(fileUri);
+    const saveAudioToStorage = async (fileName: string, data: string, voiceId: PollyVoice): Promise<void> => {
+        const audioFile = await checkForAudioFile(fileName, voiceId);
 
         if (!audioFile) {
-            writeDataToFile(fileUri, data);
-        } else {
-            console.warn('File already exists', fileUri);
+            await writeDataToLocalStorage(constructLocalStorageUri(fileName), data);
+            await handleFirebase(fileName, data);
         }
     };
 
     return {
-        saveMP3ToLocalStorage,
-        constructAudioFileUri,
+        saveAudioToStorage,
+        constructAudioFileKey,
         checkForAudioFile,
         createDirectory,
+        constructLocalStorageUri,
     };
 };
