@@ -225,7 +225,6 @@ const useProvideApp = (): IAppContext => {
         };
       
         fetchData().then(() => {
-            // resetDeckOptions();
             resetGame();
         });
 
