@@ -2,15 +2,13 @@
     "env": {
         "browser": true,
         "es2021": true,
-        "node": true,
-        "jest": true
+        "node": true
     },
     "extends": [
         "eslint:recommended",
         "plugin:@typescript-eslint/eslint-recommended",
         "plugin:@typescript-eslint/recommended",
         "plugin:react-hooks/recommended",
-
         "plugin:react/recommended",
         "plugin:react-native/all",
         "plugin:import/errors",
@@ -26,7 +24,6 @@
     "ignorePatterns": [],
     "overrides": [
         {
-            // enable the rule specifically for TypeScript files
             "files": ["*.ts", "*.tsx"],
             "rules": {
                 "@typescript-eslint/explicit-function-return-type": "warn"
@@ -117,7 +114,7 @@
         "no-promise-executor-return": "warn",
         "no-self-compare": "warn",
         "no-undef": "warn",
-        "no-unused-vars": "off", // use @typescript-eslint/no-unused-vars instead
+        "no-unused-vars": "off",
         "no-useless-escape": "warn",
         "no-var": "warn",
         "no-whitespace-before-property": "warn",
@@ -164,11 +161,9 @@
         "react/prop-types": ["warn", { "skipUndeclared": true }],
         "react/self-closing-comp": "warn",
         "react/state-in-constructor": "warn",
-
         "react-native/no-unused-styles": "warn",
         "react-native/no-inline-styles": "off",
         "react-native/no-color-literals": "off",
-
         "@typescript-eslint/no-empty-function": "warn",
         "@typescript-eslint/no-empty-interface": "off",
         "@typescript-eslint/no-explicit-any": "warn",

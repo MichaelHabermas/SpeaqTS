@@ -16,7 +16,6 @@
         "forceConsistentCasingInFileNames": true,
         "strict": true,
         "types": [
-            "jest",
             "react-native",
             "react-test-renderer",
             "node"

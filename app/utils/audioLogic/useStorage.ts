@@ -1,5 +1,4 @@
 import * as FileSystem from 'expo-file-system';
-import React from 'react';
 
 import { useAppContext } from './../../contexts/appContext/AppContextProvider';
 import { PollyVoice } from './PollyVoice';
@@ -43,7 +42,6 @@ export const useStorage = (): IUseStorage => {
 
         if (!directoryToCheckExists) {
             FileSystem.makeDirectoryAsync(`${FileSystem.documentDirectory}${directory}`, { intermediates: true })
-                .then((result) => console.log('createDirectory SUCCESS', result))
                 .catch((error: Error) => console.error('createDirectory error', error));
         }
     };
@@ -51,7 +49,6 @@ export const useStorage = (): IUseStorage => {
     // Currently just for test purposes
     const readDirectory = async (directory: SaveDirectory): Promise<void> => {
         await FileSystem.readDirectoryAsync(directory)
-            .then((result) => console.log('FileSystem.readDirectoryAsync result', result))  
             .catch((error: Error) => console.error('FileSystem.readDirectoryAsync error', error));
     };
 
@@ -87,7 +84,6 @@ export const useStorage = (): IUseStorage => {
     /** Logs out the file contents. **/
     const readLocalFile = async (fileUri: string): Promise<void> => {
         await FileSystem.readAsStringAsync(fileUri)
-            .then((result) => console.log(fileUri, ': ', result.slice(0, 20)))
             .catch((error: Error) => console.error('readLocalFile() error', error));
     };
 
