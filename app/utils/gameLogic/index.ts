@@ -47,22 +47,22 @@ export const createDeckOptions = (): IGameDeck[] => {
 };
 
 export const createLevelOptions = (languageToLearn: Language | null): IGameLevel[] => {
-    const currLevelOptions: IGameLevel[] = [];
     if (!languageToLearn) {
-        return currLevelOptions;
+        return [];
     }
 
+    const currLevelOptions: IGameLevel[] = [];
     const languageLevel = languageLevels[languageToLearn];
-    let levelIndex = 1;
+    const levelOptionsArray: string[] = Object.keys(languageLevel);
 
-    while (languageLevel[levelIndex]) {
+    levelOptionsArray.forEach((level) => {
         currLevelOptions.push({
-            level: levelIndex,
+            level: Number(level),
             unlocked: true,
             completed: false,
             isSelected: false,
         });
-        levelIndex++;
-    }
+    });
+    
     return currLevelOptions;
 };

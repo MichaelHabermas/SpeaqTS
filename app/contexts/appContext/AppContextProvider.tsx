@@ -6,8 +6,8 @@ import { defaultAppData } from './defaultAppData';
 import { IAppContext } from './IAppContext';
 import { retrieveAppDataFromStorage } from './storage/retrieveStateFromStorage';
 import { saveAppDataToStorage } from './storage/saveStateToStorage';
-import { Navigation } from '../../screens/screenTypes';
 import { characters, languageLevels } from '../../base_data';
+import { Navigation } from '../../screens/screenTypes';
 import { DeckName } from '../../ts/enums/DeckName';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
@@ -34,7 +34,6 @@ const useProvideApp = (): IAppContext => {
     const isProfileCreated = !!userProfile.languageToLearn;
     const currLearningLanguage: Language = userProfile.languageToLearn ?? Language.English;
     const currLvl: number = gameSettings.currentLevel ?? LEVEL_MIN;
-
 
     // TODO: Refactor to gameContext?
     const initialIndex: number = getRandomIdx(INIT_STREAK);
@@ -235,7 +234,6 @@ const useProvideApp = (): IAppContext => {
     useEffect(() => {
         saveAppDataToStorage(appData);
     }, [appData]);
-
 
     useEffect(() => {
         updateLevelRequests();

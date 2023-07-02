@@ -102,7 +102,6 @@ export const usePolly = (): IUsePolly => {
         }
             return undefined;
          */
-
             
         // This is for when the above doesn't work.
         return await generateFromBackup(text, voiceId)
@@ -133,7 +132,6 @@ export const usePolly = (): IUsePolly => {
             });
         return base64['audio'];
     };
-
 
     return {
         generateMP3FromText,
