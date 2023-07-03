@@ -20,9 +20,7 @@ export const ButtonMain = (props: IButtonProps): JSX.Element => {
     return (
         <Pressable style={[s.main_button, style]} onPress={onPress} testID={'Foo'}>
             <LinearGradient colors={[...th.gradients.main_button_gradient]} style={s.button}>
-                <Text style={s.text} fontFam={FontEnum.alfa}>
-                    {text}
-                </Text>
+                <Text style={s.text} fontFam={FontEnum.alfa}>{text}</Text>
             </LinearGradient>
         </Pressable>
     );

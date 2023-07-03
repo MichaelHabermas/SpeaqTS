@@ -23,12 +23,12 @@ export default StyleSheet.create({
         backgroundColor: color.gold,
         position: 'absolute',
         shadowColor: color.black,
-        shadowOffset: {
-            width: 4,
-            height: 4,
-        },
-        shadowOpacity: 0.2,
-        shadowRadius: 5,
+        // shadowOffset: {
+        //     width: 4,
+        //     height: 4,
+        // },
+        // shadowOpacity: 0.2,
+        // shadowRadius: 5,
     },
     small_text: {
         fontSize: 25,

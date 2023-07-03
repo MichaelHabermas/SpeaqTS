@@ -15,12 +15,12 @@ export default StyleSheet.create({
     nav_button_over_container: {
         height: 69,
         shadowColor: color.black,
-        shadowOffset: {
-            width: 2,
-            height: 2,
-        },
-        shadowOpacity: 0.2,
-        shadowRadius: 3,
+        // shadowOffset: {
+        //     width: 2,
+        //     height: 2,
+        // },
+        // shadowOpacity: 0.2,
+        // shadowRadius: 3,
         width: 69,
     },
 });

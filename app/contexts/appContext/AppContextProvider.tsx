@@ -164,8 +164,8 @@ const useProvideApp = (): IAppContext => {
 
         for (let i = CHALLENGE_LEVEL_MULTIPLE; i > LEVEL_MIN; i--) {
             const levelToAddIdx: string = ((currLvl ?? CHALLENGE_LEVEL_MULTIPLE) - i).toString();
-            const level: ILevelParts = currLevelsByLang[levelToAddIdx];
-            const newRequests: ISentenceParts[] = level.sentences;
+            const level: ILevelParts | undefined = currLevelsByLang[levelToAddIdx];
+            const newRequests: ISentenceParts[] = level?.sentences ?? [];
             
             cumulativeRequests = [...cumulativeRequests, ...newRequests];
         }

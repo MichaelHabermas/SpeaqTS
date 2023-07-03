@@ -19,12 +19,12 @@ export default StyleSheet.create({
         backgroundColor: color.gold,
         position: 'absolute',
         shadowColor: color.black,
-        shadowOffset: {
-            width: 4,
-            height: 4,
-        },
-        shadowOpacity: 0.2,
-        shadowRadius: baseUnit / 2,
+        // shadowOffset: {
+        //     width: 4,
+        //     height: 4,
+        // },
+        // shadowOpacity: 0.2,
+        // shadowRadius: baseUnit / 2,
     },
     level_option_text: {
         ...transparentTextShadow,

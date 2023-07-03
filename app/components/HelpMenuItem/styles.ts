@@ -10,12 +10,12 @@ export default StyleSheet.create({
         height: '100%',
         marginRight: 10,
         shadowColor: color.black,
-        shadowOffset: {
-            width: 2,
-            height: 2,
-        },
-        shadowOpacity: 0.2,
-        shadowRadius: 3,
+        // shadowOffset: {
+        //     width: 2,
+        //     height: 2,
+        // },
+        // shadowOpacity: 0.2,
+        // shadowRadius: 3,
         transform: [{ rotate: '10deg' }],
         width: '25%',
     },

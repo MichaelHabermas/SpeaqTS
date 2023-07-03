@@ -17,12 +17,12 @@ export default StyleSheet.create({
         backgroundColor: color.gold,
         position: 'absolute',
         shadowColor: color.black,
-        shadowOffset: {
-            width: 3,
-            height: 3,
-        },
-        shadowOpacity: 0.2,
-        shadowRadius: 3,
+        // shadowOffset: {
+        //     width: 3,
+        //     height: 3,
+        // },
+        // shadowOpacity: 0.2,
+        // shadowRadius: 3,
     },
     options_button_text: {
         color: color.light_blue,

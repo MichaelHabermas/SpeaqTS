@@ -21,12 +21,12 @@ export default StyleSheet.create({
         overflow: 'visible',
         position: 'absolute',
         shadowColor: color.black,
-        shadowOffset: {
-            width: 10,
-            height: 10,
-        },
-        shadowOpacity: 0.25,
-        shadowRadius: 5,
+        // shadowOffset: {
+        //     width: 10,
+        //     height: 10,
+        // },
+        // shadowOpacity: 0.25,
+        // shadowRadius: 5,
         zIndex: 4,
     },
     star_socket: {

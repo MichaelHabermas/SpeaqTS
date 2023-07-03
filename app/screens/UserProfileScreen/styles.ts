@@ -51,12 +51,12 @@ export default StyleSheet.create({
         margin: baseUnit * 2,
         padding: 15,
         shadowColor: color.black,
-        shadowOffset: {
-            width: 0,
-            height: 2,
-        },
-        shadowOpacity: 0.25,
-        shadowRadius: 4,
+        // shadowOffset: {
+        //     width: 0,
+        //     height: 2,
+        // },
+        // shadowOpacity: 0.25,
+        // shadowRadius: 4,
     },
     option_container: {
         alignItems: 'center',

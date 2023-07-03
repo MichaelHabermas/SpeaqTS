@@ -70,7 +70,6 @@ export const usePolly = (): IUsePolly => {
         language ? pollyVoiceMap[language][gender] : null;
 
     const generateMP3FromText = async (text: string, voiceId: PollyVoice | null): Promise<string | undefined> => {
-        // const voiceId: PollyVoice | null = getVoiceId(gender);
         if (!userProfile?.languageToLearn || !voiceId) {
             throw new Error('Cannot generate MP3 from text without a language to learn or voiceId');
         }

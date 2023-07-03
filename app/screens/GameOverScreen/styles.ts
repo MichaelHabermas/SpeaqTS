@@ -28,12 +28,12 @@ export default StyleSheet.create({
         overflow: 'visible',
         position: 'absolute',
         shadowColor: color.black,
-        shadowOffset: {
-            width: 0,
-            height: 0,
-        },
-        shadowOpacity: 0.25,
-        shadowRadius: 15,
+        // shadowOffset: {
+        //     width: 0,
+        //     height: 0,
+        // },
+        // shadowOpacity: 0.25,
+        // shadowRadius: 15,
         width: '100%',
     },
     game_over_info_container: {

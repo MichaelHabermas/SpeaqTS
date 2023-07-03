@@ -9,12 +9,12 @@ export default StyleSheet.create({
     button: {
         borderRadius: baseUnit * 2,
         shadowColor: color.black,
-        shadowOffset: {
-            width: 2,
-            height: 2,
-        },
-        shadowOpacity: 0.2,
-        shadowRadius: 8,
+        // shadowOffset: {
+        //     width: 2,
+        //     height: 2,
+        // },
+        // shadowOpacity: 0.2,
+        // shadowRadius: 8,
         width: '70%',
     },
     main_button: {

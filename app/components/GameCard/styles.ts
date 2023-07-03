@@ -12,13 +12,13 @@ export default StyleSheet.create({
         // elevation: 5, // shadow for Android
         marginVertical: 2, // gap
         // overflow: 'visible', // needed for shadow Android
-        shadowColor: '#000', // shadow for iOS
-        shadowOffset: { // shadow for iOS
-            width: 4,
-            height: 4,
-        },
-        shadowOpacity: 0.2, // shadow for iOS
-        shadowRadius: 3, // shadow for iOS
+        // shadowColor: '#000', // shadow for iOS
+        // shadowOffset: { // shadow for iOS
+        //     width: 4,
+        //     height: 4,
+        // },
+        // shadowOpacity: 0.2, // shadow for iOS
+        // shadowRadius: 3, // shadow for iOS
     },
     game_card_front: {
         ...fullSize,
