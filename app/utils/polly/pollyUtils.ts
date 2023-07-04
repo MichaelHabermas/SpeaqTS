@@ -7,7 +7,6 @@ import { v4 as uuidv4 } from 'uuid'; // this looks unused, but actually required
 
 import { PollyVoice } from './PollyVoice';
 import { pollyVoiceMap } from './pollyVoiceMap';
-import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 
@@ -27,26 +26,12 @@ import { Language } from '../../ts/enums/Language';
 //     region: REGION,
 // });
     
-interface IUsePolly {
-    generateMP3FromText: (text: string, voiceId: PollyVoice | null) => Promise<string | undefined>;
-    getVoiceId: (gender: Gender, language?: Language | null) => PollyVoice | null;
-}
+export const getPollyVoice = (gender: Gender, language: Language): PollyVoice => pollyVoiceMap[language][gender];
 
-export const usePolly = (): IUsePolly => {
-    const { userProfile } = useAppContext();
-    // const { saveAudioToStorage } = useStorage();
+export const generateMP3FromText = async (text: string, voiceId: PollyVoice | null): Promise<string | undefined> => {
+    return await generateFromBackup(text, voiceId);
 
-    const getVoiceId = (gender: Gender, language: Language | null = userProfile.languageToLearn): PollyVoice | null =>
-        language ? pollyVoiceMap[language][gender] : null;
-
-    const generateMP3FromText = async (text: string, voiceId: PollyVoice | null): Promise<string | undefined> => {
-        if (!userProfile?.languageToLearn || !voiceId) {
-            throw new Error('Cannot generate MP3 from text without a language to learn or voiceId');
-        }
-
-        return generateFromBackup(text, voiceId);
-
-        /**
+    /**
          * The following is for when the AWS bug for JS is fixed
         const pollyParams = {
             OutputFormat: 'mp3',
@@ -73,25 +58,19 @@ export const usePolly = (): IUsePolly => {
             console.error('data.AudioStream is not a Uint8Array');
         }
         return undefined; */
-    };
+};
 
-    // local server backup
-    const generateFromBackup = async (text: string, voiceId: PollyVoice | null): Promise<string | undefined> => {
-        const base64 = await fetch(BACKUP_POLLY_POST_URL, {
-            method: 'post',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ text, voiceId }),
-        })
-            .then((res) => Promise.resolve(res.json()))
-            .catch((error) => {
-                console.error('Error:', error);
-                return undefined;
-            });
-        return base64['audio'];
-    };
-
-    return {
-        generateMP3FromText,
-        getVoiceId,
-    };
+// local server backup
+const generateFromBackup = async (text: string, voiceId: PollyVoice | null): Promise<string | undefined> => {
+    const base64 = await fetch(BACKUP_POLLY_POST_URL, {
+        method: 'post',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, voiceId }),
+    })
+        .then((res) => Promise.resolve(res.json()))
+        .catch((error) => {
+            console.error('Error:', error);
+            return undefined;
+        });
+    return base64['audio'];
 };

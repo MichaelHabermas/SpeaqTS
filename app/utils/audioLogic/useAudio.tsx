@@ -2,8 +2,8 @@ import { Audio } from 'expo-av';
 import React, { useRef } from 'react';
 
 import { checkForAudioFile, constructLocalStorageUri } from '../appStorage/memoryStorageUtils';
+import { generateMP3FromText } from '../polly/pollyUtils';
 import { PollyVoice } from '../polly/PollyVoice';
-import { usePolly } from '../polly/usePolly';
 
 interface IUseAudio {
     playAudio: (fileName: string) => Promise<void>;
@@ -12,7 +12,6 @@ interface IUseAudio {
 }
 
 export const useAudio = (): IUseAudio => {
-    const { generateMP3FromText } = usePolly();
 
     const loadedAudioFiles = useRef<string[]>([]);
     const canPlayAudio = loadedAudioFiles.current.length < 1;

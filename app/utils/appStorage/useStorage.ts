@@ -34,11 +34,15 @@ export const useStorage = (): IUseStorage => {
     
     /** Used to Replace all audio files in case of language output improvements */
     const replaceAllLocalAudioFiles = async (): Promise<void> => {
-        const fbLanguageDoc: DocumentData | undefined = await getAudioLanguageDocData(FirebaseCollection.Audio);
-        const fbAudioFileKeys: string[] = getAudioDocumentNames(fbLanguageDoc);
+        if (languageToLearn) {
+            const fbLanguageDoc: DocumentData | undefined = await getAudioLanguageDocData(FirebaseCollection.Audio, languageToLearn);
+            const fbAudioFileKeys: string[] = getAudioDocumentNames(fbLanguageDoc);
     
-        if (fbAudioFileKeys.length > 0 && fbLanguageDoc) {
-            writeFilesToLocalStorage(fbAudioFileKeys, fbLanguageDoc);
+            if (fbAudioFileKeys.length > 0 && fbLanguageDoc) {
+                writeFilesToLocalStorage(fbAudioFileKeys, fbLanguageDoc);
+            }
+        } else {
+            console.error('replaceAllLocalAudioFiles() error: languageToLearn is undefined');
         }
     };
 

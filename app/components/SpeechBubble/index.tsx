@@ -14,6 +14,7 @@ export const SpeechBubble = ({ speechCount }): JSX.Element => {
     const { speaker, currCardToChoose, requests, requestIdx, userProfile, gameSettings } = useAppContext();
     const { handlePlayAudio, canPlayAudio } = useAudio();
     
+    const { languageToLearn } = userProfile;
     const request: ISentenceParts | undefined = requests[requestIdx];
     const preText: string = request?.pre ?? '';
     const postText: string = request?.post ?? '';
@@ -23,13 +24,12 @@ export const SpeechBubble = ({ speechCount }): JSX.Element => {
     const viewText = speechCount < 3 && isChallengeLevel ? '...' : speechBubbleText;
 
     const handleBubbleSpeech = (): void => {
-        if (!userProfile.languageToLearn) {
+        if (!languageToLearn) {
             throw new Error('Language to learn is not defined');
         }
-        console.log('handleBubbleSpeech canPlayAudio', canPlayAudio);
+
         if (canPlayAudio) {
-            const voiceId: PollyVoice = speaker.voice[userProfile.languageToLearn];
-            console.log('handleBubbleSpeech', speechBubbleText, voiceId);
+            const voiceId: PollyVoice = speaker.voice[languageToLearn];
             handlePlayAudio(speechBubbleText, voiceId);
         }
     };

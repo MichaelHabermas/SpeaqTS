@@ -11,21 +11,21 @@ import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { IHelpCard } from '../../ts/interfaces/IHelpCard';
-import { PollyVoice } from '../../utils/polly/PollyVoice';
 import { useAudio } from '../../utils/audioLogic/useAudio';
-import { usePolly } from '../../utils/polly/usePolly';
+import { getPollyVoice } from '../../utils/polly/pollyUtils';
+import { PollyVoice } from '../../utils/polly/PollyVoice';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { currentDeck, userProfile } = useAppContext();
-
+    const { languageToLearn } = userProfile;
+    
     const [helpCards, setHelpCards] = useState<IHelpCard[]>([]);
     
     const { handlePlayAudio, canPlayAudio } = useAudio();
-    const { getVoiceId } = usePolly();
     
     const updateHelpCards = (): void => {
-        const currLanguageToLearn: Language = userProfile.languageToLearn ?? Language.English;
+        const currLanguageToLearn: Language = languageToLearn ?? Language.English;
         const helpCards: IHelpCard[] = currentDeck.map((card) => ({
             id: card.id,
             image: card.image,
@@ -36,10 +36,10 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
     };
 
     const handlePress = useCallback(debounce((item: IHelpCard): void => {
-        if (userProfile.languageToLearn && canPlayAudio) {
+        if (languageToLearn && canPlayAudio) {
             const randNum = Math.floor(Math.random() * 2);  
             const gender = [Gender.Female, Gender.Male][randNum];
-            const voiceId: PollyVoice | null = getVoiceId(gender);
+            const voiceId: PollyVoice | null = getPollyVoice(gender, languageToLearn);
             if (voiceId) {
                 handlePlayAudio(item.name, voiceId);
             }
