@@ -15,12 +15,12 @@ const checkFirebaseForFile = async (fileName: string, learningLanguage: Language
     return !!docNames?.find((file) => file === fileName);
 };
 
-const getAudioLanguageDocData = async (appCollection: FirebaseCollection, learningLanguage: Language): Promise<DocumentData | undefined> => {
+export const getAudioLanguageDocData = async (appCollection: FirebaseCollection, learningLanguage: Language): Promise<DocumentData | undefined> => {
     const audioFilesQuery = await getDocs(collection(db, appCollection));
     return audioFilesQuery.docs.find((doc) => doc.id === learningLanguage)?.data();
 };
 
-const getAudioDocumentNames = (languageDoc: DocumentData | undefined): string[] => {
+export const getAudioDocumentNames = (languageDoc: DocumentData | undefined): string[] => {
     return languageDoc ? Object.keys(languageDoc) : [];
 };
 
