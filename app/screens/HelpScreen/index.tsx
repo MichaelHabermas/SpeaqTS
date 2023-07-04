@@ -1,5 +1,5 @@
-import { PollyVoice } from 'app/utils/audioLogic/PollyVoice';
-import React, { useEffect, useState } from 'react';
+import { debounce } from 'lodash';
+import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
 import s from './styles';
@@ -11,8 +11,9 @@ import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { IHelpCard } from '../../ts/interfaces/IHelpCard';
+import { PollyVoice } from '../../utils/polly/PollyVoice';
 import { useAudio } from '../../utils/audioLogic/useAudio';
-import { usePolly } from '../../utils/audioLogic/usePolly';
+import { usePolly } from '../../utils/polly/usePolly';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
@@ -20,7 +21,7 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
 
     const [helpCards, setHelpCards] = useState<IHelpCard[]>([]);
     
-    const { handlePlayAudio } = useAudio();
+    const { handlePlayAudio, canPlayAudio } = useAudio();
     const { getVoiceId } = usePolly();
     
     const updateHelpCards = (): void => {
@@ -34,8 +35,8 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
         setHelpCards(helpCards);
     };
 
-    const handlePress = (item: IHelpCard): void => {
-        if (userProfile.languageToLearn) {
+    const handlePress = useCallback(debounce((item: IHelpCard): void => {
+        if (userProfile.languageToLearn && canPlayAudio) {
             const randNum = Math.floor(Math.random() * 2);  
             const gender = [Gender.Female, Gender.Male][randNum];
             const voiceId: PollyVoice | null = getVoiceId(gender);
@@ -43,7 +44,7 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 handlePlayAudio(item.name, voiceId);
             }
         }
-    };
+    }, 1000), []);
 
     useEffect(() => {
         updateHelpCards();

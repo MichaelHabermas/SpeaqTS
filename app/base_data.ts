@@ -5,7 +5,7 @@ import { Gender } from './ts/enums/Gender';
 import { Language } from './ts/enums/Language';
 import { ICharacter } from './ts/interfaces/ICharacter';
 import { Decks, MatchAndMemLevels } from './ts/types';
-import { PollyVoice } from './utils/audioLogic/PollyVoice';
+import { PollyVoice } from './utils/polly/PollyVoice';
 
 const characters: ICharacter[] = [
     {

@@ -10,7 +10,7 @@ import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ScreenName } from '../../ts/enums/ScreenName';
-import { useStorage } from '../../utils/audioLogic/useStorage';
+import { useStorage } from '../../utils/appStorage/useStorage';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {

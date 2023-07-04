@@ -7,15 +7,13 @@ import { View } from 'react-native';
 import { assets } from './app/assets';
 import { ProvideAppContext } from './app/contexts/appContext/AppContextProvider';
 import { Navigator } from './app/navigation/Navigator';
-import { SaveDirectory } from './app/utils/audioLogic/SaveDirectory';
-import { useStorage } from './app/utils/audioLogic/useStorage';
+import { createDirectory } from './app/utils/appStorage/memoryStorageUtils';
+import { SaveDirectory } from './app/utils/appStorage/SaveDirectory';
 
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
 
 const App = (): JSX.Element => {
-    const { createDirectory } = useStorage();
-
     const [fontsLoaded] = useFonts({
         AlfaSlabOne_400Regular: require('./app/assets/fonts/AlfaSlabOne-Regular.ttf'),
         BowlbyOneSC_400Regular: require('./app/assets/fonts/BowlbyOneSC-Regular.ttf'),
