@@ -17,7 +17,7 @@ export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
 
     const showTestScreen = true;
     const { OptionsReset, UserProfile, LevelSelect, Test } = ScreenName;
-    
+
     /* TODO: 1 look at the way style is cast (as StyleProp<ImageStyle>), and maybe find a better way? */
     return (
         <Screen style={s.start_screen}>

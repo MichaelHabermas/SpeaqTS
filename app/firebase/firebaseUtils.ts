@@ -24,9 +24,6 @@ export const getAudioDocumentNames = (languageDoc: DocumentData | undefined): st
     return languageDoc ? Object.keys(languageDoc) : [];
 };
 
-export const handleFirebase = async (fileName: string, data: string, learningLanguage: Language): Promise<void> => {
-    const audioFileExists: boolean = await checkFirebaseForFile(fileName, learningLanguage);
-    if (!audioFileExists) {
-        setAudioFile(fileName, data, learningLanguage);
-    }
+export const handleFirebase = (fileName: string, data: string, learningLanguage: Language): void => {
+    setAudioFile(fileName, data, learningLanguage);
 };

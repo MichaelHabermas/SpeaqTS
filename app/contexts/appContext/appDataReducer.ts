@@ -72,12 +72,6 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
                 currentDeck: action.payload,
             };
         }
-        case AppDataActionType.ResetDeckOptions: {
-            return {
-                ...state,
-                deckOptions: action.payload,
-            };
-        }
         case AppDataActionType.UpdateLevelOptions: {
             return {
                 ...state,

@@ -21,12 +21,12 @@ const characters: ICharacter[] = [
         image: assets.charBubbles.toby,
         gender: Gender.Male,
         voice: {
-            [Language.English]: PollyVoice.Stephen,
+            [Language.English]: PollyVoice.Matthew,
             [Language.French]: PollyVoice.Rémi,
-            [Language.German]: PollyVoice.Daniel,
-            [Language.Italian]: PollyVoice.Adriano,
+            [Language.German]: PollyVoice.Hans,
+            [Language.Italian]: PollyVoice.Giorgio,
             [Language.Russian]: PollyVoice.Maxim,
-            [Language.Spanish]: PollyVoice.Andrés,
+            [Language.Spanish]: PollyVoice.Miguel,
         }
     },
     {
@@ -42,10 +42,10 @@ const characters: ICharacter[] = [
         image: assets.charBubbles.sasha,
         gender: Gender.Female,
         voice: {
-            [Language.English]: PollyVoice.Joanna,
+            [Language.English]: PollyVoice.Kendra,
             [Language.French]: PollyVoice.Léa,
             [Language.German]: PollyVoice.Vicki,
-            [Language.Italian]: PollyVoice.Bianca,
+            [Language.Italian]: PollyVoice.Carla,
             [Language.Russian]: PollyVoice.Tatyana,
             [Language.Spanish]: PollyVoice.Mia,
         }
@@ -64,7 +64,7 @@ const characters: ICharacter[] = [
         gender: Gender.Male,
         voice: {
             [Language.English]: PollyVoice.Stephen,
-            [Language.French]: PollyVoice.Rémi,
+            [Language.French]: PollyVoice.Mathieu,
             [Language.German]: PollyVoice.Daniel,
             [Language.Italian]: PollyVoice.Adriano,
             [Language.Russian]: PollyVoice.Maxim,
@@ -84,12 +84,12 @@ const characters: ICharacter[] = [
         image: assets.charBubbles.andrea,
         gender: Gender.Female,
         voice: {
-            [Language.English]: PollyVoice.Joanna,
-            [Language.French]: PollyVoice.Léa,
-            [Language.German]: PollyVoice.Vicki,
+            [Language.English]: PollyVoice.Kimberly,
+            [Language.French]: PollyVoice.Celine,
+            [Language.German]: PollyVoice.Marlene,
             [Language.Italian]: PollyVoice.Bianca,
             [Language.Russian]: PollyVoice.Tatyana,
-            [Language.Spanish]: PollyVoice.Mia,
+            [Language.Spanish]: PollyVoice.Lupe,
         }
     },
     {
@@ -107,10 +107,10 @@ const characters: ICharacter[] = [
         voice: {
             [Language.English]: PollyVoice.Joanna,
             [Language.French]: PollyVoice.Léa,
-            [Language.German]: PollyVoice.Vicki,
+            [Language.German]: PollyVoice.Hannah,
             [Language.Italian]: PollyVoice.Bianca,
             [Language.Russian]: PollyVoice.Tatyana,
-            [Language.Spanish]: PollyVoice.Mia,
+            [Language.Spanish]: PollyVoice.Penelope,
         }
     },
 ];

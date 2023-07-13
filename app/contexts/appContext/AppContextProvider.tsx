@@ -18,7 +18,7 @@ import { ILevelParts } from '../../ts/interfaces/ILevelParts';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { CHALLENGE_LEVEL_MULTIPLE, FULL_DECK_INDICES, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
-import { createDeckOptions, createLevelOptions, getRandomIdx } from '../../utils/gameLogic';
+import { createLevelOptions, getRandomIdx } from '../../utils/gameLogic';
 
 const AppContext = createContext<IAppContext>({} as IAppContext);
 
@@ -53,7 +53,7 @@ const useProvideApp = (): IAppContext => {
             payload: newAppData,
         });
     };
-
+    
     const handleLevelSelection = (level: number): void => {
         const updatedLevels: IGameLevel[] = levelOptions.map((levelOption) => levelOption.level === level
             ? { ...levelOption, isSelected: true }
@@ -66,6 +66,13 @@ const useProvideApp = (): IAppContext => {
                 currentLevel: level,
                 levelOptions: updatedLevels,
             },
+        });
+    };
+
+    const updateLevelOptions = (updatedLevels: IGameLevel[]): void => {
+        appDataDispatch({
+            type: AppDataActionType.UpdateLevelOptions,
+            payload: updatedLevels,
         });
     };
 
@@ -88,7 +95,6 @@ const useProvideApp = (): IAppContext => {
         appDataDispatch({
             type: AppDataActionType.ResetProfile,
         });
-        resetDeckOptions();
         resetLevelOptions();
     };
     
@@ -192,13 +198,6 @@ const useProvideApp = (): IAppContext => {
         }
     };
 
-    const resetDeckOptions = (): void => {
-        appDataDispatch({
-            type: AppDataActionType.ResetDeckOptions,
-            payload: createDeckOptions(),
-        });
-    };
-
     const resetLevelOptions = (): void => {
         appDataDispatch({
             type: AppDataActionType.UpdateLevelOptions,
@@ -227,7 +226,6 @@ const useProvideApp = (): IAppContext => {
         fetchData().then(() => {
             resetGame();
         });
-
     }, []);
 
     useEffect(() => {
@@ -241,6 +239,13 @@ const useProvideApp = (): IAppContext => {
     useEffect(() => {
         updateCurrDeck();
     }, [gameSettings.currentDeckName]);
+
+    useEffect(() => {
+        if (userProfile.languageToLearn) {
+            const newLevelOptions: IGameLevel[] = createLevelOptions(userProfile.languageToLearn);
+            updateLevelOptions(newLevelOptions);
+        }
+    }, [userProfile.languageToLearn]);
 
     /**
      * Game Play Effects

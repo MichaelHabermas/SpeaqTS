@@ -15,7 +15,7 @@ import { IScreenNavigationProps } from '../screenTypes';
 
 export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { gameSettings } = useAppContext();
-    const { languageFilesLoaded } = useStorage();
+    // const { languageFilesLoaded } = useStorage();
 
     // Level or Deck (TODO: coming soon game choice, will need to change)
     const [menuChoice, setMenuChoice] = useState<boolean>(true);
@@ -24,11 +24,11 @@ export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.E
         navigation.navigate(ScreenName.Start);
     };
 
-    if (!languageFilesLoaded) { // TODO: this is a placeholder, will need to change, make a component
-        return (<Screen darkScreen>
-            <Image source={assets.menuAssets.betaTitle} />
-        </Screen>);
-    }
+    // if (!languageFilesLoaded) { // TODO: this is a placeholder, will need to change, make a component
+    //     return (<Screen darkScreen>
+    //         <Image source={assets.menuAssets.betaTitle} />
+    //     </Screen>);
+    // }
 
     return (
         <Screen darkScreen>

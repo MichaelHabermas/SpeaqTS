@@ -8,12 +8,10 @@ import { SpeechBubble } from '../../components/SpeechBubble';
 import { StreakTracker } from '../../components/StreakTracker';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ScreenName } from '../../ts/enums/ScreenName';
-import { useAudio } from '../../utils/audioLogic/useAudio';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { streak, currCardToChoose, resetGame, handleGameOver, handleCorrectCardChoice } = useAppContext();
-    const { canPlayAudio } = useAudio();
 
     const [speechCount, setSpeechCount] = useState<number>(0);
 
@@ -23,7 +21,7 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
     
     const handleCardTap = (cardText: string): void => {
         // prevents over-selecting cards
-        if (streak <= 0 || !canPlayAudio) {
+        if (streak <= 0) {
             return;
         }
         const isCorrectChoice = cardText === currCardToChoose.cardText;

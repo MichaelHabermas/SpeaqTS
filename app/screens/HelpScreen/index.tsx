@@ -1,5 +1,5 @@
 import { debounce } from 'lodash';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
 import s from './styles';
@@ -19,10 +19,9 @@ import { IScreenNavigationProps } from '../screenTypes';
 export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { currentDeck, userProfile } = useAppContext();
     const { languageToLearn } = userProfile;
+    const { handlePlayAudio } = useAudio();
     
     const [helpCards, setHelpCards] = useState<IHelpCard[]>([]);
-    
-    const { handlePlayAudio, canPlayAudio } = useAudio();
     
     const updateHelpCards = (): void => {
         const currLanguageToLearn: Language = languageToLearn ?? Language.English;
@@ -35,16 +34,14 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
         setHelpCards(helpCards);
     };
 
-    const handlePress = useCallback(debounce((item: IHelpCard): void => {
-        if (languageToLearn && canPlayAudio) {
+    const handlePress = debounce(async (item: IHelpCard): Promise<void> => {
+        if (languageToLearn) {
             const randNum = Math.floor(Math.random() * 2);  
             const gender = [Gender.Female, Gender.Male][randNum];
-            const voiceId: PollyVoice | null = getPollyVoice(gender, languageToLearn);
-            if (voiceId) {
-                handlePlayAudio(item.name, voiceId);
-            }
+            const voiceId: PollyVoice = getPollyVoice(gender, languageToLearn);
+            await handlePlayAudio(item.name, voiceId);
         }
-    }, 1000), []);
+    }, 1000);
 
     useEffect(() => {
         updateHelpCards();
