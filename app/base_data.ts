@@ -26,7 +26,7 @@ const characters: ICharacter[] = [
             [Language.German]: PollyVoice.Hans,
             [Language.Italian]: PollyVoice.Giorgio,
             [Language.Russian]: PollyVoice.Maxim,
-            [Language.Spanish]: PollyVoice.Miguel,
+            [Language.Spanish]: PollyVoice.Pedro,
         }
     },
     {
