@@ -1,13 +1,7 @@
-// import * as ENGLISH from './ENGLISH.json';
-// import * as FRENCH from './FRENCH.json';
-// import * as GERMAN from './GERMAN.json';
-// import * as ITALIAN from './ITALIAN.json';
-// import * as RUSSIAN from './RUSSIAN.json';
 import { Language } from '../ts/enums/Language';
 
 const GERMAN = require('./GERMAN.json');
 const RUSSIAN = require('./RUSSIAN.json');
-// import * as SPANISH from './SPANISH.json';
 
 export const getAudioData = (lang: Language | null): Record<string, any> => {
     switch (lang) {
