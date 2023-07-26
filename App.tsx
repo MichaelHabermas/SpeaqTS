@@ -1,6 +1,6 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
-import * as SplashScreen from 'expo-splash-screen';
+import { hideAsync, preventAutoHideAsync } from 'expo-splash-screen';
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
 
@@ -9,7 +9,7 @@ import { ProvideAppContext } from './app/contexts/appContext/AppContextProvider'
 import { Navigator } from './app/navigation/Navigator';
 
 // Keep the splash screen visible while we fetch resources
-SplashScreen.preventAutoHideAsync();
+preventAutoHideAsync();
 
 const App = (): JSX.Element => {
     const [fontsLoaded] = useFonts({
@@ -19,7 +19,7 @@ const App = (): JSX.Element => {
 
     const onLayoutRootView = useCallback(async () => {
         if (fontsLoaded) {
-            await SplashScreen.hideAsync();
+            await hideAsync();
         }
     }, [fontsLoaded]);
 
