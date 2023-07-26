@@ -40,7 +40,6 @@ build/Release
 # Dependency directories
 node_modules/
 jspm_packages/
-package-lock.json
 
 # TypeScript v1 declaration files
 typings/
@@ -153,3 +152,12 @@ buck-out/
 \.buckd/
 android/app/libs
 android/keystores/debug.keystore
+
+# App JSON Files
+audio_pkg.json
+ENGLISH.json
+FRENCH.json
+ITALIAN.json
+GERMAN.json
+RUSSIAN.json
+SPANISH.json

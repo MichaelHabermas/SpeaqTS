@@ -1,14 +1,12 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback } from 'react';
 import { View } from 'react-native';
 
 import { assets } from './app/assets';
 import { ProvideAppContext } from './app/contexts/appContext/AppContextProvider';
 import { Navigator } from './app/navigation/Navigator';
-import { createDirectory } from './app/utils/appStorage/memoryStorageUtils';
-import { SaveDirectory } from './app/utils/appStorage/SaveDirectory';
 
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
@@ -26,10 +24,6 @@ const App = (): JSX.Element => {
     }, [fontsLoaded]);
 
     onLayoutRootView();
-
-    useEffect(() => {
-        createDirectory(SaveDirectory.Audio);
-    }, []);
 
     if (!fontsLoaded || !assets?.menuAssets?.screenBGOverlay) {
         // TODO: this is *bad* UX. Make a proper <AppLoading /> component

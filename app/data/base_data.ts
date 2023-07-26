@@ -1,11 +1,11 @@
 /* eslint-disable */
-import { assets } from './assets';
-import { DeckName } from './ts/enums/DeckName';
-import { Gender } from './ts/enums/Gender';
-import { Language } from './ts/enums/Language';
-import { ICharacter } from './ts/interfaces/ICharacter';
-import { Decks, MatchAndMemLevels } from './ts/types';
-import { PollyVoice } from './utils/polly/PollyVoice';
+import { assets } from '../assets';
+import { DeckName } from '../ts/enums/DeckName';
+import { Gender } from '../ts/enums/Gender';
+import { Language } from '../ts/enums/Language';
+import { ICharacter } from '../ts/interfaces/ICharacter';
+import { Decks, MatchAndMemLevels } from '../ts/types';
+import { PollyVoice } from '../utils/polly/PollyVoice';
 
 const characters: ICharacter[] = [
     {
@@ -1587,7 +1587,7 @@ const languageLevels: MatchAndMemLevels = {
         '14': {
             sentences: [
                 {
-                    pre: 'Hand me',
+                    pre: 'Hand me ',
                     post: '.',
                 },
             ],

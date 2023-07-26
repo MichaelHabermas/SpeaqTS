@@ -1,9 +1,8 @@
 import { Audio } from 'expo-av';
 import React, { useEffect, useState } from 'react';
 
-import { checkForAudioFile, constructAudioFileKey } from '../appStorage/memoryStorageUtils';
-import { useStorage } from '../appStorage/useStorage';
-import { constructBase64AudioUri, generateB64MP3FromText } from '../polly/pollyUtils';
+import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { constructBase64AudioUri } from '../polly/pollyUtils';
 import { PollyVoice } from '../polly/PollyVoice';
 
 interface IUseAudio {
@@ -12,7 +11,7 @@ interface IUseAudio {
 }
 
 export const useAudio = (): IUseAudio => {
-    const { saveAudioToStorage } = useStorage();
+    const { checkForAudioFile } = useAppContext();
 
     const [sound, setSound] = useState<Audio.Sound | undefined>();
 
@@ -31,21 +30,13 @@ export const useAudio = (): IUseAudio => {
     };
 
     const handlePlayAudio = async (text: string, voiceId: PollyVoice): Promise<void> => {
-        const audioFileData = await checkForAudioFile(text, voiceId);
+        // this will come from the reducer
+        const audioFileData = checkForAudioFile(text, voiceId);
 
         if (audioFileData) {
             await playAudio(audioFileData);
         } else {
-            await generateB64MP3FromText(text, voiceId)
-                .then(async (audio64: string | undefined) => {
-                    if (!audio64) {
-                        throw new Error('No audio64 returned from generateMP3FromText()');
-                    }
-                    const fileKey = await constructAudioFileKey(text, voiceId);
-                    saveAudioToStorage(fileKey, audio64);
-                    await playAudio(audio64);
-                })
-                .catch((error: Error) => console.error('Error generating MP3 from text: ', error));
+            alert('No audio file found.');
         }
     };
 
