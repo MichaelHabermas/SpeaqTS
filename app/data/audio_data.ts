@@ -1,6 +1,5 @@
 import { Language } from '../ts/enums/Language';
 
-const GERMAN = require('./GERMAN.json');
 const RUSSIAN = require('./RUSSIAN.json');
 
 export const getAudioData = (lang: Language | null): Record<string, any> => {
@@ -13,8 +12,8 @@ export const getAudioData = (lang: Language | null): Record<string, any> => {
         //     return FRENCH;
         // case Language.Italian:
         //     return ITALIAN;
-        case Language.German:
-            return GERMAN;
+        // case Language.German:
+        //     return GERMAN;
         case Language.Russian:
             return RUSSIAN;
         default:
