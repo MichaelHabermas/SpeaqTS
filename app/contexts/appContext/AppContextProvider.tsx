@@ -6,7 +6,8 @@ import { defaultAppData } from './defaultAppData';
 import { IAppContext } from './IAppContext';
 import { retrieveAppDataFromStorage } from './storage/retrieveStateFromStorage';
 import { saveAppDataToStorage } from './storage/saveStateToStorage';
-import { characters, languageLevels } from '../../base_data';
+import { getAudioData } from '../../data/audio_data';
+import { characters, languageLevels } from '../../data/base_data';
 import { Navigation } from '../../screens/screenTypes';
 import { DeckName } from '../../ts/enums/DeckName';
 import { Language } from '../../ts/enums/Language';
@@ -17,8 +18,10 @@ import { IGameLevel } from '../../ts/interfaces/IGameLevel';
 import { ILevelParts } from '../../ts/interfaces/ILevelParts';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
+import { constructAudioFileKey } from '../../utils/appStorage/memoryStorageUtils';
 import { CHALLENGE_LEVEL_MULTIPLE, FULL_DECK_INDICES, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
 import { createLevelOptions, getRandomIdx } from '../../utils/gameLogic';
+import { PollyVoice } from '../../utils/polly/PollyVoice';
 
 const AppContext = createContext<IAppContext>({} as IAppContext);
 
@@ -46,6 +49,13 @@ const useProvideApp = (): IAppContext => {
     const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
     const [requests, setRequests] = useState<ISentenceParts[]>(level.sentences);
     const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
+
+    const audioData = getAudioData(userProfile.languageToLearn);
+
+    const checkForAudioFile = (text: string, voiceId: PollyVoice): string | undefined => {
+        const fileKey: string = constructAudioFileKey(text, voiceId);
+        return audioData[fileKey];
+    };
 
     const updateAppData = (newAppData: IAppData): void => {
         appDataDispatch({
@@ -264,6 +274,8 @@ const useProvideApp = (): IAppContext => {
         isProfileCreated,
         resetProfile,
         updateUserProfile,
+        audioData,
+        checkForAudioFile,
 
         // game (maybe)
         gameSettings,

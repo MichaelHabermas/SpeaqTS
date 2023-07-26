@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Image, View } from 'react-native';
+import { View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -10,12 +10,10 @@ import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ScreenName } from '../../ts/enums/ScreenName';
-import { useStorage } from '../../utils/appStorage/useStorage';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { gameSettings } = useAppContext();
-    // const { languageFilesLoaded } = useStorage();
 
     // Level or Deck (TODO: coming soon game choice, will need to change)
     const [menuChoice, setMenuChoice] = useState<boolean>(true);
@@ -23,12 +21,6 @@ export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.E
     const handleGoBack = (): void => {
         navigation.navigate(ScreenName.Start);
     };
-
-    // if (!languageFilesLoaded) { // TODO: this is a placeholder, will need to change, make a component
-    //     return (<Screen darkScreen>
-    //         <Image source={assets.menuAssets.betaTitle} />
-    //     </Screen>);
-    // }
 
     return (
         <Screen darkScreen>

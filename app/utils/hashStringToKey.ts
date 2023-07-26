@@ -1,3 +1,5 @@
-import * as Crypto from 'expo-crypto';
+import { SHA512 } from 'crypto-js';
 
-export const hashStringToKey = async (input: string): Promise<string> => await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA512, input);
+export const hashStringToKey = (input: string): string => {
+    return SHA512(input).toString();
+};

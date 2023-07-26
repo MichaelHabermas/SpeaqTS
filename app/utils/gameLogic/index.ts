@@ -1,10 +1,9 @@
-import { languageLevels } from '../../base_data';
+import { languageLevels } from '../../data/base_data';
 import { DeckName } from '../../ts/enums/DeckName';
 import { Language } from '../../ts/enums/Language';
 import { ICard } from '../../ts/interfaces/ICard';
 import { IGameDeck } from '../../ts/interfaces/IGameDeck';
 import { IGameLevel } from '../../ts/interfaces/IGameLevel';
-
 
 export const getRandomIdx = (length: number): number => Math.floor(Math.random() * length);
 

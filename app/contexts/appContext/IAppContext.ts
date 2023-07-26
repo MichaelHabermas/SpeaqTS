@@ -9,6 +9,7 @@ import { IGameLevel } from '../../ts/interfaces/IGameLevel';
 import { IGameSettings } from '../../ts/interfaces/IGameSettings';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
+import { PollyVoice } from '../../utils/polly/PollyVoice';
 
 // import { gameAudio } from '../../../assets';
 // const { marimba, cardFlipSound, cupBtnSound } = gameAudio.soundFX;
@@ -23,6 +24,8 @@ export interface IAppContext {
     isProfileCreated: boolean;
     userProfile: IUserProfile;
     resetProfile: () => void;
+    audioData: any;
+    checkForAudioFile: (text: string, voiceId: PollyVoice) => string | undefined;
 
     gameSettings: IGameSettings;
     incrementGameLevel: () => void;
