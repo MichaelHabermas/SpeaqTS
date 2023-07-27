@@ -1,5 +1,5 @@
 import { debounce } from 'lodash';
-import React, { useEffect } from 'react';
+import React, { Dispatch, SetStateAction, useEffect } from 'react';
 import { Image, ImageStyle, StyleProp, TouchableOpacity, View } from 'react-native';
 
 import s from './styles';
@@ -10,7 +10,12 @@ import { CHALLENGE_LEVEL_MULTIPLE } from '../../utils/constants';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
 import Text from '../Text'; 
 
-export const SpeechBubble = ({ speechCount }): JSX.Element => {
+interface ISpeechBubbleProps {
+    speechCount: number;
+    setSpeechCount: Dispatch<SetStateAction<number>>
+}
+
+export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps): JSX.Element => {
     const { speaker, currCardToChoose, requests, requestIdx, userProfile, gameSettings } = useAppContext();
     const { handlePlayAudio } = useAudio();
     
@@ -27,12 +32,15 @@ export const SpeechBubble = ({ speechCount }): JSX.Element => {
         if (!languageToLearn) {
             throw new Error('Language to learn is not defined');
         }
+        setSpeechCount((prev) => prev + 1);
         const voiceId: PollyVoice = speaker.voice[languageToLearn];
         handlePlayAudio(speechBubbleText, voiceId);
-    }, 100);
+    }, 200);
 
     useEffect(() => {
-        handleBubbleSpeech();
+        if (currCardText) {
+            handleBubbleSpeech();
+        }
     }, [speechBubbleText]);
 
     return (

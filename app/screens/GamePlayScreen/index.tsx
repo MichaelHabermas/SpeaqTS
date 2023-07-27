@@ -26,6 +26,7 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
         }
         const isCorrectChoice = cardText === currCardToChoose.cardText;
         const isLastCard = streak <= 1;
+        setSpeechCount(0);
 
         if (isCorrectChoice && isLastCard) {
             handleGameOver(navigation);
@@ -34,7 +35,6 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
         } else {
             resetGame();
         }
-        setSpeechCount(0);
     };
 
     return (
@@ -49,7 +49,7 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
             />
             <StreakTracker />
             <GameCardsContainer handleCardTap={handleCardTap} />
-            <SpeechBubble speechCount={speechCount} />
+            <SpeechBubble speechCount={speechCount} setSpeechCount={setSpeechCount} />
         </Screen>
     );
 };
