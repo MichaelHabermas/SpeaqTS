@@ -1,5 +1,5 @@
 import { Audio } from 'expo-av';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { constructBase64AudioUri } from '../polly/pollyUtils';

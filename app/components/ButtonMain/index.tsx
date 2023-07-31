@@ -1,5 +1,4 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import React from 'react';
 import { Pressable } from 'react-native';
 
 import s from './styles';

@@ -1,5 +1,5 @@
 import { debounce } from 'lodash';
-import React, { Dispatch, SetStateAction, useEffect } from 'react';
+import { Dispatch, SetStateAction, useEffect } from 'react';
 import { Image, ImageStyle, StyleProp, TouchableOpacity, View } from 'react-native';
 
 import s from './styles';

@@ -1,7 +1,9 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { hideAsync, preventAutoHideAsync } from 'expo-splash-screen';
-import React, { useCallback } from 'react';
+import * as React from 'react';
+window.React = React;
+import { useCallback } from 'react';
 import { View } from 'react-native';
 
 import { assets } from './app/assets';

@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { Animated, ImageStyle, Pressable, RegisteredStyle, View } from 'react-native';
 
 import s from './styles';
@@ -10,7 +10,7 @@ type AnimatedStyle =
     | false
     | RegisteredStyle<ImageStyle>
     | Animated.Value
-    | Animated.AnimatedInterpolation
+    | Animated.AnimatedInterpolation<string | number>
     | Animated.WithAnimatedObject<ImageStyle>
     | null
     | undefined;
@@ -38,7 +38,7 @@ export const GameCard = (props: IGameCardProps): JSX.Element => {
         flipToBack(flipAnimation);
     }, [currentDeck]);
 
-    const flipToFrontStyle: { transform: { rotateY: Animated.AnimatedInterpolation }[] } = {
+    const flipToFrontStyle: { transform: { rotateY: Animated.AnimatedInterpolation<string | number> }[] } = {
         transform: [
             {
                 rotateY: flipAnimation.interpolate({
@@ -49,7 +49,7 @@ export const GameCard = (props: IGameCardProps): JSX.Element => {
         ],
     };
 
-    const flipToBackStyle: { transform: { rotateY: Animated.AnimatedInterpolation }[] } = {
+    const flipToBackStyle: { transform: { rotateY: Animated.AnimatedInterpolation<string | number> }[] } = {
         transform: [
             {
                 rotateY: flipAnimation.interpolate({

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useReducer, useState } from 'react';
+import { createContext, useContext, useEffect, useReducer, useState } from 'react';
 
 import { AppDataActionType } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';

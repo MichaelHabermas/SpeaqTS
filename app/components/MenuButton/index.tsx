@@ -1,4 +1,3 @@
-import React from 'react';
 import { Image, ImageStyle, Pressable, StyleProp, View } from 'react-native';
 
 import s from './styles';

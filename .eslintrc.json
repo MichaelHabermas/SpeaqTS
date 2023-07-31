@@ -143,6 +143,7 @@
         "template-curly-spacing": ["warn", "never"],
         "react-hooks/exhaustive-deps": "off",
         "react-hooks/rules-of-hooks": "error",
+        "react/react-in-jsx-scope": "off",
         "react/jsx-key": "warn",
         "react/jsx-max-props-per-line": ["warn", { "maximum": 3 }],
         "react/jsx-no-duplicate-props": "warn",

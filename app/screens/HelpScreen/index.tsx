@@ -1,5 +1,5 @@
 import { debounce } from 'lodash';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
 import s from './styles';

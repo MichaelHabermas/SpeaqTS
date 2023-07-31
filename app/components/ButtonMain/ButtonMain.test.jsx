@@ -1,5 +1,5 @@
 // import { cleanup, fireEvent, render } from '@testing-library/react-native';
-// import React from 'react';
+
 // import renderer from 'react-test-renderer';
 
 // import { ButtonMain } from './index';

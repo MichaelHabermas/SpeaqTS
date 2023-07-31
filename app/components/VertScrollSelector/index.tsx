@@ -1,4 +1,3 @@
-import React from 'react';
 import { FlatList, Image, ImageStyle, NativeScrollEvent, NativeSyntheticEvent, StyleProp, View } from 'react-native';
 
 import { ITEM_WIDTH } from './constants';

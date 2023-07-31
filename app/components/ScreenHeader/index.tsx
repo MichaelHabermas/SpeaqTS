@@ -1,4 +1,3 @@
-import React from 'react';
 import { ImageSourcePropType, View } from 'react-native';
 
 import s from './styles';

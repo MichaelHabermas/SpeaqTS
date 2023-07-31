@@ -1,5 +1,5 @@
 import { debounce } from 'lodash';
-import React from 'react';
+
 
 import s from './styles';
 import { assets } from '../../assets';

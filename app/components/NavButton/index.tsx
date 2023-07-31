@@ -1,5 +1,4 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import React from 'react';
 import { Image, ImageSourcePropType, ImageStyle, StyleProp, TouchableOpacity } from 'react-native';
 
 import s from './styles';

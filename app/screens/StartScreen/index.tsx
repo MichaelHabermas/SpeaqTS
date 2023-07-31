@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { Image, ImageStyle, StyleProp } from 'react-native';
 
 import s from './styles';
