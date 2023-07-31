@@ -1,19 +1,7 @@
-export function getKeyByValue<T, K extends string | number>(
-    obj: { [key in K]: T },
-    value: T
-): K | string | null {
-    const keys = Object.keys(obj) as K[];
-    for (const key of keys) {
-        if (obj[key] === value) {
-            return key;
-        }
-    }
-    return null;
+// Gets the key of an object by its value
+export function getKeyByValue<T extends Record<keyof T, string>>(obj: T, value: string): keyof T | undefined {
+    return Object.keys(obj).find((key) => obj[key] === value) as keyof T;
 }
-
-// export function getKeyByValue<T>(object: Record<string, T>, value: T): string | undefined {
-//     return Object.keys(object).find((key) => object[key] === value);
-// }
 
 type InternalTuple<TElement, Count extends number, TArray extends TElement[] = []> = Count extends TArray['length']
     ? TArray

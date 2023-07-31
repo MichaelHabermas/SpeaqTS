@@ -50,7 +50,7 @@ const useProvideApp = (): IAppContext => {
     const [requests, setRequests] = useState<ISentenceParts[]>(level.sentences);
     const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
 
-    const audioData = getAudioData(userProfile.languageToLearn);
+    const audioData: Record<string, any> = getAudioData(userProfile.languageToLearn);
 
     const checkForAudioFile = (text: string, voiceId: PollyVoice): string | undefined => {
         const fileKey: string = constructAudioFileKey(text, voiceId);
@@ -84,6 +84,11 @@ const useProvideApp = (): IAppContext => {
             type: AppDataActionType.UpdateLevelOptions,
             payload: updatedLevels,
         });
+    };
+
+    const resetLevelOptions = (lang: Language | null = null): void => {
+        const newLevelOptions: IGameLevel[] = createLevelOptions(lang ?? userProfile.languageToLearn);
+        updateLevelOptions(newLevelOptions);
     };
 
     const handleDeckSelection = (deckName: DeckName): void => {
@@ -208,13 +213,6 @@ const useProvideApp = (): IAppContext => {
         }
     };
 
-    const resetLevelOptions = (): void => {
-        appDataDispatch({
-            type: AppDataActionType.UpdateLevelOptions,
-            payload: createLevelOptions(userProfile.languageToLearn),
-        });
-    };
-
     const updateUserProfile = (newProfile: IUserProfile): void => {
         appDataDispatch({
             type: AppDataActionType.UpdateUserProfile,
@@ -250,13 +248,6 @@ const useProvideApp = (): IAppContext => {
         updateCurrDeck();
     }, [gameSettings.currentDeckName]);
 
-    useEffect(() => {
-        if (userProfile.languageToLearn) {
-            const newLevelOptions: IGameLevel[] = createLevelOptions(userProfile.languageToLearn);
-            updateLevelOptions(newLevelOptions);
-        }
-    }, [userProfile.languageToLearn]);
-
     /**
      * Game Play Effects
      */
@@ -273,6 +264,7 @@ const useProvideApp = (): IAppContext => {
         userProfile,
         isProfileCreated,
         resetProfile,
+        resetLevelOptions,
         updateUserProfile,
         audioData,
         checkForAudioFile,

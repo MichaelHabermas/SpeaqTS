@@ -5,37 +5,27 @@ import { ITEM_WIDTH } from './constants';
 import s from './styles';
 import { assets } from '../../assets';
 import { StyleSheetTypes } from '../../styles/styles';
-import { IUserProfile } from '../../ts/interfaces/IUserProfile';
-import { CHOOSE_OPTION } from '../../utils/constants';
 import Text from '../Text';
 
-interface IVertScrollSelectorProps {
-    profile: IUserProfile;
-    scrollOptions: string[];
-    setNewProfile: (profile: IUserProfile) => void;
+interface IVertScrollSelectorProps<TItem extends string> {
+    scrollOptions: TItem[];
+    update: (item: TItem) => void;
     style?: StyleSheetTypes;
-    property: string;
 }
 
-export const VertScrollSelector = (props: IVertScrollSelectorProps): JSX.Element => {
-    const { profile, scrollOptions, setNewProfile, style, property } = props;
+export const VertScrollSelector = <TItem extends string,>(props: IVertScrollSelectorProps<TItem>): JSX.Element => {
+    const { scrollOptions, style, update } = props;
 
     const contentWidth: number = (scrollOptions.length * ITEM_WIDTH);
 
     const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>): void => {
         const offsetX = e.nativeEvent.contentOffset.x;
         const index: number = Math.round(offsetX / ITEM_WIDTH);
-        
-        setNewProfile({
-            ...profile,
-            [property]: scrollOptions[index] !== CHOOSE_OPTION ? scrollOptions[index] : null,
-        });
+        update(scrollOptions[index]);
     };
 
     const renderItem = ({ item }: { item: string }): JSX.Element => {
-        return (
-            <View style={s.option}><Text style={s.optionText}>{item}</Text></View>
-        );
+        return (<View style={s.option}><Text style={s.optionText}>{item}</Text></View>);
     };
 
     return (

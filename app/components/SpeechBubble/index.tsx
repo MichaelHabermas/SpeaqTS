@@ -12,7 +12,7 @@ import Text from '../Text';
 
 interface ISpeechBubbleProps {
     speechCount: number;
-    setSpeechCount: Dispatch<SetStateAction<number>>
+    setSpeechCount: Dispatch<SetStateAction<number>>;
 }
 
 export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps): JSX.Element => {

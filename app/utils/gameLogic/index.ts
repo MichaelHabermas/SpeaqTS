@@ -4,6 +4,7 @@ import { Language } from '../../ts/enums/Language';
 import { ICard } from '../../ts/interfaces/ICard';
 import { IGameDeck } from '../../ts/interfaces/IGameDeck';
 import { IGameLevel } from '../../ts/interfaces/IGameLevel';
+import { Level } from '../../ts/types';
 
 export const getRandomIdx = (length: number): number => Math.floor(Math.random() * length);
 
@@ -51,7 +52,7 @@ export const createLevelOptions = (languageToLearn: Language | null): IGameLevel
     }
 
     const currLevelOptions: IGameLevel[] = [];
-    const languageLevel = languageLevels[languageToLearn];
+    const languageLevel: Level = languageLevels[languageToLearn];
     const levelOptionsArray: string[] = Object.keys(languageLevel);
 
     levelOptionsArray.forEach((level) => {
@@ -62,6 +63,5 @@ export const createLevelOptions = (languageToLearn: Language | null): IGameLevel
             isSelected: false,
         });
     });
-    
     return currLevelOptions;
 };

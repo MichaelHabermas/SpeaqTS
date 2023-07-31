@@ -1,7 +1,7 @@
 
 import { IAppData } from './appDataReducer';
 import { decks } from '../../data/base_data';
-import { Games } from '../../ts/enums/Games';
+import { Game } from '../../ts/enums/Games';
 import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { IGameSettings } from '../../ts/interfaces/IGameSettings';
@@ -15,7 +15,7 @@ export const defaultUserProfile: IUserProfile = {
 } as const;
 
 const defaultGameSettings: IGameSettings = {
-    currentGame: Games.MatchAndMemory,
+    currentGame: Game.MatchAndMemory,
     currentLevel: null,
     currentDeckName: null,
 } as const;

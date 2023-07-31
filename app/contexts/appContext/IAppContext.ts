@@ -24,7 +24,8 @@ export interface IAppContext {
     isProfileCreated: boolean;
     userProfile: IUserProfile;
     resetProfile: () => void;
-    audioData: any;
+    resetLevelOptions: (lang: Language | null) => void;
+    audioData: Record<string, any>;
     checkForAudioFile: (text: string, voiceId: PollyVoice) => string | undefined;
 
     gameSettings: IGameSettings;

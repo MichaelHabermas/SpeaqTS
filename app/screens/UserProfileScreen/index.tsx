@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import { debounce } from 'lodash';
+import React, { useState } from 'react';
 import { Image, ImageStyle, Modal, Pressable, StyleProp, TouchableOpacity, View } from 'react-native';
 
 import s from './styles';
@@ -8,7 +9,7 @@ import { OptionsButton } from '../../components/OptionsButton';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import Text, { FontEnum } from '../../components/Text';
-import { VertScrollSelector } from '../../components/VertScrollSelector';
+import { VerticalSelector } from '../../components/VerticalSelector';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { defaultUserProfile } from '../../contexts/appContext/defaultAppData';
 import { Gender } from '../../ts/enums/Gender';
@@ -16,40 +17,18 @@ import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { getKeyByValue } from '../../ts/types/PickFromEnum';
-import { CHOOSE_OPTION } from '../../utils/constants';
+import { CHOOSE_OPTION, scrollOptions2 } from '../../utils/constants';
+import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
 import { IScreenNavigationProps } from '../screenTypes';
 
-const scrollOptions1: Language[] | string[] = [
-    Language.English,
-    Language.Spanish,
-    Language.French,
-    Language.Italian,
-    Language.German,
-    Language.Russian,
-];
-
-const scrollOptions2: Language[] | string[] = [CHOOSE_OPTION, ...scrollOptions1];
-
-const LanguageNamesMap: Record<Language | string, string> = {
-    [CHOOSE_OPTION]: CHOOSE_OPTION,
-    [Language.English]: 'English',
-    [Language.Spanish]: 'Español',
-    [Language.French]: 'Français',
-    [Language.Italian]: 'Italiano',
-    [Language.German]: 'Deutsch',
-    [Language.Russian]: 'Русский',
-};
-
-const userLanguage: keyof Pick<IUserProfile, 'userLanguage'> = 'userLanguage';
-const languageToLearn: keyof Pick<IUserProfile, 'languageToLearn'> = 'languageToLearn';
-
 export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { updateUserProfile } = useAppContext();
+    const { userProfile, updateUserProfile, resetLevelOptions } = useAppContext();
 
     const [modalVisible, setModalVisible] = useState<boolean>(false);
     const [tempUserProfile, setTempUserProfile] = useState<IUserProfile>(defaultUserProfile);
 
     const isUserFemale: boolean = tempUserProfile.gender === Gender.Female;
+    const scrollOptions: string[] = scrollOptions2.map((lang: Language | string) => LanguageNamesMap[lang]);
 
     const handleSelectGender = (gender: Gender): void => {
         if (gender !== tempUserProfile?.gender) {
@@ -60,33 +39,30 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
         }
     };
 
-    const resetTempUserProfile = (): void => setTempUserProfile(defaultUserProfile);
-
     const handleSaveProfile = (): void => {
-        const tempUserLang = getKeyByValue(LanguageNamesMap, tempUserProfile.userLanguage) as Language;
-        const tempLearnLang = getKeyByValue(LanguageNamesMap, tempUserProfile?.languageToLearn) as Language;
+        if (!tempUserProfile?.languageToLearn) {
+            return;
+        }
 
         const updatedUserProfile: IUserProfile = {
             ...tempUserProfile,
-            userLanguage: tempUserLang ?? Language.English,
-            languageToLearn: tempLearnLang ?? Language.English,
+            languageToLearn: tempUserProfile.languageToLearn,
         };
         updateUserProfile(updatedUserProfile);
-        resetTempUserProfile();
+        resetLevelOptions(tempUserProfile.languageToLearn);
         navigation.navigate(ScreenName.LevelSelect);
     };
 
     const resetToStartScreen = (): void => {
-        updateUserProfile(defaultUserProfile);
-        resetTempUserProfile();
         navigation.navigate(ScreenName.Start);
     };
 
-    useEffect(() => {
-        if (tempUserProfile.languageToLearn) {
-            setTempUserProfile(defaultUserProfile);
-        }
-    }, []);
+    const handleUpdate = debounce((item: string): void => {
+        const langKey: Language | typeof CHOOSE_OPTION | undefined = getKeyByValue(LanguageNamesMap, item);
+        const newLangToLearn: Language | null = !langKey || langKey === CHOOSE_OPTION ? null : langKey;
+
+        setTempUserProfile({ ...userProfile, languageToLearn: newLangToLearn });
+    }, 200);
 
     return (
         <Screen darkScreen>
@@ -152,37 +128,7 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                     </View>
                 </View>
 
-                <View style={s.option_container}>
-                    <View>
-                        <Text style={s.option_text} fontFam={FontEnum.bowlby}>
-                            {'User Lang'}
-                        </Text>
-                    </View>
-                    <View style={s.language_field}>
-                        <VertScrollSelector
-                            scrollOptions={scrollOptions1.map((lang) => LanguageNamesMap[lang])}
-                            setNewProfile={setTempUserProfile}
-                            profile={tempUserProfile}
-                            property={userLanguage}
-                        />
-                    </View>
-                </View>
-
-                <View style={s.option_container}>
-                    <View>
-                        <Text style={s.option_text} fontFam={FontEnum.bowlby}>
-                            {'Learning'}
-                        </Text>
-                    </View>
-                    <View style={s.language_field}>
-                        <VertScrollSelector
-                            scrollOptions={scrollOptions2.map((lang) => LanguageNamesMap[lang])}
-                            setNewProfile={setTempUserProfile}
-                            profile={tempUserProfile}
-                            property={languageToLearn}
-                        />
-                    </View>
-                </View>
+                <VerticalSelector label={'Learning'} scrollOptions={scrollOptions} update={handleUpdate} />
 
                 <View style={s.save_container}>
                     {tempUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} text={'Save'} />}

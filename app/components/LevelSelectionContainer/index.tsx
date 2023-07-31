@@ -6,8 +6,8 @@ import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { LevelOption } from '../LevelOption';
 
 export const LevelSelectionContainer = (): JSX.Element => {
-    const { handleLevelSelection, levelOptions } = useAppContext();
-
+    const { levelOptions } = useAppContext();
+    
     return (
         <View style={s.level_selection_container}>
             <FlatList 
@@ -19,7 +19,6 @@ export const LevelSelectionContainer = (): JSX.Element => {
                 renderItem={({ item }): JSX.Element => (
                     <LevelOption
                         isSelected={item.isSelected}
-                        handleLevelSelection={handleLevelSelection}
                         level={item.level}
                     />
                 )}
