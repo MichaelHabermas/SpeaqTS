@@ -1,3 +1,4 @@
+import { isEqual } from 'lodash';
 import { createContext, useContext, useEffect, useReducer, useState } from 'react';
 
 import { AppDataActionType } from './AppDataAction';
@@ -50,7 +51,7 @@ const useProvideApp = (): IAppContext => {
     const [requests, setRequests] = useState<ISentenceParts[]>(level.sentences);
     const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
 
-    const audioData: Record<string, any> = getAudioData(userProfile.languageToLearn);
+    const audioData = getAudioData(userProfile.languageToLearn);
 
     const checkForAudioFile = (text: string, voiceId: PollyVoice): string | undefined => {
         const fileKey: string = constructAudioFileKey(text, voiceId);
@@ -237,7 +238,13 @@ const useProvideApp = (): IAppContext => {
     }, []);
 
     useEffect(() => {
-        saveAppDataToStorage(appData);
+        const fetchAppData = async (): Promise<void> => {
+            const storedState = await retrieveAppDataFromStorage();
+            if (!isEqual(appData, storedState)) {
+                saveAppDataToStorage(appData);
+            }
+        };
+        fetchAppData();
     }, [appData]);
 
     useEffect(() => {

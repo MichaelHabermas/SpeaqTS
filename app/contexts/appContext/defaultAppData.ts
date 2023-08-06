@@ -1,7 +1,7 @@
 
 import { IAppData } from './appDataReducer';
 import { decks } from '../../data/base_data';
-import { Game } from '../../ts/enums/Games';
+import { Game } from '../../ts/enums/Game';
 import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { IGameSettings } from '../../ts/interfaces/IGameSettings';
