@@ -13,13 +13,19 @@ import { ScreenName } from '../../ts/enums/ScreenName';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { gameSettings } = useAppContext();
+    const { gameSettings, fetchAudioJson } = useAppContext();
 
     // Level or Deck (TODO: coming soon game choice, will need to change)
     const [menuChoice, setMenuChoice] = useState<boolean>(true);
 
     const handleGoBack = (): void => {
         navigation.navigate(ScreenName.Start);
+    };
+
+    const handleStartGame = (): void => {
+        fetchAudioJson().then(() => {
+            navigation.navigate(ScreenName.GamePlay);
+        });
     };
 
     return (
@@ -29,7 +35,7 @@ export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                 navLeft={handleGoBack}
                 navLeftIcon={assets.buttons.backIconDark}
                 showRightButton={!!gameSettings.currentLevel && !!gameSettings.currentDeckName}
-                navRight={(): boolean => navigation.navigate(ScreenName.GamePlay)}
+                navRight={handleStartGame}
                 navRightIcon={assets.buttons.forwardIconDark}
                 showTitle
                 title={'Level Select'}

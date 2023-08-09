@@ -31,12 +31,14 @@ export interface IAppContext {
     gameSettings: IGameSettings;
     incrementGameLevel: () => void;
     currentDeck: ICard[];
+    deckInPlay: ICard[];
     deckOptions: IGameDeck[];
     handleDeckSelection: (deckName: DeckName) => void;
     levelOptions: IGameLevel[];
     handleLevelSelection: (level: number) => void;
     updateUserProfile: (userProfile: IUserProfile) => void;
 
+    fetchAudioJson: () => Promise<void>;
     streak: number;
     speaker: ICharacter;
     currCardToChoose: ICardChoice;

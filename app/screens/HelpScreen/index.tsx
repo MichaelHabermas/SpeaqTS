@@ -17,7 +17,7 @@ import { PollyVoice } from '../../utils/polly/PollyVoice';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { currentDeck, userProfile } = useAppContext();
+    const { deckInPlay, userProfile } = useAppContext();
     const { languageToLearn } = userProfile;
     const { handlePlayAudio } = useAudio();
     
@@ -25,7 +25,7 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
     
     const updateHelpCards = (): void => {
         const currLanguageToLearn: Language = languageToLearn ?? Language.English;
-        const helpCards: IHelpCard[] = currentDeck.map((card) => ({
+        const helpCards: IHelpCard[] = deckInPlay.map((card) => ({
             id: card.id,
             image: card.image,
             name: card.languages[currLanguageToLearn],
@@ -45,7 +45,7 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
 
     useEffect(() => {
         updateHelpCards();
-    }, [currentDeck]);
+    }, [deckInPlay]);
 
     return (
         <Screen darkScreen style={s.help_screen_screen}>

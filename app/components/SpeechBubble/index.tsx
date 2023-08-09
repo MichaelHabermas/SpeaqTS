@@ -28,6 +28,7 @@ export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps
     const isChallengeLevel: boolean = !!gameSettings.currentLevel && gameSettings.currentLevel % CHALLENGE_LEVEL_MULTIPLE === 0;
     const viewText = speechCount < 3 && isChallengeLevel ? '...' : speechBubbleText;
 
+    // These debounces are needed to prevent the speech bubble from playing the audio multiple times on incorrect card choice
     const handleBubbleSpeech = debounce((): void => {
         if (!languageToLearn) {
             throw new Error('Language to learn is not defined');
@@ -35,10 +36,11 @@ export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps
         setSpeechCount((prev) => prev + 1);
         const voiceId: PollyVoice = speaker.voice[languageToLearn];
         handlePlayAudio(speechBubbleText, voiceId);
-    }, 200);
+    }, 1000);
 
     useEffect(() => {
         if (currCardText) {
+            console.log('useEffect speechBubbleText', speechBubbleText);
             handleBubbleSpeech();
         }
     }, [speechBubbleText]);

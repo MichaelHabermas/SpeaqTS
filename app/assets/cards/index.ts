@@ -12,7 +12,7 @@ import { shapesAndColors1 } from './shapesAndColors1';
 const otherCards = {
     cBack,
     cFront,
-};
+} as const;
 
 export const cards = {
     otherCards,
@@ -24,4 +24,4 @@ export const cards = {
     prepositions1,
     shapesAndColors1,
     food1,
-};
+} as const;

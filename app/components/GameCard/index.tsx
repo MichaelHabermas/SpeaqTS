@@ -23,7 +23,7 @@ interface IGameCardProps {
 export const GameCard = (props: IGameCardProps): JSX.Element => {
     const { card, handleCardTap } = props;
 
-    const { currentDeck, currLearningLanguage } = useAppContext();
+    const { deckInPlay, currLearningLanguage } = useAppContext();
 
     const flipAnimation = useRef(new Animated.Value(0)).current;
 
@@ -36,7 +36,7 @@ export const GameCard = (props: IGameCardProps): JSX.Element => {
 
     useLayoutEffect(() => {
         flipToBack(flipAnimation);
-    }, [currentDeck]);
+    }, [deckInPlay]);
 
     const flipToFrontStyle: { transform: { rotateY: Animated.AnimatedInterpolation<string | number> }[] } = {
         transform: [

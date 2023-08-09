@@ -11,7 +11,6 @@ export enum AppDataActionType {
     UpdateDeckSelection = 'UPDATE_DECK_SELECTION',
     ResetProfile = 'RESET_PROFILE',
     IncrementGameLevel = 'INCREMENT_GAME_LEVEL',
-    ShuffleDeck = 'SHUFFLE_DECK',
     UpdateCurrDeck = 'UPDATE_CURR_DECK',
     UpdateLevelOptions = 'UPDATE_LEVEL_OPTIONS',
     UpdateUserProfile = 'UPDATE_USER_PROFILE',
@@ -46,9 +45,6 @@ interface IUpdateCurrDeck {
 interface IResetProfile {
     type: AppDataActionType.ResetProfile;
 }
-interface IShuffleDeck {
-    type: AppDataActionType.ShuffleDeck;
-}
 interface IUpdateLevelOptions {
     type: AppDataActionType.UpdateLevelOptions;
     payload: IGameLevel[];
@@ -58,4 +54,4 @@ interface IUpdateUserProfile {
     payload: IUserProfile;
 }
 
-export type AppDataAction = ISetAppData | IUpdateGameLevel | IUpdateUserProfile | IUpdateLevelOptions | IUpdateCurrDeck | IShuffleDeck | IUpdateDecks | IResetProfile | IIncrementGameLevel;
+export type AppDataAction = ISetAppData | IUpdateGameLevel | IUpdateUserProfile | IUpdateLevelOptions | IUpdateCurrDeck | IUpdateDecks | IResetProfile | IIncrementGameLevel;

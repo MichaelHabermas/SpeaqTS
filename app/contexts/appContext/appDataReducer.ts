@@ -6,7 +6,6 @@ import { IGameLevel } from '../../ts/interfaces/IGameLevel';
 import { IGameSettings } from '../../ts/interfaces/IGameSettings';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { Decks } from '../../ts/types';
-import { deckShuffle } from '../../utils/gameLogic';
 
 export interface IAppData {
     userProfile: IUserProfile;
@@ -58,12 +57,6 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
             return {
                 ...state,
                 ...defaultAppData,
-            };
-        }
-        case AppDataActionType.ShuffleDeck: {
-            return {
-                ...state,
-                currentDeck: deckShuffle(state.currentDeck),
             };
         }
         case AppDataActionType.UpdateCurrDeck: {
