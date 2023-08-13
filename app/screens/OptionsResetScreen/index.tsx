@@ -1,6 +1,5 @@
 import { debounce } from 'lodash';
 
-
 import s from './styles';
 import { assets } from '../../assets';
 import { OptionsButton } from '../../components/OptionsButton';

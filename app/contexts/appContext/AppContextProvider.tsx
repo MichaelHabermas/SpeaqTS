@@ -1,6 +1,5 @@
-import { TIMEOUT } from 'dns';
-import { debounce, isEqual } from 'lodash';
-import { createContext, useContext, useEffect, useReducer, useRef, useState } from 'react';
+import { isEqual } from 'lodash';
+import { createContext, useContext, useEffect, useReducer, useState } from 'react';
 
 import { AppDataActionType } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';
@@ -8,7 +7,6 @@ import { defaultAppData } from './defaultAppData';
 import { IAppContext } from './IAppContext';
 import { retrieveAppDataFromStorage } from './storage/retrieveStateFromStorage';
 import { saveAppDataToStorage } from './storage/saveStateToStorage';
-import { getAudioData } from '../../data/audio_data';
 import { characters, languageLevels } from '../../data/base_data';
 import { Navigation } from '../../screens/screenTypes';
 import { DeckName } from '../../ts/enums/DeckName';
@@ -21,6 +19,7 @@ import { IGameLevel } from '../../ts/interfaces/IGameLevel';
 import { ILevelParts } from '../../ts/interfaces/ILevelParts';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
+import { Level } from '../../ts/types';
 import { constructAudioFileKey } from '../../utils/appStorage/memoryStorageUtils';
 import { CHALLENGE_LEVEL_MULTIPLE, FULL_DECK_INDICES, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
 import { createLevelOptions, deckShuffle, getRandomIdx } from '../../utils/gameLogic';
@@ -33,20 +32,24 @@ const defaultCurrCardToChoose: ICardChoice = {
     cardIndex: 0,
 };
 
+interface IAudioFetchBody {
+    table_name: string;
+    audio_key: string;
+}
+
 const useProvideApp = (): IAppContext => {
     const [appData, appDataDispatch] = useReducer(appDataReducer, defaultAppData);
     const { userProfile, gameSettings, currentDeck, deckOptions, levelOptions } = appData;
 
     const { currentDeckName, currentGame, currentLevel } = appData.gameSettings;
     const { languageToLearn } = appData.userProfile;
-
-    const isProfileCreated = !!languageToLearn;
+    const isProfileCreated: boolean = !!languageToLearn;
     const currLearningLanguage: Language = languageToLearn ?? Language.English;
     const currLvl: number = currentLevel ?? LEVEL_MIN;
 
     // TODO: Refactor to gameContext?
     const initialIndex: number = getRandomIdx(INIT_STREAK);
-    const currLevelsByLang = languageLevels[currLearningLanguage];
+    const currLevelsByLang: Level = languageLevels[currLearningLanguage];
     const level: ILevelParts = currLevelsByLang[currLvl];
     
     const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(FULL_DECK_INDICES.filter((idx) => idx !== initialIndex));
@@ -56,48 +59,34 @@ const useProvideApp = (): IAppContext => {
     const [requests, setRequests] = useState<ISentenceParts[]>(level.sentences);
     const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
     const [deckInPlay, setDeckInPlay] = useState<ICard[]>(currentDeck);
-    const [audioData, setAudioData] = useState(getAudioData(languageToLearn));
 
-    const currentAudioTable = useRef<string>(constructAudioTableName());
+    const constructAudioTableName = (): string => `${currentGame}_${languageToLearn}`;
 
-    const fetchAudioJson = async (): Promise<void> => {
+    const fetchAudioJson = async (audioKey: string): Promise<string> => {
         const newAudioTableName = constructAudioTableName();
-        console.log('1', currentAudioTable.current !== newAudioTableName, newAudioTableName);
+        const fetchBody: IAudioFetchBody = { table_name: newAudioTableName, audio_key: audioKey };
 
-        if (currentGame && languageToLearn && currentDeckName) {
+        if (currentGame && languageToLearn) {
             // const reqUri = 'http://10.0.2.2:5000/get_audio_data';
             const reqUri = 'http://192.168.1.207:5000/get_audio_data';
             const reqData = {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ 'table_name': newAudioTableName }),
+                body: JSON.stringify(fetchBody),
                 timeout: 30000,
             };
 
             const resp = await fetch(reqUri, reqData);
             const data = await resp.json();
-            
-            // .then(async (res) => {
-            //     console.log('res:', res);
-            //     if (res.ok) {
-            //         const data = await res.json();
-            //         console.log('Audio Data:', data);
-            //         setAudioData(data);
-            //         currentAudioTable.current = newAudioTableName;
-            //     } else {
-            //         console.warn('Fetch Error:', res.status, res.statusText);
-            //     }
-            // }).catch((e) => {
-            //     console.warn('Fetch Error:', e);
-            // });
+            return data.audio_file[audioKey];
+        } else {
+            throw new Error('No audio data found');
         }
     };
 
-    function constructAudioTableName(): string { return `${currentGame}_${languageToLearn}_${currentDeckName}`; }
-
-    const checkForAudioFile = (text: string, voiceId: PollyVoice): string | undefined => {
+    const checkForAudioFile = async (text: string, voiceId: PollyVoice): Promise<string | undefined> => {
         const fileKey: string = constructAudioFileKey(text, voiceId);
-        return audioData[fileKey];
+        return await fetchAudioJson(fileKey);
     };
 
     const updateAppData = (newAppData: IAppData): void => {
@@ -157,10 +146,10 @@ const useProvideApp = (): IAppContext => {
     };
     
     const incrementGameLevel = (): void => {
-        if (gameSettings.currentLevel) {
+        if (currentLevel) {
             appDataDispatch({
                 type: AppDataActionType.IncrementGameLevel,
-                payload: gameSettings.currentLevel + 1,
+                payload: currentLevel + 1,
             });
         } else {
             console.warn('Game level is not set');
@@ -181,22 +170,26 @@ const useProvideApp = (): IAppContext => {
         resetStreak();
     };
 
-    const determineNextCard = (): void => {
-        console.log('determineNextCard');
-        const numOfCards: number = remainingCardIdxs.length;
-        const randomIdx: number = getRandomIdx(numOfCards);
-        const randomCardIdx: number = numOfCards === INIT_STREAK ? randomIdx : remainingCardIdxs[randomIdx];
+    const setRandomRequestIdx = (): void => {
+        const randomIdx: number = getRandomIdx(requests.length) ?? 0;
+        
+        setRequestIdx(randomIdx);
+    };
 
-        setRemainingCardIdxs((prev) => prev.filter((num) => num !== randomCardIdx));
-        setCurrCardToChoose({
-            cardText: deckInPlay[randomCardIdx]?.languages[currLearningLanguage] ?? '',
-            cardIndex: randomCardIdx,
-        });
+    const determineNextCard = (deckIndices?: number[]): void => {
+        const currIndices: number[] = deckIndices ?? remainingCardIdxs;
+        const numOfCards: number = currIndices?.length;
+        const randomIdx: number = getRandomIdx(numOfCards);
+        const randomCardIdx: number = numOfCards === INIT_STREAK ? randomIdx : currIndices[randomIdx];
+        const newCardText: string = deckInPlay[randomCardIdx]?.languages[currLearningLanguage] ?? '';
+
+        requests.length > 0 && setRandomRequestIdx();
+        setRemainingCardIdxs(currIndices.filter((num) => num !== randomCardIdx));
+        setCurrCardToChoose({ cardText: newCardText, cardIndex: randomCardIdx });
     };
 
     const resetGame = (): void => {
         shuffleDeckAndReset();
-        determineNextCard();
     };
 
     const handleCorrectCardChoice = (): void => {
@@ -206,16 +199,6 @@ const useProvideApp = (): IAppContext => {
         decrementStreak();
         setSpeaker(randomChar);
     };
-
-    const setBubbleText = debounce((): void => {
-        console.log('setBubbleText');
-        if (streak >= 0) {
-            setCurrCardToChoose((prev) => ({
-                ...prev,
-                cardText: deckInPlay[prev.cardIndex]?.languages[currLearningLanguage] ?? '',
-            }));
-        }
-    }, 400);
 
     const handleGameOver = (navigation: Navigation): void => {
         decrementStreak();
@@ -248,10 +231,10 @@ const useProvideApp = (): IAppContext => {
     };
 
     const updateCurrDeck = (): void => {
-        if (gameSettings.currentDeckName) {
+        if (currentDeckName) {
             appDataDispatch({
                 type: AppDataActionType.UpdateCurrDeck,
-                payload: appData.decks[gameSettings.currentDeckName].deck
+                payload: appData.decks[currentDeckName].deck
             });
         }
     };
@@ -262,14 +245,18 @@ const useProvideApp = (): IAppContext => {
             payload: newProfile,
         });
     };
+
+    const shouldUpdateAppData = (storedState: IAppData | null): boolean => !isEqual(appData, storedState);
         
     /**
      * EFFECTS
      */
+    // Load app data on init app
     useEffect(() => {
         const fetchData = async (): Promise<void> => {
-            const storedState = await retrieveAppDataFromStorage();
-            if (storedState) {
+            const storedState: IAppData | null = await retrieveAppDataFromStorage();
+            
+            if (storedState && shouldUpdateAppData(storedState)) {
                 updateAppData(storedState);
             }
         };
@@ -279,13 +266,16 @@ const useProvideApp = (): IAppContext => {
         });
     }, []);
 
+    // Save app data to storage on app data change
     useEffect(() => {
         const fetchAppData = async (): Promise<void> => {
-            const storedState = await retrieveAppDataFromStorage();
-            if (!isEqual(appData, storedState)) {
+            const storedState: IAppData | null = await retrieveAppDataFromStorage();
+            
+            if (shouldUpdateAppData(storedState)) {
                 saveAppDataToStorage(appData);
             }
         };
+
         fetchAppData();
     }, [appData]);
 
@@ -295,24 +285,15 @@ const useProvideApp = (): IAppContext => {
 
     useEffect(() => {
         updateCurrDeck();
-    }, [gameSettings.currentDeckName]);
+    }, [currentDeckName]);
 
     useEffect(() => {
         setDeckInPlay(currentDeck);
     }, [currentDeck]);
 
-    /**
-     * Game Play Effects
-     */
     useEffect(() => {
-        setRequestIdx(getRandomIdx(requests.length));
-    }, [currCardToChoose?.cardText]);
-
-    useEffect(() => {
-        console.log('Hits here!');
-        setBubbleText();
-    // }, [deckInPlay, remainingCardIdxs]);
-    }, [remainingCardIdxs]);
+        determineNextCard();
+    }, [deckInPlay]);
 
     return {
         // app (maybe)
@@ -321,13 +302,11 @@ const useProvideApp = (): IAppContext => {
         resetProfile,
         resetLevelOptions,
         updateUserProfile,
-        audioData,
         checkForAudioFile,
 
         // game (maybe)
         gameSettings,
         incrementGameLevel,
-        currentDeck,
         deckInPlay,
         deckOptions,
         handleDeckSelection,

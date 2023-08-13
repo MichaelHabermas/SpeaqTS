@@ -11,13 +11,13 @@ export const WINDOW = Dimensions.get('window');
 export const WINDOW_WIDTH = WINDOW.width;
 export const WINDOW_HEIGHT = WINDOW.height;
 
-export const scrollOptions1: Language[] = [
+export const scrollOptions1 = [
     Language.English,
     Language.Spanish,
     Language.French,
     Language.Italian,
     Language.German,
     Language.Russian,
-];
+] as const;
 
-export const scrollOptions2: Language[] | string[] = [CHOOSE_OPTION, ...scrollOptions1];
+export const scrollOptions2 = [CHOOSE_OPTION, ...scrollOptions1] as const;

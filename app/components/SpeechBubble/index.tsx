@@ -40,7 +40,6 @@ export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps
 
     useEffect(() => {
         if (currCardText) {
-            console.log('useEffect speechBubbleText', speechBubbleText);
             handleBubbleSpeech();
         }
     }, [speechBubbleText]);

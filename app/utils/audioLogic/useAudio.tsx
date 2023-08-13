@@ -16,6 +16,7 @@ export const useAudio = (): IUseAudio => {
     const [sound, setSound] = useState<Audio.Sound | undefined>();
 
     const playAudio = async (audioString: string): Promise<void> => {
+
         try {
             const uriToPlay = constructBase64AudioUri(audioString);
             const soundObj = new Audio.Sound();
@@ -31,7 +32,7 @@ export const useAudio = (): IUseAudio => {
 
     const handlePlayAudio = async (text: string, voiceId: PollyVoice): Promise<void> => {
         // this will come from the reducer
-        const audioFileData = checkForAudioFile(text, voiceId);
+        const audioFileData = await checkForAudioFile(text, voiceId);
 
         if (audioFileData) {
             await playAudio(audioFileData);

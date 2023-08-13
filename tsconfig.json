@@ -27,19 +27,21 @@
     "target": "es6",
     "typeRoots": [
       "./app/types",
-      "node_modules/@types",
-      "node_modules/expo__*",
-      "node_modules/@expo/*",
-      "node_modules/@react-native-community/*"
+      "./node_modules/expo__*",
+      "./node_modules/@expo/*",
+      "./node_modules/@react-native-community",
+      "./node_modules/@types",
+      "./node_modules/@types/react",
+      "./node_modules/@types/node"
     ],
     "types": [
       "react",
-      "react-native",
       "node"
     ]
   },
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "**/__tests__/*"
   ],
   "extends": "expo/tsconfig.base",
   "include": [
@@ -48,3 +50,4 @@
     "./app/types/env.d.ts"
   ]
 }
+

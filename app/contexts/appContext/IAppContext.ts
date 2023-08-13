@@ -25,12 +25,10 @@ export interface IAppContext {
     userProfile: IUserProfile;
     resetProfile: () => void;
     resetLevelOptions: (lang: Language | null) => void;
-    audioData: any;
-    checkForAudioFile: (text: string, voiceId: PollyVoice) => string | undefined;
+    checkForAudioFile: (text: string, voiceId: PollyVoice) => Promise<string | undefined>;
 
     gameSettings: IGameSettings;
     incrementGameLevel: () => void;
-    currentDeck: ICard[];
     deckInPlay: ICard[];
     deckOptions: IGameDeck[];
     handleDeckSelection: (deckName: DeckName) => void;
@@ -38,7 +36,7 @@ export interface IAppContext {
     handleLevelSelection: (level: number) => void;
     updateUserProfile: (userProfile: IUserProfile) => void;
 
-    fetchAudioJson: () => Promise<void>;
+    fetchAudioJson: (audioKey: string) => Promise<string>;
     streak: number;
     speaker: ICharacter;
     currCardToChoose: ICardChoice;
