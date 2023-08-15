@@ -46,4 +46,7 @@ export interface IAppContext {
     handleGameOver: (navigation: Navigation) => void;
     handleCorrectCardChoice: () => void;
     currLearningLanguage: Language;
+
+    updateLanguage: (newLanguage: Language) => void;
+    t: (key: string) => string;
 }
