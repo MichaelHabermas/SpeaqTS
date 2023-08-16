@@ -55,7 +55,7 @@ const translationMap: Record<Language, TranslationCodes> = {
     [Language.Italian]: 'it',
     [Language.Russian]: 'ru',
 };
-  
+
 const i18n: I18n = new I18n({ de, en, es, fr, it, ru });
 
 const useProvideApp = (): IAppContext => {
