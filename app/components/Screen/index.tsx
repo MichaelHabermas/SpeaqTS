@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
-import { ImageBackground, SafeAreaView, View } from 'react-native';
+import { ImageBackground, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import s from './styles';
 import { assets } from '../../assets';

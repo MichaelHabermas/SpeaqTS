@@ -1,6 +1,7 @@
 import { debounce } from 'lodash';
 import { useEffect, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { View } from 'react-native';
+import { FlashList } from "@shopify/flash-list";
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -57,10 +58,11 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 title={'Help'}
             />
             <View style={s.help_screen_container}>
-                <FlatList 
+                <FlashList 
                     data={helpCards}
                     keyExtractor={({ id }): string => id}
                     showsVerticalScrollIndicator={false}
+                    estimatedItemSize={12}
                     renderItem={({ item }): JSX.Element =>
                         (<HelpMenuItem
                             card={item}

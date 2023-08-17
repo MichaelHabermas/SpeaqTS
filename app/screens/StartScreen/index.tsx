@@ -13,7 +13,7 @@ import { IScreenNavigationProps } from '../screenTypes';
 export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
     const { navigation } = props;
 
-    const { isProfileCreated } = useAppContext();
+    const { isProfileCreated, t } = useAppContext();
 
     const showTestButton = process.env.NODE_ENV === 'development';
     const { OptionsReset, UserProfile, LevelSelect, Test } = ScreenName;
@@ -30,7 +30,7 @@ export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
 
             <Image source={assets.menuAssets.betaTitle} style={s.logo as StyleProp<ImageStyle>} />
             <ButtonMain
-                text={'Start'}
+                text={t('start')}
                 onPress={(): boolean => navigation.navigate(isProfileCreated ? LevelSelect : UserProfile)}
             />
             {showTestButton && <ButtonMain text={'TEST'} onPress={(): boolean => navigation.navigate(Test)} />}
