@@ -19,6 +19,7 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.
     const { resetProfile, userProfile, updateUserProfile } = useAppContext();
 
     const scrollOptions: string[] = scrollOptions1.map((lang: Language | string) => LanguageNamesMap[lang]);
+    const initialItem = scrollOptions.find((scrollOption) => scrollOption === LanguageNamesMap[userProfile.userLanguage])
 
     const handleReset = (): void => {
         resetProfile();
@@ -47,7 +48,7 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.
                 titleOffset={80}
             />
 
-            <VerticalSelector label={'User Lang'} scrollOptions={scrollOptions} update={handleUpdate} />
+            <VerticalSelector label={'User Lang'} scrollOptions={scrollOptions} update={handleUpdate} initialItem={initialItem} />
 
             <Text style={s.message}>{'Reset Profile and Progress?'}</Text>
             <Text fontFam={FontEnum.alfa} style={s.sub_message}>

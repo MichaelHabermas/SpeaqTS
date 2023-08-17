@@ -9,10 +9,11 @@ interface IVerticalSelector<TItem extends string> {
     label: string;
     scrollOptions: TItem[];
     update: (item: TItem) => void;
+    initialItem?: TItem;
     style?: StyleSheetTypes;
 }
 
-export const VerticalSelector = <TItem extends string,>({ label, scrollOptions, update, style }: IVerticalSelector<TItem>): JSX.Element => {
+export const VerticalSelector = <TItem extends string,>({ label, scrollOptions, update, style, initialItem }: IVerticalSelector<TItem>): JSX.Element => {
     return (
         <View style={s.option_container}>
             <View>
@@ -23,6 +24,7 @@ export const VerticalSelector = <TItem extends string,>({ label, scrollOptions, 
                     scrollOptions={scrollOptions}
                     update={update}
                     style={style}
+                    initialItem={initialItem}
                 />
             </View>
         </View>
