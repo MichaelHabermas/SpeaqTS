@@ -1,9 +1,17 @@
 export const en = {
+    close: 'Close',
+    complete: 'Complete',
     continue: 'Continue',
     deck: 'Deck',
+    female: 'Female',
+    gender: 'Gender',
+    gender_modal_text: 'Some languages affect the words or conjugations they use, depending on the gender of the speaker and/or the responder.',
     help: 'Help',
+    learning: 'Learning',
     level: 'Level',
     level_select: 'Level Select',
+    male: 'Male',
+    next_level: 'Next Level',
     options: {
        all_progress_lost: 'all progress this session will be lost',
        exit: 'EXIT',

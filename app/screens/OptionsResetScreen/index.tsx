@@ -46,7 +46,7 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.
                 titleOffset={80}
             />
 
-            <VerticalSelector label={t('user_language')} scrollOptions={scrollOptions} update={handleUpdate} initialItem={initialItem} />
+            <VerticalSelector labelKey={'user_language'} scrollOptions={scrollOptions} update={handleUpdate} initialItem={initialItem} />
 
             <Text style={s.message}>{t('reset_profile')}</Text>
             <Text fontFam={FontEnum.alfa} style={s.sub_message}>{t('reset_profile_warning')}</Text>
