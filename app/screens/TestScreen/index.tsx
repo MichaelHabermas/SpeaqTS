@@ -13,6 +13,7 @@ import { PollyVoice } from '../../utils/polly/PollyVoice';
 
 export const TestScreen = (props: IScreenNavigationProps): JSX.Element => {
     const { navigation } = props;
+
     const { handlePlayAudio } = useAudio();
 
     return (
@@ -24,11 +25,10 @@ export const TestScreen = (props: IScreenNavigationProps): JSX.Element => {
             />
             <View style={{ marginTop: 100 }}>
                 <ButtonMain
-                    text={'TEST'}
+                    textKey={'test'}
                     onPress={(): Promise<void> => handlePlayAudio('Hello, this is just test.', PollyVoice.Joanna)}
                 />
             </View>
-            
         </Screen>
     );
 };

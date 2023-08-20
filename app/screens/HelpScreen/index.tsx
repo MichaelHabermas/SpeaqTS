@@ -18,7 +18,7 @@ import { PollyVoice } from '../../utils/polly/PollyVoice';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { deckInPlay, userProfile } = useAppContext();
+    const { deckInPlay, userProfile, t } = useAppContext();
     const { languageToLearn } = userProfile;
     const { handlePlayAudio } = useAudio();
     
@@ -55,7 +55,7 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 navRight={(): boolean => navigation.goBack()}
                 navRightIcon={assets.buttons.cancelIconDark}
                 showTitle
-                title={'Help'}
+                title={t('help')}
             />
             <View style={s.help_screen_container}>
                 <FlashList 

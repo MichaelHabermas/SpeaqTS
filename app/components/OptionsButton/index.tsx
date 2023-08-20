@@ -3,27 +3,30 @@ import { Pressable, View } from 'react-native';
 import s from './styles';
 import { StyleSheetTypes } from '../../styles/styles';
 import Text, { FontEnum } from '../Text';
+import { useAppContext } from 'app/contexts/appContext/AppContextProvider';
 
 interface IOptionsButton {
     isSelected?: boolean;
     onPress: () => void;
-    btnText: string;
+    textKey: string;
     style?: StyleSheetTypes;
 }
 
 export const OptionsButton = (props: IOptionsButton): JSX.Element => {
-    const { isSelected = false, onPress, style, btnText = 'TEST' } = props;
+    const { isSelected = false, onPress, style, textKey = 'test' } = props;
+
+    const { t } = useAppContext();
 
     return (
         <Pressable onPress={onPress}>
             <View style={[s.options_button_container, style]}>
                 <Text fontFam={FontEnum.alfa} style={s.options_button_text}>
-                    {btnText}
+                    {t(textKey)}
                 </Text>
                 {isSelected && (
                     <View style={[s.options_button_container, s.options_button_selected_container, style]}>
                         <Text fontFam={FontEnum.alfa} style={s.options_button_text}>
-                            {btnText}
+                            {t(textKey)}
                         </Text>
                     </View>
                 )}

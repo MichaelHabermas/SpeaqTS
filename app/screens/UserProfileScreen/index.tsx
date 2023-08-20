@@ -22,7 +22,7 @@ import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { userProfile, updateUserProfile, resetLevelOptions } = useAppContext();
+    const { userProfile, updateUserProfile, resetLevelOptions, t } = useAppContext();
 
     const [modalVisible, setModalVisible] = useState<boolean>(false);
     const [tempUserProfile, setTempUserProfile] = useState<IUserProfile>(defaultUserProfile);
@@ -93,7 +93,7 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                 navLeft={resetToStartScreen}
                 navLeftIcon={assets.buttons.backIconDark}
                 showTitle
-                title={'User Profile'}
+                title={t('user_profile')}
                 titleOffset={20}
             />
 
@@ -118,12 +118,12 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                         <OptionsButton
                             isSelected={isUserFemale}
                             onPress={(): void => handleSelectGender(Gender.Female)}
-                            btnText={'Female'}
+                            textKey={'Female'}
                         />
                         <OptionsButton
                             isSelected={!isUserFemale}
                             onPress={(): void => handleSelectGender(Gender.Male)}
-                            btnText={'Male'}
+                            textKey={'Male'}
                         />
                     </View>
                 </View>
@@ -131,7 +131,7 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                 <VerticalSelector label={'Learning'} scrollOptions={scrollOptions} update={handleUpdate} />
 
                 <View style={s.save_container}>
-                    {tempUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} text={'Save'} />}
+                    {tempUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} textKey={'save'} />}
                 </View>
             </View>
         </Screen>

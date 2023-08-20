@@ -13,7 +13,7 @@ import { ScreenName } from '../../ts/enums/ScreenName';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { gameSettings, resetGame } = useAppContext();
+    const { gameSettings, resetGame, t } = useAppContext();
 
     // Level or Deck (TODO: coming soon game choice, will need to change)
     const [menuChoice, setMenuChoice] = useState<boolean>(true);
@@ -37,11 +37,11 @@ export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                 navRight={handleStartGame}
                 navRightIcon={assets.buttons.forwardIconDark}
                 showTitle
-                title={'Level Select'}
+                title={t('level_select')}
             />
             <View style={s.selections}>
-                <MenuButton chosen={menuChoice} onPress={(): void => setMenuChoice(true)} title={'Level'} />
-                <MenuButton chosen={!menuChoice} onPress={(): void => setMenuChoice(false)} title={'Deck'} />
+                <MenuButton chosen={menuChoice} onPress={(): void => setMenuChoice(true)} titleKey={'level'} />
+                <MenuButton chosen={!menuChoice} onPress={(): void => setMenuChoice(false)} titleKey={'deck'} />
             </View>
             {menuChoice ? <LevelSelectionContainer /> : <DeckSelectionContainer />}
         </Screen>

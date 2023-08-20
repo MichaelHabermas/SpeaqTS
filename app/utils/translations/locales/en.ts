@@ -1,3 +1,22 @@
 export const en = {
-    'start': 'Start'
-};
+    continue: 'Continue',
+    deck: 'Deck',
+    help: 'Help',
+    level: 'Level',
+    level_select: 'Level Select',
+    options: {
+       all_progress_lost: 'all progress this session will be lost',
+       exit: 'EXIT',
+       exit_to_home: 'Exit to Home?',
+       options: 'Options',
+       reset_profile: 'Reset Profile and Progress?',
+       reset_profile_warning: 'WARNING: This will reset all progress and achievements, and cannot be undone.',
+    },
+    press: 'PRESS',
+    reset: 'Reset',
+    save: 'Save',
+    start: 'Start',
+    test: 'TEST',
+    user_language: 'User Lang',
+    user_profile: 'User Profile',
+} as const;
