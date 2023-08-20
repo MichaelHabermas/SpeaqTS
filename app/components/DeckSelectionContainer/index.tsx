@@ -1,4 +1,5 @@
-import { FlatList, View } from 'react-native';
+import { FlashList } from '@shopify/flash-list';
+import { View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
@@ -9,11 +10,12 @@ export const DeckSelectionContainer = (): JSX.Element => {
 
     return (
         <View style={s.deck_selection_container}>
-            <FlatList 
+            <FlashList
                 keyExtractor={({ name }): string => name}
                 data={deckOptions}
                 showsVerticalScrollIndicator={false}
                 renderItem={({ item }): JSX.Element => <DeckOption name={item.name} isSelected={item.isSelected} />}
+                estimatedItemSize={10}
             />
         </View>
     );

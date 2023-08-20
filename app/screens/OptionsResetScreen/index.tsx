@@ -16,9 +16,10 @@ import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { resetProfile, userProfile, updateUserProfile } = useAppContext();
+    const { resetProfile, userProfile, updateUserProfile, t } = useAppContext();
 
     const scrollOptions: string[] = scrollOptions1.map((lang: Language | string) => LanguageNamesMap[lang]);
+    const initialItem: string | undefined = scrollOptions.find((scrollOption) => scrollOption === LanguageNamesMap[userProfile.userLanguage]);
 
     const handleReset = (): void => {
         resetProfile();
@@ -27,13 +28,11 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.
 
     const handleUpdate = debounce((item: string): void => {
         const newUserLang: Language | typeof CHOOSE_OPTION | undefined = getKeyByValue(LanguageNamesMap, item);
+        
         if (!newUserLang || newUserLang === CHOOSE_OPTION) {
             return;
         }
-        updateUserProfile({
-            ...userProfile,
-            userLanguage: newUserLang,
-        });
+        updateUserProfile({ userLanguage: newUserLang });
     }, 100);
 
     return (
@@ -43,17 +42,18 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.
                 navLeft={(): boolean => navigation.navigate(ScreenName.Start)}
                 navLeftIcon={assets.buttons.backIconDark}
                 showTitle
-                title={'Options'}
+                title={t('options.options')}
                 titleOffset={80}
             />
-
-            <VerticalSelector label={'User Lang'} scrollOptions={scrollOptions} update={handleUpdate} />
-
-            <Text style={s.message}>{'Reset Profile and Progress?'}</Text>
-            <Text fontFam={FontEnum.alfa} style={s.sub_message}>
-                {'WARNING: This will reset all progress and achievements, and cannot be undone.'}
-            </Text>
-            <OptionsButton onPress={handleReset} style={s.button_text} btnText={'RESET'} />
+            <VerticalSelector
+                labelKey={'user_language'}
+                scrollOptions={scrollOptions}
+                update={handleUpdate}
+                initialItem={initialItem}
+            />
+            <Text style={s.message}>{t('options.reset_profile')}</Text>
+            <Text fontFam={FontEnum.alfa} style={s.sub_message}>{t('options.reset_profile_warning')}</Text>
+            <OptionsButton onPress={handleReset} style={s.button_text} textKey={'reset'} />
         </Screen>
     );
 };

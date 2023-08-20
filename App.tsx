@@ -1,4 +1,5 @@
 import { NavigationContainer } from '@react-navigation/native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts } from 'expo-font';
 import { hideAsync, preventAutoHideAsync } from 'expo-splash-screen';
 import * as React from 'react';
@@ -35,7 +36,9 @@ const App = (): JSX.Element => {
     return (
         <NavigationContainer>
             <ProvideAppContext>
-                <Navigator />
+                <SafeAreaProvider>
+                    <Navigator />
+                </SafeAreaProvider>
             </ProvideAppContext>
         </NavigationContainer>
     );

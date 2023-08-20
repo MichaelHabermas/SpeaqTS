@@ -18,7 +18,7 @@ export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
     const showTestButton = process.env.NODE_ENV === 'development';
     const { OptionsReset, UserProfile, LevelSelect, Test } = ScreenName;
 
-    /* TODO: 1 look at the way style is cast (as StyleProp<ImageStyle>), and maybe find a better way? */
+    // TODO: 1 look at the way style is cast (as StyleProp<ImageStyle>), and maybe find a better way?
     return (
         <Screen style={s.start_screen}>
             <ScreenHeader
@@ -30,10 +30,10 @@ export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
 
             <Image source={assets.menuAssets.betaTitle} style={s.logo as StyleProp<ImageStyle>} />
             <ButtonMain
-                text={'Start'}
+                textKey={'start'}
                 onPress={(): boolean => navigation.navigate(isProfileCreated ? LevelSelect : UserProfile)}
             />
-            {showTestButton && <ButtonMain text={'TEST'} onPress={(): boolean => navigation.navigate(Test)} />}
+            {showTestButton && <ButtonMain textKey={'test'} onPress={(): boolean => navigation.navigate(Test)} />}
         </Screen>
     );
 };

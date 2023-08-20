@@ -1,4 +1,3 @@
-// import Constants from 'expo-constants';
 import { ImageStyle, Platform, TextStyle, ViewStyle } from 'react-native';
 
 import { defaultTheme } from './themes';
@@ -39,5 +38,5 @@ export const baseContainer: StyleSheetTypes = {
     marginBottom: baseUnit,
     width: '100%',
 };
-// TODO: fix all these with Constants
+// TODO: fix all these with Constants?
 export const platformBottom: number = Platform.OS === 'ios' ? -35 : 0;

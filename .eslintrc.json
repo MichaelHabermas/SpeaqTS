@@ -15,7 +15,6 @@
         "plugin:import/warnings",
         "plugin:import/typescript",
         "plugin:prettier/recommended",
-        "plugin:i18next/recommended",
         "prettier"
     ],
     "globals": {
@@ -38,8 +37,7 @@
         "@typescript-eslint",
         "react",
         "react-native",
-        "prettier",
-        "i18next"
+        "prettier"
     ],
     "rules": {
         "array-bracket-spacing": ["warn", "never"],

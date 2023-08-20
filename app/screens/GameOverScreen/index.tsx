@@ -10,7 +10,12 @@ import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { gameSettings } = useAppContext();
+    const { gameSettings, t } = useAppContext();
+
+    const currLevelText: string = `${t('level')} ${gameSettings.currentLevel}`;
+    const completeText: string = `${t('complete')}`;
+    const currDeckText: string = `${t('deck')}: ${gameSettings.currentDeckName}`;
+    const nextLevelText: string = `${t('next_level')}: ${(gameSettings?.currentLevel ?? 1) + 1}`;
 
     /**
      * TODO: this screen needs a LOT of work
@@ -25,14 +30,14 @@ export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
                 <View style={s.banner_container}>
                     <Image source={assets.menuAssets.blueBanner} style={s.blue_banner} />
                     <View style={s.banner_text_container}>
-                        <Text style={s.banner_text}>{`Level ${gameSettings.currentLevel}`}</Text>
-                        <Text style={s.banner_text}>{'Complete!'}</Text>
+                        <Text style={s.banner_text}>{currLevelText}</Text>
+                        <Text style={s.banner_text}>{completeText}</Text>
                     </View>
                 </View>
                 <TriStarContainer />
                 <View style={s.game_over_text_container}>
-                    <Text style={s.game_over_text}>{`Deck: ${gameSettings.currentDeckName}`}</Text>
-                    <Text style={s.game_over_text}>{`Next Level: ${(gameSettings?.currentLevel ?? 1) + 1}`}</Text>
+                    <Text style={s.game_over_text}>{currDeckText}</Text>
+                    <Text style={s.game_over_text}>{nextLevelText}</Text>
                 </View>
             </View>
             <NavButtonSection navigation={navigation} />

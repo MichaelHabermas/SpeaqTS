@@ -1,6 +1,7 @@
+import { FlashList } from '@shopify/flash-list';
 import { debounce } from 'lodash';
 import { useEffect, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -17,7 +18,7 @@ import { PollyVoice } from '../../utils/polly/PollyVoice';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { deckInPlay, userProfile } = useAppContext();
+    const { deckInPlay, userProfile, t } = useAppContext();
     const { languageToLearn } = userProfile;
     const { handlePlayAudio } = useAudio();
     
@@ -54,18 +55,16 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 navRight={(): boolean => navigation.goBack()}
                 navRightIcon={assets.buttons.cancelIconDark}
                 showTitle
-                title={'Help'}
+                title={t('help')}
             />
             <View style={s.help_screen_container}>
-                <FlatList 
+                <FlashList 
                     data={helpCards}
                     keyExtractor={({ id }): string => id}
                     showsVerticalScrollIndicator={false}
+                    estimatedItemSize={12}
                     renderItem={({ item }): JSX.Element =>
-                        (<HelpMenuItem
-                            card={item}
-                            onPress={handlePress}
-                        />)
+                        (<HelpMenuItem card={item} onPress={handlePress} />)
                     }
                 />
             </View>

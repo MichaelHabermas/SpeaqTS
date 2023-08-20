@@ -9,11 +9,12 @@ import Text from '../Text';
 interface IVertScrollSelectorProps<TItem extends string> {
     scrollOptions: TItem[];
     update: (item: TItem) => void;
+    initialItem?: TItem;
     style?: StyleSheetTypes;
 }
 
 export const VertScrollSelector = <TItem extends string,>(props: IVertScrollSelectorProps<TItem>): JSX.Element => {
-    const { scrollOptions, style, update } = props;
+    const { scrollOptions, style, update, initialItem } = props;
 
     const contentWidth: number = (scrollOptions.length * ITEM_WIDTH);
 
@@ -42,6 +43,8 @@ export const VertScrollSelector = <TItem extends string,>(props: IVertScrollSele
                 snapToAlignment={'center'} 
                 snapToInterval={ITEM_WIDTH}
                 scrollEventThrottle={1600}
+                initialScrollIndex={initialItem ? scrollOptions.indexOf(initialItem) : 0}
+                onScrollToIndexFailed={(info): void => { console.warn('ScrollToIndexFailed: ', info); }}
             />
         </View>
     );

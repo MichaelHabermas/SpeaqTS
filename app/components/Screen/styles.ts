@@ -1,4 +1,3 @@
-import Constants from 'expo-constants';
 import { StyleSheet } from 'react-native';
 
 import { flexCentered } from '../../styles/styles';
@@ -10,7 +9,7 @@ export default StyleSheet.create({
     },
     screen: {
         flex: 1,
-        paddingTop: Constants.statusBarHeight + 10,
+        paddingTop: 20,
         width: '100%',
     },
     view: {
