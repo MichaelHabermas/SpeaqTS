@@ -10,7 +10,7 @@ export const DeckSelectionContainer = (): JSX.Element => {
 
     return (
         <View style={s.deck_selection_container}>
-            <FlashList 
+            <FlashList
                 keyExtractor={({ name }): string => name}
                 data={deckOptions}
                 showsVerticalScrollIndicator={false}
