@@ -274,10 +274,10 @@ const useProvideApp = (): IAppContext => {
         }
     };
 
-    const updateUserProfile = (newProfile: IUserProfile): void => {
+    const updateUserProfile = (profileUpdate: Partial<IUserProfile>): void => {
         appDataDispatch({
             type: AppDataActionType.UpdateUserProfile,
-            payload: newProfile,
+            payload: { ...userProfile, ...profileUpdate },
         });
     };
 

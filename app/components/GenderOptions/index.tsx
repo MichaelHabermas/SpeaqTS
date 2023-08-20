@@ -10,12 +10,12 @@ import { GenderButtons } from '../GenderButtons';
 interface IGenderOptions {
     isUserFemale: boolean;
     handleSelectGender: (gender: Gender) => void;
-    modalVisible: boolean;
-    setModalVisible: (modalVisible: boolean) => void;
+    isModalVisible: boolean;
+    setIsModalVisible: (modalVisible: boolean) => void;
 }
 
 export const GenderOptions = (props: IGenderOptions): JSX.Element => {
-    const { isUserFemale, handleSelectGender, setModalVisible, modalVisible } = props;
+    const { isUserFemale, handleSelectGender, setIsModalVisible, isModalVisible } = props;
 
     const { t } = useAppContext();
 
@@ -24,7 +24,7 @@ export const GenderOptions = (props: IGenderOptions): JSX.Element => {
             <View>
                 <Text style={s.option_text} fontFam={FontEnum.bowlby}>{t('gender')}</Text>
                 <TouchableOpacity
-                    onPress={(): void => setModalVisible(!modalVisible)}
+                    onPress={(): void => setIsModalVisible(!isModalVisible)}
                     style={s.gender_info_button}
                 >
                     <Image

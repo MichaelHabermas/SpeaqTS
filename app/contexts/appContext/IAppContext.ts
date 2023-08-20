@@ -34,7 +34,7 @@ export interface IAppContext {
     handleDeckSelection: (deckName: DeckName) => void;
     levelOptions: IGameLevel[];
     handleLevelSelection: (level: number) => void;
-    updateUserProfile: (userProfile: IUserProfile) => void;
+    updateUserProfile: (profileUpdate: Partial<IUserProfile>) => void;
 
     fetchAudioJson: (audioKey: string) => Promise<string>;
     streak: number;

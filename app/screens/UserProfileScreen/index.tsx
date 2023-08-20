@@ -44,10 +44,8 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
             return;
         }
 
-        const updatedUserProfile: IUserProfile = {
-            ...tempUserProfile,
-            languageToLearn: tempUserProfile.languageToLearn,
-        };
+        const updatedUserProfile: IUserProfile = { ...tempUserProfile, languageToLearn: tempUserProfile.languageToLearn };
+
         updateUserProfile(updatedUserProfile);
         resetLevelOptions(tempUserProfile.languageToLearn);
         navigation.navigate(ScreenName.LevelSelect);
@@ -77,8 +75,12 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
             />
 
             <View style={s.options_container}>
-                <GenderOptions isUserFemale={isUserFemale} handleSelectGender={handleSelectGender} modalVisible={isModalVisible}
-                    setModalVisible={setIsModalVisible} />
+                <GenderOptions
+                    isUserFemale={isUserFemale}
+                    handleSelectGender={handleSelectGender}
+                    isModalVisible={isModalVisible}
+                    setIsModalVisible={setIsModalVisible}
+                />
                 <VerticalSelector labelKey={'learning'} scrollOptions={scrollOptions} update={handleUpdate} />
                 <View style={s.save_container}>
                     {tempUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} textKey={'save'} />}

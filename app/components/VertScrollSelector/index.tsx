@@ -44,7 +44,7 @@ export const VertScrollSelector = <TItem extends string,>(props: IVertScrollSele
                 snapToInterval={ITEM_WIDTH}
                 scrollEventThrottle={1600}
                 initialScrollIndex={initialItem ? scrollOptions.indexOf(initialItem) : 0}
-                onScrollToIndexFailed={(info): void => { console.log(info) }}
+                onScrollToIndexFailed={(info): void => { console.warn('ScrollToIndexFailed: ', info); }}
             />
         </View>
     );

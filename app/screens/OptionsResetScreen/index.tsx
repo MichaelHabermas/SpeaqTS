@@ -32,7 +32,7 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.
         if (!newUserLang || newUserLang === CHOOSE_OPTION) {
             return;
         }
-        updateUserProfile({ ...userProfile, userLanguage: newUserLang });
+        updateUserProfile({ userLanguage: newUserLang });
     }, 100);
 
     return (
