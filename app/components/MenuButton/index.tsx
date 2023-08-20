@@ -2,8 +2,8 @@ import { Image, ImageStyle, Pressable, StyleProp, View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
+import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import Text, { FontEnum } from '../Text';
-import { useAppContext } from 'app/contexts/appContext/AppContextProvider';
 
 interface IMenuButton {
     chosen: boolean;

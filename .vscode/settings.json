@@ -47,5 +47,14 @@
         "Русский"
     ],
     "expo.appManifest.fileReferences.showHiddenFiles": true,
-    "path-intellisense.showHiddenFiles": true
+    "path-intellisense.showHiddenFiles": true,
+    "cSpell.ignorePaths": [
+        "package-lock.json",
+        "node_modules",
+        "vscode-extension",
+        ".git/objects",
+        ".vscode",
+        ".vscode-insiders",
+        "app/utils/translations/locales"
+    ]
 }

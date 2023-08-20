@@ -5,6 +5,8 @@ import { View } from 'react-native';
 import s from './styles';
 import { assets } from '../../assets';
 import { ButtonMain } from '../../components/ButtonMain';
+import { GenderModal } from '../../components/GenderModal';
+import { GenderOptions } from '../../components/GenderOptions';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { VerticalSelector } from '../../components/VerticalSelector';
@@ -18,8 +20,6 @@ import { getKeyByValue } from '../../ts/types/PickFromEnum';
 import { CHOOSE_OPTION, scrollOptions2 } from '../../utils/constants';
 import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
 import { IScreenNavigationProps } from '../screenTypes';
-import { GenderOptions } from 'app/components/GenderOptions';
-import { GenderModal } from 'app/components/GenderModal';
 
 export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { userProfile, updateUserProfile, resetLevelOptions, t } = useAppContext();
@@ -77,7 +77,8 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
             />
 
             <View style={s.options_container}>
-                <GenderOptions isUserFemale={isUserFemale} handleSelectGender={handleSelectGender} modalVisible={isModalVisible} setModalVisible={setIsModalVisible} />
+                <GenderOptions isUserFemale={isUserFemale} handleSelectGender={handleSelectGender} modalVisible={isModalVisible}
+                    setModalVisible={setIsModalVisible} />
                 <VerticalSelector labelKey={'learning'} scrollOptions={scrollOptions} update={handleUpdate} />
                 <View style={s.save_container}>
                     {tempUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} textKey={'save'} />}

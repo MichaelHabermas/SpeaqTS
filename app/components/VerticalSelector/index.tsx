@@ -3,8 +3,8 @@ import { View } from 'react-native';
 import s from './styles';
 import Text, { FontEnum } from '../../components/Text';
 import { VertScrollSelector } from '../../components/VertScrollSelector';
+import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { StyleSheetTypes } from '../../styles/styles';
-import { useAppContext } from 'app/contexts/appContext/AppContextProvider';
 
 interface IVerticalSelector<TItem extends string> {
     labelKey: string;

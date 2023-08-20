@@ -1,14 +1,12 @@
-
-
 import s from './styles';
 import { assets } from '../../assets';
 import { ButtonMain } from '../../components/ButtonMain';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import Text from '../../components/Text';
+import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { IScreenNavigationProps } from '../screenTypes';
-import { useAppContext } from 'app/contexts/appContext/AppContextProvider';
 
 export const SentenceHelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { t, gameSettings } = useAppContext();

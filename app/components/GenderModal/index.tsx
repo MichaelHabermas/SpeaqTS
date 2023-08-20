@@ -1,8 +1,8 @@
 import { Modal, Pressable, View } from 'react-native';
-import Text from '../../components/Text';
 
 import s from './styles';
-import { useAppContext } from 'app/contexts/appContext/AppContextProvider';
+import Text from '../../components/Text';
+import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 
 interface IGenderModal {
     isModalVisible: boolean;

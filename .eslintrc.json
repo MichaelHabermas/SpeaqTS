@@ -37,7 +37,7 @@
         "@typescript-eslint",
         "react",
         "react-native",
-        "prettier",
+        "prettier"
     ],
     "rules": {
         "array-bracket-spacing": ["warn", "never"],

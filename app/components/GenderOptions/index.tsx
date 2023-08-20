@@ -1,11 +1,11 @@
-import { Image, ImageStyle, Modal, Pressable, StyleProp, TouchableOpacity, View } from 'react-native';
+import { Image, ImageStyle, StyleProp, TouchableOpacity, View } from 'react-native';
 
 import s from './styles';
+import { assets } from '../../assets';
+import Text, { FontEnum } from '../../components/Text';
+import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { Gender } from '../../ts/enums/Gender';
 import { GenderButtons } from '../GenderButtons';
-import Text, { FontEnum } from '../../components/Text';
-import { useAppContext } from 'app/contexts/appContext/AppContextProvider';
-import { assets } from '../../assets';
 
 interface IGenderOptions {
     isUserFemale: boolean;

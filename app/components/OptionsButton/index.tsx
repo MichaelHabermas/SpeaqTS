@@ -1,9 +1,9 @@
 import { Pressable, View } from 'react-native';
 
 import s from './styles';
+import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { StyleSheetTypes } from '../../styles/styles';
 import Text, { FontEnum } from '../Text';
-import { useAppContext } from 'app/contexts/appContext/AppContextProvider';
 
 interface IOptionsButton {
     isSelected?: boolean;
