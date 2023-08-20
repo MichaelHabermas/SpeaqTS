@@ -1,5 +1,5 @@
+import { FlashList } from '@shopify/flash-list';
 import { View } from 'react-native';
-import { FlashList } from "@shopify/flash-list";
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';

@@ -1,7 +1,7 @@
+import { FlashList } from '@shopify/flash-list';
 import { debounce } from 'lodash';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { FlashList } from "@shopify/flash-list";
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -64,10 +64,7 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                     showsVerticalScrollIndicator={false}
                     estimatedItemSize={12}
                     renderItem={({ item }): JSX.Element =>
-                        (<HelpMenuItem
-                            card={item}
-                            onPress={handlePress}
-                        />)
+                        (<HelpMenuItem card={item} onPress={handlePress} />)
                     }
                 />
             </View>
