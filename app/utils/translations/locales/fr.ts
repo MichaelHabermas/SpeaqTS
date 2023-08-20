@@ -1,3 +1,30 @@
 export const fr = {
-    'start': 'Démarrer'
-};
+    close: '[FR] Close',
+    complete: '[FR] Complete',
+    continue: '[FR] Continue',
+    deck: '[FR] Deck',
+    female: '[FR] Female',
+    gender: '[FR] Gender',
+    gender_modal_text: '[FR] Some languages affect the words or conjugations they use, depending on the gender of the speaker and/or the responder.',
+    help: '[FR] Help',
+    learning: '[FR] Learning',
+    level: '[FR] Level',
+    level_select: '[FR] Level Select',
+    male: '[FR] Male',
+    next_level: '[FR] Next Level',
+    options: {
+       all_progress_lost: '[FR] all progress this session will be lost',
+       exit: '[FR] EXIT',
+       exit_to_home: '[FR] Exit to Home?',
+       options: '[FR] Options',
+       reset_profile: '[FR] Reset Profile and Progress?',
+       reset_profile_warning: '[FR] WARNING: This will reset all progress and achievements, and cannot be undone.',
+    },
+    press: '[FR] PRESS',
+    reset: '[FR] Reset',
+    save: '[FR] Save',
+    start: 'Démarrer',
+    test: '[FR] TEST',
+    user_language: '[FR] User Lang',
+    user_profile: '[FR] User Profile',
+} as const;

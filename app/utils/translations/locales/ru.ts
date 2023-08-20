@@ -1,3 +1,30 @@
 export const ru = {
-    'start': 'Старт'
-};
+    close: '[RU] Close',
+    complete: '[RU] Complete',
+    continue: '[RU] Continue',
+    deck: '[RU] Deck',
+    female: '[RU] Female',
+    gender: '[RU] Gender',
+    gender_modal_text: '[RU] Some languages affect the words or conjugations they use, depending on the gender of the speaker and/or the responder.',
+    help: '[RU] Help',
+    learning: '[RU] Learning',
+    level: '[RU] Level',
+    level_select: '[RU] Level Select',
+    male: '[RU] Male',
+    next_level: '[RU] Next Level',
+    options: {
+       all_progress_lost: '[RU] all progress this session will be lost',
+       exit: '[RU] EXIT',
+       exit_to_home: '[RU] Exit to Home?',
+       options: '[RU] Options',
+       reset_profile: '[RU] Reset Profile and Progress?',
+       reset_profile_warning: '[RU] WARNING: This will reset all progress and achievements, and cannot be undone.',
+    },
+    press: '[RU] PRESS',
+    reset: '[RU] Reset',
+    save: '[RU] Save',
+    start: 'Старт',
+    test: '[RU] TEST',
+    user_language: '[RU] User Lang',
+    user_profile: '[RU] User Profile',
+} as const;
