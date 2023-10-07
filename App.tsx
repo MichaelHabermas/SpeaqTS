@@ -1,11 +1,11 @@
 import { NavigationContainer } from '@react-navigation/native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts } from 'expo-font';
 import { hideAsync, preventAutoHideAsync } from 'expo-splash-screen';
 import * as React from 'react';
 window.React = React;
 import { useCallback } from 'react';
 import { View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { assets } from './app/assets';
 import { ProvideAppContext } from './app/contexts/appContext/AppContextProvider';

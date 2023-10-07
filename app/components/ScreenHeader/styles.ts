@@ -26,7 +26,6 @@ export default StyleSheet.create({
     },
     screen_header_container: {
         alignItems: 'center',
-        marginTop: -10,
         width: '100%',
     },
 });

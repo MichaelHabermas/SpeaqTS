@@ -16,7 +16,6 @@ export const useAudio = (): IUseAudio => {
     const [sound, setSound] = useState<Audio.Sound | undefined>();
 
     const playAudio = async (audioString: string): Promise<void> => {
-
         try {
             const uriToPlay = constructBase64AudioUri(audioString);
             const soundObj = new Audio.Sound();

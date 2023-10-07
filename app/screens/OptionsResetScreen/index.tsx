@@ -1,4 +1,4 @@
-import { debounce } from 'lodash';
+import { throttle } from 'lodash';
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -11,14 +11,15 @@ import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { getKeyByValue } from '../../ts/types/PickFromEnum';
-import { CHOOSE_OPTION, scrollOptions1 } from '../../utils/constants';
+import { CHOOSE_OPTION } from '../../utils/constants';
 import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { resetProfile, userProfile, updateUserProfile, t } = useAppContext();
 
-    const scrollOptions: string[] = scrollOptions1.map((lang: Language | string) => LanguageNamesMap[lang]);
+    // const scrollOptions: string[] = scrollOptions1.map((lang: Language | string) => LanguageNamesMap[lang]);
+    const scrollOptions: string[] = [LanguageNamesMap[Language.English]];
     const initialItem: string | undefined = scrollOptions.find((scrollOption) => scrollOption === LanguageNamesMap[userProfile.userLanguage]);
 
     const handleReset = (): void => {
@@ -26,14 +27,14 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.
         navigation.navigate(ScreenName.Start);
     };
 
-    const handleUpdate = debounce((item: string): void => {
+    const handleUpdate = throttle((item: string): void => {
         const newUserLang: Language | typeof CHOOSE_OPTION | undefined = getKeyByValue(LanguageNamesMap, item);
         
         if (!newUserLang || newUserLang === CHOOSE_OPTION) {
             return;
         }
         updateUserProfile({ userLanguage: newUserLang });
-    }, 100);
+    }, 200);
 
     return (
         <Screen darkScreen style={s.options_screen}>

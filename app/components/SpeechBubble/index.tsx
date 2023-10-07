@@ -1,4 +1,4 @@
-import { debounce } from 'lodash';
+import { throttle } from 'lodash';
 import { Dispatch, SetStateAction, useEffect } from 'react';
 import { Image, ImageStyle, StyleProp, TouchableOpacity, View } from 'react-native';
 
@@ -16,7 +16,7 @@ interface ISpeechBubbleProps {
 }
 
 export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps): JSX.Element => {
-    const { speaker, currCardToChoose, requests, requestIdx, userProfile, gameSettings } = useAppContext();
+    const { speaker, currCardToChoose, requests, requestIdx, userProfile, gameSettings, isGameInPlay } = useAppContext();
     const { handlePlayAudio } = useAudio();
     
     const { languageToLearn } = userProfile;
@@ -28,25 +28,25 @@ export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps
     const isChallengeLevel: boolean = !!gameSettings.currentLevel && gameSettings.currentLevel % CHALLENGE_LEVEL_MULTIPLE === 0;
     const viewText = speechCount < 3 && isChallengeLevel ? '...' : speechBubbleText;
 
-    // These debounces are needed to prevent the speech bubble from playing the audio multiple times on incorrect card choice
-    const handleBubbleSpeech = debounce((): void => {
+    // These throttles are needed to prevent the speech bubble from playing the audio multiple times on incorrect card choice
+    const handleBubbleSpeech = throttle((): void => {
         if (!languageToLearn) {
             throw new Error('Language to learn is not defined');
         }
         setSpeechCount((prev) => prev + 1);
         const voiceId: PollyVoice = speaker.voice[languageToLearn];
         handlePlayAudio(speechBubbleText, voiceId);
-    }, 1000);
+    }, 500);
 
     useEffect(() => {
-        if (currCardText) {
+        if (currCardText && isGameInPlay.current) {
             handleBubbleSpeech();
         }
     }, [speechBubbleText]);
 
     return (
         <View style={s.speaker}>
-            <TouchableOpacity onPress={(): void => handleBubbleSpeech()}>
+            <TouchableOpacity onPress={handleBubbleSpeech}>
                 <Image style={s.speaker_image as StyleProp<ImageStyle>} source={speaker.image} />
                 <View style={s.speaker_text_container}>
                     <Text style={s.speaker_text}>{viewText}</Text>

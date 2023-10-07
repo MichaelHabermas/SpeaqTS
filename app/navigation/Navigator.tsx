@@ -1,5 +1,4 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-
 import { enableScreens } from 'react-native-screens';
 
 import { RootStackParamList } from './RootStackParams';

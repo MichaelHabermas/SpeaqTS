@@ -21,7 +21,7 @@ export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
      * TODO: this screen needs a LOT of work
      * 1. list needed work
      * 2. style it
-     * 3. scoring
+     * 3. scoring;
      * 4. ...
      **/
     return (
