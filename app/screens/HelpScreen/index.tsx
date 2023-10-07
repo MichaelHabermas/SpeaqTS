@@ -1,5 +1,5 @@
 import { FlashList } from '@shopify/flash-list';
-import { debounce } from 'lodash';
+import { throttle } from 'lodash';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
@@ -35,12 +35,12 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
         setHelpCards(helpCards);
     };
 
-    const handlePress = debounce(async (item: IHelpCard): Promise<void> => {
+    const handlePress = throttle((item: IHelpCard): void => {
         if (languageToLearn) {
             const randNum = Math.floor(Math.random() * 2);  
             const gender = [Gender.Female, Gender.Male][randNum];
             const voiceId: PollyVoice = getPollyVoice(gender, languageToLearn);
-            await handlePlayAudio(item.name, voiceId);
+            handlePlayAudio(item.name, voiceId);
         }
     }, 1000);
 

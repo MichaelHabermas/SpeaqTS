@@ -8,7 +8,7 @@ const { baseUnit, color } = defaultTheme;
 
 export const border: StyleSheetTypes = {
     borderStyle: 'solid',
-    borderColor: 'red',
+    borderColor: color.red,
     borderWidth: 1,
 };
 export const centered: StyleSheetTypes = {

@@ -1,3 +1,5 @@
+import { MutableRefObject } from 'react';
+
 import { Navigation } from '../../screens/screenTypes';
 import { DeckName } from '../../ts/enums/DeckName';
 import { Language } from '../../ts/enums/Language';
@@ -35,6 +37,7 @@ export interface IAppContext {
     levelOptions: IGameLevel[];
     handleLevelSelection: (level: number) => void;
     updateUserProfile: (profileUpdate: Partial<IUserProfile>) => void;
+    isGameInPlay: MutableRefObject<boolean>;
 
     fetchAudioJson: (audioKey: string) => Promise<string>;
     streak: number;

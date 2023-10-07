@@ -9,7 +9,6 @@ export default StyleSheet.create({
     },
     screen: {
         flex: 1,
-        paddingTop: 20,
         width: '100%',
     },
     view: {

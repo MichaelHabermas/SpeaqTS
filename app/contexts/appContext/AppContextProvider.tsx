@@ -1,7 +1,7 @@
 import * as Localization from 'expo-localization';
 import { I18n } from 'i18n-js';
 import { isEqual } from 'lodash';
-import { createContext, useContext, useEffect, useReducer, useState } from 'react';
+import { createContext, useContext, useEffect, useReducer, useRef, useState } from 'react';
 
 import { AppDataActionType } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';
@@ -80,6 +80,8 @@ const useProvideApp = (): IAppContext => {
     const [requests, setRequests] = useState<ISentenceParts[]>(level.sentences);
     const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
     const [deckInPlay, setDeckInPlay] = useState<ICard[]>(currentDeck);
+
+    const isGameInPlay = useRef<boolean>(false);
 
     // START TRANSLATIONS, TODO: move to separate file, or at least properly organize
     const loadedLocale = Localization.locale as TranslationCodes;
@@ -236,6 +238,7 @@ const useProvideApp = (): IAppContext => {
     };
 
     const handleGameOver = (navigation: Navigation): void => {
+        isGameInPlay.current = false;
         decrementStreak();
         resetGame();
         setTimeout(() => navigation.navigate(ScreenName.GameOver), 500);
@@ -347,6 +350,7 @@ const useProvideApp = (): IAppContext => {
         handleDeckSelection,
         levelOptions,
         handleLevelSelection,
+        isGameInPlay,
 
         fetchAudioJson,
         streak,

@@ -13,7 +13,7 @@ import { ScreenName } from '../../ts/enums/ScreenName';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { gameSettings, resetGame, t } = useAppContext();
+    const { gameSettings, resetGame, isGameInPlay, t } = useAppContext();
 
     // Level or Deck (TODO: coming soon game choice, will need to change)
     const [menuChoice, setMenuChoice] = useState<boolean>(true);
@@ -23,6 +23,7 @@ export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.E
     };
 
     const handleStartGame = (): void => {
+        isGameInPlay.current = true;
         navigation.navigate(ScreenName.GamePlay);
         resetGame();
     };

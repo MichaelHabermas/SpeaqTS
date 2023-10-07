@@ -10,11 +10,14 @@ import { ScreenName } from '../../ts/enums/ScreenName';
 import { NavButton } from '../NavButton';
 
 export const NavButtonSection = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { incrementGameLevel, resetGame } = useAppContext();
+    const { incrementGameLevel, resetGame, isGameInPlay } = useAppContext();
 
     const handleNavigation = (route: ScreenName, shouldProgress: boolean): void => {
         if (shouldProgress) {
             incrementGameLevel();
+        }
+        if (route === ScreenName.GamePlay) {
+            isGameInPlay.current = true;
         }
         resetGame();
         navigation.navigate(route);

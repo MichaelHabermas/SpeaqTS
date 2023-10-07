@@ -1,4 +1,4 @@
-import { debounce } from 'lodash';
+import { throttle } from 'lodash';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -55,7 +55,7 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
         navigation.navigate(ScreenName.Start);
     };
 
-    const handleUpdate = debounce((item: string): void => {
+    const handleUpdate = throttle((item: string): void => {
         const langKey: Language | typeof CHOOSE_OPTION | undefined = getKeyByValue(LanguageNamesMap, item);
         const newLangToLearn: Language | null = !langKey || langKey === CHOOSE_OPTION ? null : langKey;
 
