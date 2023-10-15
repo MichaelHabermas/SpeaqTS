@@ -20,10 +20,8 @@ import { ILevel } from '../../ts/interfaces/ILevel';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { Level } from '../../ts/types';
-import { constructAudioFileKey } from '../../utils/appStorage/memoryStorageUtils';
 import { CHALLENGE_LEVEL_MULTIPLE, FULL_DECK_INDICES, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
 import { createLevelOptions, deckShuffle, getRandomIdx } from '../../utils/gameLogic';
-import { PollyVoice } from '../../utils/polly/PollyVoice';
 
 const AppContext = createContext<IAppContext>({} as IAppContext);
 
@@ -32,21 +30,11 @@ const defaultCurrCardToChoose: ICardChoice = {
     cardIndex: 0,
 };
 
-// TODO: move these
-interface IAudioFetchBody {
-    table_name: string;
-    audio_key: string;
-}
-
-interface IAudioFileData {
-    audio_file: Record<string, string>
-}
-
 const useProvideApp = (): IAppContext => {
     const [appData, appDataDispatch] = useReducer(appDataReducer, defaultAppData);
 
     const { userProfile, gameSettings, currentDeck, deckOptions, levelOptions } = appData;
-    const { currentDeckName, currentGame, currentLevel } = gameSettings;
+    const { currentDeckName, currentLevel } = gameSettings;
     const { languageToLearn } = userProfile;
 
     const currLearningLanguage: Language = languageToLearn ?? Language.English;
@@ -68,41 +56,13 @@ const useProvideApp = (): IAppContext => {
     const isProfileCreated: boolean = !!languageToLearn;
     const isGameInPlay = useRef<boolean>(false);
 
-    const constructAudioTableName = (): string => `${currentGame}_${languageToLearn}`;
-
-    const fetchAudioJson = async (audioKey: string): Promise<string> => {
-        const newAudioTableName = constructAudioTableName();
-        const fetchBody: IAudioFetchBody = { table_name: newAudioTableName, audio_key: audioKey };
-
-        if (currentGame && languageToLearn) {
-            // const reqUri = 'http://10.0.2.2:5000/get_audio_data';
-            const reqUri = 'http://192.168.1.207:5000/get_audio_data';
-            const reqData = {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(fetchBody),
-                timeout: 30000,
-            };
-
-            const resp = await fetch(reqUri, reqData);
-            const audioFileData: IAudioFileData = await resp.json();
-            // TODO: create error check
-            return audioFileData.audio_file[audioKey];
-        } else {
-            throw new Error('No audio data found');
+    const updateAppData = (newAppData: IAppData | null): void => {
+        if (newAppData && shouldUpdateAppData(newAppData)) {
+            appDataDispatch({
+                type: AppDataActionType.SetAppData,
+                payload: newAppData,
+            });
         }
-    };
-
-    const checkForAudioFile = async (text: string, voiceId: PollyVoice): Promise<string | undefined> => {
-        const fileKey: string = constructAudioFileKey(text, voiceId);
-        return await fetchAudioJson(fileKey);
-    };
-
-    const updateAppData = (newAppData: IAppData): void => {
-        appDataDispatch({
-            type: AppDataActionType.SetAppData,
-            payload: newAppData,
-        });
     };
 
     const handleLevelSelection = (level: number): void => {
@@ -258,36 +218,23 @@ const useProvideApp = (): IAppContext => {
 
     const shouldUpdateAppData = (storedState: IAppData | null): boolean => !isEqual(appData, storedState);
 
-    /**
-     * EFFECTS
-     */
-    // Load app data on init app
     useEffect(() => {
-        const fetchData = async (): Promise<void> => {
-            const storedState: IAppData | null = await retrieveAppDataFromStorage();
-
-            if (storedState && shouldUpdateAppData(storedState)) {
-                updateAppData(storedState);
-            }
-        };
-
-        fetchData().then(() => {
-            resetGame();
-        });
+        // Load app data on init app
+        retrieveAppDataFromStorage()
+            .then((storedState: IAppData | null) => updateAppData(storedState))
+            .then(() => resetGame())
+            .catch((e) => console.error('Error loading app data: ', e));
     }, []);
 
-    // Save app data to storage on app data change
     useEffect(() => {
-        const fetchAppData = async (): Promise<void> => {
-            // TODO: change to .then()?
-            const storedState: IAppData | null = await retrieveAppDataFromStorage();
-
-            if (shouldUpdateAppData(storedState)) {
-                saveAppDataToStorage(appData);
-            }
-        };
-
-        fetchAppData();
+        // Save app data to storage on app data change
+        retrieveAppDataFromStorage()
+            .then((storedState: IAppData | null) => {
+                if (shouldUpdateAppData(storedState)) {
+                    saveAppDataToStorage(appData);
+                }
+            })
+            .catch((e) => console.error('Error saving app data to storage: ', e));
     }, [appData]);
 
     useEffect(() => {
@@ -313,7 +260,6 @@ const useProvideApp = (): IAppContext => {
         resetProfile,
         resetLevelOptions,
         updateUserProfile,
-        checkForAudioFile,
 
         // game (maybe)
         gameSettings,
@@ -325,7 +271,6 @@ const useProvideApp = (): IAppContext => {
         handleLevelSelection,
         isGameInPlay,
 
-        fetchAudioJson,
         streak,
         speaker,
         currCardToChoose,
