@@ -25,7 +25,7 @@ import { IScreenNavigationProps } from '../screenTypes';
 export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { t } = useTranslations();
 
-    const { userProfile, updateUserProfile, resetLevelOptions } = useAppContext();
+    const { userProfile, updateUserProfile } = useAppContext();
 
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
     const [tempUserProfile, setTempUserProfile] = useState<IUserProfile>(defaultUserProfile);
@@ -35,10 +35,7 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
 
     const handleSelectGender = (gender: Gender): void => {
         if (gender !== tempUserProfile?.gender) {
-            setTempUserProfile({
-                ...tempUserProfile,
-                gender,
-            });
+            setTempUserProfile({ ...tempUserProfile, gender });
         }
     };
 
@@ -47,10 +44,7 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
             return;
         }
 
-        const updatedUserProfile: IUserProfile = { ...tempUserProfile, languageToLearn: tempUserProfile.languageToLearn };
-
-        updateUserProfile(updatedUserProfile);
-        resetLevelOptions(tempUserProfile.languageToLearn);
+        updateUserProfile({ ...tempUserProfile, languageToLearn: tempUserProfile.languageToLearn });
         navigation.navigate(ScreenName.LevelSelect);
     };
 

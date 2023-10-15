@@ -21,20 +21,15 @@ import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { Level } from '../../ts/types';
 import { CHALLENGE_LEVEL_MULTIPLE, FULL_DECK_INDICES, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
-import { createLevelOptions, deckShuffle, getRandomIdx } from '../../utils/gameLogic';
+import { deckShuffle, getRandomIdx } from '../../utils/gameLogic';
 
 const AppContext = createContext<IAppContext>({} as IAppContext);
-
-const defaultCurrCardToChoose: ICardChoice = {
-    cardText: '',
-    cardIndex: 0,
-};
 
 const useProvideApp = (): IAppContext => {
     const [appData, appDataDispatch] = useReducer(appDataReducer, defaultAppData);
 
     const { userProfile, gameSettings, currentDeck, deckOptions, levelOptions } = appData;
-    const { currentDeckName, currentLevel } = gameSettings;
+    const { currentDeckName, currentGame, currentLevel } = gameSettings;
     const { languageToLearn } = userProfile;
 
     const currLearningLanguage: Language = languageToLearn ?? Language.English;
@@ -42,11 +37,11 @@ const useProvideApp = (): IAppContext => {
 
     // TODO: Refactor to gameContext?
     const initialIndex: number = getRandomIdx(INIT_STREAK);
-    const currLevelsByLang: Level = languageLevels[currLearningLanguage];
+    const currLevelsByLang: Level = languageLevels[currentGame][currLearningLanguage];
     const level: ILevel = currLevelsByLang[currLvl];
 
     const [remainingCardIndexes, setRemainingCardIndexes] = useState<number[]>(FULL_DECK_INDICES.filter((idx) => idx !== initialIndex));
-    const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>(defaultCurrCardToChoose);
+    const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>({ cardText: '', cardIndex: 0 });
     const [streak, setStreak] = useState<number>(INIT_STREAK);
     const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
     const [requests, setRequests] = useState<ISentenceParts[]>(level.sentences);
@@ -73,10 +68,7 @@ const useProvideApp = (): IAppContext => {
 
         appDataDispatch({
             type: AppDataActionType.UpdateGameLevel,
-            payload: {
-                currentLevel: level,
-                levelOptions: updatedLevels,
-            },
+            payload: { currentLevel: level, levelOptions: updatedLevels },
         });
     };
 
@@ -87,8 +79,28 @@ const useProvideApp = (): IAppContext => {
         });
     };
 
-    const resetLevelOptions = (lang: Language | null = null): void => {
-        const newLevelOptions: IGameLevel[] = createLevelOptions(lang ?? languageToLearn);
+    const createLevelOptions = (): IGameLevel[] => {
+        if (!languageToLearn) {
+            return [];
+        }
+
+        const currLevelOptions: IGameLevel[] = [];
+        const languageLevel: Level = languageLevels[currentGame][languageToLearn];
+        const levelOptionsArray: string[] = Object.keys(languageLevel);
+
+        levelOptionsArray.forEach((level) => {
+            currLevelOptions.push({
+                level: Number(level),
+                unlocked: true,
+                completed: false,
+                isSelected: false,
+            });
+        });
+        return currLevelOptions;
+    };
+
+    const resetLevelOptions = (): void => {
+        const newLevelOptions: IGameLevel[] = createLevelOptions();
         updateLevelOptions(newLevelOptions);
     };
 
@@ -100,10 +112,7 @@ const useProvideApp = (): IAppContext => {
 
         appDataDispatch({
             type: AppDataActionType.UpdateDeckSelection,
-            payload: {
-                currentDeckName: deckName,
-                deckOptions: updatedDeckOptions
-            },
+            payload: { currentDeckName: deckName, deckOptions: updatedDeckOptions },
         });
     };
 
@@ -121,7 +130,7 @@ const useProvideApp = (): IAppContext => {
                 payload: currentLevel + 1,
             });
         } else {
-            console.warn('Game level is not set');
+            throw new Error('Cannot increment game level: Game level is not set');
         }
     };
 
@@ -129,9 +138,7 @@ const useProvideApp = (): IAppContext => {
 
     const resetStreak = (): void => setStreak(INIT_STREAK);
 
-    const shuffleDeck = (): void => {
-        setDeckInPlay(deckShuffle(currentDeck));
-    };
+    const shuffleDeck = (): void => setDeckInPlay(deckShuffle(currentDeck));
 
     const shuffleDeckAndReset = (): void => {
         shuffleDeck();
@@ -253,12 +260,15 @@ const useProvideApp = (): IAppContext => {
         determineNextCard();
     }, [deckInPlay]);
 
+    useEffect(() => {
+        resetLevelOptions();
+    }, [userProfile]);
+
     return {
         // app (maybe)
         userProfile,
         isProfileCreated,
         resetProfile,
-        resetLevelOptions,
         updateUserProfile,
 
         // game (maybe)

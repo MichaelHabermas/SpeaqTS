@@ -1,4 +1,3 @@
-
 import { IAppData } from './appDataReducer';
 import { decks } from '../../data/base_data';
 import { Game } from '../../ts/enums/Game';
