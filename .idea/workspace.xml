@@ -9,14 +9,24 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/app/data/characters.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/data/decks.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/data/languageLevels.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/GameCard/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/GameCard/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/SpeechBubble/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/SpeechBubble/index.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppDataAction.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppDataAction.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/contexts/appContext/appDataReducer.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/appDataReducer.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/contexts/appContext/defaultAppData.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/defaultAppData.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/data/base_data.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/data/audio_data.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/data/audio_data.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/data/languageLevels.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/data/languageLevels.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/GameOverScreen/GameOverScreen.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/GameOverScreen/GameOverScreen.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/GameOverScreen/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/GameOverScreen/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/LevelSelectScreen/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/LevelSelectScreen/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/SentenceHelpScreen/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/SentenceHelpScreen/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/IGameLevel.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/IGameLevel.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/IGameSettings.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/IGameSettings.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/ILevel.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/ILevel.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/IUserProfile.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/IUserProfile.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/utils/gameLogic/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/utils/gameLogic/index.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -87,6 +97,7 @@
 }</component>
   <component name="QodanaReportsService">
     <option name="descriptions">
+      <ReportDescription localRun="true" path="C:\Users\haber\AppData\Local\Temp\qodana_output1\qodana.sarif.json" reportGuid="50c757bd-5685-4215-ac83-449f251a15f3" reportId="SpeaqTS/qodana/2023-10-15" />
       <ReportDescription localRun="true" path="C:\Users\haber\AppData\Local\Temp\qodana_output\qodana.sarif.json" reportGuid="2296ee13-0885-441b-adbe-a615b0770e9e" reportId="SpeaqTS/qodana/2023-10-15" />
     </option>
   </component>
@@ -124,7 +135,7 @@
       <workItem from="1663717588163" duration="7738000" />
       <workItem from="1696898445431" duration="12833000" />
       <workItem from="1697382132885" duration="2257000" />
-      <workItem from="1697384428778" duration="22158000" />
+      <workItem from="1697384428778" duration="27763000" />
     </task>
     <servers />
   </component>
@@ -144,5 +155,17 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/app/utils/gameLogic/index.ts</url>
+          <line>14</line>
+          <properties lambdaOrdinal="-1" />
+          <option name="timeStamp" value="13" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

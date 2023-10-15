@@ -8,7 +8,7 @@ import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { useAudio } from '../../utils/audioLogic/useAudio';
 import { CHALLENGE_LEVEL_MULTIPLE } from '../../utils/constants';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
-import Text from '../Text'; 
+import Text from '../Text';
 
 interface ISpeechBubbleProps {
     speechCount: number;
@@ -18,14 +18,14 @@ interface ISpeechBubbleProps {
 export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps): JSX.Element => {
     const { speaker, currCardToChoose, requests, requestIdx, userProfile, gameSettings, isGameInPlay } = useAppContext();
     const { handlePlayAudio } = useAudio();
-    
+
     const { languageToLearn } = userProfile;
     const request: ISentenceParts | undefined = requests[requestIdx];
     const preText: string = request?.pre ?? '';
     const postText: string = request?.post ?? '';
     const currCardText: string = currCardToChoose.cardText;
     const speechBubbleText: string = `${preText}${currCardText}${postText}`;
-    const isChallengeLevel: boolean = !!gameSettings.currentLevel && gameSettings.currentLevel % CHALLENGE_LEVEL_MULTIPLE === 0;
+    const isChallengeLevel: boolean = !!gameSettings.currentLevelNumber && gameSettings.currentLevelNumber % CHALLENGE_LEVEL_MULTIPLE === 0;
     const viewText = speechCount < 3 && isChallengeLevel ? '...' : speechBubbleText;
 
     // These throttles are needed to prevent the speech bubble from playing the audio multiple times on incorrect card choice

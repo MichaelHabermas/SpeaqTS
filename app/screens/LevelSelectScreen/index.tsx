@@ -37,7 +37,7 @@ export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                 showLeftButton
                 navLeft={handleGoBack}
                 navLeftIcon={assets.buttons.backIconDark}
-                showRightButton={!!gameSettings.currentLevel && !!gameSettings.currentDeckName}
+                showRightButton={!!gameSettings.currentLevelNumber && !!gameSettings.currentDeckName}
                 navRight={handleStartGame}
                 navRightIcon={assets.buttons.forwardIconDark}
                 showTitle

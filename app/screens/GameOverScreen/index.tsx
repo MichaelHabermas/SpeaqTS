@@ -12,13 +12,13 @@ import { IScreenNavigationProps } from '../screenTypes';
 
 export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { t } = useTranslations();
-    
+
     const { gameSettings } = useAppContext();
 
-    const currLevelText: string = `${t('level')} ${gameSettings.currentLevel}`;
+    const currLevelText: string = `${t('level')} ${gameSettings.currentLevelNumber}`;
     const completeText: string = `${t('complete')}`;
     const currDeckText: string = `${t('deck')}: ${gameSettings.currentDeckName}`;
-    const nextLevelText: string = `${t('next_level')}: ${(gameSettings?.currentLevel ?? 1) + 1}`;
+    const nextLevelText: string = `${t('next_level')}: ${(gameSettings?.currentLevelNumber ?? 1) + 1}`;
 
     /**
      * TODO: this screen needs a LOT of work

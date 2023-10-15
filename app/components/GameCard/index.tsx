@@ -31,7 +31,7 @@ export const GameCard = (props: IGameCardProps): JSX.Element => {
     const isHidden: boolean = card.isFlipped;
     let flipRotation = 0;
 
-    // TODO: this may need a removeEventListener cleanup. Ask Shawn Shawn: console log then see if it stops
+    // TODO: this may need a removeEventListener cleanup. Ask Shawn: console log then see if it stops
     flipAnimation.addListener(({ value }) => (flipRotation = value));
 
     useLayoutEffect(() => {
@@ -85,7 +85,7 @@ export const GameCard = (props: IGameCardProps): JSX.Element => {
     };
 
     return (
-        <View style={s.game_card_container} >
+        <View style={s.game_card_container}>
             <Pressable onPress={handleValidCardFlip}>
                 <Animated.Image
                     style={{ ...flipToBackStyle } as AnimatedStyle}
@@ -93,23 +93,23 @@ export const GameCard = (props: IGameCardProps): JSX.Element => {
                 />
                 <Animated.Image
                     style={
-                    {
-                        ...s.game_card,
-                        ...s.game_card_front,
-                        ...flipToFrontStyle,
-                        ...(isHidden && s.hidden_card),
-                    } as AnimatedStyle
+                        {
+                            ...s.game_card,
+                            ...s.game_card_front,
+                            ...flipToFrontStyle,
+                            ...(isHidden && s.hidden_card),
+                        } as AnimatedStyle
                     }
                     source={assets.cards.otherCards.cFront}
                 />
                 <Animated.Image
                     style={
-                    {
-                        ...s.game_card,
-                        ...s.game_card_front,
-                        ...flipToFrontStyle,
-                        ...(isHidden && s.hidden_card),
-                    } as AnimatedStyle
+                        {
+                            ...s.game_card,
+                            ...s.game_card_front,
+                            ...flipToFrontStyle,
+                            ...(isHidden && s.hidden_card),
+                        } as AnimatedStyle
                     }
                     source={card.image}
                 />

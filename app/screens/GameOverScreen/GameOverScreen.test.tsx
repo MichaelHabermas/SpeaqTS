@@ -11,13 +11,13 @@
 //         expect(test1).not.toBe(2);
 //     });
 
-    // it('renders correctly', () => {
-    //     const tree = renderer.create(<GameOverScreen />).toJSON();
-    //     expect(tree).toMatchSnapshot();
-    // });
+// it('renders correctly', () => {
+//     const tree = renderer.create(<GameOverScreen />).toJSON();
+//     expect(tree).toMatchSnapshot();
+// });
 
-    // it('has 1 child', () => {
-    //     const tree = renderer.create(<GameOverScreen />).toJSON();
-    //     expect(tree.children.length).toBe(1);
-    // });
+// it('has 1 child', () => {
+//     const tree = renderer.create(<GameOverScreen />).toJSON();
+//     expect(tree.children.length).toBe(1);
+// });
 // });

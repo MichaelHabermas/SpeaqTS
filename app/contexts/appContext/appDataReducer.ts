@@ -1,5 +1,6 @@
 import { AppDataAction, AppDataActionType } from './AppDataAction';
-import { defaultAppData } from './defaultAppData';
+import { defaultAppData, defaultGameData } from './defaultAppData';
+import { languageLevels } from '../../data/languageLevels';
 import { ICard } from '../../ts/interfaces/ICard';
 import { IGameDeck } from '../../ts/interfaces/IGameDeck';
 import { IGameLevel } from '../../ts/interfaces/IGameLevel';
@@ -7,18 +8,18 @@ import { IGameSettings } from '../../ts/interfaces/IGameSettings';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { Decks, Levels } from '../../ts/types';
 
-interface IGameData {
-    levels: Levels; // level number: ILevel (stars, sentences, unlocked, completed)
+export interface IGameData {
+    levels: Levels | null; // level number: ILevel (stars, sentences, unlocked, completed)
+    currentDeck: ICard[]; // does this belong in local storage?
 }
 
 export interface IAppData {
     userProfile: IUserProfile;
     gameSettings: IGameSettings;
-    // gameData: IGameData;
-    currentDeck: ICard[]; // does this belong in local storage?
+    gameData: IGameData;
     deckOptions: IGameDeck[];
     levelOptions: IGameLevel[];
-    decks: Decks; // TODO: need to deal with this, don't really use this
+    decks: Decks; // TODO: need to deal with this, don't really use this?
 }
 
 export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData => {
@@ -30,7 +31,7 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
             return {
                 ...state,
                 levelOptions: action.payload.levelOptions,
-                gameSettings: { ...state.gameSettings, currentLevel: action.payload.currentLevel },
+                gameSettings: { ...state.gameSettings, currentLevelNumber: action.payload.currentLevelNumber },
             };
         }
         case AppDataActionType.UpdateDeckSelection: {
@@ -43,7 +44,7 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
         case AppDataActionType.IncrementGameLevel: {
             return {
                 ...state,
-                gameSettings: { ...state.gameSettings, currentLevel: action.payload },
+                gameSettings: { ...state.gameSettings, currentLevelNumber: action.payload },
             };
         }
         case AppDataActionType.ResetProfile: {
@@ -52,10 +53,24 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
                 ...defaultAppData,
             };
         }
+        case AppDataActionType.ResetLevels: {
+            return {
+                ...state,
+                gameData: {
+                    ...defaultGameData,
+                    levels: state.userProfile.languageToLearn
+                        ? languageLevels[state.gameSettings.currentGame][state.userProfile.languageToLearn]
+                        : null,
+                }
+            };
+        }
         case AppDataActionType.UpdateCurrDeck: {
             return {
                 ...state,
-                currentDeck: action.payload,
+                gameData: {
+                    ...state.gameData,
+                    currentDeck: action.payload,
+                }
             };
         }
         case AppDataActionType.UpdateLevelOptions: {

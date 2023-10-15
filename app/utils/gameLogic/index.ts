@@ -10,6 +10,7 @@ export const shuffler = (deck: ICard[]): ICard[] => {
         const j = Math.floor(Math.random() * (i + 1));
         [deck[i], deck[j]] = [deck[j], deck[i]];
     }
+
     return deck;
 };
 
@@ -18,12 +19,11 @@ export const deckShuffle = (deck: ICard[]): ICard[] => {
         card.isFlipped = false;
         return card;
     });
+
     return shuffler(newDeck);
 };
 
-/**
- * TODO: this will be a function to create a deck of random cards from...(selected or random decks?)
- **/
+// TODO: this will be a function to create a deck of random cards from...(selected or random decks?)
 export const selectCardsFromDecks = (language: Language, deck: ICard[], ...args): void => {
     console.log(deck);
 };
@@ -40,5 +40,6 @@ export const createDeckOptions = (): IGameDeck[] => {
             isSelected: false,
         });
     });
+
     return currDeckOptions;
 };

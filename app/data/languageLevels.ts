@@ -13,9 +13,8 @@ export const languageLevels: GameLevels = {
                         post: '',
                     },
                 ],
-                unlocked: true,
-                completed: false,
-                stars: 0,
+                unlocked: true, // I think these can go
+                completed: false, // I think these can go
             },
             '2': {
                 sentences: [
@@ -26,7 +25,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 1,
             },
             '3': {
                 sentences: [
@@ -37,7 +35,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 2,
             },
             '4': {
                 sentences: [
@@ -48,13 +45,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 3,
             },
             '5': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '6': {
                 sentences: [
@@ -65,19 +60,16 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '7': {
                 sentences: [{ pre: 'Do you have ', post: '?' }],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '8': {
                 sentences: [{ pre: 'I would like ', post: '.' }],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '9': {
                 sentences: [
@@ -88,13 +80,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '10': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '11': {
                 sentences: [
@@ -105,7 +95,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '12': {
                 sentences: [
@@ -116,7 +105,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '13': {
                 sentences: [
@@ -127,7 +115,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '14': {
                 sentences: [
@@ -138,13 +125,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '15': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '16': {
                 sentences: [
@@ -155,7 +140,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '17': {
                 sentences: [
@@ -166,7 +150,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '18': {
                 sentences: [
@@ -177,7 +160,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '19': {
                 sentences: [
@@ -188,13 +170,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '20': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '21': {
                 sentences: [
@@ -205,7 +185,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '22': {
                 sentences: [
@@ -216,7 +195,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '23': {
                 sentences: [
@@ -227,7 +205,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '24': {
                 sentences: [
@@ -238,13 +215,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '25': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '26': {
                 sentences: [
@@ -255,7 +230,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '27': {
                 sentences: [
@@ -266,7 +240,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '28': {
                 sentences: [
@@ -277,7 +250,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '29': {
                 sentences: [
@@ -288,13 +260,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '30': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
         },
         [Language.Spanish]: {
@@ -307,7 +277,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '2': {
                 sentences: [
@@ -318,7 +287,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '3': {
                 sentences: [
@@ -329,7 +297,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '4': {
                 sentences: [
@@ -340,13 +307,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '5': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '6': {
                 sentences: [
@@ -357,7 +322,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '7': {
                 sentences: [
@@ -368,7 +332,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '8': {
                 sentences: [
@@ -379,7 +342,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '9': {
                 sentences: [
@@ -390,13 +352,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '10': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '11': {
                 sentences: [
@@ -407,7 +367,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '12': {
                 sentences: [
@@ -418,7 +377,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '13': {
                 sentences: [
@@ -429,7 +387,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '14': {
                 sentences: [
@@ -440,13 +397,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '15': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '16': {
                 sentences: [
@@ -457,7 +412,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '17': {
                 sentences: [
@@ -468,7 +422,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '18': {
                 sentences: [
@@ -479,7 +432,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '19': {
                 sentences: [
@@ -490,13 +442,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '20': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '21': {
                 sentences: [
@@ -507,7 +457,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
         },
         [Language.French]: {
@@ -520,7 +469,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '2': {
                 sentences: [
@@ -531,7 +479,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '3': {
                 sentences: [
@@ -542,7 +489,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '4': {
                 sentences: [
@@ -553,13 +499,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '5': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '6': {
                 sentences: [
@@ -570,7 +514,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '7': {
                 sentences: [
@@ -581,7 +524,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '8': {
                 sentences: [
@@ -592,7 +534,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '9': {
                 sentences: [
@@ -603,13 +544,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '10': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '11': {
                 sentences: [
@@ -620,7 +559,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '12': {
                 sentences: [
@@ -631,7 +569,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '13': {
                 sentences: [
@@ -642,7 +579,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '14': {
                 sentences: [
@@ -653,13 +589,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '15': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '16': {
                 sentences: [
@@ -670,7 +604,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '17': {
                 sentences: [
@@ -681,7 +614,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '18': {
                 sentences: [
@@ -692,7 +624,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '19': {
                 sentences: [
@@ -703,13 +634,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '20': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '21': {
                 sentences: [
@@ -720,7 +649,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
         },
         [Language.Italian]: {
@@ -733,7 +661,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '2': {
                 sentences: [
@@ -744,7 +671,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '3': {
                 sentences: [
@@ -755,7 +681,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '4': {
                 sentences: [
@@ -766,13 +691,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '5': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '6': {
                 sentences: [
@@ -783,7 +706,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '7': {
                 sentences: [
@@ -794,7 +716,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '8': {
                 sentences: [
@@ -805,7 +726,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '9': {
                 sentences: [
@@ -816,13 +736,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '10': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '11': {
                 sentences: [
@@ -833,7 +751,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '12': {
                 sentences: [
@@ -844,7 +761,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '13': {
                 sentences: [
@@ -855,7 +771,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '14': {
                 sentences: [
@@ -866,13 +781,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '15': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '16': {
                 sentences: [
@@ -883,7 +796,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '17': {
                 sentences: [
@@ -894,7 +806,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '18': {
                 sentences: [
@@ -905,7 +816,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
         },
         [Language.German]: {
@@ -918,7 +828,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '2': {
                 sentences: [
@@ -929,7 +838,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '3': {
                 sentences: [
@@ -940,7 +848,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '4': {
                 sentences: [
@@ -951,13 +858,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '5': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '6': {
                 sentences: [
@@ -968,7 +873,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '7': {
                 sentences: [
@@ -979,7 +883,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '8': {
                 sentences: [
@@ -990,7 +893,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '9': {
                 sentences: [
@@ -1001,13 +903,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '10': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '11': {
                 sentences: [
@@ -1018,7 +918,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '12': {
                 sentences: [
@@ -1029,7 +928,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '13': {
                 sentences: [
@@ -1040,7 +938,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '14': {
                 sentences: [
@@ -1051,13 +948,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '15': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '16': {
                 sentences: [
@@ -1068,7 +963,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '17': {
                 sentences: [
@@ -1079,7 +973,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '18': {
                 sentences: [
@@ -1090,7 +983,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '19': {
                 sentences: [
@@ -1101,13 +993,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '20': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
         },
         [Language.Russian]: {
@@ -1120,7 +1010,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '2': {
                 sentences: [
@@ -1131,7 +1020,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '3': {
                 sentences: [
@@ -1142,7 +1030,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '4': {
                 sentences: [
@@ -1153,13 +1040,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '5': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
             '6': {
                 sentences: [
@@ -1170,7 +1055,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '7': {
                 sentences: [
@@ -1181,7 +1065,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '8': {
                 sentences: [
@@ -1192,7 +1075,6 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '9': {
                 sentences: [
@@ -1203,13 +1085,11 @@ export const languageLevels: GameLevels = {
                 ],
                 unlocked: false,
                 completed: false,
-                stars: 0,
             },
             '10': {
                 sentences: [],
                 unlocked: true,
                 completed: false,
-                stars: 0,
             },
         },
     },
