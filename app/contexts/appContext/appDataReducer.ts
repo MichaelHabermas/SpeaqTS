@@ -8,17 +8,17 @@ import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { Decks, Levels } from '../../ts/types';
 
 interface IGameData {
-    levels: Levels;
+    levels: Levels; // level number: ILevel (stars, sentences, unlocked, completed)
 }
 
 export interface IAppData {
     userProfile: IUserProfile;
     gameSettings: IGameSettings;
     // gameData: IGameData;
-    currentDeck: ICard[];
+    currentDeck: ICard[]; // does this belong in local storage?
     deckOptions: IGameDeck[];
     levelOptions: IGameLevel[];
-    decks: Decks;
+    decks: Decks; // TODO: need to deal with this, don't really use this
 }
 
 export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData => {

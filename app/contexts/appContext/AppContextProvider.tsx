@@ -4,7 +4,8 @@ import { AppDataActionType, IDeckSelectionUpdate, IGameLevelUpdate } from './App
 import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';
 import { IAppContext } from './IAppContext';
-import { characters, decks, languageLevels } from '../../data/base_data';
+import { characters } from '../../data/characters';
+import { languageLevels } from '../../data/languageLevels';
 import { Navigation } from '../../screens/screenTypes';
 import { DeckName } from '../../ts/enums/DeckName';
 import { Language } from '../../ts/enums/Language';
@@ -144,6 +145,10 @@ const useProvideApp = (): IAppContext => {
     const resetGame = (): void => {
         shuffleDeckAndReset();
     };
+
+    // const resetDecks = () => {
+    //
+    // };
 
     const handleCorrectCardChoice = (): void => {
         const randomChar: ICharacter = characters[getRandomIdx(characters.length)];

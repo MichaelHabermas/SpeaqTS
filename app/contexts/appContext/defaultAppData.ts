@@ -1,4 +1,5 @@
 import { IAppData } from './appDataReducer';
+import { decks } from '../../data/decks';
 import { Game } from '../../ts/enums/Game';
 import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
@@ -34,5 +35,5 @@ export const defaultAppData: IAppData = {
     currentDeck: [],
     deckOptions: createDeckOptions(),
     levelOptions: [],
-    decks: { ...decks },
+    decks: { ...decks }, // TODO: need to deal with this, don't really use this
 };
