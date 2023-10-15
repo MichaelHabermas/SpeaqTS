@@ -72,8 +72,8 @@ const useProvideApp = (): IAppContext => {
     const initialIndex: number = getRandomIdx(INIT_STREAK);
     const currLevelsByLang: Level = languageLevels[currLearningLanguage];
     const level: ILevel = currLevelsByLang[currLvl];
-    
-    const [remainingCardIndicies, setRemainingCardIndicies] = useState<number[]>(FULL_DECK_INDICES.filter((idx) => idx !== initialIndex));
+
+    const [remainingCardIndexes, setRemainingCardIndexes] = useState<number[]>(FULL_DECK_INDICES.filter((idx) => idx !== initialIndex));
     const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>(defaultCurrCardToChoose);
     const [streak, setStreak] = useState<number>(INIT_STREAK);
     const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
@@ -90,7 +90,9 @@ const useProvideApp = (): IAppContext => {
     i18n.defaultLocale = locale;
     i18n.locale = locale;
     i18n.enableFallback = true;
-    const updateLanguage = (newLanguage: Language): void => { setLocale(translationMap[newLanguage]); };
+    const updateLanguage = (newLanguage: Language): void => {
+        setLocale(translationMap[newLanguage]);
+    };
     const translate = (key: string): string => i18n.t(key);
     useEffect(() => {
         updateLanguage(userLanguage);
@@ -132,7 +134,7 @@ const useProvideApp = (): IAppContext => {
             payload: newAppData,
         });
     };
-    
+
     const handleLevelSelection = (level: number): void => {
         const updatedLevels: IGameLevel[] = levelOptions.map((levelOption) => levelOption.level === level
             ? { ...levelOption, isSelected: true }
@@ -181,7 +183,7 @@ const useProvideApp = (): IAppContext => {
         });
         resetLevelOptions();
     };
-    
+
     const incrementGameLevel = (): void => {
         if (currentLevel) {
             appDataDispatch({
@@ -203,25 +205,25 @@ const useProvideApp = (): IAppContext => {
 
     const shuffleDeckAndReset = (): void => {
         shuffleDeck();
-        setRemainingCardIndicies(FULL_DECK_INDICES);
+        setRemainingCardIndexes(FULL_DECK_INDICES);
         resetStreak();
     };
 
     const setRandomRequestIdx = (): void => {
         const randomIdx: number = getRandomIdx(requests.length) ?? 0;
-        
+
         setRequestIdx(randomIdx);
     };
 
     const determineNextCard = (deckIndices?: number[]): void => {
-        const currIndices: number[] = deckIndices ?? remainingCardIndicies;
+        const currIndices: number[] = deckIndices ?? remainingCardIndexes;
         const numOfCards: number = currIndices?.length;
         const randomIdx: number = getRandomIdx(numOfCards);
         const randomCardIdx: number = numOfCards === INIT_STREAK ? randomIdx : currIndices[randomIdx];
         const newCardText: string = deckInPlay[randomCardIdx]?.languages[currLearningLanguage] ?? '';
 
         requests.length > 0 && setRandomRequestIdx();
-        setRemainingCardIndicies(currIndices.filter((num) => num !== randomCardIdx));
+        setRemainingCardIndexes(currIndices.filter((num) => num !== randomCardIdx));
         setCurrCardToChoose({ cardText: newCardText, cardIndex: randomCardIdx });
     };
 
@@ -231,7 +233,7 @@ const useProvideApp = (): IAppContext => {
 
     const handleCorrectCardChoice = (): void => {
         const randomChar: ICharacter = characters[getRandomIdx(characters.length)];
-        
+
         determineNextCard();
         decrementStreak();
         setSpeaker(randomChar);
@@ -251,7 +253,7 @@ const useProvideApp = (): IAppContext => {
             const levelToAddIdx: string = ((currLvl ?? CHALLENGE_LEVEL_MULTIPLE) - i).toString();
             const level: ILevel | undefined = currLevelsByLang[levelToAddIdx];
             const newRequests: ISentenceParts[] = level?.sentences ?? [];
-            
+
             cumulativeRequests = [...cumulativeRequests, ...newRequests];
         }
 
@@ -260,7 +262,7 @@ const useProvideApp = (): IAppContext => {
 
     const updateLevelRequests = (): void => {
         const isChallengeLevel: boolean = !!currLvl && currLvl % CHALLENGE_LEVEL_MULTIPLE === 0;
- 
+
         if (isChallengeLevel) {
             constructChallengeLevel();
         } else {
@@ -285,7 +287,7 @@ const useProvideApp = (): IAppContext => {
     };
 
     const shouldUpdateAppData = (storedState: IAppData | null): boolean => !isEqual(appData, storedState);
-        
+
     /**
      * EFFECTS
      */
@@ -293,12 +295,12 @@ const useProvideApp = (): IAppContext => {
     useEffect(() => {
         const fetchData = async (): Promise<void> => {
             const storedState: IAppData | null = await retrieveAppDataFromStorage();
-            
+
             if (storedState && shouldUpdateAppData(storedState)) {
                 updateAppData(storedState);
             }
         };
-      
+
         fetchData().then(() => {
             resetGame();
         });
@@ -308,7 +310,7 @@ const useProvideApp = (): IAppContext => {
     useEffect(() => {
         const fetchAppData = async (): Promise<void> => {
             const storedState: IAppData | null = await retrieveAppDataFromStorage();
-            
+
             if (shouldUpdateAppData(storedState)) {
                 saveAppDataToStorage(appData);
             }

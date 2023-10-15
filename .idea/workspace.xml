@@ -9,15 +9,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/qodana.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.test.js" beforeDir="false" afterPath="$PROJECT_DIR$/app.test.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/data/base_data.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/data/base_data.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/GameOverScreen/GameOverScreen.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/GameOverScreen/GameOverScreen.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/IGameOptionsConfig.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/IGameOptionsConfig.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/ILevelParts.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/ILevel.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/ts/types/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/types/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/StartScreen/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/StartScreen/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/types/env.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/types/env.d.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,32 +48,32 @@
     <option name="sortByType" value="true" />
     <option name="sortKey" value="BY_TYPE" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_ADD_EXTERNAL_FILES": "true",
-    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "WebServerToolWindowFactoryState": "false",
-    "code.cleanup.on.save": "true",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "C:/Users/haber/source/repos/MatchAndMemory",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.standard": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.standard": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "prettierjs.PrettierConfiguration.Package": "/Users/Habermoose/Desktop/SpeaQ_rn_ts/SpeaqTS/node_modules/prettier",
-    "rearrange.code.on.save": "true",
-    "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "settings.javascript.linters.eslint",
-    "ts.external.directory.path": "C:\\Users\\haber\\source\\repos\\SpeaqTS\\node_modules\\typescript\\lib",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;code.cleanup.on.save&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/haber/source/repos/MatchAndMemory&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.standard&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.standard&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;prettierjs.PrettierConfiguration.Package&quot;: &quot;/Users/Habermoose/Desktop/SpeaQ_rn_ts/SpeaqTS/node_modules/prettier&quot;,
+    &quot;rearrange.code.on.save&quot;: &quot;true&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;settings.javascript.linters.eslint&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\haber\\source\\repos\\SpeaqTS\\node_modules\\typescript\\lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/app/assets" />
@@ -111,7 +106,8 @@
       <workItem from="1663589048812" duration="126000" />
       <workItem from="1663717588163" duration="7738000" />
       <workItem from="1696898445431" duration="12833000" />
-      <workItem from="1697382132885" duration="1801000" />
+      <workItem from="1697382132885" duration="2257000" />
+      <workItem from="1697384428778" duration="859000" />
     </task>
     <servers />
   </component>
