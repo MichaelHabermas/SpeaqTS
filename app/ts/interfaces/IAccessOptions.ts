@@ -1,5 +1,5 @@
 import { IAccessStatus } from './IAccessStatus';
 
-export interface IGameOptionsConfig extends IAccessStatus {
+export interface IAccessOptions extends IAccessStatus {
     isSelected: boolean;
 }

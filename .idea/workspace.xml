@@ -9,7 +9,22 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppDataAction.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppDataAction.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/appDataReducer.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/appDataReducer.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/defaultAppData.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/defaultAppData.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/data/base_data.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/data/base_data.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/ICard.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/ICard.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/ICharacter.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/ICharacter.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/IDeckSettings.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/IDeckSettings.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/IGameDeck.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/IGameDeck.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/IGameLevel.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/IGameLevel.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/IGameOptionsConfig.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/IAccessOptions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/IImageAsset.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/IImageAsset.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/ILevel.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/ILevel.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/IUserProfile.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/IUserProfile.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/types/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/types/index.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -117,7 +132,7 @@
       <workItem from="1663717588163" duration="7738000" />
       <workItem from="1696898445431" duration="12833000" />
       <workItem from="1697382132885" duration="2257000" />
-      <workItem from="1697384428778" duration="15336000" />
+      <workItem from="1697384428778" duration="19041000" />
     </task>
     <servers />
   </component>

@@ -1,5 +1,5 @@
-import { IGameOptionsConfig } from './IGameOptionsConfig';
+import { IAccessOptions } from './IAccessOptions';
 
-export interface IGameLevel extends IGameOptionsConfig {
+export interface IGameLevel extends IAccessOptions {
     level: number;
 }

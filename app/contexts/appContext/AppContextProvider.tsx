@@ -4,7 +4,7 @@ import { AppDataActionType, IDeckSelectionUpdate, IGameLevelUpdate } from './App
 import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';
 import { IAppContext } from './IAppContext';
-import { characters, languageLevels } from '../../data/base_data';
+import { characters, decks, languageLevels } from '../../data/base_data';
 import { Navigation } from '../../screens/screenTypes';
 import { DeckName } from '../../ts/enums/DeckName';
 import { Language } from '../../ts/enums/Language';
@@ -16,7 +16,7 @@ import { IGameLevel } from '../../ts/interfaces/IGameLevel';
 import { ILevel } from '../../ts/interfaces/ILevel';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
-import { Level } from '../../ts/types';
+import { Levels } from '../../ts/types';
 import { useStorage } from '../../utils/appStorage/useStorage';
 import { CHALLENGE_LEVEL_MULTIPLE, FULL_DECK_INDICES, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
 import { deckShuffle, getRandomIdx } from '../../utils/gameLogic';
@@ -35,7 +35,7 @@ const useProvideApp = (): IAppContext => {
 
     // TODO: Refactor to gameContext?
     const initialIndex: number = getRandomIdx(INIT_STREAK);
-    const currLevelsByLang: Level = languageLevels[currentGame][currLearningLanguage];
+    const currLevelsByLang: Levels = languageLevels[currentGame][currLearningLanguage];
     const level: ILevel = currLevelsByLang[currLvl];
 
     const [remainingCardIndexes, setRemainingCardIndexes] = useState<number[]>(FULL_DECK_INDICES.filter((idx) => idx !== initialIndex));
@@ -69,7 +69,7 @@ const useProvideApp = (): IAppContext => {
         }
 
         const currLevelOptions: IGameLevel[] = [];
-        const languageLevel: Level = languageLevels[currentGame][languageToLearn];
+        const languageLevel: Levels = languageLevels[currentGame][languageToLearn];
         const levelOptionsArray: string[] = Object.keys(languageLevel);
 
         levelOptionsArray.forEach((level) => {

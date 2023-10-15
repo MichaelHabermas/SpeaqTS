@@ -1,7 +1,6 @@
-import { IAccessStatus } from './IAccessStatus';
+import { IAccessOptions } from './IAccessOptions';
 import { ICard } from './ICard';
 
-export interface IDeckSettings extends IAccessStatus {
-    isSelected: boolean;
+export interface IDeckSettings extends IAccessOptions {
     deck: ICard[];
 }

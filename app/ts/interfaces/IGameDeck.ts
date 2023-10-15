@@ -1,6 +1,6 @@
-import { IGameOptionsConfig } from './IGameOptionsConfig';
+import { IAccessOptions } from './IAccessOptions';
 import { DeckName } from '../enums/DeckName';
 
-export interface IGameDeck extends IGameOptionsConfig {
+export interface IGameDeck extends IAccessOptions {
     name: DeckName;
 }

@@ -14,6 +14,7 @@ export enum AppDataActionType {
     UpdateCurrDeck = 'UPDATE_CURR_DECK',
     UpdateLevelOptions = 'UPDATE_LEVEL_OPTIONS',
     UpdateUserProfile = 'UPDATE_USER_PROFILE',
+    UpdateUserProgress = 'UPDATE_USER_PROGRESS',
 }
 
 export interface IDeckSelectionUpdate {

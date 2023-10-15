@@ -7,7 +7,7 @@ import { LanguageMap } from '../types';
 export type CharacterVoice = Record<Language, PollyVoice>
 
 export interface ICharacter extends IImageAsset {
-    name: LanguageMap;
-    gender: Gender;
-    voice: CharacterVoice;
+    readonly name: LanguageMap;
+    readonly gender: Gender;
+    readonly voice: CharacterVoice;
 }

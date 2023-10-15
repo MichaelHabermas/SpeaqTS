@@ -1,6 +1,6 @@
 import { ImageSourcePropType } from 'react-native';
 
 export interface IImageAsset {
-    id: string;
-    image: ImageSourcePropType;
+    readonly id: string;
+    readonly image: ImageSourcePropType;
 }

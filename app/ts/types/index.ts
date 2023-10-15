@@ -5,12 +5,12 @@ import { IDeckSettings } from '../interfaces/IDeckSettings';
 import { ILevel } from '../interfaces/ILevel';
 
 // TODO: change string to number?
-export type Level = Record<string, ILevel>;
+export type Levels = Record<string, ILevel>;
 
 export type Decks = Record<DeckName, IDeckSettings>;
 
 export type LanguageMap = Record<Language, string>;
 
-export type LanguageLevels = Record<Language, Level>
+export type LanguageLevels = Record<Language, Levels>;
 
-export type GameLevels = Record<Game, LanguageLevels>
+export type GameLevels = Record<Game, LanguageLevels>;

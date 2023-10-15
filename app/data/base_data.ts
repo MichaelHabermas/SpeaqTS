@@ -7,7 +7,7 @@ import { ICharacter } from '../ts/interfaces/ICharacter';
 import { Decks, GameLevels } from '../ts/types';
 import { PollyVoice } from '../utils/polly/PollyVoice';
 
-const characters: ICharacter[] = [
+const characters: readonly ICharacter[] = [
     {
         id: 'Toby',
         name: {
@@ -113,7 +113,7 @@ const characters: ICharacter[] = [
             [Language.Spanish]: PollyVoice.Penelope,
         }
     },
-];
+] as const;
 
 // TODO: move to outside database?
 const decks: Decks = {
@@ -1448,29 +1448,6 @@ const decks: Decks = {
             },
         ],
     },
-    // [DeckName.Template]: {
-    //     unlocked: true,
-    //     completed: false,
-    //     isSelected: false,
-    //     deck: [
-    //         {
-    //             id: '1',
-    //             image: card_0,
-    //             isFlipped: false,
-    //             languages: {
-    //                 english: '',
-    //             },
-    //         },
-    //         {
-    //             id: '2',
-    //             image: card_0,
-    //             isFlipped: false,
-    //             languages: {
-    //                 english: '',
-    //             },
-    //         },
-    //     ],
-    // },
 };
 
 // TODO: move to outside database?

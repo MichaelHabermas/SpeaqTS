@@ -5,11 +5,16 @@ import { IGameDeck } from '../../ts/interfaces/IGameDeck';
 import { IGameLevel } from '../../ts/interfaces/IGameLevel';
 import { IGameSettings } from '../../ts/interfaces/IGameSettings';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
-import { Decks } from '../../ts/types';
+import { Decks, Levels } from '../../ts/types';
+
+interface IGameData {
+    levels: Levels;
+}
 
 export interface IAppData {
     userProfile: IUserProfile;
     gameSettings: IGameSettings;
+    // gameData: IGameData;
     currentDeck: ICard[];
     deckOptions: IGameDeck[];
     levelOptions: IGameLevel[];
@@ -19,38 +24,26 @@ export interface IAppData {
 export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData => {
     switch (action.type) {
         case AppDataActionType.SetAppData: {
-            return {
-                ...state,
-                ...action.payload,
-            };
+            return { ...state, ...action.payload };
         }
         case AppDataActionType.UpdateGameLevel: {
             return {
                 ...state,
                 levelOptions: action.payload.levelOptions,
-                gameSettings: {
-                    ...state.gameSettings,
-                    currentLevel: action.payload.currentLevel,
-                },
+                gameSettings: { ...state.gameSettings, currentLevel: action.payload.currentLevel },
             };
         }
         case AppDataActionType.UpdateDeckSelection: {
             return {
                 ...state,
-                gameSettings: {
-                    ...state.gameSettings,
-                    currentDeckName: action.payload.currentDeckName,
-                },
+                gameSettings: { ...state.gameSettings, currentDeckName: action.payload.currentDeckName },
                 deckOptions: action.payload.deckOptions,
             };
         }
         case AppDataActionType.IncrementGameLevel: {
             return {
                 ...state,
-                gameSettings: {
-                    ...state.gameSettings,
-                    currentLevel: action.payload,
-                },
+                gameSettings: { ...state.gameSettings, currentLevel: action.payload },
             };
         }
         case AppDataActionType.ResetProfile: {
