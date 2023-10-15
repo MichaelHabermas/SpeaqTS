@@ -1483,6 +1483,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '2': {
             sentences: [
@@ -1493,6 +1494,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '3': {
             sentences: [
@@ -1503,6 +1505,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '4': {
             sentences: [
@@ -1513,11 +1516,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '5': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '6': {
             sentences: [
@@ -1528,16 +1533,19 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '7': {
             sentences: [{ pre: 'Do you have ', post: '?' }],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '8': {
             sentences: [{ pre: 'I would like ', post: '.' }],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '9': {
             sentences: [
@@ -1548,11 +1556,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '10': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '11': {
             sentences: [
@@ -1563,6 +1573,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '12': {
             sentences: [
@@ -1573,6 +1584,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '13': {
             sentences: [
@@ -1583,6 +1595,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '14': {
             sentences: [
@@ -1593,11 +1606,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '15': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '16': {
             sentences: [
@@ -1608,6 +1623,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '17': {
             sentences: [
@@ -1618,6 +1634,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '18': {
             sentences: [
@@ -1628,6 +1645,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '19': {
             sentences: [
@@ -1638,11 +1656,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '20': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '21': {
             sentences: [
@@ -1653,6 +1673,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '22': {
             sentences: [
@@ -1663,6 +1684,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '23': {
             sentences: [
@@ -1673,6 +1695,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '24': {
             sentences: [
@@ -1683,11 +1706,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '25': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '26': {
             sentences: [
@@ -1698,6 +1723,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '27': {
             sentences: [
@@ -1708,6 +1734,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '28': {
             sentences: [
@@ -1718,6 +1745,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '29': {
             sentences: [
@@ -1728,11 +1756,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '30': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
     },
     [Language.Spanish]: {
@@ -1745,6 +1775,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '2': {
             sentences: [
@@ -1755,6 +1786,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '3': {
             sentences: [
@@ -1765,6 +1797,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '4': {
             sentences: [
@@ -1775,11 +1808,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '5': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '6': {
             sentences: [
@@ -1790,6 +1825,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '7': {
             sentences: [
@@ -1800,6 +1836,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '8': {
             sentences: [
@@ -1810,6 +1847,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '9': {
             sentences: [
@@ -1820,11 +1858,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '10': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '11': {
             sentences: [
@@ -1835,6 +1875,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '12': {
             sentences: [
@@ -1845,6 +1886,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '13': {
             sentences: [
@@ -1855,6 +1897,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '14': {
             sentences: [
@@ -1865,11 +1908,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '15': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '16': {
             sentences: [
@@ -1880,6 +1925,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '17': {
             sentences: [
@@ -1890,6 +1936,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '18': {
             sentences: [
@@ -1900,6 +1947,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '19': {
             sentences: [
@@ -1910,11 +1958,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '20': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '21': {
             sentences: [
@@ -1925,6 +1975,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
     },
     [Language.French]: {
@@ -1937,6 +1988,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '2': {
             sentences: [
@@ -1947,6 +1999,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '3': {
             sentences: [
@@ -1957,6 +2010,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '4': {
             sentences: [
@@ -1967,11 +2021,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '5': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '6': {
             sentences: [
@@ -1982,6 +2038,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '7': {
             sentences: [
@@ -1992,6 +2049,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '8': {
             sentences: [
@@ -2002,6 +2060,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '9': {
             sentences: [
@@ -2012,11 +2071,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '10': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '11': {
             sentences: [
@@ -2027,6 +2088,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '12': {
             sentences: [
@@ -2037,6 +2099,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '13': {
             sentences: [
@@ -2047,6 +2110,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '14': {
             sentences: [
@@ -2057,11 +2121,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '15': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '16': {
             sentences: [
@@ -2072,6 +2138,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '17': {
             sentences: [
@@ -2082,6 +2149,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '18': {
             sentences: [
@@ -2092,6 +2160,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '19': {
             sentences: [
@@ -2102,11 +2171,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '20': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '21': {
             sentences: [
@@ -2117,6 +2188,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
     },
     [Language.Italian]: {
@@ -2129,6 +2201,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '2': {
             sentences: [
@@ -2139,6 +2212,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '3': {
             sentences: [
@@ -2149,6 +2223,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '4': {
             sentences: [
@@ -2159,11 +2234,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '5': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '6': {
             sentences: [
@@ -2174,6 +2251,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '7': {
             sentences: [
@@ -2184,6 +2262,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '8': {
             sentences: [
@@ -2194,6 +2273,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '9': {
             sentences: [
@@ -2204,11 +2284,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '10': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '11': {
             sentences: [
@@ -2219,6 +2301,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '12': {
             sentences: [
@@ -2229,6 +2312,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '13': {
             sentences: [
@@ -2239,6 +2323,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '14': {
             sentences: [
@@ -2249,11 +2334,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '15': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '16': {
             sentences: [
@@ -2264,6 +2351,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '17': {
             sentences: [
@@ -2274,6 +2362,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '18': {
             sentences: [
@@ -2284,6 +2373,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
     },
     [Language.German]: {
@@ -2296,6 +2386,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '2': {
             sentences: [
@@ -2306,6 +2397,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '3': {
             sentences: [
@@ -2316,6 +2408,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '4': {
             sentences: [
@@ -2326,11 +2419,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '5': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '6': {
             sentences: [
@@ -2341,6 +2436,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '7': {
             sentences: [
@@ -2351,6 +2447,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '8': {
             sentences: [
@@ -2361,6 +2458,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '9': {
             sentences: [
@@ -2371,11 +2469,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '10': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '11': {
             sentences: [
@@ -2386,6 +2486,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '12': {
             sentences: [
@@ -2396,6 +2497,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '13': {
             sentences: [
@@ -2406,6 +2508,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '14': {
             sentences: [
@@ -2416,11 +2519,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '15': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '16': {
             sentences: [
@@ -2431,6 +2536,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '17': {
             sentences: [
@@ -2441,6 +2547,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '18': {
             sentences: [
@@ -2451,6 +2558,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '19': {
             sentences: [
@@ -2461,11 +2569,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '20': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
     },
     [Language.Russian]: {
@@ -2478,6 +2588,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '2': {
             sentences: [
@@ -2488,6 +2599,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '3': {
             sentences: [
@@ -2498,6 +2610,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '4': {
             sentences: [
@@ -2508,11 +2621,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '5': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
         '6': {
             sentences: [
@@ -2523,6 +2638,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '7': {
             sentences: [
@@ -2533,6 +2649,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '8': {
             sentences: [
@@ -2543,6 +2660,7 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '9': {
             sentences: [
@@ -2553,11 +2671,13 @@ const languageLevels: MatchAndMemLevels = {
             ],
             unlocked: false,
             completed: false,
+            stars: 0,
         },
         '10': {
             sentences: [],
             unlocked: true,
             completed: false,
+            stars: 0,
         },
     },
 };

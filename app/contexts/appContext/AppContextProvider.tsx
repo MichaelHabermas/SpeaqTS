@@ -18,7 +18,7 @@ import { ICard } from '../../ts/interfaces/ICard';
 import { ICardChoice } from '../../ts/interfaces/ICardChoice';
 import { ICharacter } from '../../ts/interfaces/ICharacter';
 import { IGameLevel } from '../../ts/interfaces/IGameLevel';
-import { ILevelParts } from '../../ts/interfaces/ILevelParts';
+import { ILevel } from '../../ts/interfaces/ILevel';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { Level } from '../../ts/types';
@@ -71,9 +71,9 @@ const useProvideApp = (): IAppContext => {
     // TODO: Refactor to gameContext?
     const initialIndex: number = getRandomIdx(INIT_STREAK);
     const currLevelsByLang: Level = languageLevels[currLearningLanguage];
-    const level: ILevelParts = currLevelsByLang[currLvl];
+    const level: ILevel = currLevelsByLang[currLvl];
     
-    const [remainingCardIdxs, setRemainingCardIdxs] = useState<number[]>(FULL_DECK_INDICES.filter((idx) => idx !== initialIndex));
+    const [remainingCardIndicies, setRemainingCardIndicies] = useState<number[]>(FULL_DECK_INDICES.filter((idx) => idx !== initialIndex));
     const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>(defaultCurrCardToChoose);
     const [streak, setStreak] = useState<number>(INIT_STREAK);
     const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
@@ -203,7 +203,7 @@ const useProvideApp = (): IAppContext => {
 
     const shuffleDeckAndReset = (): void => {
         shuffleDeck();
-        setRemainingCardIdxs(FULL_DECK_INDICES);
+        setRemainingCardIndicies(FULL_DECK_INDICES);
         resetStreak();
     };
 
@@ -214,14 +214,14 @@ const useProvideApp = (): IAppContext => {
     };
 
     const determineNextCard = (deckIndices?: number[]): void => {
-        const currIndices: number[] = deckIndices ?? remainingCardIdxs;
+        const currIndices: number[] = deckIndices ?? remainingCardIndicies;
         const numOfCards: number = currIndices?.length;
         const randomIdx: number = getRandomIdx(numOfCards);
         const randomCardIdx: number = numOfCards === INIT_STREAK ? randomIdx : currIndices[randomIdx];
         const newCardText: string = deckInPlay[randomCardIdx]?.languages[currLearningLanguage] ?? '';
 
         requests.length > 0 && setRandomRequestIdx();
-        setRemainingCardIdxs(currIndices.filter((num) => num !== randomCardIdx));
+        setRemainingCardIndicies(currIndices.filter((num) => num !== randomCardIdx));
         setCurrCardToChoose({ cardText: newCardText, cardIndex: randomCardIdx });
     };
 
@@ -249,7 +249,7 @@ const useProvideApp = (): IAppContext => {
 
         for (let i = CHALLENGE_LEVEL_MULTIPLE; i > LEVEL_MIN; i--) {
             const levelToAddIdx: string = ((currLvl ?? CHALLENGE_LEVEL_MULTIPLE) - i).toString();
-            const level: ILevelParts | undefined = currLevelsByLang[levelToAddIdx];
+            const level: ILevel | undefined = currLevelsByLang[levelToAddIdx];
             const newRequests: ISentenceParts[] = level?.sentences ?? [];
             
             cumulativeRequests = [...cumulativeRequests, ...newRequests];

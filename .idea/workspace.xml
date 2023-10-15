@@ -1,18 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AnalysisUIOptions">
+    <option name="ANALYZE_INJECTED_CODE" value="false" />
+    <option name="SCOPE_TYPE" value="3" />
+  </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
     <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/qodana.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app.test.js" beforeDir="false" afterPath="$PROJECT_DIR$/app.test.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/GamePlayScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/GamePlayScreen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/data/base_data.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/data/base_data.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/GameOverScreen/GameOverScreen.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/GameOverScreen/GameOverScreen.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/IGameOptionsConfig.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/IGameOptionsConfig.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/ILevelParts.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/ILevel.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ts/types/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/types/index.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FormatOnSaveOptions">
+    <option name="myRunOnSave" value="true" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -20,9 +33,15 @@
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
-  <component name="ProblemsViewState">
-    <option name="selectedTabId" value="CurrentFile" />
+  <component name="OptimizeOnSaveOptions">
+    <option name="myRunOnSave" value="true" />
   </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="QODANA_PROBLEMS_VIEW_TAB" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5
+}</component>
   <component name="ProjectId" id="2DrsFBtdzZFBq5aI9g4qXpyZh7d" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true">
     <ConfirmationsSetting value="2" id="Add" />
@@ -32,6 +51,7 @@
     <option name="showLibraryContents" value="true" />
     <option name="showMembers" value="true" />
     <option name="sortByType" value="true" />
+    <option name="sortKey" value="BY_TYPE" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
@@ -41,15 +61,21 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "WebServerToolWindowFactoryState": "false",
-    "last_opened_file_path": "/Users/Habermoose/Desktop/SpeaqTS/app/assets",
+    "code.cleanup.on.save": "true",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "C:/Users/haber/source/repos/MatchAndMemory",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.standard": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.standard": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "prettierjs.PrettierConfiguration.Package": "/Users/Habermoose/Desktop/SpeaQ_rn_ts/SpeaqTS/node_modules/prettier",
-    "settings.editor.selected.configurable": "terminal",
-    "ts.external.directory.path": "/Users/Habermoose/Desktop/SpeaqTS/node_modules/typescript/lib",
+    "rearrange.code.on.save": "true",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "settings.javascript.linters.eslint",
+    "ts.external.directory.path": "C:\\Users\\haber\\source\\repos\\SpeaqTS\\node_modules\\typescript\\lib",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -67,6 +93,9 @@
     </key>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="SvnConfiguration">
+    <configuration />
+  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="" />
@@ -81,6 +110,8 @@
       <workItem from="1663166100259" duration="11083000" />
       <workItem from="1663589048812" duration="126000" />
       <workItem from="1663717588163" duration="7738000" />
+      <workItem from="1696898445431" duration="12833000" />
+      <workItem from="1697382132885" duration="1801000" />
     </task>
     <servers />
   </component>

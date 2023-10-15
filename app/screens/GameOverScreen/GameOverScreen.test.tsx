@@ -20,4 +20,4 @@
     //     const tree = renderer.create(<GameOverScreen />).toJSON();
     //     expect(tree.children.length).toBe(1);
     // });
-});
+// });
