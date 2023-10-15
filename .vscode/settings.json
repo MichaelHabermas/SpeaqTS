@@ -1,60 +1,62 @@
 {
-    "search.exclude": {
-        "**/*.csv": true,
-        "**/*.svg": true,
-        "**/bower_components": true,
-        "**/node_modules": true,
-        "package-lock.json": true,
-        "**/*.code-search": true
-    },
-    "editor.codeActionsOnSave": { "source.fixAll": true },
-    "editor.formatOnSave": false,
-    "files.exclude": {
-        "**/.svn": true,
-        "**/.hg": true,
-        "**/CVS": true,
-        "**/.DS_Store": true,
-        "**/Thumbs.db": true,
-        ".vs": true,
-    },
-    "files.associations": {
-        ".stylelint.json": "jsonc",
-    },
-    "cSpell.words": [
-        "bowlby",
-        "Deutsch",
-        "Elphaba",
-        "favore",
-        "firestore",
-        "Habermas",
-        "Idxs",
-        "isnotdefined",
-        "Italiano",
-        "José",
-        "linebreak",
-        "Mattia",
-        "multilines",
-        "paren",
-        "Parens",
-        "Pressable",
-        "RNFS",
-        "Sacha",
-        "speaq",
-        "speaqts",
-        "stylelint",
-        "Борис",
-        "Наташа",
-        "Русский"
-    ],
-    "expo.appManifest.fileReferences.showHiddenFiles": true,
-    "path-intellisense.showHiddenFiles": true,
-    "cSpell.ignorePaths": [
-        "package-lock.json",
-        "node_modules",
-        "vscode-extension",
-        ".git/objects",
-        ".vscode",
-        ".vscode-insiders",
-        "app/utils/translations/locales"
-    ]
+  "search.exclude": {
+    "**/*.csv": true,
+    "**/*.svg": true,
+    "**/bower_components": true,
+    "**/node_modules": true,
+    "package-lock.json": true,
+    "**/*.code-search": true
+  },
+  "editor.codeActionsOnSave": {
+    "source.fixAll": true
+  },
+  "editor.formatOnSave": false,
+  "files.exclude": {
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    ".vs": true
+  },
+  "files.associations": {
+    ".stylelint.json": "jsonc"
+  },
+  "cSpell.words": [
+    "bowlby",
+    "Deutsch",
+    "Elphaba",
+    "favore",
+    "firestore",
+    "Habermas",
+    "Idxs",
+    "isnotdefined",
+    "Italiano",
+    "José",
+    "linebreak",
+    "Mattia",
+    "multilines",
+    "paren",
+    "Parens",
+    "Pressable",
+    "RNFS",
+    "Sacha",
+    "speaq",
+    "speaqts",
+    "stylelint",
+    "Борис",
+    "Наташа",
+    "Русский"
+  ],
+  "expo.appManifest.fileReferences.showHiddenFiles": true,
+  "path-intellisense.showHiddenFiles": true,
+  "cSpell.ignorePaths": [
+    "package-lock.json",
+    "node_modules",
+    "vscode-extension",
+    ".git/objects",
+    ".vscode",
+    ".vscode-insiders",
+    "app/utils/translations/locales"
+  ]
 }

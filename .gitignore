@@ -153,6 +153,9 @@ buck-out/
 android/app/libs
 android/keystores/debug.keystore
 
+#expo
+.expo
+
 # App JSON Files
 audio_pkg.json
 ENGLISH.json
