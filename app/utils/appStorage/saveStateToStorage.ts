@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { LocalStorageKey } from '../../../utils/appStorage/LocalStorageKey';
-import { IAppData } from '../appDataReducer';
+import { LocalStorageKey } from './LocalStorageKey';
+import { IAppData } from '../../contexts/appContext/appDataReducer';
 
 export const saveAppDataToStorage = (state: IAppData): void => {
     try {

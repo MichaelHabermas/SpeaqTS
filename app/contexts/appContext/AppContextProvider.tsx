@@ -1,12 +1,9 @@
-import { isEqual } from 'lodash';
 import { createContext, useContext, useEffect, useReducer, useRef, useState } from 'react';
 
-import { AppDataActionType } from './AppDataAction';
+import { AppDataActionType, IDeckSelectionUpdate, IGameLevelUpdate } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';
 import { IAppContext } from './IAppContext';
-import { retrieveAppDataFromStorage } from './storage/retrieveStateFromStorage';
-import { saveAppDataToStorage } from './storage/saveStateToStorage';
 import { characters, languageLevels } from '../../data/base_data';
 import { Navigation } from '../../screens/screenTypes';
 import { DeckName } from '../../ts/enums/DeckName';
@@ -20,6 +17,7 @@ import { ILevel } from '../../ts/interfaces/ILevel';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { Level } from '../../ts/types';
+import { useStorage } from '../../utils/appStorage/useStorage';
 import { CHALLENGE_LEVEL_MULTIPLE, FULL_DECK_INDICES, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
 import { deckShuffle, getRandomIdx } from '../../utils/gameLogic';
 
@@ -51,32 +49,18 @@ const useProvideApp = (): IAppContext => {
     const isProfileCreated: boolean = !!languageToLearn;
     const isGameInPlay = useRef<boolean>(false);
 
-    const updateAppData = (newAppData: IAppData | null): void => {
-        if (newAppData && shouldUpdateAppData(newAppData)) {
-            appDataDispatch({
-                type: AppDataActionType.SetAppData,
-                payload: newAppData,
-            });
-        }
-    };
-
     const handleLevelSelection = (level: number): void => {
         const updatedLevels: IGameLevel[] = levelOptions.map((levelOption) => levelOption.level === level
             ? { ...levelOption, isSelected: true }
             : { ...levelOption, isSelected: false },
         );
 
-        appDataDispatch({
-            type: AppDataActionType.UpdateGameLevel,
-            payload: { currentLevel: level, levelOptions: updatedLevels },
-        });
+        const gameLevelUpdate: IGameLevelUpdate = { currentLevel: level, levelOptions: updatedLevels };
+        appDataDispatch({ type: AppDataActionType.UpdateGameLevel, payload: gameLevelUpdate });
     };
 
     const updateLevelOptions = (updatedLevels: IGameLevel[]): void => {
-        appDataDispatch({
-            type: AppDataActionType.UpdateLevelOptions,
-            payload: updatedLevels,
-        });
+        appDataDispatch({ type: AppDataActionType.UpdateLevelOptions, payload: updatedLevels });
     };
 
     const createLevelOptions = (): IGameLevel[] => {
@@ -110,25 +94,18 @@ const useProvideApp = (): IAppContext => {
             : { ...deckOption, isSelected: false },
         );
 
-        appDataDispatch({
-            type: AppDataActionType.UpdateDeckSelection,
-            payload: { currentDeckName: deckName, deckOptions: updatedDeckOptions },
-        });
+        const updatedDeckSelection: IDeckSelectionUpdate = { currentDeckName: deckName, deckOptions: updatedDeckOptions };
+        appDataDispatch({ type: AppDataActionType.UpdateDeckSelection, payload: updatedDeckSelection });
     };
 
     const resetProfile = (): void => {
-        appDataDispatch({
-            type: AppDataActionType.ResetProfile,
-        });
+        appDataDispatch({ type: AppDataActionType.ResetProfile });
         resetLevelOptions();
     };
 
     const incrementGameLevel = (): void => {
         if (currentLevel) {
-            appDataDispatch({
-                type: AppDataActionType.IncrementGameLevel,
-                payload: currentLevel + 1,
-            });
+            appDataDispatch({ type: AppDataActionType.IncrementGameLevel, payload: currentLevel + 1 });
         } else {
             throw new Error('Cannot increment game level: Game level is not set');
         }
@@ -209,40 +186,19 @@ const useProvideApp = (): IAppContext => {
 
     const updateCurrDeck = (): void => {
         if (currentDeckName) {
-            appDataDispatch({
-                type: AppDataActionType.UpdateCurrDeck,
-                payload: appData.decks[currentDeckName].deck
-            });
+            appDataDispatch({ type: AppDataActionType.UpdateCurrDeck, payload: appData.decks[currentDeckName].deck });
         }
     };
 
     const updateUserProfile = (profileUpdate: Partial<IUserProfile>): void => {
-        appDataDispatch({
-            type: AppDataActionType.UpdateUserProfile,
-            payload: { ...userProfile, ...profileUpdate },
-        });
+        appDataDispatch({ type: AppDataActionType.UpdateUserProfile, payload: { ...userProfile, ...profileUpdate } });
     };
 
-    const shouldUpdateAppData = (storedState: IAppData | null): boolean => !isEqual(appData, storedState);
+    const setAppData = (newAppData: IAppData): void => {
+        appDataDispatch({ type: AppDataActionType.SetAppData, payload: newAppData });
+    };
 
-    useEffect(() => {
-        // Load app data on init app
-        retrieveAppDataFromStorage()
-            .then((storedState: IAppData | null) => updateAppData(storedState))
-            .then(() => resetGame())
-            .catch((e) => console.error('Error loading app data: ', e));
-    }, []);
-
-    useEffect(() => {
-        // Save app data to storage on app data change
-        retrieveAppDataFromStorage()
-            .then((storedState: IAppData | null) => {
-                if (shouldUpdateAppData(storedState)) {
-                    saveAppDataToStorage(appData);
-                }
-            })
-            .catch((e) => console.error('Error saving app data to storage: ', e));
-    }, [appData]);
+    useStorage({ appData, setAppData, resetGame });
 
     useEffect(() => {
         updateLevelRequests();
@@ -262,7 +218,7 @@ const useProvideApp = (): IAppContext => {
 
     useEffect(() => {
         resetLevelOptions();
-    }, [userProfile]);
+    }, [userProfile.languageToLearn]);
 
     return {
         // app (maybe)

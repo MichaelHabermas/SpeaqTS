@@ -16,42 +16,61 @@ export enum AppDataActionType {
     UpdateUserProfile = 'UPDATE_USER_PROFILE',
 }
 
+export interface IDeckSelectionUpdate {
+    currentDeckName: DeckName;
+    deckOptions: IGameDeck[]
+}
+
+export interface IGameLevelUpdate {
+    currentLevel: number;
+    levelOptions: IGameLevel[]
+}
+
 interface ISetAppData {
     type: AppDataActionType.SetAppData;
     payload: IAppData;
 }
+
 interface IUpdateGameLevel {
     type: AppDataActionType.UpdateGameLevel;
-    payload: {
-        currentLevel: number;
-        levelOptions: IGameLevel[]
-    };
+    payload: IGameLevelUpdate;
 }
+
 interface IIncrementGameLevel {
     type: AppDataActionType.IncrementGameLevel;
     payload: number;
 }
+
 interface IUpdateDecks {
     type: AppDataActionType.UpdateDeckSelection;
-    payload: {
-        currentDeckName: DeckName;
-        deckOptions: IGameDeck[]
-    };
+    payload: IDeckSelectionUpdate;
 }
+
 interface IUpdateCurrDeck {
     type: AppDataActionType.UpdateCurrDeck;
     payload: ICard[];
 }
+
 interface IResetProfile {
     type: AppDataActionType.ResetProfile;
 }
+
 interface IUpdateLevelOptions {
     type: AppDataActionType.UpdateLevelOptions;
     payload: IGameLevel[];
 }
+
 interface IUpdateUserProfile {
     type: AppDataActionType.UpdateUserProfile;
     payload: IUserProfile;
 }
 
-export type AppDataAction = ISetAppData | IUpdateGameLevel | IUpdateUserProfile | IUpdateLevelOptions | IUpdateCurrDeck | IUpdateDecks | IResetProfile | IIncrementGameLevel;
+export type AppDataAction =
+    ISetAppData
+    | IUpdateGameLevel
+    | IUpdateUserProfile
+    | IUpdateLevelOptions
+    | IUpdateCurrDeck
+    | IUpdateDecks
+    | IResetProfile
+    | IIncrementGameLevel;
