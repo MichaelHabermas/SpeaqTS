@@ -13,10 +13,13 @@ import { ScreenName } from '../../ts/enums/ScreenName';
 import { getKeyByValue } from '../../ts/types/PickFromEnum';
 import { CHOOSE_OPTION } from '../../utils/constants';
 import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
+import { useTranslations } from '../../utils/translations/useTranslations';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { resetProfile, userProfile, updateUserProfile, t } = useAppContext();
+    const { t } = useTranslations();
+
+    const { resetProfile, userProfile, updateUserProfile } = useAppContext();
 
     // const scrollOptions: string[] = scrollOptions1.map((lang: Language | string) => LanguageNamesMap[lang]);
     const scrollOptions: string[] = [LanguageNamesMap[Language.English]];
@@ -29,7 +32,7 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.
 
     const handleUpdate = throttle((item: string): void => {
         const newUserLang: Language | typeof CHOOSE_OPTION | undefined = getKeyByValue(LanguageNamesMap, item);
-        
+
         if (!newUserLang || newUserLang === CHOOSE_OPTION) {
             return;
         }

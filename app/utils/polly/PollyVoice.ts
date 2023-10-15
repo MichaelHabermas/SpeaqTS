@@ -36,9 +36,9 @@ export enum PollyVoice {
     Geraint = 'Geraint', // English (Welsh) M
     Suvi = 'Suvi', // Finnish F N
     Celine = 'Celine', // French F
-    Léa = 'Lea', // French F N
+    Lea = 'Lea', // French F N
     Mathieu = 'Mathieu', // French M
-    Rémi = 'Remi', // French M N
+    Remi = 'Remi', // French M N
     Chantal = 'Chantal', // French (Canadian) F
     Gabrielle = 'Gabrielle', // French (Canadian) F N
     Liam = 'Liam', // French (Canadian) M N
@@ -81,7 +81,7 @@ export enum PollyVoice {
     Enrique = 'Enrique', // Spanish (European) M
     Sergio = 'Sergio', // Spanish (European) M N
     Mia = 'Mia', // Spanish (Mexican) F N
-    Andrés = 'Andres', // Spanish (Mexican) M N
+    Andres = 'Andres', // Spanish (Mexican) M N
     Lupe = 'Lupe', // Spanish (US) F N
     Penelope = 'Penelope', // Spanish (US) F
     Miguel = 'Miguel', // Spanish (US) M

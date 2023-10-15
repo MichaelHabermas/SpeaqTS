@@ -11,8 +11,8 @@ export const pollyVoiceMap: PollyLanguageVoiceMap = {
         [Gender.Male]: PollyVoice.Stephen,
     },
     [Language.French]: {
-        [Gender.Female]: PollyVoice.Léa,
-        [Gender.Male]: PollyVoice.Rémi,
+        [Gender.Female]: PollyVoice.Lea,
+        [Gender.Male]: PollyVoice.Remi,
     },
     [Language.German]: {
         [Gender.Female]: PollyVoice.Vicki,
@@ -28,6 +28,6 @@ export const pollyVoiceMap: PollyLanguageVoiceMap = {
     },
     [Language.Spanish]: {
         [Gender.Female]: PollyVoice.Mia,
-        [Gender.Male]: PollyVoice.Andrés,
+        [Gender.Male]: PollyVoice.Andres,
     },
 };

@@ -1,4 +1,3 @@
-/* eslint-disable */
 import { assets } from '../assets';
 import { DeckName } from '../ts/enums/DeckName';
 import { Gender } from '../ts/enums/Gender';
@@ -22,7 +21,7 @@ const characters: ICharacter[] = [
         gender: Gender.Male,
         voice: {
             [Language.English]: PollyVoice.Matthew,
-            [Language.French]: PollyVoice.Rémi,
+            [Language.French]: PollyVoice.Remi,
             [Language.German]: PollyVoice.Hans,
             [Language.Italian]: PollyVoice.Giorgio,
             [Language.Russian]: PollyVoice.Maxim,
@@ -43,7 +42,7 @@ const characters: ICharacter[] = [
         gender: Gender.Female,
         voice: {
             [Language.English]: PollyVoice.Kendra,
-            [Language.French]: PollyVoice.Léa,
+            [Language.French]: PollyVoice.Lea,
             [Language.German]: PollyVoice.Vicki,
             [Language.Italian]: PollyVoice.Carla,
             [Language.Russian]: PollyVoice.Tatyana,
@@ -68,7 +67,7 @@ const characters: ICharacter[] = [
             [Language.German]: PollyVoice.Daniel,
             [Language.Italian]: PollyVoice.Adriano,
             [Language.Russian]: PollyVoice.Maxim,
-            [Language.Spanish]: PollyVoice.Andrés,
+            [Language.Spanish]: PollyVoice.Andres,
         }
     },
     {
@@ -106,7 +105,7 @@ const characters: ICharacter[] = [
         gender: Gender.Female,
         voice: {
             [Language.English]: PollyVoice.Joanna,
-            [Language.French]: PollyVoice.Léa,
+            [Language.French]: PollyVoice.Lea,
             [Language.German]: PollyVoice.Hannah,
             [Language.Italian]: PollyVoice.Bianca,
             [Language.Russian]: PollyVoice.Tatyana,

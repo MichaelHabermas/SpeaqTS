@@ -7,10 +7,13 @@ import { Screen } from '../../components/Screen';
 import Text from '../../components/Text';
 import { TriStarContainer } from '../../components/TriStarContainer';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { useTranslations } from '../../utils/translations/useTranslations';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { gameSettings, t } = useAppContext();
+    const { t } = useTranslations();
+    
+    const { gameSettings } = useAppContext();
 
     const currLevelText: string = `${t('level')} ${gameSettings.currentLevel}`;
     const completeText: string = `${t('complete')}`;

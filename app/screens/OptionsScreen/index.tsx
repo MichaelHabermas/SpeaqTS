@@ -4,12 +4,12 @@ import { OptionsButton } from '../../components/OptionsButton';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import Text, { FontEnum } from '../../components/Text';
-import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ScreenName } from '../../ts/enums/ScreenName';
+import { useTranslations } from '../../utils/translations/useTranslations';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const OptionsScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { t } = useAppContext();
+    const { t } = useTranslations();
 
     return (
         <Screen darkScreen style={s.options_screen}>

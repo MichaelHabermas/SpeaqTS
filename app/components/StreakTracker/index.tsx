@@ -2,11 +2,13 @@ import { View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { useTranslations } from '../../utils/translations/useTranslations';
 import Text from '../Text';
 
 export const StreakTracker = (): JSX.Element => {
-    const { streak, t } = useAppContext();
-    
+    const { streak } = useAppContext();
+    const { t } = useTranslations();
+
     return (
         <View style={s.streak_container}>
             <Text style={s.streak_text}>{`${t('streak')}: ${streak}`}</Text>

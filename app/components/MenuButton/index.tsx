@@ -2,7 +2,7 @@ import { Image, ImageStyle, Pressable, StyleProp, View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
-import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { useTranslations } from '../../utils/translations/useTranslations';
 import Text, { FontEnum } from '../Text';
 
 interface IMenuButton {
@@ -14,7 +14,7 @@ interface IMenuButton {
 export const MenuButton = (props: IMenuButton): JSX.Element => {
     const { chosen, onPress, titleKey } = props;
 
-    const { t } = useAppContext();
+    const { t } = useTranslations();
 
     return (
         <Pressable onPress={onPress}>

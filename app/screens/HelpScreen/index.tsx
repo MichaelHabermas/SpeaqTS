@@ -15,15 +15,18 @@ import { IHelpCard } from '../../ts/interfaces/IHelpCard';
 import { useAudio } from '../../utils/audioLogic/useAudio';
 import { getPollyVoice } from '../../utils/polly/pollyUtils';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
+import { useTranslations } from '../../utils/translations/useTranslations';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { deckInPlay, userProfile, t } = useAppContext();
-    const { languageToLearn } = userProfile;
+    const { t } = useTranslations();
+
     const { handlePlayAudio } = useAudio();
-    
+    const { deckInPlay, userProfile } = useAppContext();
+    const { languageToLearn } = userProfile;
+
     const [helpCards, setHelpCards] = useState<IHelpCard[]>([]);
-    
+
     const updateHelpCards = (): void => {
         const currLanguageToLearn: Language = languageToLearn ?? Language.English;
         const helpCards: IHelpCard[] = deckInPlay.map((card) => ({
@@ -37,7 +40,7 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
 
     const handlePress = throttle((item: IHelpCard): void => {
         if (languageToLearn) {
-            const randNum = Math.floor(Math.random() * 2);  
+            const randNum = Math.floor(Math.random() * 2);
             const gender = [Gender.Female, Gender.Male][randNum];
             const voiceId: PollyVoice = getPollyVoice(gender, languageToLearn);
             handlePlayAudio(item.name, voiceId);
@@ -58,7 +61,7 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 title={t('help')}
             />
             <View style={s.help_screen_container}>
-                <FlashList 
+                <FlashList
                     data={helpCards}
                     keyExtractor={({ id }): string => id}
                     showsVerticalScrollIndicator={false}

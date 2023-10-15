@@ -19,10 +19,13 @@ import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { getKeyByValue } from '../../ts/types/PickFromEnum';
 import { CHOOSE_OPTION, scrollOptions2 } from '../../utils/constants';
 import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
+import { useTranslations } from '../../utils/translations/useTranslations';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { userProfile, updateUserProfile, resetLevelOptions, t } = useAppContext();
+    const { t } = useTranslations();
+
+    const { userProfile, updateUserProfile, resetLevelOptions } = useAppContext();
 
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
     const [tempUserProfile, setTempUserProfile] = useState<IUserProfile>(defaultUserProfile);

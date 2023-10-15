@@ -6,10 +6,13 @@ import { ScreenHeader } from '../../components/ScreenHeader';
 import Text from '../../components/Text';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ScreenName } from '../../ts/enums/ScreenName';
+import { useTranslations } from '../../utils/translations/useTranslations';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const SentenceHelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { t, gameSettings } = useAppContext();
+    const { t } = useTranslations();
+
+    const { gameSettings } = useAppContext();
 
     const screenTitle: string = `${t('level')} ${gameSettings.currentLevel}`;
 

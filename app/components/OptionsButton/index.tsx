@@ -1,8 +1,8 @@
 import { Pressable, View } from 'react-native';
 
 import s from './styles';
-import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { StyleSheetTypes } from '../../styles/styles';
+import { useTranslations } from '../../utils/translations/useTranslations';
 import Text, { FontEnum } from '../Text';
 
 interface IOptionsButton {
@@ -15,7 +15,7 @@ interface IOptionsButton {
 export const OptionsButton = (props: IOptionsButton): JSX.Element => {
     const { isSelected = false, onPress, style, textKey = 'test' } = props;
 
-    const { t } = useAppContext();
+    const { t } = useTranslations();
 
     return (
         <Pressable onPress={onPress}>

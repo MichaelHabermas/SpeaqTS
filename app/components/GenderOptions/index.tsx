@@ -3,8 +3,8 @@ import { Image, ImageStyle, StyleProp, TouchableOpacity, View } from 'react-nati
 import s from './styles';
 import { assets } from '../../assets';
 import Text, { FontEnum } from '../../components/Text';
-import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { Gender } from '../../ts/enums/Gender';
+import { useTranslations } from '../../utils/translations/useTranslations';
 import { GenderButtons } from '../GenderButtons';
 
 interface IGenderOptions {
@@ -17,7 +17,7 @@ interface IGenderOptions {
 export const GenderOptions = (props: IGenderOptions): JSX.Element => {
     const { isUserFemale, handleSelectGender, setIsModalVisible, isModalVisible } = props;
 
-    const { t } = useAppContext();
+    const { t } = useTranslations();
 
     return (
         <View style={s.option_container}>
@@ -33,7 +33,7 @@ export const GenderOptions = (props: IGenderOptions): JSX.Element => {
                     />
                 </TouchableOpacity>
             </View>
-            
+
             <GenderButtons isUserFemale={isUserFemale} handleSelectGender={handleSelectGender} />
         </View>
     );

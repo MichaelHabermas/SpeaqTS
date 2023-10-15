@@ -1,5 +1,3 @@
-import * as Localization from 'expo-localization';
-import { I18n } from 'i18n-js';
 import { isEqual } from 'lodash';
 import { createContext, useContext, useEffect, useReducer, useRef, useState } from 'react';
 
@@ -26,12 +24,6 @@ import { constructAudioFileKey } from '../../utils/appStorage/memoryStorageUtils
 import { CHALLENGE_LEVEL_MULTIPLE, FULL_DECK_INDICES, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
 import { createLevelOptions, deckShuffle, getRandomIdx } from '../../utils/gameLogic';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
-import { de } from '../../utils/translations/locales/de';
-import { en } from '../../utils/translations/locales/en';
-import { es } from '../../utils/translations/locales/es';
-import { fr } from '../../utils/translations/locales/fr';
-import { it } from '../../utils/translations/locales/it';
-import { ru } from '../../utils/translations/locales/ru';
 
 const AppContext = createContext<IAppContext>({} as IAppContext);
 
@@ -40,31 +32,23 @@ const defaultCurrCardToChoose: ICardChoice = {
     cardIndex: 0,
 };
 
+// TODO: move these
 interface IAudioFetchBody {
     table_name: string;
     audio_key: string;
 }
 
-type TranslationCodes = 'en' | 'es' | 'de' | 'fr' | 'it' | 'ru';
-
-const translationMap: Record<Language, TranslationCodes> = {
-    [Language.English]: 'en',
-    [Language.Spanish]: 'es',
-    [Language.German]: 'de',
-    [Language.French]: 'fr',
-    [Language.Italian]: 'it',
-    [Language.Russian]: 'ru',
-};
-
-const i18n: I18n = new I18n({ de, en, es, fr, it, ru });
+interface IAudioFileData {
+    audio_file: Record<string, string>
+}
 
 const useProvideApp = (): IAppContext => {
     const [appData, appDataDispatch] = useReducer(appDataReducer, defaultAppData);
-    const { userProfile, gameSettings, currentDeck, deckOptions, levelOptions } = appData;
 
-    const { currentDeckName, currentGame, currentLevel } = appData.gameSettings;
-    const { languageToLearn, userLanguage } = appData.userProfile;
-    const isProfileCreated: boolean = !!languageToLearn;
+    const { userProfile, gameSettings, currentDeck, deckOptions, levelOptions } = appData;
+    const { currentDeckName, currentGame, currentLevel } = gameSettings;
+    const { languageToLearn } = userProfile;
+
     const currLearningLanguage: Language = languageToLearn ?? Language.English;
     const currLvl: number = currentLevel ?? LEVEL_MIN;
 
@@ -81,23 +65,8 @@ const useProvideApp = (): IAppContext => {
     const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
     const [deckInPlay, setDeckInPlay] = useState<ICard[]>(currentDeck);
 
+    const isProfileCreated: boolean = !!languageToLearn;
     const isGameInPlay = useRef<boolean>(false);
-
-    // START TRANSLATIONS, TODO: move to separate file, or at least properly organize
-    const loadedLocale = Localization.locale as TranslationCodes;
-    const defaultLocale: TranslationCodes = Object.values(translationMap).includes(loadedLocale) ? loadedLocale : 'en';
-    const [locale, setLocale] = useState<TranslationCodes>(defaultLocale); // Default language
-    i18n.defaultLocale = locale;
-    i18n.locale = locale;
-    i18n.enableFallback = true;
-    const updateLanguage = (newLanguage: Language): void => {
-        setLocale(translationMap[newLanguage]);
-    };
-    const translate = (key: string): string => i18n.t(key);
-    useEffect(() => {
-        updateLanguage(userLanguage);
-    }, [userLanguage]);
-    // END TRANSLATIONS
 
     const constructAudioTableName = (): string => `${currentGame}_${languageToLearn}`;
 
@@ -116,8 +85,9 @@ const useProvideApp = (): IAppContext => {
             };
 
             const resp = await fetch(reqUri, reqData);
-            const data = await resp.json();
-            return data.audio_file[audioKey];
+            const audioFileData: IAudioFileData = await resp.json();
+            // TODO: create error check
+            return audioFileData.audio_file[audioKey];
         } else {
             throw new Error('No audio data found');
         }
@@ -309,6 +279,7 @@ const useProvideApp = (): IAppContext => {
     // Save app data to storage on app data change
     useEffect(() => {
         const fetchAppData = async (): Promise<void> => {
+            // TODO: change to .then()?
             const storedState: IAppData | null = await retrieveAppDataFromStorage();
 
             if (shouldUpdateAppData(storedState)) {
@@ -364,9 +335,6 @@ const useProvideApp = (): IAppContext => {
         handleGameOver,
         handleCorrectCardChoice,
         currLearningLanguage,
-
-        updateLanguage,
-        t: translate
     };
 };
 

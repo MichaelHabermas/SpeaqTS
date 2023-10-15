@@ -1,15 +1,14 @@
-
 import { View } from 'react-native';
 
-import { assets } from './../../assets';
-import { ButtonMain } from './../../components/ButtonMain';
-import { Screen } from './../../components/Screen';
-import { ScreenHeader } from './../../components/ScreenHeader';
-import { ScreenName } from './../../ts/enums/ScreenName';
-import { useAudio } from './../../utils/audioLogic/useAudio';
-import { IScreenNavigationProps } from './../screenTypes';
 import s from './../StartScreen/styles';
+import { assets } from '../../assets';
+import { ButtonMain } from '../../components/ButtonMain';
+import { Screen } from '../../components/Screen';
+import { ScreenHeader } from '../../components/ScreenHeader';
+import { ScreenName } from '../../ts/enums/ScreenName';
+import { useAudio } from '../../utils/audioLogic/useAudio';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
+import { IScreenNavigationProps } from '../screenTypes';
 
 export const TestScreen = (props: IScreenNavigationProps): JSX.Element => {
     const { navigation } = props;

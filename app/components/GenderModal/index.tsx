@@ -2,7 +2,7 @@ import { Modal, Pressable, View } from 'react-native';
 
 import s from './styles';
 import Text from '../../components/Text';
-import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { useTranslations } from '../../utils/translations/useTranslations';
 
 interface IGenderModal {
     isModalVisible: boolean;
@@ -12,7 +12,7 @@ interface IGenderModal {
 export const GenderModal = (props: IGenderModal): JSX.Element => {
     const { isModalVisible, setIsModalVisible } = props;
 
-    const { t } = useAppContext();
+    const { t } = useTranslations();
 
     return (
         <Modal

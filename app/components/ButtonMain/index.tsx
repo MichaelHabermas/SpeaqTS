@@ -4,8 +4,8 @@ import { Pressable } from 'react-native';
 import s from './styles';
 import { StyleSheetTypes } from '../../styles/styles';
 import { useTheme } from '../../styles/themes';
+import { useTranslations } from '../../utils/translations/useTranslations';
 import Text, { FontEnum } from '../Text';
-import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 
 export interface IButtonProps {
     onPress: () => void;
@@ -17,7 +17,7 @@ export const ButtonMain = (props: IButtonProps): JSX.Element => {
     const th = useTheme();
     const { onPress, style, textKey = 'press' } = props;
 
-    const { t } = useAppContext();
+    const { t } = useTranslations();
 
     return (
         <Pressable style={[s.main_button, style]} onPress={onPress} testID={'ButtonMain'}>
