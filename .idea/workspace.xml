@@ -8,14 +8,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/app/utils/appStorage/useStorage.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppDataAction.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppDataAction.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/storage/retrieveStateFromStorage.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/utils/appStorage/retrieveStateFromStorage.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/storage/saveStateToStorage.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/utils/appStorage/saveStateToStorage.ts" afterDir="false" />
-    </list>
+    <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -122,7 +115,7 @@
       <workItem from="1663717588163" duration="7738000" />
       <workItem from="1696898445431" duration="12833000" />
       <workItem from="1697382132885" duration="2257000" />
-      <workItem from="1697384428778" duration="14145000" />
+      <workItem from="1697384428778" duration="14901000" />
     </task>
     <servers />
   </component>
