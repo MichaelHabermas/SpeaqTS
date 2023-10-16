@@ -10,23 +10,11 @@
   <component name="ChangeListManager">
     <list default="true" id="04bc0507-a79e-4dcd-97a6-b25cc75a3a99" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/GameCard/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/GameCard/index.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/SpeechBubble/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/SpeechBubble/index.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppContextProvider.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/AppDataAction.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/AppDataAction.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/appDataReducer.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/appDataReducer.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/contexts/appContext/defaultAppData.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/contexts/appContext/defaultAppData.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/data/audio_data.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/data/audio_data.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/data/languageLevels.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/data/languageLevels.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/GameOverScreen/GameOverScreen.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/GameOverScreen/GameOverScreen.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/GameOverScreen/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/GameOverScreen/index.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/LevelSelectScreen/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/LevelSelectScreen/index.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/SentenceHelpScreen/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/SentenceHelpScreen/index.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/IGameLevel.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/IGameLevel.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/IGameSettings.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/IGameSettings.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/ILevel.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/ILevel.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/ts/interfaces/IUserProfile.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/ts/interfaces/IUserProfile.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/utils/gameLogic/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/utils/gameLogic/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/LevelOption/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/LevelOption/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/LevelOption/styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/LevelOption/styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/LevelSelectionContainer/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/LevelSelectionContainer/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/styles/themes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/styles/themes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/utils/appStorage/saveStateToStorage.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/utils/appStorage/saveStateToStorage.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -69,32 +57,32 @@
     <option name="sortByType" value="true" />
     <option name="sortKey" value="BY_TYPE" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
-    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;code.cleanup.on.save&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/haber/source/repos/MatchAndMemory&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.standard&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.standard&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;prettierjs.PrettierConfiguration.Package&quot;: &quot;/Users/Habermoose/Desktop/SpeaQ_rn_ts/SpeaqTS/node_modules/prettier&quot;,
-    &quot;rearrange.code.on.save&quot;: &quot;true&quot;,
-    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;settings.javascript.linters.eslint&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\haber\\source\\repos\\SpeaqTS\\node_modules\\typescript\\lib&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_ADD_EXTERNAL_FILES": "true",
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "WebServerToolWindowFactoryState": "false",
+    "code.cleanup.on.save": "true",
+    "git-widget-placeholder": "Stars",
+    "last_opened_file_path": "C:/Users/haber/source/repos/MatchAndMemory",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.standard": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.standard": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "prettierjs.PrettierConfiguration.Package": "/Users/Habermoose/Desktop/SpeaQ_rn_ts/SpeaqTS/node_modules/prettier",
+    "rearrange.code.on.save": "true",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "settings.javascript.linters.eslint",
+    "ts.external.directory.path": "C:\\Users\\haber\\source\\repos\\SpeaqTS\\node_modules\\typescript\\lib",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="QodanaReportsService">
     <option name="descriptions">
       <ReportDescription localRun="true" path="C:\Users\haber\AppData\Local\Temp\qodana_output1\qodana.sarif.json" reportGuid="50c757bd-5685-4215-ac83-449f251a15f3" reportId="SpeaqTS/qodana/2023-10-15" />
@@ -136,6 +124,7 @@
       <workItem from="1696898445431" duration="12833000" />
       <workItem from="1697382132885" duration="2257000" />
       <workItem from="1697384428778" duration="27763000" />
+      <workItem from="1697414245273" duration="5214000" />
     </task>
     <servers />
   </component>
@@ -162,7 +151,6 @@
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/app/utils/gameLogic/index.ts</url>
           <line>14</line>
-          <properties lambdaOrdinal="-1" />
           <option name="timeStamp" value="13" />
         </line-breakpoint>
       </breakpoints>

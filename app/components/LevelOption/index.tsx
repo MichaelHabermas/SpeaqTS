@@ -1,36 +1,38 @@
-
 import { Pressable, View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { StyleSheetTypes } from '../../styles/styles';
+import { IGameLevel } from '../../ts/interfaces/IGameLevel';
 import { CHALLENGE_LEVEL_MULTIPLE } from '../../utils/constants';
 import Text from '../Text';
 
 interface ILevelOption {
-    level: number;
-    isSelected: boolean;
+    levelOption: IGameLevel;
 }
 
 export const LevelOption = (props: ILevelOption): JSX.Element => {
-    const { level, isSelected } = props;
+    const { level, isSelected, stars } = props.levelOption;
     const { handleLevelSelection } = useAppContext();
 
-    const textStyle = level % CHALLENGE_LEVEL_MULTIPLE === 0 ? [s.level_option_text, s.red_text] : [s.level_option_text];
+    const textStyle: StyleSheetTypes[] = level % CHALLENGE_LEVEL_MULTIPLE === 0 ? [s.level_option_text, s.red_text] : [s.level_option_text];
 
+    const textContents: JSX.Element = (
+        <>
+            <Text style={textStyle}>{level}</Text>
+            <Text style={[s.level_option_text, { fontSize: 30 }]}>{stars}</Text>
+        </>
+    );
+
+    // TODO: implement "locked" style
     return (
-        <Pressable onPress={(): void => handleLevelSelection(level)}>
-            <View>
-                <View style={[s.level_option_container, s.level_option_not_selected_container]}>
-                    <Text style={textStyle}>{level}</Text>
-                    {/* TODO: 3 stars, countdown if challenge level */}
+        <View>
+            <Pressable onPress={(): void => handleLevelSelection(level)}>
+                <View
+                    style={[s.level_option_container, isSelected ? s.level_option_selected_container : s.level_option_not_selected_container]}>
+                    {textContents}
                 </View>
-                {isSelected && (
-                    <View style={[s.level_option_container, s.level_option_selected_container]}>
-                        <Text style={textStyle}>{level}</Text>
-                        {/* TODO: 3 stars, countdown if challenge level */}
-                    </View>
-                )}
-            </View>
-        </Pressable>
+            </Pressable>
+        </View>
     );
 };

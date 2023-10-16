@@ -14,7 +14,7 @@ interface ISize {
 export interface ITheme {
     color: Color;
     gradients: Record<string, string[]>;
-    baseUnit: number;
+    baseUnit: 10;
     spacing: ISize;
     font: ISize;
 }
