@@ -16,11 +16,6 @@ export enum AppDataActionType {
     UpdateUserProfile = 'UPDATE_USER_PROFILE',
 }
 
-export interface IGameLevelUpdate {
-    currentLevelNumber: number;
-    levelOptions: IGameLevel[]
-}
-
 interface ISetAppData {
     type: AppDataActionType.SetAppData;
     payload: IAppData;
@@ -28,7 +23,7 @@ interface ISetAppData {
 
 interface IUpdateGameLevel {
     type: AppDataActionType.UpdateGameLevel;
-    payload: IGameLevelUpdate;
+    payload: number;
 }
 
 interface IIncrementGameLevel {

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useReducer, useRef, useState } from 'react';
 
-import { AppDataActionType, IGameLevelUpdate } from './AppDataAction';
+import { AppDataActionType } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';
 import { IAppContext } from './IAppContext';
@@ -51,13 +51,7 @@ const useProvideApp = (): IAppContext => {
     const isGameInPlay = useRef<boolean>(false);
 
     const handleLevelSelection = (level: number): void => {
-        const updatedLevels: IGameLevel[] = levelOptions.map((levelOption) => levelOption.level === level
-            ? { ...levelOption, isSelected: true }
-            : { ...levelOption, isSelected: false },
-        );
-
-        const gameLevelUpdate: IGameLevelUpdate = { currentLevelNumber: level, levelOptions: updatedLevels };
-        appDataDispatch({ type: AppDataActionType.UpdateGameLevel, payload: gameLevelUpdate });
+        appDataDispatch({ type: AppDataActionType.UpdateGameLevel, payload: level });
     };
 
     const updateLevelOptions = (updatedLevels: IGameLevel[]): void => {

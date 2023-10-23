@@ -30,8 +30,7 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
         case AppDataActionType.UpdateGameLevel: {
             return {
                 ...state,
-                levelOptions: action.payload.levelOptions,
-                gameSettings: { ...state.gameSettings, currentLevelNumber: action.payload.currentLevelNumber },
+                gameSettings: { ...state.gameSettings, currentLevelNumber: action.payload },
             };
         }
         case AppDataActionType.UpdateDeckSelection: {
