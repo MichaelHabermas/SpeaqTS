@@ -5,20 +5,20 @@ import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';
 import { IAppContext } from './IAppContext';
 import { characters } from '../../data/characters';
-import { languageLevels } from '../../data/languageLevels';
+import { language_levels } from '../../data/language_levels';
 import { Navigation } from '../../screens/screenTypes';
-import { DeckName } from '../../ts/enums/DeckName';
+import { Deck } from '../../ts/enums/Deck';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { ICard } from '../../ts/interfaces/ICard';
 import { ICardChoice } from '../../ts/interfaces/ICardChoice';
 import { ICharacter } from '../../ts/interfaces/ICharacter';
 import { IGameDeck } from '../../ts/interfaces/IGameDeck';
-import { IGameLevel } from '../../ts/interfaces/IGameLevel';
-import { ILevel } from '../../ts/interfaces/ILevel';
+import { IGameLevel, Stars } from '../../ts/interfaces/IGameLevel';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { Levels } from '../../ts/types';
+import { keysOf } from '../../ts/types/PickFromEnum';
 import { useStorage } from '../../utils/appStorage/useStorage';
 import { CHALLENGE_LEVEL_MULTIPLE, FULL_DECK_INDICES, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
 import { deckShuffle, getRandomIdx } from '../../utils/gameLogic';
@@ -38,13 +38,13 @@ const useProvideApp = (): IAppContext => {
 
     // TODO: Refactor to gameContext?
     const initialIndex: number = getRandomIdx(INIT_STREAK);
-    const currentLevel: ILevel | undefined = levels?.[currLvlNum];
+    const currentLevel: ISentenceParts[] = levels?.[currLvlNum] ?? [];
 
     const [remainingCardIndexes, setRemainingCardIndexes] = useState<number[]>(FULL_DECK_INDICES.filter((idx) => idx !== initialIndex));
     const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>({ cardText: '', cardIndex: 0 });
     const [streak, setStreak] = useState<number>(INIT_STREAK);
     const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
-    const [requests, setRequests] = useState<ISentenceParts[]>(currentLevel?.sentences || []);
+    const [requests, setRequests] = useState<ISentenceParts[]>(currentLevel);
     const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
     const [deckInPlay, setDeckInPlay] = useState<ICard[]>(currentDeck);
 
@@ -71,13 +71,13 @@ const useProvideApp = (): IAppContext => {
         }
 
         const currLevelOptions: IGameLevel[] = [];
-        const languageLevel: Levels = languageLevels[currentGame][languageToLearn];
-        const levelOptionsArray: string[] = Object.keys(languageLevel);
+        const languageLevel: Levels = language_levels[currentGame][languageToLearn];
+        const levelOptionsArray: number[] = keysOf(languageLevel);
 
         levelOptionsArray.forEach((level) => {
             currLevelOptions.push({
-                level: Number(level), // Rethink this: should just be a number?
-                unlocked: level === '1',
+                level,
+                unlocked: level === 1,
                 completed: false,
                 isSelected: false,
                 stars: 0,
@@ -91,7 +91,7 @@ const useProvideApp = (): IAppContext => {
         updateLevelOptions(newLevelOptions);
     };
 
-    const handleDeckSelection = (deckName: DeckName): void => {
+    const handleDeckSelection = (deckName: Deck): void => {
         const updatedDeckOptions: IGameDeck[] = deckOptions.map((deckOption) => deckOption.name === deckName
             ? { ...deckOption, isSelected: true }
             : { ...deckOption, isSelected: false },
@@ -147,10 +147,6 @@ const useProvideApp = (): IAppContext => {
         shuffleDeckAndReset();
     };
 
-    // const resetDecks = () => {
-    //
-    // };
-
     const handleCorrectCardChoice = (): void => {
         const randomChar: ICharacter = characters[getRandomIdx(characters.length)];
 
@@ -159,8 +155,26 @@ const useProvideApp = (): IAppContext => {
         setSpeaker(randomChar);
     };
 
+    const updateLevel = (stars: Stars): void => {
+        const levelOptionsUpdate: IGameLevel[] = levelOptions.map((lvl) => {
+            if (currLvlNum === lvl.level) {
+                // same level
+                return { ...lvl, stars, completed: stars === 3 };
+            } else if (currLvlNum + 1 === lvl.level) {
+                // level after
+                return { ...lvl, unlocked: true };
+            }
+            // TODO: handle challenge level
+            // TODO: handle Sandbox level
+            return lvl;
+        });
+
+        updateLevelOptions(levelOptionsUpdate);
+    };
+
     const handleGameOver = (navigation: Navigation): void => {
         isGameInPlay.current = false;
+        updateLevel(3);
         decrementStreak();
         resetGame();
         setTimeout(() => navigation.navigate(ScreenName.GameOver), 500);
@@ -170,9 +184,8 @@ const useProvideApp = (): IAppContext => {
         let cumulativeRequests: ISentenceParts[] = [];
 
         for (let i = CHALLENGE_LEVEL_MULTIPLE; i > LEVEL_MIN; i--) {
-            const levelToAddIdx: string = ((currLvlNum ?? CHALLENGE_LEVEL_MULTIPLE) - i).toString();
-            const level: ILevel | undefined = levels?.[levelToAddIdx];
-            const newRequests: ISentenceParts[] = level?.sentences ?? [];
+            const levelToAddIdx: number = ((currLvlNum ?? CHALLENGE_LEVEL_MULTIPLE) - i);
+            const newRequests: ISentenceParts[] = levels?.[levelToAddIdx] ?? [];
 
             cumulativeRequests = [...cumulativeRequests, ...newRequests];
         }
@@ -186,7 +199,7 @@ const useProvideApp = (): IAppContext => {
         if (isChallengeLevel) {
             constructChallengeLevel();
         } else {
-            setRequests(currentLevel?.sentences ?? []);
+            setRequests(currentLevel);
         }
     };
 
@@ -227,8 +240,11 @@ const useProvideApp = (): IAppContext => {
     }, [deckInPlay]);
 
     useEffect(() => {
-        resetLevelOptions();
-        resetLevels();
+        console.log('userProfile.languageToLearn', userProfile.languageToLearn);
+        if (userProfile.languageToLearn) {
+            resetLevelOptions();
+            resetLevels();
+        }
     }, [userProfile.languageToLearn]);
 
     return {

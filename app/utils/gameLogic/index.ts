@@ -1,4 +1,4 @@
-import { DeckName } from '../../ts/enums/DeckName';
+import { Deck } from '../../ts/enums/Deck';
 import { Language } from '../../ts/enums/Language';
 import { ICard } from '../../ts/interfaces/ICard';
 import { IGameDeck } from '../../ts/interfaces/IGameDeck';
@@ -29,12 +29,12 @@ export const selectCardsFromDecks = (language: Language, deck: ICard[], ...args)
 };
 
 export const createDeckOptions = (): IGameDeck[] => {
-    const deckOptionsArray: string[] = Object.keys(DeckName);
+    const deckOptionsArray: string[] = Object.keys(Deck);
     const currDeckOptions: IGameDeck[] = [];
 
     deckOptionsArray.forEach((deckOption) => {
         currDeckOptions.push({
-            name: DeckName[deckOption],
+            name: Deck[deckOption],
             unlocked: true,
             completed: false,
             isSelected: false,

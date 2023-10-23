@@ -23,6 +23,7 @@ export const de = {
     press: '[DE] PRESS',
     reset: '[DE] Reset',
     save: '[DE] Save',
+    stars: '[DE] Stars',
     start: 'Start',
     streak: '[DE] Streak',
     test: '[DE] TEST',

@@ -11,18 +11,22 @@ export const border: StyleSheetTypes = {
     borderColor: color.red,
     borderWidth: 1,
 };
+
 export const centered: StyleSheetTypes = {
     alignItems: 'center',
     justifyContent: 'center',
 };
+
 export const flexCentered: StyleSheetTypes = {
     ...centered,
     flex: 1,
 };
+
 export const fullSize: StyleSheetTypes = {
     height: '100%',
     width: '100%',
 };
+
 export const transparentTextShadow: StyleSheetTypes = {
     textShadowColor: color.black_transparent,
     textShadowOffset: {
@@ -31,6 +35,7 @@ export const transparentTextShadow: StyleSheetTypes = {
     },
     textShadowRadius: 0,
 };
+
 export const baseContainer: StyleSheetTypes = {
     borderRadius: 15,
     height: 70,
@@ -38,5 +43,6 @@ export const baseContainer: StyleSheetTypes = {
     marginBottom: baseUnit,
     width: '100%',
 };
+
 // TODO: fix all these with Constants?
 export const platformBottom: number = Platform.OS === 'ios' ? -35 : 0;

@@ -1,5 +1,5 @@
 import { IAccessStatus } from './IAccessStatus';
 
 export interface IAccessOptions extends IAccessStatus {
-    isSelected: boolean;
+    isSelected: boolean; // TODO: remove?
 }

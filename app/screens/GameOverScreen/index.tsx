@@ -13,12 +13,17 @@ import { IScreenNavigationProps } from '../screenTypes';
 export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { t } = useTranslations();
 
-    const { gameSettings } = useAppContext();
+    const { gameSettings, levelOptions } = useAppContext();
+
+    if (!gameSettings.currentLevelNumber) {
+        throw new Error('Current level number not set.');
+    }
 
     const currLevelText: string = `${t('level')} ${gameSettings.currentLevelNumber}`;
     const completeText: string = `${t('complete')}`;
     const currDeckText: string = `${t('deck')}: ${gameSettings.currentDeckName}`;
-    const nextLevelText: string = `${t('next_level')}: ${(gameSettings?.currentLevelNumber ?? 1) + 1}`;
+    const nextLevelText: string = `${t('next_level')}: ${(gameSettings.currentLevelNumber ?? 1) + 1}`;
+    const starsText: string = `${t('stars')}: ${levelOptions[gameSettings.currentLevelNumber].stars}`;
 
     /**
      * TODO: this screen needs a LOT of work
@@ -40,6 +45,7 @@ export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
                 <TriStarContainer />
                 <View style={s.game_over_text_container}>
                     <Text style={s.game_over_text}>{currDeckText}</Text>
+                    <Text style={s.game_over_text}>{starsText}</Text>
                     <Text style={s.game_over_text}>{nextLevelText}</Text>
                 </View>
             </View>

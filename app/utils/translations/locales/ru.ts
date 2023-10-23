@@ -23,6 +23,7 @@ export const ru = {
     press: '[RU] PRESS',
     reset: '[RU] Reset',
     save: '[RU] Save',
+    stars: '[RU] Stars',
     start: 'Старт',
     streak: '[RU] Streak',
     test: '[RU] TEST',

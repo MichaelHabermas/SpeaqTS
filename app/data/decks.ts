@@ -1,5 +1,5 @@
 import { assets } from '../assets';
-import { DeckName } from '../ts/enums/DeckName';
+import { Deck } from '../ts/enums/Deck';
 import { Language } from '../ts/enums/Language';
 import { ICard } from '../ts/interfaces/ICard';
 import { Decks } from '../ts/types';
@@ -1271,49 +1271,49 @@ const animals1Deck: ICard[] = [
 
 // TODO: move to outside database?
 export const decks: Decks = {
-    [DeckName.Food1]: {
+    [Deck.Food1]: {
         unlocked: true,
         completed: false, // may not need
         isSelected: false,
         deck: food1Deck,
     },
-    [DeckName.Feelings1]: {
+    [Deck.Feelings1]: {
         unlocked: false,
         completed: false,
         isSelected: false,
         deck: feelings1Deck,
     },
-    [DeckName.Numbers1]: {
+    [Deck.Numbers1]: {
         unlocked: true,
         completed: false,
         isSelected: false,
         deck: numbers1Deck,
     },
-    [DeckName.Numbers2]: {
+    [Deck.Numbers2]: {
         unlocked: true,
         completed: false,
         isSelected: false,
         deck: numbers2Deck,
     },
-    [DeckName.Numbers3]: {
+    [Deck.Numbers3]: {
         unlocked: false,
         completed: false,
         isSelected: false,
         deck: numbers3Deck,
     },
-    [DeckName.ShapesAndColors1]: {
+    [Deck.ShapesAndColors1]: {
         unlocked: true,
         completed: false,
         isSelected: false,
         deck: shapesAndColors1Deck,
     },
-    [DeckName.Prepositions1]: {
+    [Deck.Prepositions1]: {
         unlocked: true,
         completed: false,
         isSelected: false,
         deck: prepositions1Deck,
     },
-    [DeckName.Animals1]: {
+    [Deck.Animals1]: {
         unlocked: true,
         completed: false,
         isSelected: false,

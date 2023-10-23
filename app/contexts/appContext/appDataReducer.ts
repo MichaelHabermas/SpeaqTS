@@ -1,6 +1,6 @@
 import { AppDataAction, AppDataActionType } from './AppDataAction';
 import { defaultAppData, defaultGameData } from './defaultAppData';
-import { languageLevels } from '../../data/languageLevels';
+import { language_levels } from '../../data/language_levels';
 import { ICard } from '../../ts/interfaces/ICard';
 import { IGameDeck } from '../../ts/interfaces/IGameDeck';
 import { IGameLevel } from '../../ts/interfaces/IGameLevel';
@@ -9,7 +9,7 @@ import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { Decks, Levels } from '../../ts/types';
 
 export interface IGameData {
-    levels: Levels | null; // level number: ILevel (stars, sentences, unlocked, completed)
+    levels: Levels | null;
     currentDeck: ICard[]; // does this belong in local storage?
 }
 
@@ -48,10 +48,7 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
             };
         }
         case AppDataActionType.ResetProfile: {
-            return {
-                ...state,
-                ...defaultAppData,
-            };
+            return { ...state, ...defaultAppData };
         }
         case AppDataActionType.ResetLevels: {
             return {
@@ -59,7 +56,7 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
                 gameData: {
                     ...defaultGameData,
                     levels: state.userProfile.languageToLearn
-                        ? languageLevels[state.gameSettings.currentGame][state.userProfile.languageToLearn]
+                        ? language_levels[state.gameSettings.currentGame][state.userProfile.languageToLearn]
                         : null,
                 }
             };
@@ -67,10 +64,7 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
         case AppDataActionType.UpdateCurrDeck: {
             return {
                 ...state,
-                gameData: {
-                    ...state.gameData,
-                    currentDeck: action.payload,
-                }
+                gameData: { ...state.gameData, currentDeck: action.payload }
             };
         }
         case AppDataActionType.UpdateLevelOptions: {

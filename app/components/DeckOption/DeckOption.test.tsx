@@ -1,7 +1,6 @@
-
 // import renderer from 'react-test-renderer';
 
-// import { DeckName } from '../../contexts/appContext/IAppContext';
+// import { Deck } from '../../contexts/appContext/IAppContext';
 
 // import { DeckOption } from './index';
 
@@ -13,7 +12,7 @@
 //     });
 
 //     it('renders correctly', () => {
-//         const tree = renderer.create(<DeckOption name={DeckName.Animals1} isSelected />).toJSON();
+//         const tree = renderer.create(<DeckOption name={Deck.Animals1} isSelected />).toJSON();
 //         expect(tree).toMatchSnapshot();
 //     });
 

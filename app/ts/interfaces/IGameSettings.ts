@@ -1,8 +1,8 @@
-import { DeckName } from '../enums/DeckName';
+import { Deck } from '../enums/Deck';
 import { Game } from '../enums/Game';
 
 export interface IGameSettings {
     currentGame: Game;
     currentLevelNumber: number | null;
-    currentDeckName: DeckName | null;
+    currentDeckName: Deck | null;
 }

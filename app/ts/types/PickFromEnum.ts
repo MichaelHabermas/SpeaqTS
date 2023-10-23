@@ -23,7 +23,7 @@ export type KeyForType<TParent extends object, TProperty> = { [key in keyof TPar
 
 /**
  * This type allows you to extract specific values from an enum.
- * Ex.: PickFromEnum<DeckName, DeckName.Numbers1 | DeckName.Food1>
+ * Ex.: PickFromEnum<Deck, Deck.Numbers1 | Deck.Food1>
  */
 export type PickFromEnum<T, K extends keyof T> = {
     [P in keyof K]: P extends K ? P : never;

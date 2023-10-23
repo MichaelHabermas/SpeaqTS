@@ -1,7 +1,7 @@
 import { MutableRefObject } from 'react';
 
 import { Navigation } from '../../screens/screenTypes';
-import { DeckName } from '../../ts/enums/DeckName';
+import { Deck } from '../../ts/enums/Deck';
 import { Language } from '../../ts/enums/Language';
 import { ICard } from '../../ts/interfaces/ICard';
 import { ICardChoice } from '../../ts/interfaces/ICardChoice';
@@ -21,7 +21,7 @@ export interface IAppContext {
     incrementGameLevel: () => void;
     deckInPlay: ICard[];
     deckOptions: IGameDeck[];
-    handleDeckSelection: (deckName: DeckName) => void;
+    handleDeckSelection: (deckName: Deck) => void;
     levelOptions: IGameLevel[];
     handleLevelSelection: (level: number) => void;
     updateUserProfile: (profileUpdate: Partial<IUserProfile>) => void;

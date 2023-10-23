@@ -24,6 +24,7 @@ export const es = {
     reset: '[ES] Reset',
     save: '[ES] Save',
     start: 'Inicio',
+    stars: '[ES] Stars',
     streak: '[ES] Streak',
     test: '[ES] TEST',
     user_language: '[ES] User Lang',
