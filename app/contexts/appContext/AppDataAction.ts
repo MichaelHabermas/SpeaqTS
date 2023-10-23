@@ -1,7 +1,6 @@
 import { IAppData } from './appDataReducer';
 import { Deck } from '../../ts/enums/Deck';
 import { ICard } from '../../ts/interfaces/ICard';
-import { IGameDeck } from '../../ts/interfaces/IGameDeck';
 import { IGameLevel } from '../../ts/interfaces/IGameLevel';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 
@@ -15,12 +14,6 @@ export enum AppDataActionType {
     UpdateCurrDeck = 'UPDATE_CURR_DECK',
     UpdateLevelOptions = 'UPDATE_LEVEL_OPTIONS',
     UpdateUserProfile = 'UPDATE_USER_PROFILE',
-    UpdateLevelStars = 'UPDATE_LEVEL_STARS'
-}
-
-export interface IDeckSelectionUpdate {
-    currentDeckName: Deck;
-    deckOptions: IGameDeck[]
 }
 
 export interface IGameLevelUpdate {
@@ -45,7 +38,7 @@ interface IIncrementGameLevel {
 
 interface IUpdateDecks {
     type: AppDataActionType.UpdateDeckSelection;
-    payload: IDeckSelectionUpdate;
+    payload: Deck;
 }
 
 interface IUpdateCurrDeck {

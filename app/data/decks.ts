@@ -1274,49 +1274,41 @@ export const decks: Decks = {
     [Deck.Food1]: {
         unlocked: true,
         completed: false, // may not need
-        isSelected: false,
         deck: food1Deck,
     },
     [Deck.Feelings1]: {
         unlocked: false,
         completed: false,
-        isSelected: false,
         deck: feelings1Deck,
     },
     [Deck.Numbers1]: {
         unlocked: true,
         completed: false,
-        isSelected: false,
         deck: numbers1Deck,
     },
     [Deck.Numbers2]: {
         unlocked: true,
         completed: false,
-        isSelected: false,
         deck: numbers2Deck,
     },
     [Deck.Numbers3]: {
         unlocked: false,
         completed: false,
-        isSelected: false,
         deck: numbers3Deck,
     },
     [Deck.ShapesAndColors1]: {
         unlocked: true,
         completed: false,
-        isSelected: false,
         deck: shapesAndColors1Deck,
     },
     [Deck.Prepositions1]: {
         unlocked: true,
         completed: false,
-        isSelected: false,
         deck: prepositions1Deck,
     },
     [Deck.Animals1]: {
         unlocked: true,
         completed: false,
-        isSelected: false,
         deck: animals1Deck,
     },
 };

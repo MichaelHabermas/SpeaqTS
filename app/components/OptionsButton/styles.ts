@@ -15,7 +15,6 @@ export default StyleSheet.create({
     },
     options_button_selected_container: {
         backgroundColor: color.gold,
-        position: 'absolute',
         shadowColor: color.black,
         // shadowOffset: {
         //     width: 3,

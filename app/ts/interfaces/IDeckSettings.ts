@@ -1,6 +1,6 @@
-import { IAccessOptions } from './IAccessOptions';
+import { IAccessStatus } from './IAccessStatus';
 import { ICard } from './ICard';
 
-export interface IDeckSettings extends IAccessOptions {
+export interface IDeckSettings extends IAccessStatus {
     deck: ICard[];
 }

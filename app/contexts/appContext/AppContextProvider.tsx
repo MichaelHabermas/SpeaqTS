@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useReducer, useRef, useState } from 'react';
 
-import { AppDataActionType, IDeckSelectionUpdate, IGameLevelUpdate } from './AppDataAction';
+import { AppDataActionType, IGameLevelUpdate } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';
 import { IAppContext } from './IAppContext';
@@ -13,7 +13,6 @@ import { ScreenName } from '../../ts/enums/ScreenName';
 import { ICard } from '../../ts/interfaces/ICard';
 import { ICardChoice } from '../../ts/interfaces/ICardChoice';
 import { ICharacter } from '../../ts/interfaces/ICharacter';
-import { IGameDeck } from '../../ts/interfaces/IGameDeck';
 import { IGameLevel, Stars } from '../../ts/interfaces/IGameLevel';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
@@ -79,7 +78,6 @@ const useProvideApp = (): IAppContext => {
                 level,
                 unlocked: level === 1,
                 completed: false,
-                isSelected: false,
                 stars: 0,
             });
         });
@@ -92,13 +90,7 @@ const useProvideApp = (): IAppContext => {
     };
 
     const handleDeckSelection = (deckName: Deck): void => {
-        const updatedDeckOptions: IGameDeck[] = deckOptions.map((deckOption) => deckOption.name === deckName
-            ? { ...deckOption, isSelected: true }
-            : { ...deckOption, isSelected: false },
-        );
-
-        const updatedDeckSelection: IDeckSelectionUpdate = { currentDeckName: deckName, deckOptions: updatedDeckOptions };
-        appDataDispatch({ type: AppDataActionType.UpdateDeckSelection, payload: updatedDeckSelection });
+        appDataDispatch({ type: AppDataActionType.UpdateDeckSelection, payload: deckName });
     };
 
     const resetProfile = (): void => {

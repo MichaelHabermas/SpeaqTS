@@ -19,17 +19,10 @@ export const OptionsButton = (props: IOptionsButton): JSX.Element => {
 
     return (
         <Pressable onPress={onPress}>
-            <View style={[s.options_button_container, style]}>
+            <View style={[s.options_button_container, isSelected ? s.options_button_selected_container : {}, style]}>
                 <Text fontFam={FontEnum.alfa} style={s.options_button_text}>
                     {t(textKey)}
                 </Text>
-                {isSelected && (
-                    <View style={[s.options_button_container, s.options_button_selected_container, style]}>
-                        <Text fontFam={FontEnum.alfa} style={s.options_button_text}>
-                            {t(textKey)}
-                        </Text>
-                    </View>
-                )}
             </View>
         </Pressable>
     );

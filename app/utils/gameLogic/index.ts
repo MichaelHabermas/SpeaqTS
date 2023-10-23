@@ -37,7 +37,6 @@ export const createDeckOptions = (): IGameDeck[] => {
             name: Deck[deckOption],
             unlocked: true,
             completed: false,
-            isSelected: false,
         });
     });
 

@@ -5,6 +5,8 @@ import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { Deck } from '../../ts/enums/Deck';
 import Text from '../Text';
 
+// TODO: make these translation keys
+// also, move me
 const DeckNamesMap: Record<Deck, string> = {
     [Deck.Numbers1]: 'Numbers 1',
     [Deck.Numbers2]: 'Numbers 2',
@@ -18,26 +20,20 @@ const DeckNamesMap: Record<Deck, string> = {
 
 interface DeckOptionProps {
     name: Deck;
-    isSelected?: boolean;
 }
 
-export const DeckOption = ({ name, isSelected }: DeckOptionProps): JSX.Element => {
-    const { handleDeckSelection } = useAppContext();
+export const DeckOption = ({ name }: DeckOptionProps): JSX.Element => {
+    const { handleDeckSelection, gameSettings } = useAppContext();
 
-    const deckName = DeckNamesMap[name];
+    // TODO: Translate
+    const deckName: string = DeckNamesMap[name];
     const textStyle = name === Deck.ShapesAndColors1 ? { ...s.deck_option_text, ...s.small_text } : s.deck_option_text;
+    const isSelected: boolean = name === gameSettings.currentDeckName;
 
     return (
         <Pressable onPress={(): void => handleDeckSelection(name)}>
-            <View style={{ marginHorizontal: 10 }}>
-                <View style={[s.container, s.not_selected_container]}>
-                    <Text style={textStyle}>{deckName}</Text>
-                </View>
-                {isSelected && (
-                    <View style={[s.container, s.selected_container]}>
-                        <Text style={textStyle}>{deckName}</Text>
-                    </View>
-                )}
+            <View style={[s.container, isSelected ? s.selected_container : s.not_selected_container]}>
+                <Text style={textStyle}>{deckName}</Text>
             </View>
         </Pressable>
     );

@@ -2,6 +2,6 @@ import { IImageAsset } from './IImageAsset';
 import { LanguageMap } from '../types';
 
 export interface ICard extends IImageAsset {
-    isFlipped: boolean;
+    isFlipped: boolean; // TODO: this prob shouldn't be HERE
     readonly languages: LanguageMap;
 }
