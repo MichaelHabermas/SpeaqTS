@@ -29,7 +29,7 @@ export const defaultGameData: IGameData = {
 export const defaultAppData: IAppData = {
     userProfile: defaultUserProfile,
     gameSettings: defaultGameSettings,
-    gameData: defaultGameData,
+    gameData: defaultGameData, // TODO: need to deal with this, don't really need this here
     deckOptions: createDeckOptions(),
     levelOptions: [],
     decks: cloneDeep(decks), // TODO: need to deal with this, don't really use this

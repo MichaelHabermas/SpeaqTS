@@ -9,7 +9,7 @@ export type Decks = Record<Deck, IDeckSettings>;
 
 export type LanguageMap = Record<Language, string>;
 
-export type Levels = Record<number, ISentenceParts[]>;
+export type Levels = Record<string, ISentenceParts[]>;
 
 export type LanguageLevels = Record<Language, Levels>;
 

@@ -29,21 +29,11 @@ export const useStorage = ({ appData, setAppData, resetGame }: IUseStorageProps)
             .catch((e) => console.error('Error loading app data: ', e));
     };
 
-    const updateStoredAppData = (): void => {
-        retrieveAppDataFromStorage()
-            .then((storedState: IAppData | null) => {
-                if (shouldUpdateAppData(storedState)) {
-                    saveAppDataToStorage(appData);
-                }
-            })
-            .catch((e) => console.error('Error saving app data to storage: ', e));
-    };
-
     useEffect(() => {
         loadAppData();
     }, []);
 
     useEffect(() => {
-        updateStoredAppData();
+        saveAppDataToStorage(appData);
     }, [appData]);
 };

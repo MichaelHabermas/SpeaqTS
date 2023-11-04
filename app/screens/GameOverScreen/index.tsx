@@ -15,15 +15,18 @@ export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
 
     const { gameSettings, levelOptions } = useAppContext();
 
-    if (!gameSettings.currentLevelNumber) {
+    const currLevel: number | null = gameSettings.currentLevelNumber;
+
+    if (!currLevel) {
         throw new Error('Current level number not set.');
     }
 
-    const currLevelText: string = `${t('level')} ${gameSettings.currentLevelNumber}`;
+    const nextLevel = currLevel + 1;
+    const currLevelText: string = `${t('level')} ${currLevel}`;
     const completeText: string = `${t('complete')}`;
     const currDeckText: string = `${t('deck')}: ${gameSettings.currentDeckName}`;
-    const nextLevelText: string = `${t('next_level')}: ${(gameSettings.currentLevelNumber ?? 1) + 1}`;
-    const starsText: string = `${t('stars')}: ${levelOptions[gameSettings.currentLevelNumber].stars}`;
+    const nextLevelText: string = `${t('next_level')}: ${nextLevel}`;
+    const starsText: string = `${t('stars')}: ${levelOptions[currLevel].stars}`;
 
     /**
      * TODO: this screen needs a LOT of work

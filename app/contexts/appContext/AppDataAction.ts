@@ -1,19 +1,21 @@
 import { IAppData } from './appDataReducer';
-import { Deck } from '../../ts/enums/Deck';
 import { ICard } from '../../ts/interfaces/ICard';
 import { IGameLevel } from '../../ts/interfaces/IGameLevel';
+import { IGameSettings } from '../../ts/interfaces/IGameSettings';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 
 export enum AppDataActionType {
     SetAppData = 'SET_APP_DATA',
-    UpdateGameLevel = 'UPDATE_GAME_LEVEL',
-    UpdateDeckSelection = 'UPDATE_DECK_SELECTION',
-    ResetProfile = 'RESET_PROFILE',
+    UpdateGameSettings = 'UPDATE_GAME_SETTINGS',
+    FullDataReset = 'FULL_DATA_RESET',
     ResetLevels = 'RESET_LEVELS',
-    IncrementGameLevel = 'INCREMENT_GAME_LEVEL',
     UpdateCurrDeck = 'UPDATE_CURR_DECK',
     UpdateLevelOptions = 'UPDATE_LEVEL_OPTIONS',
     UpdateUserProfile = 'UPDATE_USER_PROFILE',
+}
+
+interface IFullDataReset {
+    type: AppDataActionType.FullDataReset;
 }
 
 interface ISetAppData {
@@ -21,28 +23,19 @@ interface ISetAppData {
     payload: IAppData;
 }
 
-interface IUpdateGameLevel {
-    type: AppDataActionType.UpdateGameLevel;
-    payload: number;
+interface IUpdateUserProfile {
+    type: AppDataActionType.UpdateUserProfile;
+    payload: Partial<IUserProfile>;
 }
 
-interface IIncrementGameLevel {
-    type: AppDataActionType.IncrementGameLevel;
-    payload: number;
-}
-
-interface IUpdateDecks {
-    type: AppDataActionType.UpdateDeckSelection;
-    payload: Deck;
+interface IUpdateGameSettings {
+    type: AppDataActionType.UpdateGameSettings;
+    payload: Partial<IGameSettings>;
 }
 
 interface IUpdateCurrDeck {
     type: AppDataActionType.UpdateCurrDeck;
     payload: ICard[];
-}
-
-interface IResetProfile {
-    type: AppDataActionType.ResetProfile;
 }
 
 interface IResetLevels {
@@ -54,18 +47,11 @@ interface IUpdateLevelOptions {
     payload: IGameLevel[];
 }
 
-interface IUpdateUserProfile {
-    type: AppDataActionType.UpdateUserProfile;
-    payload: IUserProfile;
-}
-
 export type AppDataAction =
     ISetAppData
-    | IUpdateGameLevel
+    | IUpdateGameSettings
     | IUpdateUserProfile
     | IUpdateLevelOptions
     | IUpdateCurrDeck
-    | IUpdateDecks
-    | IResetProfile
-    | IResetLevels
-    | IIncrementGameLevel;
+    | IFullDataReset
+    | IResetLevels;

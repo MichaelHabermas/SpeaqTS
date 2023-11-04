@@ -14,6 +14,7 @@ import { ICard } from '../../ts/interfaces/ICard';
 import { ICardChoice } from '../../ts/interfaces/ICardChoice';
 import { ICharacter } from '../../ts/interfaces/ICharacter';
 import { IGameLevel, Stars } from '../../ts/interfaces/IGameLevel';
+import { IGameSettings } from '../../ts/interfaces/IGameSettings';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { Levels } from '../../ts/types';
@@ -30,6 +31,7 @@ const useProvideApp = (): IAppContext => {
     const { userProfile, gameSettings, gameData, deckOptions, levelOptions } = appData;
     const { currentDeckName, currentGame, currentLevelNumber } = gameSettings;
     const { currentDeck, levels } = gameData;
+    // TODO: need to build current deck, maybe not in saved data?
     const { languageToLearn } = userProfile;
 
     const currLearningLanguage: Language = languageToLearn ?? Language.English;
@@ -50,8 +52,50 @@ const useProvideApp = (): IAppContext => {
     const isProfileCreated: boolean = !!languageToLearn;
     const isGameInPlay = useRef<boolean>(false);
 
+    const resetProfile = (): void => {
+        appDataDispatch({ type: AppDataActionType.FullDataReset });
+    };
+
+    const setAppData = (newAppData: IAppData): void => {
+        appDataDispatch({ type: AppDataActionType.SetAppData, payload: newAppData });
+    };
+
+    const resetLevels = (): void => {
+        appDataDispatch({ type: AppDataActionType.ResetLevels });
+    };
+
+    const updateGameSettings = (newSettings: Partial<IGameSettings>): void => {
+        appDataDispatch({ type: AppDataActionType.UpdateGameSettings, payload: newSettings });
+    };
+    const updateUserProfile = (profileUpdate: Partial<IUserProfile>): void => {
+        appDataDispatch({ type: AppDataActionType.UpdateUserProfile, payload: profileUpdate });
+    };
+
+    const updateCurrDeck = (): void => {
+        if (currentDeckName) {
+            appDataDispatch({ type: AppDataActionType.UpdateCurrDeck, payload: appData.decks[currentDeckName].deck });
+        }
+    };
+
+
     const handleLevelSelection = (level: number): void => {
-        appDataDispatch({ type: AppDataActionType.UpdateGameLevel, payload: level });
+        updateGameSettings({ currentLevelNumber: Number(level) });
+    };
+
+    const handleDeckSelection = (deckName: Deck): void => {
+        updateGameSettings({ currentDeckName: deckName });
+    };
+
+    /** TODO: uncomment when second game implemented */
+    // const handleGameSelection = (newGame: Game): void => {
+    //     updateGameSettings({ currentGame: newGame });
+    // };
+
+    const incrementGameLevel = (): void => {
+        if (!currentLevelNumber) {
+            throw new Error('Cannot increment game level: Game level is not set');
+        }
+        handleLevelSelection(currentLevelNumber + 1);
     };
 
     const updateLevelOptions = (updatedLevels: IGameLevel[]): void => {
@@ -65,12 +109,12 @@ const useProvideApp = (): IAppContext => {
 
         const currLevelOptions: IGameLevel[] = [];
         const languageLevel: Levels = language_levels[currentGame][languageToLearn];
-        const levelOptionsArray: number[] = keysOf(languageLevel);
+        const levelOptionsArray: string[] = keysOf(languageLevel);
 
         levelOptionsArray.forEach((level) => {
             currLevelOptions.push({
                 level,
-                unlocked: level === 1,
+                unlocked: Number(level) === 1,
                 completed: false,
                 stars: 0,
             });
@@ -81,22 +125,6 @@ const useProvideApp = (): IAppContext => {
     const resetLevelOptions = (): void => {
         const newLevelOptions: IGameLevel[] = createDefaultLevelOptions();
         updateLevelOptions(newLevelOptions);
-    };
-
-    const handleDeckSelection = (deckName: Deck): void => {
-        appDataDispatch({ type: AppDataActionType.UpdateDeckSelection, payload: deckName });
-    };
-
-    const resetProfile = (): void => {
-        appDataDispatch({ type: AppDataActionType.ResetProfile });
-    };
-
-    const incrementGameLevel = (): void => {
-        if (currentLevelNumber) {
-            appDataDispatch({ type: AppDataActionType.IncrementGameLevel, payload: currentLevelNumber + 1 });
-        } else {
-            throw new Error('Cannot increment game level: Game level is not set');
-        }
     };
 
     const decrementStreak = (): void => setStreak((prev) => prev - 1);
@@ -143,10 +171,10 @@ const useProvideApp = (): IAppContext => {
 
     const updateLevel = (stars: Stars): void => {
         const levelOptionsUpdate: IGameLevel[] = levelOptions.map((lvl) => {
-            if (currLvlNum === lvl.level) {
+            if (currLvlNum === Number(lvl.level)) {
                 // same level
                 return { ...lvl, stars, completed: stars === 3 };
-            } else if (currLvlNum + 1 === lvl.level) {
+            } else if (currLvlNum + 1 === Number(lvl.level)) {
                 // level after
                 return { ...lvl, unlocked: true };
             }
@@ -187,24 +215,6 @@ const useProvideApp = (): IAppContext => {
         } else {
             setRequests(currentLevel);
         }
-    };
-
-    const updateCurrDeck = (): void => {
-        if (currentDeckName) {
-            appDataDispatch({ type: AppDataActionType.UpdateCurrDeck, payload: appData.decks[currentDeckName].deck });
-        }
-    };
-
-    const updateUserProfile = (profileUpdate: Partial<IUserProfile>): void => {
-        appDataDispatch({ type: AppDataActionType.UpdateUserProfile, payload: { ...userProfile, ...profileUpdate } });
-    };
-
-    const resetLevels = (): void => {
-        appDataDispatch({ type: AppDataActionType.ResetLevels });
-    };
-
-    const setAppData = (newAppData: IAppData): void => {
-        appDataDispatch({ type: AppDataActionType.SetAppData, payload: newAppData });
     };
 
     useStorage({ appData, setAppData, resetGame });

@@ -10,43 +10,37 @@ import { Decks, Levels } from '../../ts/types';
 
 export interface IGameData {
     levels: Levels | null;
-    currentDeck: ICard[]; // does this belong in local storage?
+    currentDeck: ICard[];
 }
 
 export interface IAppData {
     userProfile: IUserProfile;
     gameSettings: IGameSettings;
-    gameData: IGameData;
+    gameData: IGameData; // TODO: does this belong in local storage? (i don't think so)
     deckOptions: IGameDeck[];
     levelOptions: IGameLevel[];
-    decks: Decks; // TODO: need to deal with this, don't really use this?
+    decks: Decks; // TODO: need to deal with this, don't really use this? too similar to deckOptions
 }
 
 export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData => {
     switch (action.type) {
+        case AppDataActionType.FullDataReset: {
+            return { ...state, ...defaultAppData };
+        }
         case AppDataActionType.SetAppData: {
             return { ...state, ...action.payload };
         }
-        case AppDataActionType.UpdateGameLevel: {
+        case AppDataActionType.UpdateUserProfile: {
             return {
                 ...state,
-                gameSettings: { ...state.gameSettings, currentLevelNumber: action.payload },
+                userProfile: { ...state.userProfile, ...action.payload },
             };
         }
-        case AppDataActionType.UpdateDeckSelection: {
+        case AppDataActionType.UpdateGameSettings: {
             return {
                 ...state,
-                gameSettings: { ...state.gameSettings, currentDeckName: action.payload },
+                gameSettings: { ...state.gameSettings, ...action.payload },
             };
-        }
-        case AppDataActionType.IncrementGameLevel: {
-            return {
-                ...state,
-                gameSettings: { ...state.gameSettings, currentLevelNumber: action.payload },
-            };
-        }
-        case AppDataActionType.ResetProfile: {
-            return { ...state, ...defaultAppData };
         }
         case AppDataActionType.ResetLevels: {
             return {
@@ -54,7 +48,7 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
                 gameData: {
                     ...defaultGameData,
                     levels: state.userProfile.languageToLearn
-                        ? language_levels[state.gameSettings.currentGame][state.userProfile.languageToLearn]
+                        ? language_levels[state.gameSettings.currentGame][state.userProfile.languageToLearn] // TODO: get language_levels from a call?
                         : null,
                 }
             };
@@ -69,12 +63,6 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
             return {
                 ...state,
                 levelOptions: action.payload,
-            };
-        }
-        case AppDataActionType.UpdateUserProfile: {
-            return {
-                ...state,
-                userProfile: action.payload,
             };
         }
         default: {
