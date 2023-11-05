@@ -8,7 +8,6 @@ const food1Deck: ICard[] = [
     {
         id: '1',
         image: assets.cards.food1.bread,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a loaf of bread',
             [Language.Spanish]: 'una barra de pan',
@@ -21,7 +20,6 @@ const food1Deck: ICard[] = [
     {
         id: '2',
         image: assets.cards.food1.cheese,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a piece of cheese',
             [Language.Spanish]: 'un pedazo de queso',
@@ -34,7 +32,6 @@ const food1Deck: ICard[] = [
     {
         id: '3',
         image: assets.cards.food1.chicken,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a piece of chicken',
             [Language.Spanish]: 'un trozo de pollo',
@@ -47,7 +44,6 @@ const food1Deck: ICard[] = [
     {
         id: '4',
         image: assets.cards.food1.coffee,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a cup of coffee',
             [Language.Spanish]: 'una taza de café',
@@ -60,7 +56,6 @@ const food1Deck: ICard[] = [
     {
         id: '5',
         image: assets.cards.food1.egg,
-        isFlipped: false,
         languages: {
             [Language.English]: 'an egg',
             [Language.Spanish]: 'un huevo',
@@ -73,7 +68,6 @@ const food1Deck: ICard[] = [
     {
         id: '6',
         image: assets.cards.food1.fish,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a piece of fish',
             [Language.Spanish]: 'un trozo de pescado',
@@ -85,7 +79,6 @@ const food1Deck: ICard[] = [
     },
     {
         id: '7',
-        isFlipped: false,
         image: assets.cards.food1.meat,
         languages: {
             [Language.English]: 'a piece of meat',
@@ -98,7 +91,6 @@ const food1Deck: ICard[] = [
     },
     {
         id: '8',
-        isFlipped: false,
         image: assets.cards.food1.milk,
         languages: {
             [Language.English]: 'a glass of milk',
@@ -111,7 +103,6 @@ const food1Deck: ICard[] = [
     },
     {
         id: '9',
-        isFlipped: false,
         image: assets.cards.food1.rice,
         languages: {
             [Language.English]: 'a bowl of rice',
@@ -124,7 +115,6 @@ const food1Deck: ICard[] = [
     },
     {
         id: '10',
-        isFlipped: false,
         image: assets.cards.food1.tea,
         languages: {
             [Language.English]: 'a cup of tea',
@@ -137,7 +127,6 @@ const food1Deck: ICard[] = [
     },
     {
         id: '11',
-        isFlipped: false,
         image: assets.cards.food1.vegetables,
         languages: {
             [Language.English]: 'a bunch of vegetables',
@@ -151,7 +140,6 @@ const food1Deck: ICard[] = [
     {
         id: '12',
         image: assets.cards.food1.water,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a glass of water',
             [Language.Spanish]: 'una copa de agua',
@@ -166,7 +154,6 @@ const feelings1Deck: ICard[] = [
     {
         id: '1',
         image: assets.cards.feelings1.angry,
-        isFlipped: false,
         languages: {
             [Language.English]: 'an angry man',
             [Language.Spanish]: 'un hombre enojado',
@@ -179,7 +166,6 @@ const feelings1Deck: ICard[] = [
     {
         id: '2',
         image: assets.cards.feelings1.confident,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a confident man',
             [Language.Spanish]: 'un hombre seguro',
@@ -192,7 +178,6 @@ const feelings1Deck: ICard[] = [
     {
         id: '3',
         image: assets.cards.feelings1.confused,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a confused man',
             [Language.Spanish]: 'un hombre confundido',
@@ -205,7 +190,6 @@ const feelings1Deck: ICard[] = [
     {
         id: '4',
         image: assets.cards.feelings1.embarrassed,
-        isFlipped: false,
         languages: {
             [Language.English]: 'an embarrassed man',
             [Language.Spanish]: 'un hombre confundido',
@@ -218,7 +202,6 @@ const feelings1Deck: ICard[] = [
     {
         id: '5',
         image: assets.cards.feelings1.frightened,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a frightened man',
             [Language.Spanish]: 'un hombre asustado',
@@ -231,7 +214,6 @@ const feelings1Deck: ICard[] = [
     {
         id: '6',
         image: assets.cards.feelings1.guilty,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a guilty man',
             [Language.Spanish]: 'un hombre culpable',
@@ -244,7 +226,6 @@ const feelings1Deck: ICard[] = [
     {
         id: '7',
         image: assets.cards.feelings1.happy,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a happy man',
             [Language.Spanish]: 'un hombre feliz',
@@ -257,7 +238,6 @@ const feelings1Deck: ICard[] = [
     {
         id: '8',
         image: assets.cards.feelings1.sad,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a sad man',
             [Language.Spanish]: 'un hombre triste',
@@ -270,7 +250,6 @@ const feelings1Deck: ICard[] = [
     {
         id: '9',
         image: assets.cards.feelings1.shy,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a shy man',
             [Language.Spanish]: 'un hombre tímido',
@@ -283,7 +262,6 @@ const feelings1Deck: ICard[] = [
     {
         id: '10',
         image: assets.cards.feelings1.surprised,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a surprised man',
             [Language.Spanish]: 'un hombre sorprendido',
@@ -296,7 +274,6 @@ const feelings1Deck: ICard[] = [
     {
         id: '11',
         image: assets.cards.feelings1.suspicious,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a suspicious man',
             [Language.Spanish]: 'un hombre sospechoso',
@@ -309,7 +286,6 @@ const feelings1Deck: ICard[] = [
     {
         id: '12',
         image: assets.cards.feelings1.tired,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a tired man',
             [Language.Spanish]: 'un hombre cansado',
@@ -324,7 +300,6 @@ const numbers1Deck: ICard[] = [
     {
         id: '1',
         image: assets.cards.numbers1.card_0,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a zero',
             [Language.Spanish]: 'uno cero',
@@ -337,7 +312,6 @@ const numbers1Deck: ICard[] = [
     {
         id: '2',
         image: assets.cards.numbers1.card_1,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a one',
             [Language.Spanish]: 'uno uno',
@@ -350,7 +324,6 @@ const numbers1Deck: ICard[] = [
     {
         id: '3',
         image: assets.cards.numbers1.card_2,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a two',
             [Language.Spanish]: 'uno dos',
@@ -363,7 +336,6 @@ const numbers1Deck: ICard[] = [
     {
         id: '4',
         image: assets.cards.numbers1.card_3,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a three',
             [Language.Spanish]: 'uno tres',
@@ -376,7 +348,6 @@ const numbers1Deck: ICard[] = [
     {
         id: '5',
         image: assets.cards.numbers1.card_4,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a four',
             [Language.Spanish]: 'uno cuatro',
@@ -389,7 +360,6 @@ const numbers1Deck: ICard[] = [
     {
         id: '6',
         image: assets.cards.numbers1.card_5,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a five',
             [Language.Spanish]: 'uno cinco',
@@ -402,7 +372,6 @@ const numbers1Deck: ICard[] = [
     {
         id: '7',
         image: assets.cards.numbers1.card_6,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a six',
             [Language.Spanish]: 'uno seis',
@@ -415,7 +384,6 @@ const numbers1Deck: ICard[] = [
     {
         id: '8',
         image: assets.cards.numbers1.card_7,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a seven',
             [Language.Spanish]: 'uno siete',
@@ -428,7 +396,6 @@ const numbers1Deck: ICard[] = [
     {
         id: '9',
         image: assets.cards.numbers1.card_8,
-        isFlipped: false,
         languages: {
             [Language.English]: 'an eight',
             [Language.Spanish]: 'uno ocho',
@@ -441,7 +408,6 @@ const numbers1Deck: ICard[] = [
     {
         id: '10',
         image: assets.cards.numbers1.card_9,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a nine',
             [Language.Spanish]: 'uno nueve',
@@ -454,7 +420,6 @@ const numbers1Deck: ICard[] = [
     {
         id: '11',
         image: assets.cards.numbers1.card_10,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a ten',
             [Language.Spanish]: 'uno diez',
@@ -467,7 +432,6 @@ const numbers1Deck: ICard[] = [
     {
         id: '12',
         image: assets.cards.numbers1.card_11,
-        isFlipped: false,
         languages: {
             [Language.English]: 'an eleven',
             [Language.Spanish]: 'uno once',
@@ -482,7 +446,6 @@ const numbers2Deck: ICard[] = [
     {
         id: '1',
         image: assets.cards.numbers2.card_11,
-        isFlipped: false,
         languages: {
             [Language.English]: 'an eleven',
             [Language.Spanish]: 'uno once',
@@ -495,7 +458,6 @@ const numbers2Deck: ICard[] = [
     {
         id: '2',
         image: assets.cards.numbers2.card_12,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a twelve',
             [Language.Spanish]: 'uno doce',
@@ -508,7 +470,6 @@ const numbers2Deck: ICard[] = [
     {
         id: '3',
         image: assets.cards.numbers2.card_13,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a thirteen',
             [Language.Spanish]: 'uno trece',
@@ -521,7 +482,6 @@ const numbers2Deck: ICard[] = [
     {
         id: '4',
         image: assets.cards.numbers2.card_14,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a fourteen',
             [Language.Spanish]: 'uno catorce',
@@ -534,7 +494,6 @@ const numbers2Deck: ICard[] = [
     {
         id: '5',
         image: assets.cards.numbers2.card_15,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a fifteen',
             [Language.Spanish]: 'uno quince',
@@ -547,7 +506,6 @@ const numbers2Deck: ICard[] = [
     {
         id: '6',
         image: assets.cards.numbers2.card_16,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a sixteen',
             [Language.Spanish]: 'uno dieciséis',
@@ -560,7 +518,6 @@ const numbers2Deck: ICard[] = [
     {
         id: '7',
         image: assets.cards.numbers2.card_17,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a seventeen',
             [Language.Spanish]: 'uno diecisiete',
@@ -573,7 +530,6 @@ const numbers2Deck: ICard[] = [
     {
         id: '8',
         image: assets.cards.numbers2.card_18,
-        isFlipped: false,
         languages: {
             [Language.English]: 'an eighteen',
             [Language.Spanish]: 'uno dieciocho',
@@ -586,7 +542,6 @@ const numbers2Deck: ICard[] = [
     {
         id: '9',
         image: assets.cards.numbers2.card_19,
-        isFlipped: false,
         languages: {
             [Language.English]: 'an nineteen',
             [Language.Spanish]: 'uno diecinueve',
@@ -599,7 +554,6 @@ const numbers2Deck: ICard[] = [
     {
         id: '10',
         image: assets.cards.numbers2.card_20,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a twenty',
             [Language.Spanish]: 'uno veinte',
@@ -612,7 +566,6 @@ const numbers2Deck: ICard[] = [
     {
         id: '11',
         image: assets.cards.numbers2.card_21,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a twenty-one',
             [Language.Spanish]: 'uno veintiuno',
@@ -625,7 +578,6 @@ const numbers2Deck: ICard[] = [
     {
         id: '12',
         image: assets.cards.numbers2.card_22,
-        isFlipped: false,
         languages: {
             [Language.English]: 'an twenty-two',
             [Language.Spanish]: 'uno veintidós',
@@ -640,7 +592,6 @@ const numbers3Deck: ICard[] = [
     {
         id: '1',
         image: assets.cards.numbers3.card_10,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a ten',
             [Language.Spanish]: 'un diez',
@@ -653,7 +604,6 @@ const numbers3Deck: ICard[] = [
     {
         id: '2',
         image: assets.cards.numbers3.card_20,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a twenty',
             [Language.Spanish]: 'un veinte',
@@ -666,7 +616,6 @@ const numbers3Deck: ICard[] = [
     {
         id: '3',
         image: assets.cards.numbers3.card_30,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a thirty',
             [Language.Spanish]: 'un treinta',
@@ -679,7 +628,6 @@ const numbers3Deck: ICard[] = [
     {
         id: '4',
         image: assets.cards.numbers3.card_40,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a fourty',
             [Language.Spanish]: 'un cuarenta',
@@ -692,7 +640,6 @@ const numbers3Deck: ICard[] = [
     {
         id: '5',
         image: assets.cards.numbers3.card_50,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a fifty',
             [Language.Spanish]: 'un cincuenta',
@@ -705,7 +652,6 @@ const numbers3Deck: ICard[] = [
     {
         id: '6',
         image: assets.cards.numbers3.card_60,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a sixty',
             [Language.Spanish]: 'un sesenta',
@@ -718,7 +664,6 @@ const numbers3Deck: ICard[] = [
     {
         id: '7',
         image: assets.cards.numbers3.card_70,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a seventy',
             [Language.Spanish]: 'un setenta',
@@ -731,7 +676,6 @@ const numbers3Deck: ICard[] = [
     {
         id: '8',
         image: assets.cards.numbers3.card_80,
-        isFlipped: false,
         languages: {
             [Language.English]: 'an eighty',
             [Language.Spanish]: 'un ochenta',
@@ -744,7 +688,6 @@ const numbers3Deck: ICard[] = [
     {
         id: '9',
         image: assets.cards.numbers3.card_90,
-        isFlipped: false,
         languages: {
             [Language.English]: 'an ninety',
             [Language.Spanish]: 'un noventa',
@@ -757,7 +700,6 @@ const numbers3Deck: ICard[] = [
     {
         id: '10',
         image: assets.cards.numbers3.card_100,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a hundred',
             [Language.Spanish]: 'un cien',
@@ -770,7 +712,6 @@ const numbers3Deck: ICard[] = [
     {
         id: '11',
         image: assets.cards.numbers3.card_1000,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a thousand',
             [Language.Spanish]: 'un mil',
@@ -783,7 +724,6 @@ const numbers3Deck: ICard[] = [
     {
         id: '12',
         image: assets.cards.numbers3.card_10000,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a ten thousand',
             [Language.Spanish]: 'un diez mil',
@@ -798,7 +738,6 @@ const shapesAndColors1Deck: ICard[] = [
     {
         id: '1',
         image: assets.cards.shapesAndColors1.greyArrow,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a grey arrow',
             [Language.Spanish]: 'una flecha gris',
@@ -811,7 +750,6 @@ const shapesAndColors1Deck: ICard[] = [
     {
         id: '2',
         image: assets.cards.shapesAndColors1.blueCircle,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a blue circle',
             [Language.Spanish]: 'un círculo azul',
@@ -824,7 +762,6 @@ const shapesAndColors1Deck: ICard[] = [
     {
         id: '3',
         image: assets.cards.shapesAndColors1.brownCone,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a brown cone',
             [Language.Spanish]: 'un cono marrón',
@@ -837,7 +774,6 @@ const shapesAndColors1Deck: ICard[] = [
     {
         id: '4',
         image: assets.cards.shapesAndColors1.pinkCrescent,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a pink crescent',
             [Language.Spanish]: 'un creciente rosa',
@@ -850,7 +786,6 @@ const shapesAndColors1Deck: ICard[] = [
     {
         id: '5',
         image: assets.cards.shapesAndColors1.greenCylinder,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a green cylinder',
             [Language.Spanish]: 'un cilindro verde',
@@ -863,7 +798,6 @@ const shapesAndColors1Deck: ICard[] = [
     {
         id: '6',
         image: assets.cards.shapesAndColors1.purpleCube,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a purple cube',
             [Language.Spanish]: 'un cubo morado',
@@ -876,7 +810,6 @@ const shapesAndColors1Deck: ICard[] = [
     {
         id: '7',
         image: assets.cards.shapesAndColors1.blackLine,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a black line',
             [Language.Spanish]: 'una línea negra',
@@ -889,7 +822,6 @@ const shapesAndColors1Deck: ICard[] = [
     {
         id: '8',
         image: assets.cards.shapesAndColors1.whiteOval,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a white oval',
             [Language.Spanish]: 'un óvalo blanco',
@@ -902,7 +834,6 @@ const shapesAndColors1Deck: ICard[] = [
     {
         id: '9',
         image: assets.cards.shapesAndColors1.rainbowRectangle,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a rainbow rectangle',
             [Language.Spanish]: 'un rectángulo de arcoiris',
@@ -915,7 +846,6 @@ const shapesAndColors1Deck: ICard[] = [
     {
         id: '10',
         image: assets.cards.shapesAndColors1.orangeSphere,
-        isFlipped: false,
         languages: {
             [Language.English]: 'an orange sphere',
             [Language.Spanish]: 'una esfera naranja',
@@ -928,7 +858,6 @@ const shapesAndColors1Deck: ICard[] = [
     {
         id: '11',
         image: assets.cards.shapesAndColors1.redSquare,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a red square',
             [Language.Spanish]: 'un cuadrado rojo',
@@ -941,7 +870,6 @@ const shapesAndColors1Deck: ICard[] = [
     {
         id: '12',
         image: assets.cards.shapesAndColors1.yellowTriangle,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a yellow triangle',
             [Language.Spanish]: 'un triángulo amarillo',
@@ -956,7 +884,6 @@ const prepositions1Deck: ICard[] = [
     {
         id: '1',
         image: assets.cards.prepositions1.above,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a ball above a box',
             [Language.Spanish]: 'una bola encima de una caja',
@@ -969,7 +896,6 @@ const prepositions1Deck: ICard[] = [
     {
         id: '2',
         image: assets.cards.prepositions1.behind,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a ball behind a box',
             [Language.Spanish]: 'una bola detrás de una caja',
@@ -982,7 +908,6 @@ const prepositions1Deck: ICard[] = [
     {
         id: '3',
         image: assets.cards.prepositions1.below,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a ball below a box',
             [Language.Spanish]: 'una bola debajo de una caja',
@@ -995,7 +920,6 @@ const prepositions1Deck: ICard[] = [
     {
         id: '4',
         image: assets.cards.prepositions1.between,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a ball between boxes',
             [Language.Spanish]: 'una bola entre cajas',
@@ -1008,7 +932,6 @@ const prepositions1Deck: ICard[] = [
     {
         id: '5',
         image: assets.cards.prepositions1.far,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a ball far from a box',
             [Language.Spanish]: 'una bola lejos de una caja',
@@ -1021,7 +944,6 @@ const prepositions1Deck: ICard[] = [
     {
         id: '6',
         image: assets.cards.prepositions1.in_front,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a ball in front of a box',
             [Language.Spanish]: 'una bola delante de una caja',
@@ -1034,7 +956,6 @@ const prepositions1Deck: ICard[] = [
     {
         id: '7',
         image: assets.cards.prepositions1.inside,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a ball in a box',
             [Language.Spanish]: 'una bola en una caja',
@@ -1047,7 +968,6 @@ const prepositions1Deck: ICard[] = [
     {
         id: '8',
         image: assets.cards.prepositions1.near,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a ball near a box',
             [Language.Spanish]: 'una bola cerca de una caja',
@@ -1060,7 +980,6 @@ const prepositions1Deck: ICard[] = [
     {
         id: '9',
         image: assets.cards.prepositions1.next_to,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a ball next to a box',
             [Language.Spanish]: 'una bola al lado de una caja',
@@ -1073,7 +992,6 @@ const prepositions1Deck: ICard[] = [
     {
         id: '10',
         image: assets.cards.prepositions1.on,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a ball on a box',
             [Language.Spanish]: 'una bola sobre una caja',
@@ -1086,7 +1004,6 @@ const prepositions1Deck: ICard[] = [
     {
         id: '11',
         image: assets.cards.prepositions1.surrounded_by,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a ball surrounded by boxes',
             [Language.Spanish]: 'una bola rodeando por cajas',
@@ -1099,7 +1016,6 @@ const prepositions1Deck: ICard[] = [
     {
         id: '12',
         image: assets.cards.prepositions1.under,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a ball under a box',
             [Language.Spanish]: 'una bola debajo de una caja',
@@ -1114,7 +1030,6 @@ const animals1Deck: ICard[] = [
     {
         id: '1',
         image: assets.cards.animals1.cow,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a cow',
             [Language.Spanish]: 'una vaca',
@@ -1127,7 +1042,6 @@ const animals1Deck: ICard[] = [
     {
         id: '2',
         image: assets.cards.animals1.bird,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a bird',
             [Language.Spanish]: 'un pájaro',
@@ -1140,7 +1054,6 @@ const animals1Deck: ICard[] = [
     {
         id: '3',
         image: assets.cards.animals1.bug,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a bug',
             [Language.Spanish]: 'un insecto',
@@ -1153,7 +1066,6 @@ const animals1Deck: ICard[] = [
     {
         id: '4',
         image: assets.cards.animals1.cat,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a cat',
             [Language.Spanish]: 'un gato',
@@ -1166,7 +1078,6 @@ const animals1Deck: ICard[] = [
     {
         id: '5',
         image: assets.cards.animals1.chicken,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a chicken',
             [Language.Spanish]: 'un pollito',
@@ -1179,7 +1090,6 @@ const animals1Deck: ICard[] = [
     {
         id: '6',
         image: assets.cards.animals1.dog,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a dog',
             [Language.Spanish]: 'un perro',
@@ -1192,7 +1102,6 @@ const animals1Deck: ICard[] = [
     {
         id: '7',
         image: assets.cards.animals1.fish,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a fish',
             [Language.Spanish]: 'un pez',
@@ -1205,7 +1114,6 @@ const animals1Deck: ICard[] = [
     {
         id: '8',
         image: assets.cards.animals1.horse,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a horse',
             [Language.Spanish]: 'un caballo',
@@ -1218,7 +1126,6 @@ const animals1Deck: ICard[] = [
     {
         id: '9',
         image: assets.cards.animals1.mouse,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a mouse',
             [Language.Spanish]: 'un ratón',
@@ -1231,7 +1138,6 @@ const animals1Deck: ICard[] = [
     {
         id: '10',
         image: assets.cards.animals1.pig,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a pig',
             [Language.Spanish]: 'un cerdo',
@@ -1244,7 +1150,6 @@ const animals1Deck: ICard[] = [
     {
         id: '11',
         image: assets.cards.animals1.rabbit,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a rabbit',
             [Language.Spanish]: 'un conejo',
@@ -1257,7 +1162,6 @@ const animals1Deck: ICard[] = [
     {
         id: '12',
         image: assets.cards.animals1.snake,
-        isFlipped: false,
         languages: {
             [Language.English]: 'a snake',
             [Language.Spanish]: 'una serpiente',
@@ -1271,44 +1175,12 @@ const animals1Deck: ICard[] = [
 
 // TODO: move to outside database?
 export const decks: Decks = {
-    [Deck.Food1]: {
-        unlocked: true,
-        completed: false, // may not need
-        deck: food1Deck,
-    },
-    [Deck.Feelings1]: {
-        unlocked: false,
-        completed: false,
-        deck: feelings1Deck,
-    },
-    [Deck.Numbers1]: {
-        unlocked: true,
-        completed: false,
-        deck: numbers1Deck,
-    },
-    [Deck.Numbers2]: {
-        unlocked: true,
-        completed: false,
-        deck: numbers2Deck,
-    },
-    [Deck.Numbers3]: {
-        unlocked: false,
-        completed: false,
-        deck: numbers3Deck,
-    },
-    [Deck.ShapesAndColors1]: {
-        unlocked: true,
-        completed: false,
-        deck: shapesAndColors1Deck,
-    },
-    [Deck.Prepositions1]: {
-        unlocked: true,
-        completed: false,
-        deck: prepositions1Deck,
-    },
-    [Deck.Animals1]: {
-        unlocked: true,
-        completed: false,
-        deck: animals1Deck,
-    },
+    [Deck.Food1]: food1Deck,
+    [Deck.Feelings1]: feelings1Deck,
+    [Deck.Numbers1]: numbers1Deck,
+    [Deck.Numbers2]: numbers2Deck,
+    [Deck.Numbers3]: numbers3Deck,
+    [Deck.ShapesAndColors1]: shapesAndColors1Deck,
+    [Deck.Prepositions1]: prepositions1Deck,
+    [Deck.Animals1]: animals1Deck,
 };

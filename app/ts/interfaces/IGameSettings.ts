@@ -3,6 +3,6 @@ import { Game } from '../enums/Game';
 
 export interface IGameSettings {
     currentGame: Game;
-    currentLevelNumber: number | null;
+    currentLevel: number | null;
     currentDeckName: Deck | null;
 }

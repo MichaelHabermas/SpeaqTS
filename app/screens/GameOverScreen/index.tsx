@@ -15,7 +15,7 @@ export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
 
     const { gameSettings, levelOptions } = useAppContext();
 
-    const currLevel: number | null = gameSettings.currentLevelNumber;
+    const currLevel: number | null = gameSettings.currentLevel;
 
     if (!currLevel) {
         throw new Error('Current level number not set.');

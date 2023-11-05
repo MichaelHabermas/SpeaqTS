@@ -15,7 +15,7 @@ export const LevelOption = (props: ILevelOptionProps): JSX.Element => {
     const { level, stars } = props.levelOption;
     const { handleLevelSelection, gameSettings } = useAppContext();
 
-    const isSelected = Number(level) === gameSettings.currentLevelNumber;
+    const isSelected = Number(level) === gameSettings.currentLevel;
     const textStyle: StyleSheetTypes[] = Number(level) % CHALLENGE_LEVEL_MULTIPLE === 0 ? [s.level_option_text, s.red_text] : [s.level_option_text];
 
     const textContents: JSX.Element = (

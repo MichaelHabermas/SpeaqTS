@@ -14,7 +14,7 @@ export const SentenceHelpScreen = ({ navigation }: IScreenNavigationProps): JSX.
 
     const { gameSettings } = useAppContext();
 
-    const screenTitle: string = `${t('level')} ${gameSettings.currentLevelNumber}`;
+    const screenTitle: string = `${t('level')} ${gameSettings.currentLevel}`;
 
     // TODO: fix Text block translation
     return (

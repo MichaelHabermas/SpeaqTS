@@ -2,7 +2,6 @@ import { NavigationContainer } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { hideAsync, preventAutoHideAsync } from 'expo-splash-screen';
 import * as React from 'react';
-window.React = React;
 import { useCallback } from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -10,6 +9,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { assets } from './app/assets';
 import { ProvideAppContext } from './app/contexts/appContext/AppContextProvider';
 import { Navigator } from './app/navigation/Navigator';
+
+window.React = React;
 
 // Keep the splash screen visible while we fetch resources
 preventAutoHideAsync();

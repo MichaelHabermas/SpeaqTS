@@ -25,7 +25,7 @@ export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps
     const postText: string = request?.post ?? '';
     const currCardText: string = currCardToChoose.cardText;
     const speechBubbleText: string = `${preText}${currCardText}${postText}`;
-    const isChallengeLevel: boolean = !!gameSettings.currentLevelNumber && gameSettings.currentLevelNumber % CHALLENGE_LEVEL_MULTIPLE === 0;
+    const isChallengeLevel: boolean = !!gameSettings.currentLevel && gameSettings.currentLevel % CHALLENGE_LEVEL_MULTIPLE === 0;
     const viewText = speechCount < 3 && isChallengeLevel ? '...' : speechBubbleText;
 
     // These throttles are needed to prevent the speech bubble from playing the audio multiple times on incorrect card choice

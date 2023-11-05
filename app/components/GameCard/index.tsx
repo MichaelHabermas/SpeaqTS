@@ -1,10 +1,10 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Animated, ImageStyle, Pressable, RegisteredStyle, View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
-import { ICard } from '../../ts/interfaces/ICard';
+import { IGameCard } from '../../ts/interfaces/ICard';
 
 type AnimatedStyle =
     | false
@@ -16,27 +16,32 @@ type AnimatedStyle =
     | undefined;
 
 interface IGameCardProps {
-    card: ICard;
+    card: IGameCard;
     handleCardTap: (cardText: string) => void;
 }
 
 export const GameCard = (props: IGameCardProps): JSX.Element => {
     const { card, handleCardTap } = props;
 
-    const { deckInPlay, currLearningLanguage } = useAppContext();
+    const { currentDeck } = useAppContext();
 
     const flipAnimation = useRef(new Animated.Value(0)).current;
 
     // TODO: type me please
     const isHidden: boolean = card.isFlipped;
-    let flipRotation = 0;
 
     // TODO: this may need a removeEventListener cleanup. Ask Shawn: console log then see if it stops
-    flipAnimation.addListener(({ value }) => (flipRotation = value));
+    // flipAnimation.addListener(({ value }) => (flipRotation = value));
+
+    useEffect(() => {
+        let flipRotation = 0;
+        const listenerId = flipAnimation.addListener(({ value }) => (flipRotation = value));
+        return () => flipAnimation.removeListener(listenerId);
+    }, []);
 
     useLayoutEffect(() => {
         flipToBack(flipAnimation);
-    }, [deckInPlay]);
+    }, [currentDeck]);
 
     const flipToFrontStyle: { transform: { rotateY: Animated.AnimatedInterpolation<string | number> }[] } = {
         transform: [
@@ -80,7 +85,7 @@ export const GameCard = (props: IGameCardProps): JSX.Element => {
         if (!card.isFlipped) {
             flipToFront(flipAnimation);
             card.isFlipped = true;
-            handleCardTap(card.languages[currLearningLanguage]);
+            handleCardTap(card.cardText);
         }
     };
 

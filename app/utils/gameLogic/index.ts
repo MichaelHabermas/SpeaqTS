@@ -1,44 +1,21 @@
-import { Deck } from '../../ts/enums/Deck';
-import { Language } from '../../ts/enums/Language';
-import { ICard } from '../../ts/interfaces/ICard';
-import { IGameDeck } from '../../ts/interfaces/IGameDeck';
+import { IGameCard } from '../../ts/interfaces/ICard';
 
 export const getRandomIdx = (length: number): number => Math.floor(Math.random() * length);
 
-export const shuffler = (deck: ICard[]): ICard[] => {
-    for (let i = deck.length - 1; i > 0; i--) {
+const shuffler = <T>(arr: T[]): T[] => {
+    for (let i = arr.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [deck[i], deck[j]] = [deck[j], deck[i]];
+        [arr[i], arr[j]] = [arr[j], arr[i]];
     }
-
-    return deck;
+    return arr;
 };
 
-export const deckShuffle = (deck: ICard[]): ICard[] => {
-    const newDeck = deck.map((card) => {
-        card.isFlipped = false;
-        return card;
-    });
-
+export const deckShuffle = (deck: IGameCard[]): IGameCard[] => {
+    const newDeck: IGameCard[] = deck.map((card) => ({ ...card, isFlipped: false }));
     return shuffler(newDeck);
 };
 
 // TODO: this will be a function to create a deck of random cards from...(selected or random decks?)
-export const selectCardsFromDecks = (language: Language, deck: ICard[], ...args): void => {
-    console.log(deck);
-};
-
-export const createDeckOptions = (): IGameDeck[] => {
-    const deckOptionsArray: string[] = Object.keys(Deck);
-    const currDeckOptions: IGameDeck[] = [];
-
-    deckOptionsArray.forEach((deckOption) => {
-        currDeckOptions.push({
-            name: Deck[deckOption],
-            unlocked: true,
-            completed: false,
-        });
-    });
-
-    return currDeckOptions;
-};
+// export const selectCardsFromDecks = (language: Language, deck: ICard[], ...args): void => {
+//     console.log(deck);
+// };

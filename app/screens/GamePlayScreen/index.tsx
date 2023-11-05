@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { assets } from '../../assets';
 import { GameCardsContainer } from '../../components/GameCardsContainer';
@@ -11,14 +11,14 @@ import { ScreenName } from '../../ts/enums/ScreenName';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { streak, currCardToChoose, resetGame, handleGameOver, handleCorrectCardChoice } = useAppContext();
+    const { streak, currCardToChoose, setCurrentGameDeck, resetGame, handleGameOver, handleCorrectCardChoice } = useAppContext();
 
     const [speechCount, setSpeechCount] = useState<number>(0);
 
     const handleNavButtonTap = (screen: ScreenName): void => {
         streak > 0 && navigation.navigate(screen);
     };
-    
+
     const handleCardTap = (cardText: string): void => {
         // prevents over-selecting cards
         if (streak <= 0) {
@@ -36,6 +36,10 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
             resetGame();
         }
     };
+
+    useEffect(() => {
+        setCurrentGameDeck();
+    }, []);
 
     return (
         <Screen>

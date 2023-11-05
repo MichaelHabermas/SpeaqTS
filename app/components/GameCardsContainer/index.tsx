@@ -10,13 +10,13 @@ interface IGameCardsContainer {
 
 export const GameCardsContainer = (props: IGameCardsContainer): JSX.Element => {
     const { handleCardTap } = props;
-    const { deckInPlay } = useAppContext();
+    const { currentDeck } = useAppContext();
 
     return (
         <View style={s.game_cards_container}>
             <FlatList
                 keyExtractor={({ id }): string => id}
-                data={deckInPlay}
+                data={currentDeck}
                 numColumns={3}
                 contentContainerStyle={s.contentContainerStyle}
                 columnWrapperStyle={s.columnWrapper}
