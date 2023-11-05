@@ -14,6 +14,7 @@ export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
 
     const { isProfileCreated } = useAppContext();
 
+    // TODO: fix this thrown error? Is it even a problem?
     const showTestButton = process.env.NODE_ENV === 'development';
     const { OptionsReset, UserProfile, LevelSelect, Test } = ScreenName;
 

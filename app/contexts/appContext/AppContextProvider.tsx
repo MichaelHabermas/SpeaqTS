@@ -116,8 +116,7 @@ const useProvideApp = (): IAppContext => {
         return currLevelOptions;
     };
 
-    const resetLevelOptions = (): void => { // TODO: check the level reset, shouldnt happen every start of game
-
+    const resetLevelOptions = (): void => { // TODO: check the level reset, shouldn't happen every start of game
         const newLevelOptions: IGameLevel[] = createDefaultLevelOptions();
         updateLevelOptions(newLevelOptions);
     };
@@ -212,7 +211,6 @@ const useProvideApp = (): IAppContext => {
         for (let i = CHALLENGE_LEVEL_MULTIPLE; i > LEVEL_MIN; i--) {
             const levelToAddIdx: number = ((currLvl ?? CHALLENGE_LEVEL_MULTIPLE) - i);
             const newRequests: ISentenceParts[] = levels?.[levelToAddIdx] ?? [];
-
             cumulativeRequests = [...cumulativeRequests, ...newRequests];
         }
 
@@ -228,6 +226,7 @@ const useProvideApp = (): IAppContext => {
             setRequests(currSentenceParts);
         }
     };
+
     useStorage({ appData, setAppData, resetGame });
 
     useEffect(() => {

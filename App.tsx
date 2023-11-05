@@ -3,10 +3,10 @@ import { useFonts } from 'expo-font';
 import { hideAsync, preventAutoHideAsync } from 'expo-splash-screen';
 import * as React from 'react';
 import { useCallback } from 'react';
-import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { assets } from './app/assets';
+import { AppLoading } from './app/components/AppLoading';
 import { ProvideAppContext } from './app/contexts/appContext/AppContextProvider';
 import { Navigator } from './app/navigation/Navigator';
 
@@ -30,8 +30,7 @@ const App = (): JSX.Element => {
     onLayoutRootView();
 
     if (!fontsLoaded || !assets?.menuAssets?.screenBGOverlay) {
-        // TODO: this is *bad* UX. Make a proper <AppLoading /> component
-        return <View />;
+        return <AppLoading />;
     }
 
     return (

@@ -27,11 +27,7 @@ export const GameCard = (props: IGameCardProps): JSX.Element => {
 
     const flipAnimation = useRef(new Animated.Value(0)).current;
 
-    // TODO: type me please
     const isHidden: boolean = card.isFlipped;
-
-    // TODO: this may need a removeEventListener cleanup. Ask Shawn: console log then see if it stops
-    // flipAnimation.addListener(({ value }) => (flipRotation = value));
 
     useEffect(() => {
         let flipRotation = 0;
