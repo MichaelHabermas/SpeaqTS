@@ -1,6 +1,5 @@
 import { FlashList } from '@shopify/flash-list';
 import { throttle } from 'lodash';
-import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import s from './styles';
@@ -25,12 +24,6 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
     const { handlePlayAudio } = useAudio();
     const { languageToLearn } = userProfile;
 
-    const [helpCards, setHelpCards] = useState<IGameCard[]>([]);
-
-    const updateHelpCards = (): void => {
-        setHelpCards(currentDeck);
-    };
-
     const handlePress = throttle((item: IGameCard): void => {
         if (languageToLearn) {
             const randNum: number = Math.floor(Math.random() * 2);
@@ -39,10 +32,6 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
             handlePlayAudio(item.cardText, voiceId);
         }
     }, 1000);
-
-    useEffect(() => {
-        updateHelpCards();
-    }, [currentDeck]);
 
     return (
         <Screen darkScreen style={s.help_screen_screen}>
@@ -55,13 +44,11 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
             />
             <View style={s.help_screen_container}>
                 <FlashList
-                    data={helpCards}
+                    data={currentDeck}
                     keyExtractor={({ id }): string => id}
                     showsVerticalScrollIndicator={false}
                     estimatedItemSize={12}
-                    renderItem={({ item }): JSX.Element =>
-                        (<HelpMenuItem card={item} onPress={handlePress} />)
-                    }
+                    renderItem={({ item }): JSX.Element => <HelpMenuItem card={item} onPress={handlePress} />}
                 />
             </View>
         </Screen>
