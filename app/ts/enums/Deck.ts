@@ -1,4 +1,4 @@
-export enum DeckName {
+export enum Deck {
     Numbers1 = 'NUMBERS_1',
     Numbers2 = 'NUMBERS_2',
     Numbers3 = 'NUMBERS_3',

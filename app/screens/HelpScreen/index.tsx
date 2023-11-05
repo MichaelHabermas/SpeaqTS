@@ -1,6 +1,5 @@
 import { FlashList } from '@shopify/flash-list';
 import { throttle } from 'lodash';
-import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import s from './styles';
@@ -10,8 +9,8 @@ import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { Gender } from '../../ts/enums/Gender';
-import { Language } from '../../ts/enums/Language';
-import { IHelpCard } from '../../ts/interfaces/IHelpCard';
+import { IGameCard } from '../../ts/interfaces/ICard';
+import { keysOf } from '../../ts/types/PickFromEnum';
 import { useAudio } from '../../utils/audioLogic/useAudio';
 import { getPollyVoice } from '../../utils/polly/pollyUtils';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
@@ -21,35 +20,18 @@ import { IScreenNavigationProps } from '../screenTypes';
 export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { t } = useTranslations();
 
+    const { currentDeck, userProfile } = useAppContext();
     const { handlePlayAudio } = useAudio();
-    const { deckInPlay, userProfile } = useAppContext();
     const { languageToLearn } = userProfile;
 
-    const [helpCards, setHelpCards] = useState<IHelpCard[]>([]);
-
-    const updateHelpCards = (): void => {
-        const currLanguageToLearn: Language = languageToLearn ?? Language.English;
-        const helpCards: IHelpCard[] = deckInPlay.map((card) => ({
-            id: card.id,
-            image: card.image,
-            name: card.languages[currLanguageToLearn],
-        }));
-
-        setHelpCards(helpCards);
-    };
-
-    const handlePress = throttle((item: IHelpCard): void => {
+    const handlePress = throttle((item: IGameCard): void => {
         if (languageToLearn) {
-            const randNum = Math.floor(Math.random() * 2);
-            const gender = [Gender.Female, Gender.Male][randNum];
+            const randNum: number = Math.floor(Math.random() * 2);
+            const gender = keysOf(Gender)[randNum] as Gender;
             const voiceId: PollyVoice = getPollyVoice(gender, languageToLearn);
-            handlePlayAudio(item.name, voiceId);
+            handlePlayAudio(item.cardText, voiceId);
         }
     }, 1000);
-
-    useEffect(() => {
-        updateHelpCards();
-    }, [deckInPlay]);
 
     return (
         <Screen darkScreen style={s.help_screen_screen}>
@@ -62,13 +44,11 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
             />
             <View style={s.help_screen_container}>
                 <FlashList
-                    data={helpCards}
+                    data={currentDeck}
                     keyExtractor={({ id }): string => id}
                     showsVerticalScrollIndicator={false}
                     estimatedItemSize={12}
-                    renderItem={({ item }): JSX.Element =>
-                        (<HelpMenuItem card={item} onPress={handlePress} />)
-                    }
+                    renderItem={({ item }): JSX.Element => <HelpMenuItem card={item} onPress={handlePress} />}
                 />
             </View>
         </Screen>

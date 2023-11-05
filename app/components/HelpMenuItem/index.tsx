@@ -2,12 +2,12 @@ import { Image, ImageStyle, StyleProp, TouchableOpacity, View } from 'react-nati
 
 import s from './styles';
 import { assets } from '../../assets';
-import { IHelpCard } from '../../ts/interfaces/IHelpCard';
+import { IGameCard } from '../../ts/interfaces/ICard';
 import Text, { FontEnum } from '../Text';
 
 interface IHelpMenuItemProps {
-    card: IHelpCard;
-    onPress: (item: IHelpCard) => void;
+    card: IGameCard;
+    onPress: (item: IGameCard) => void;
     fontFam?: FontEnum;
 }
 
@@ -19,7 +19,7 @@ export const HelpMenuItem = (props: IHelpMenuItemProps): JSX.Element => {
             <View style={s.help_menu_item_container}>
                 <View style={s.text_container}>
                     <Text fontFam={fontFam} style={s.help_menu_item_text}>
-                        {card.name}
+                        {card.cardText}
                     </Text>
                 </View>
                 <View style={s.card}>

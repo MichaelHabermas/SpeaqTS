@@ -17,7 +17,6 @@ export default StyleSheet.create({
     },
     level_option_selected_container: {
         backgroundColor: color.gold,
-        position: 'absolute',
         shadowColor: color.black,
         // shadowOffset: {
         //     width: 4,
@@ -32,6 +31,9 @@ export default StyleSheet.create({
         fontSize: baseUnit * 6,
         textAlign: 'center',
         width: '100%',
+    },
+    locked: { // TODO: fix me
+        backgroundColor: color.black,
     },
     red_text: {
         color: color.red,

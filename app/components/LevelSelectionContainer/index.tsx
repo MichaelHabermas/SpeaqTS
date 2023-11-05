@@ -6,21 +6,16 @@ import { LevelOption } from '../LevelOption';
 
 export const LevelSelectionContainer = (): JSX.Element => {
     const { levelOptions } = useAppContext();
-    
+
     return (
         <View style={s.level_selection_container}>
-            <FlatList 
-                keyExtractor={(item): string => String(item.level)} 
+            <FlatList
+                keyExtractor={(item): string => String(item.level)}
                 data={levelOptions}
                 numColumns={3}
                 showsVerticalScrollIndicator={false}
                 columnWrapperStyle={s.column_wrapper}
-                renderItem={({ item }): JSX.Element => (
-                    <LevelOption
-                        isSelected={item.isSelected}
-                        level={item.level}
-                    />
-                )}
+                renderItem={({ item }): JSX.Element => <LevelOption levelOption={item} />}
             />
         </View>
     );

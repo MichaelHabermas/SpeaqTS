@@ -2,42 +2,27 @@ import { Pressable, View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
-import { DeckName } from '../../ts/enums/DeckName';
+import { Deck } from '../../ts/enums/Deck';
+import { DeckNamesMap } from '../../utils/DeckNamesMap';
+import { useTranslations } from '../../utils/translations/useTranslations';
 import Text from '../Text';
 
-const DeckNamesMap: Record<DeckName, string> = {
-    [DeckName.Numbers1]: 'Numbers 1',
-    [DeckName.Numbers2]: 'Numbers 2',
-    [DeckName.Numbers3]: 'Numbers 3',
-    [DeckName.Animals1]: 'Animals 1',
-    [DeckName.Food1]: 'Food 1',
-    [DeckName.Feelings1]: 'Feelings 1',
-    [DeckName.Prepositions1]: 'Prepositions 1',
-    [DeckName.ShapesAndColors1]: 'Shapes and Colors 1',
-};
-
 interface DeckOptionProps {
-    name: DeckName;
-    isSelected?: boolean;
+    name: Deck;
 }
 
-export const DeckOption = ({ name, isSelected }: DeckOptionProps): JSX.Element => {
-    const { handleDeckSelection } = useAppContext();
+export const DeckOption = ({ name }: DeckOptionProps): JSX.Element => {
+    const { t } = useTranslations();
+    const { handleDeckSelection, gameSettings } = useAppContext();
 
-    const deckName = DeckNamesMap[name];
-    const textStyle = name === DeckName.ShapesAndColors1 ? { ...s.deck_option_text, ...s.small_text } : s.deck_option_text;
-    
+    const deckName: string = t(DeckNamesMap[name]);
+    const textStyle = name === Deck.ShapesAndColors1 ? { ...s.deck_option_text, ...s.small_text } : s.deck_option_text;
+    const isSelected: boolean = name === gameSettings.currentDeckName;
+
     return (
         <Pressable onPress={(): void => handleDeckSelection(name)}>
-            <View style={{ marginHorizontal: 10 }}>
-                <View style={[s.container, s.not_selected_container]}>
-                    <Text style={textStyle}>{deckName}</Text>
-                </View>
-                {isSelected && (
-                    <View style={[s.container, s.selected_container]}>
-                        <Text style={textStyle}>{deckName}</Text>
-                    </View>
-                )}
+            <View style={[s.container, isSelected ? s.selected_container : s.not_selected_container]}>
+                <Text style={textStyle}>{deckName}</Text>
             </View>
         </Pressable>
     );

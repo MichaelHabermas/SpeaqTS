@@ -1,5 +1,8 @@
-import { IAccessOptions } from './IAccessOptions';
+import { IAccessStatus } from './IAccessStatus';
 
-export interface IGameLevel extends IAccessOptions {
-    level: number;
+export type Stars = 0 | 1 | 2 | 3;
+
+export interface IGameLevel extends IAccessStatus {
+    level: string;
+    stars: Stars;
 }

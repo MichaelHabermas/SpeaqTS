@@ -1,74 +1,51 @@
 import { AppDataAction, AppDataActionType } from './AppDataAction';
 import { defaultAppData } from './defaultAppData';
-import { ICard } from '../../ts/interfaces/ICard';
+import { language_levels } from '../../data/language_levels';
 import { IGameDeck } from '../../ts/interfaces/IGameDeck';
 import { IGameLevel } from '../../ts/interfaces/IGameLevel';
 import { IGameSettings } from '../../ts/interfaces/IGameSettings';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { Decks, Levels } from '../../ts/types';
 
-interface IGameData {
-    levels: Levels; // level number: ILevel (stars, sentences, unlocked, completed)
-}
-
 export interface IAppData {
     userProfile: IUserProfile;
     gameSettings: IGameSettings;
-    // gameData: IGameData;
-    currentDeck: ICard[]; // does this belong in local storage?
+    levels: Levels | null;
     deckOptions: IGameDeck[];
     levelOptions: IGameLevel[];
-    decks: Decks; // TODO: need to deal with this, don't really use this
+    decks: Decks; // TODO: look at this, maybe only curr lang?
 }
 
 export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData => {
     switch (action.type) {
+        case AppDataActionType.FullDataReset: {
+            return { ...state, ...defaultAppData };
+        }
         case AppDataActionType.SetAppData: {
             return { ...state, ...action.payload };
-        }
-        case AppDataActionType.UpdateGameLevel: {
-            return {
-                ...state,
-                levelOptions: action.payload.levelOptions,
-                gameSettings: { ...state.gameSettings, currentLevel: action.payload.currentLevel },
-            };
-        }
-        case AppDataActionType.UpdateDeckSelection: {
-            return {
-                ...state,
-                gameSettings: { ...state.gameSettings, currentDeckName: action.payload.currentDeckName },
-                deckOptions: action.payload.deckOptions,
-            };
-        }
-        case AppDataActionType.IncrementGameLevel: {
-            return {
-                ...state,
-                gameSettings: { ...state.gameSettings, currentLevel: action.payload },
-            };
-        }
-        case AppDataActionType.ResetProfile: {
-            return {
-                ...state,
-                ...defaultAppData,
-            };
-        }
-        case AppDataActionType.UpdateCurrDeck: {
-            return {
-                ...state,
-                currentDeck: action.payload,
-            };
-        }
-        case AppDataActionType.UpdateLevelOptions: {
-            return {
-                ...state,
-                levelOptions: action.payload,
-            };
         }
         case AppDataActionType.UpdateUserProfile: {
             return {
                 ...state,
-                userProfile: action.payload,
+                userProfile: { ...state.userProfile, ...action.payload },
             };
+        }
+        case AppDataActionType.UpdateGameSettings: {
+            return {
+                ...state,
+                gameSettings: { ...state.gameSettings, ...action.payload },
+            };
+        }
+        case AppDataActionType.ResetLevels: {
+            return {
+                ...state,
+                levels: state.userProfile.languageToLearn
+                    ? language_levels[state.gameSettings.currentGame][state.userProfile.languageToLearn] // TODO: get language_levels from a call?
+                    : null,
+            };
+        }
+        case AppDataActionType.UpdateLevelOptions: {
+            return { ...state, levelOptions: action.payload };
         }
         default: {
             return state;

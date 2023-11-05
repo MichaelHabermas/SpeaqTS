@@ -14,8 +14,8 @@ export const DeckSelectionContainer = (): JSX.Element => {
                 keyExtractor={({ name }): string => name}
                 data={deckOptions}
                 showsVerticalScrollIndicator={false}
-                renderItem={({ item }): JSX.Element => <DeckOption name={item.name} isSelected={item.isSelected} />}
                 estimatedItemSize={10}
+                renderItem={({ item }): JSX.Element => (<DeckOption name={item.name} />)}
             />
         </View>
     );

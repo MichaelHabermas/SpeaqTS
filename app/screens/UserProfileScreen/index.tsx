@@ -25,7 +25,7 @@ import { IScreenNavigationProps } from '../screenTypes';
 export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { t } = useTranslations();
 
-    const { userProfile, updateUserProfile } = useAppContext();
+    const { updateUserProfile } = useAppContext();
 
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
     const [tempUserProfile, setTempUserProfile] = useState<IUserProfile>(defaultUserProfile);
@@ -41,10 +41,10 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
 
     const handleSaveProfile = (): void => {
         if (!tempUserProfile?.languageToLearn) {
-            return;
+            return; // TODO: also create an alert?
         }
 
-        updateUserProfile({ ...tempUserProfile, languageToLearn: tempUserProfile.languageToLearn });
+        updateUserProfile(tempUserProfile);
         navigation.navigate(ScreenName.LevelSelect);
     };
 
@@ -52,11 +52,11 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
         navigation.navigate(ScreenName.Start);
     };
 
-    const handleUpdate = throttle((item: string): void => {
+    const handleLanguageToLearnUpdate = throttle((item: string): void => {
         const langKey: Language | typeof CHOOSE_OPTION | undefined = getKeyByValue(LanguageNamesMap, item);
         const newLangToLearn: Language | null = !langKey || langKey === CHOOSE_OPTION ? null : langKey;
 
-        setTempUserProfile({ ...userProfile, languageToLearn: newLangToLearn });
+        setTempUserProfile((prev) => ({ ...prev, languageToLearn: newLangToLearn }));
     }, 200);
 
     return (
@@ -78,7 +78,8 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                     isModalVisible={isModalVisible}
                     setIsModalVisible={setIsModalVisible}
                 />
-                <VerticalSelector labelKey={'learning'} scrollOptions={scrollOptions} update={handleUpdate} />
+                <VerticalSelector labelKey={'learning'} scrollOptions={scrollOptions}
+                    update={handleLanguageToLearnUpdate} />
                 <View style={s.save_container}>
                     {tempUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} textKey={'save'} />}
                 </View>

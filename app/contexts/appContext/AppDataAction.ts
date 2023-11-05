@@ -1,30 +1,19 @@
 import { IAppData } from './appDataReducer';
-import { DeckName } from '../../ts/enums/DeckName';
-import { ICard } from '../../ts/interfaces/ICard';
-import { IGameDeck } from '../../ts/interfaces/IGameDeck';
 import { IGameLevel } from '../../ts/interfaces/IGameLevel';
+import { IGameSettings } from '../../ts/interfaces/IGameSettings';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 
 export enum AppDataActionType {
     SetAppData = 'SET_APP_DATA',
-    UpdateGameLevel = 'UPDATE_GAME_LEVEL',
-    UpdateDeckSelection = 'UPDATE_DECK_SELECTION',
-    ResetProfile = 'RESET_PROFILE',
-    IncrementGameLevel = 'INCREMENT_GAME_LEVEL',
-    UpdateCurrDeck = 'UPDATE_CURR_DECK',
+    UpdateGameSettings = 'UPDATE_GAME_SETTINGS',
+    FullDataReset = 'FULL_DATA_RESET',
+    ResetLevels = 'RESET_LEVELS',
     UpdateLevelOptions = 'UPDATE_LEVEL_OPTIONS',
     UpdateUserProfile = 'UPDATE_USER_PROFILE',
-    UpdateUserProgress = 'UPDATE_USER_PROGRESS',
 }
 
-export interface IDeckSelectionUpdate {
-    currentDeckName: DeckName;
-    deckOptions: IGameDeck[]
-}
-
-export interface IGameLevelUpdate {
-    currentLevel: number;
-    levelOptions: IGameLevel[]
+interface IFullDataReset {
+    type: AppDataActionType.FullDataReset;
 }
 
 interface ISetAppData {
@@ -32,28 +21,18 @@ interface ISetAppData {
     payload: IAppData;
 }
 
-interface IUpdateGameLevel {
-    type: AppDataActionType.UpdateGameLevel;
-    payload: IGameLevelUpdate;
+interface IUpdateUserProfile {
+    type: AppDataActionType.UpdateUserProfile;
+    payload: Partial<IUserProfile>;
 }
 
-interface IIncrementGameLevel {
-    type: AppDataActionType.IncrementGameLevel;
-    payload: number;
+interface IUpdateGameSettings {
+    type: AppDataActionType.UpdateGameSettings;
+    payload: Partial<IGameSettings>;
 }
 
-interface IUpdateDecks {
-    type: AppDataActionType.UpdateDeckSelection;
-    payload: IDeckSelectionUpdate;
-}
-
-interface IUpdateCurrDeck {
-    type: AppDataActionType.UpdateCurrDeck;
-    payload: ICard[];
-}
-
-interface IResetProfile {
-    type: AppDataActionType.ResetProfile;
+interface IResetLevels {
+    type: AppDataActionType.ResetLevels;
 }
 
 interface IUpdateLevelOptions {
@@ -61,17 +40,10 @@ interface IUpdateLevelOptions {
     payload: IGameLevel[];
 }
 
-interface IUpdateUserProfile {
-    type: AppDataActionType.UpdateUserProfile;
-    payload: IUserProfile;
-}
-
 export type AppDataAction =
     ISetAppData
-    | IUpdateGameLevel
+    | IUpdateGameSettings
     | IUpdateUserProfile
     | IUpdateLevelOptions
-    | IUpdateCurrDeck
-    | IUpdateDecks
-    | IResetProfile
-    | IIncrementGameLevel;
+    | IFullDataReset
+    | IResetLevels;

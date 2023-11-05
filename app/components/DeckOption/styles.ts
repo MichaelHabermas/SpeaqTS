@@ -8,6 +8,7 @@ const { color, font, baseUnit } = defaultTheme;
 export default StyleSheet.create({
     container: {
         ...baseContainer,
+        paddingHorizontal: 10,
     },
     deck_option_text: {
         ...transparentTextShadow,
@@ -21,7 +22,6 @@ export default StyleSheet.create({
     },
     selected_container: {
         backgroundColor: color.gold,
-        position: 'absolute',
         shadowColor: color.black,
         // shadowOffset: {
         //     width: 4,
