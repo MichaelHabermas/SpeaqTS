@@ -45,10 +45,7 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
             };
         }
         case AppDataActionType.UpdateLevelOptions: {
-            return {
-                ...state,
-                levelOptions: action.payload,
-            };
+            return { ...state, levelOptions: action.payload };
         }
         default: {
             return state;

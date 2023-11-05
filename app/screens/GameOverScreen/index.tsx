@@ -21,7 +21,7 @@ export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
         throw new Error('Current level number not set.');
     }
 
-    const nextLevel = currLevel + 1;
+    const nextLevel: number = currLevel + 1;
     const currLevelText: string = `${t('level')} ${currLevel}`;
     const completeText: string = `${t('complete')}`;
     const currDeckText: string = `${t('deck')}: ${gameSettings.currentDeckName}`;

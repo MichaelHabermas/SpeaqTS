@@ -116,7 +116,8 @@ const useProvideApp = (): IAppContext => {
         return currLevelOptions;
     };
 
-    const resetLevelOptions = (): void => {
+    const resetLevelOptions = (): void => { // TODO: check the level reset, shouldnt happen every start of game
+
         const newLevelOptions: IGameLevel[] = createDefaultLevelOptions();
         updateLevelOptions(newLevelOptions);
     };
@@ -184,7 +185,7 @@ const useProvideApp = (): IAppContext => {
         const levelOptionsUpdate: IGameLevel[] = levelOptions.map((lvl) => {
             if (currLvl === Number(lvl.level)) {
                 // same level
-                return { ...lvl, stars, completed: stars === 3 };
+                return { ...lvl, stars, completed: stars === 3 }; // TODO: create and handle star system
             } else if (currLvl + 1 === Number(lvl.level)) {
                 // level after
                 return { ...lvl, unlocked: true };
