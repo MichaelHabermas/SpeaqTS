@@ -16,6 +16,7 @@ export interface IAppContext {
     isProfileCreated: boolean;
     userProfile: IUserProfile;
     resetProfile: () => void;
+    resetLevelOptions: () => void;
 
     gameSettings: IGameSettings;
     incrementGameLevel: () => void;

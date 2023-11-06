@@ -15,7 +15,7 @@ export const DeckOption = ({ name }: DeckOptionProps): JSX.Element => {
     const { t } = useTranslations();
     const { handleDeckSelection, gameSettings } = useAppContext();
 
-    const deckName: string = t(DeckNamesMap[name]);
+    const deckName: string = t(`deck_names.${DeckNamesMap[name]}`);
     const textStyle = name === Deck.ShapesAndColors1 ? { ...s.deck_option_text, ...s.small_text } : s.deck_option_text;
     const isSelected: boolean = name === gameSettings.currentDeckName;
 

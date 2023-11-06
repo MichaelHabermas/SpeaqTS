@@ -25,7 +25,7 @@ import { IScreenNavigationProps } from '../screenTypes';
 export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { t } = useTranslations();
 
-    const { updateUserProfile } = useAppContext();
+    const { updateUserProfile, resetLevelOptions } = useAppContext();
 
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
     const [tempUserProfile, setTempUserProfile] = useState<IUserProfile>(defaultUserProfile);
@@ -43,7 +43,7 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
         if (!tempUserProfile?.languageToLearn) {
             return; // TODO: also create an alert?
         }
-
+        resetLevelOptions();
         updateUserProfile(tempUserProfile);
         navigation.navigate(ScreenName.LevelSelect);
     };

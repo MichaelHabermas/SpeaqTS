@@ -119,6 +119,7 @@ const useProvideApp = (): IAppContext => {
     const resetLevelOptions = (): void => { // TODO: check the level reset, shouldn't happen every start of game
         const newLevelOptions: IGameLevel[] = createDefaultLevelOptions();
         updateLevelOptions(newLevelOptions);
+        resetLevels();
     };
 
     const decrementStreak = (): void => setStreak((prev) => prev - 1);
@@ -237,12 +238,6 @@ const useProvideApp = (): IAppContext => {
         determineNextCard();
     }, [currentDeck]);
 
-    useEffect(() => {
-        if (userProfile.languageToLearn) {
-            resetLevelOptions();
-            resetLevels();
-        }
-    }, [userProfile.languageToLearn]);
 
     return {
         // app (maybe)
@@ -250,6 +245,7 @@ const useProvideApp = (): IAppContext => {
         isProfileCreated,
         resetProfile,
         updateUserProfile,
+        resetLevelOptions,
 
         // game (maybe)
         gameSettings,
