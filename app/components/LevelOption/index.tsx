@@ -11,8 +11,8 @@ interface ILevelOptionProps {
     levelOption: IGameLevel;
 }
 
-export const LevelOption = (props: ILevelOptionProps): JSX.Element => {
-    const { level, stars } = props.levelOption;
+export const LevelOption = ({ levelOption }: ILevelOptionProps): JSX.Element => {
+    const { level, stars, unlocked } = levelOption;
     const { handleLevelSelection, gameSettings } = useAppContext();
 
     const isSelected = Number(level) === gameSettings.currentLevel;
@@ -25,13 +25,15 @@ export const LevelOption = (props: ILevelOptionProps): JSX.Element => {
         </>
     );
 
-    // TODO: implement "locked" style
     return (
-        <Pressable onPress={(): void => handleLevelSelection(Number(level))}>
-            <View
-                style={[s.level_option_container, isSelected ? s.level_option_selected_container : s.level_option_not_selected_container]}>
-                {textContents}
-            </View>
-        </Pressable>
+        <View>
+            <Pressable onPress={(): void => handleLevelSelection(Number(level))}>
+                <View
+                    style={[s.level_option_container, isSelected ? s.level_option_selected_container : s.level_option_not_selected_container]}>
+                    {textContents}
+                </View>
+            </Pressable>
+            {!unlocked && <View style={[s.level_option_container, s.locked]} />}
+        </View>
     );
 };

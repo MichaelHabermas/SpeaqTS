@@ -6,12 +6,14 @@ import { Deck } from '../../ts/enums/Deck';
 import { DeckNamesMap } from '../../utils/DeckNamesMap';
 import { useTranslations } from '../../utils/translations/useTranslations';
 import Text from '../Text';
+import { IGameDeck } from '../../ts/interfaces/IGameDeck';
 
 interface DeckOptionProps {
-    name: Deck;
+    deckOption: IGameDeck;
 }
 
-export const DeckOption = ({ name }: DeckOptionProps): JSX.Element => {
+export const DeckOption = ({ deckOption }: DeckOptionProps): JSX.Element => {
+    const { name, unlocked} = deckOption;
     const { t } = useTranslations();
     const { handleDeckSelection, gameSettings } = useAppContext();
 
@@ -20,10 +22,13 @@ export const DeckOption = ({ name }: DeckOptionProps): JSX.Element => {
     const isSelected: boolean = name === gameSettings.currentDeckName;
 
     return (
-        <Pressable onPress={(): void => handleDeckSelection(name)}>
-            <View style={[s.container, isSelected ? s.selected_container : s.not_selected_container]}>
-                <Text style={textStyle}>{deckName}</Text>
-            </View>
-        </Pressable>
+        <View>
+            <Pressable onPress={(): void => handleDeckSelection(name)}>
+                <View style={[s.container, isSelected ? s.selected_container : s.not_selected_container]}>
+                    <Text style={textStyle}>{deckName}</Text>
+                </View>
+            </Pressable>
+            {!unlocked && <View style={[s.container, s.locked]} />}
+        </View>
     );
 };

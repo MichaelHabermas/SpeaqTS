@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { baseContainer, transparentTextShadow } from '../../styles/styles';
+import { baseContainer, lockedOption, transparentTextShadow } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
 const { color, font, baseUnit } = defaultTheme;
@@ -17,6 +17,9 @@ export default StyleSheet.create({
         paddingHorizontal: baseUnit,
         textAlign: 'center',
     },
+    locked: {
+        ...lockedOption,
+    },
     not_selected_container: {
         backgroundColor: color.white,
     },
@@ -32,5 +35,5 @@ export default StyleSheet.create({
     },
     small_text: {
         fontSize: 25,
-    },
+    }
 });

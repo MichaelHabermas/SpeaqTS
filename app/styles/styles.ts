@@ -27,6 +27,12 @@ export const fullSize: StyleSheetTypes = {
     width: '100%',
 };
 
+export const lockedOption: StyleSheetTypes = {
+    position: 'absolute',
+    backgroundColor: color.black,
+    opacity: 0.3
+};
+
 export const transparentTextShadow: StyleSheetTypes = {
     textShadowColor: color.black_transparent,
     textShadowOffset: {

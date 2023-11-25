@@ -15,7 +15,7 @@ export const DeckSelectionContainer = (): JSX.Element => {
                 data={deckOptions}
                 showsVerticalScrollIndicator={false}
                 estimatedItemSize={10}
-                renderItem={({ item }): JSX.Element => (<DeckOption name={item.name} />)}
+                renderItem={({ item }): JSX.Element => (<DeckOption deckOption={item} />)}
             />
         </View>
     );

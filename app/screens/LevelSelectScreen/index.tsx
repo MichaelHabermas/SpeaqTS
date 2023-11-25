@@ -15,6 +15,7 @@ import { IScreenNavigationProps } from '../screenTypes';
 
 export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { t } = useTranslations();
+    const { navigate } = navigation;
 
     const { gameSettings, resetGame, isGameInPlay } = useAppContext();
 
@@ -22,12 +23,12 @@ export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.E
     const [menuChoice, setMenuChoice] = useState<boolean>(true);
 
     const handleGoBack = (): void => {
-        navigation.navigate(ScreenName.Start);
+        navigate(ScreenName.Start);
     };
 
     const handleStartGame = (): void => {
         isGameInPlay.current = true;
-        navigation.navigate(ScreenName.GamePlay);
+        navigate(ScreenName.GamePlay);
         resetGame();
     };
 
