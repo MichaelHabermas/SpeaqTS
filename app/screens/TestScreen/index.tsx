@@ -5,6 +5,7 @@ import { assets } from '../../assets';
 import { ButtonMain } from '../../components/ButtonMain';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
+import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { useAudio } from '../../utils/audioLogic/useAudio';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
@@ -13,6 +14,7 @@ import { IScreenNavigationProps } from '../screenTypes';
 export const TestScreen = (props: IScreenNavigationProps): JSX.Element => {
     const { navigation } = props;
 
+    const { unlockAllLevelOptions } = useAppContext();
     const { handlePlayAudio } = useAudio();
 
     return (
@@ -27,6 +29,7 @@ export const TestScreen = (props: IScreenNavigationProps): JSX.Element => {
                     textKey={'test'}
                     onPress={(): Promise<void> => handlePlayAudio('Hello, this is just test.', PollyVoice.Joanna)}
                 />
+                <ButtonMain textKey={'unlock_levels'} onPress={unlockAllLevelOptions} />
             </View>
         </Screen>
     );

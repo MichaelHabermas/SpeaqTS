@@ -15,7 +15,8 @@ export const de = {
     },
     female: '[DE] Female',
     gender: '[DE] Gender',
-    gender_modal_text: '[DE] Some languages affect the words or conjugations they use, depending on the gender of the speaker and/or the responder.',
+    gender_modal_text:
+        '[DE] Some languages affect the words or conjugations they use, depending on the gender of the speaker and/or the responder.',
     help: '[DE] Help',
     learning: '[DE] Learning',
     level: '[DE] Level',
@@ -37,6 +38,7 @@ export const de = {
     start: 'Start',
     streak: '[DE] Streak',
     test: '[DE] TEST',
+    unlock_levels: '[DE] Unlock Levels',
     user_language: '[DE] User Lang',
     user_profile: '[DE] User Profile',
 } as const;

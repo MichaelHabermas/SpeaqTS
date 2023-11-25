@@ -12,7 +12,6 @@ import { Deck } from '../../ts/enums/Deck';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { IGameCard } from '../../ts/interfaces/ICard';
-import { ICardChoice } from '../../ts/interfaces/ICardChoice';
 import { ICharacter } from '../../ts/interfaces/ICharacter';
 import { IGameLevel, Stars } from '../../ts/interfaces/IGameLevel';
 import { IGameSettings } from '../../ts/interfaces/IGameSettings';
@@ -21,7 +20,7 @@ import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { Levels } from '../../ts/types';
 import { keysOf } from '../../ts/types/PickFromEnum';
 import { useStorage } from '../../utils/appStorage/useStorage';
-import { CHALLENGE_LEVEL_MULTIPLE, FULL_DECK_INDICES, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
+import { CHALLENGE_LEVEL_MULTIPLE, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
 import { deckShuffle, getRandomIdx } from '../../utils/gameLogic';
 
 const AppContext = createContext<IAppContext>({} as IAppContext);
@@ -37,11 +36,9 @@ const useProvideApp = (): IAppContext => {
     const currLvl: number = currentLevel ?? LEVEL_MIN;
 
     // TODO: Refactor to gameContext?
-    const initialIndex: number = getRandomIdx(INIT_STREAK);
     const currSentenceParts: ISentenceParts[] = levels?.[currLvl] ?? [];
 
-    const [remainingCardIndexes, setRemainingCardIndexes] = useState<number[]>(FULL_DECK_INDICES.filter((idx) => idx !== initialIndex));
-    const [currCardToChoose, setCurrCardToChoose] = useState<ICardChoice>({ cardText: '', cardIndex: 0 });
+    const [currCardToChoose, setCurrCardToChoose] = useState<IGameCard | undefined>();
     const [streak, setStreak] = useState<number>(INIT_STREAK);
     const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
     const [requests, setRequests] = useState<ISentenceParts[]>(currSentenceParts);
@@ -116,10 +113,16 @@ const useProvideApp = (): IAppContext => {
         return currLevelOptions;
     };
 
-    const resetLevelOptions = (): void => { // TODO: check the level reset, shouldn't happen every start of game
+    const resetLevelOptions = (): void => {
         const newLevelOptions: IGameLevel[] = createDefaultLevelOptions();
         updateLevelOptions(newLevelOptions);
         resetLevels();
+    };
+
+    // For testing purposes
+    const unlockAllLevelOptions = (): void => {
+        const newLevelOptions: IGameLevel[] = levelOptions.map((option) => ({ ...option, unlocked: true }));
+        updateLevelOptions(newLevelOptions);
     };
 
     const decrementStreak = (): void => setStreak((prev) => prev - 1);
@@ -128,14 +131,14 @@ const useProvideApp = (): IAppContext => {
 
     const shuffleDeck = (): void => setCurrentDeck(deckShuffle(currentDeck));
 
-    function createGameDeck(chosenDeck: Deck): IGameCard[] {
+    const createGameDeck = (chosenDeck: Deck): IGameCard[] => {
         return decks[chosenDeck].map(({ id, image, languages }) => ({
             id,
             image,
             cardText: languages[currLearningLanguage],
             isFlipped: false,
         }));
-    }
+    };
 
     const setCurrentGameDeck = (): void => {
         if (currentDeckName) {
@@ -146,7 +149,6 @@ const useProvideApp = (): IAppContext => {
 
     const shuffleDeckAndReset = (): void => {
         shuffleDeck();
-        setRemainingCardIndexes(FULL_DECK_INDICES);
         resetStreak();
     };
 
@@ -155,17 +157,14 @@ const useProvideApp = (): IAppContext => {
         setRequestIdx(randomIdx);
     };
 
-    const determineNextCard = (deckIndices?: number[]): void => {
-        const currIndices: number[] = deckIndices ?? remainingCardIndexes;
-        const numOfCards: number = currIndices.length;
-        const randomIdx: number = getRandomIdx(numOfCards);
-        const randomCardIdx: number = numOfCards === INIT_STREAK ? randomIdx : currIndices[randomIdx];
-        const newCardText: string | undefined = currentDeck[randomCardIdx]?.cardText;
+    const determineNextCard = (): void => {
+        const currentAvailableCards: IGameCard[] = currentDeck.map((c) => (c.isFlipped ? null : c)).filter((c): c is IGameCard => !!c);
+        const randomIdx: number = getRandomIdx(currentAvailableCards.length);
+        const newCardToChoose: IGameCard | undefined = currentAvailableCards[randomIdx];
 
-        if (newCardText) {
-            requests.length > 0 && setRandomRequestIdx();
-            setRemainingCardIndexes(currIndices.filter((num) => num !== randomCardIdx));
-            setCurrCardToChoose({ cardText: newCardText, cardIndex: randomCardIdx });
+        if (newCardToChoose) {
+            requests.length > 1 && setRandomRequestIdx();
+            setCurrCardToChoose(newCardToChoose);
         }
     };
 
@@ -210,7 +209,7 @@ const useProvideApp = (): IAppContext => {
         let cumulativeRequests: ISentenceParts[] = [];
 
         for (let i = CHALLENGE_LEVEL_MULTIPLE; i > LEVEL_MIN; i--) {
-            const levelToAddIdx: number = ((currLvl ?? CHALLENGE_LEVEL_MULTIPLE) - i);
+            const levelToAddIdx: number = (currLvl ?? CHALLENGE_LEVEL_MULTIPLE) - i;
             const newRequests: ISentenceParts[] = levels?.[levelToAddIdx] ?? [];
             cumulativeRequests = [...cumulativeRequests, ...newRequests];
         }
@@ -237,7 +236,6 @@ const useProvideApp = (): IAppContext => {
     useEffect(() => {
         determineNextCard();
     }, [currentDeck]);
-
 
     return {
         // app (maybe)
@@ -267,6 +265,7 @@ const useProvideApp = (): IAppContext => {
         handleGameOver,
         handleCorrectCardChoice,
         currLearningLanguage,
+        unlockAllLevelOptions,
     };
 };
 

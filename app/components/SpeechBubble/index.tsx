@@ -23,10 +23,14 @@ export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps
     const request: ISentenceParts | undefined = requests[requestIdx];
     const preText: string = request?.pre ?? '';
     const postText: string = request?.post ?? '';
-    const currCardText: string = currCardToChoose.cardText;
+    const currCardText: string | undefined = currCardToChoose?.cardText;
     const speechBubbleText: string = `${preText}${currCardText}${postText}`;
     const isChallengeLevel: boolean = !!gameSettings.currentLevel && gameSettings.currentLevel % CHALLENGE_LEVEL_MULTIPLE === 0;
-    const viewText = speechCount < 3 && isChallengeLevel ? '...' : speechBubbleText;
+    const viewText: string = speechCount < 3 && isChallengeLevel ? '...' : speechBubbleText;
+
+    if (languageToLearn && !currCardText) {
+        throw new Error('Card Text not found');
+    }
 
     // These throttles are needed to prevent the speech bubble from playing the audio multiple times on incorrect card choice
     const handleBubbleSpeech = throttle((incrementSpeechCount: boolean = false): void => {

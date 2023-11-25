@@ -1,4 +1,4 @@
-import { useEffect, useState, Dispatch, SetStateAction } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 
 import { assets } from '../../assets';
 import { GameCardsContainer } from '../../components/GameCardsContainer';
@@ -8,18 +8,19 @@ import { SpeechBubble } from '../../components/SpeechBubble';
 import { StreakTracker } from '../../components/StreakTracker';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ScreenName } from '../../ts/enums/ScreenName';
-import { IScreenNavigationProps } from '../screenTypes';
 import { isStar, Stars } from '../../ts/interfaces/IGameLevel';
 import { CHALLENGE_LEVEL_MULTIPLE } from '../../utils/constants';
+import { IScreenNavigationProps } from '../screenTypes';
 
 export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
-    const { streak, gameSettings, levelOptions, currCardToChoose, setCurrentGameDeck, resetGame, handleGameOver, handleCorrectCardChoice } = useAppContext();
+    const { streak, gameSettings, levelOptions, currCardToChoose, setCurrentGameDeck, resetGame, handleGameOver, handleCorrectCardChoice } =
+        useAppContext();
 
     const [speechCount, setSpeechCount] = useState<number>(0);
-    const [gameStars, setGameStars] = useState<Stars>(3)
-    const [helpClicks, setHelpClicks] = useState<number>(0)
-    const [challengeHelpClicks, setChallengeHelpClicks] = useState<number>(0)
-    const [wrongChoiceClicks, setWrongChoiceClicks] = useState<number>(0)
+    const [gameStars, setGameStars] = useState<Stars>(3);
+    const [, setHelpClicks] = useState<number>(0);
+    const [, setChallengeHelpClicks] = useState<number>(0);
+    const [, setWrongChoiceClicks] = useState<number>(0);
 
     const isChallengeLevel: boolean = !!gameSettings.currentLevel && gameSettings.currentLevel % CHALLENGE_LEVEL_MULTIPLE === 0;
 
@@ -31,17 +32,17 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
         setGameStars((prev) => {
             const newStarVal = prev - 1;
             return isStar(newStarVal) ? newStarVal : 0;
-        })
-    }
+        });
+    };
 
-    const updateStars = (setState: Dispatch<SetStateAction<number>>) => {
+    const updateStars = (setState: Dispatch<SetStateAction<number>>): void => {
         setState((prev) => {
             if (gameStars > 0 && prev >= 1) {
                 decrementGameStars();
             }
-            return prev < 1 ? prev + 1 : 0
-        })
-    }
+            return prev < 1 ? prev + 1 : 0;
+        });
+    };
 
     const handleCardTap = (cardText: string): void => {
         // prevents over-selecting cards
@@ -49,12 +50,12 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
             return;
         }
 
-        const isCorrectChoice = cardText === currCardToChoose.cardText;
+        const isCorrectChoice = cardText === currCardToChoose?.cardText;
         const isLastCard = streak <= 1;
         setSpeechCount(0);
 
         if (isCorrectChoice && isLastCard) {
-            const currentLevelStars: Stars = levelOptions.find((lvl) => Number(lvl.level) === gameSettings.currentLevel)?.stars ?? 0
+            const currentLevelStars: Stars = levelOptions.find((lvl) => Number(lvl.level) === gameSettings.currentLevel)?.stars ?? 0;
             const newStars: Stars = gameStars > currentLevelStars ? gameStars : currentLevelStars;
 
             handleGameOver(navigation, newStars);
@@ -70,11 +71,11 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
     const handleHelpBtn = (): void => {
         updateStars(setHelpClicks);
         handleNavButtonTap(ScreenName.Help);
-    }
+    };
 
     const handleOptionsBtn = (): void => {
-        handleNavButtonTap(ScreenName.Options)
-    }
+        handleNavButtonTap(ScreenName.Options);
+    };
 
     useEffect(() => {
         setCurrentGameDeck();
