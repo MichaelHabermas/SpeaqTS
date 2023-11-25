@@ -198,9 +198,9 @@ const useProvideApp = (): IAppContext => {
         updateLevelOptions(levelOptionsUpdate);
     };
 
-    const handleGameOver = (navigation: Navigation): void => {
+    const handleGameOver = (navigation: Navigation, stars: Stars): void => {
         isGameInPlay.current = false;
-        updateLevel(3);
+        updateLevel(stars);
         decrementStreak();
         resetGame();
         setTimeout(() => navigation.navigate(ScreenName.GameOver), 500);

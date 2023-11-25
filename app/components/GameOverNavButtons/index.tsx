@@ -9,7 +9,7 @@ import { IScreenNavigationProps } from '../../screens/screenTypes';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { NavButton } from '../NavButton';
 
-export const NavButtonSection = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const GameOverNavButtons = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { incrementGameLevel, resetGame, isGameInPlay } = useAppContext();
 
     const handleNavigation = (route: ScreenName, shouldProgress: boolean): void => {

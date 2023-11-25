@@ -2,7 +2,7 @@ import { Image, View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
-import { NavButtonSection } from '../../components/NavButtonSection';
+import { GameOverNavButtons } from '../../components/GameOverNavButtons';
 import { Screen } from '../../components/Screen';
 import Text from '../../components/Text';
 import { TriStarContainer } from '../../components/TriStarContainer';
@@ -26,7 +26,7 @@ export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
     const completeText: string = `${t('complete')}`;
     const currDeckText: string = `${t('deck')}: ${gameSettings.currentDeckName}`;
     const nextLevelText: string = `${t('next_level')}: ${nextLevel}`;
-    const starsText: string = `${t('stars')}: ${levelOptions[currLevel].stars}`;
+    const starsText: string = `${t('stars')}: ${levelOptions[currLevel - 1].stars}`;
 
     /**
      * TODO: this screen needs a LOT of work
@@ -52,7 +52,7 @@ export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
                     <Text style={s.game_over_text}>{nextLevelText}</Text>
                 </View>
             </View>
-            <NavButtonSection navigation={navigation} />
+            <GameOverNavButtons navigation={navigation} />
         </Screen>
     );
 };

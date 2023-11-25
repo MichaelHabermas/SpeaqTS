@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { transparentTextShadow } from '../../styles/styles';
+import { lockedOption, transparentTextShadow } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
 const { color, baseUnit } = defaultTheme;
@@ -32,8 +32,8 @@ export default StyleSheet.create({
         textAlign: 'center',
         width: '100%',
     },
-    locked: { // TODO: fix me
-        backgroundColor: color.black,
+    locked: {
+        ...lockedOption,
     },
     red_text: {
         color: color.red,

@@ -17,9 +17,9 @@ interface ISpeechBubbleProps {
 
 export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps): JSX.Element => {
     const { speaker, currCardToChoose, requests, requestIdx, userProfile, gameSettings, isGameInPlay } = useAppContext();
+    const { languageToLearn } = userProfile;
     const { handlePlayAudio } = useAudio();
 
-    const { languageToLearn } = userProfile;
     const request: ISentenceParts | undefined = requests[requestIdx];
     const preText: string = request?.pre ?? '';
     const postText: string = request?.post ?? '';
@@ -29,13 +29,15 @@ export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps
     const viewText = speechCount < 3 && isChallengeLevel ? '...' : speechBubbleText;
 
     // These throttles are needed to prevent the speech bubble from playing the audio multiple times on incorrect card choice
-    const handleBubbleSpeech = throttle((): void => {
+    const handleBubbleSpeech = throttle((incrementSpeechCount: boolean = false): void => {
         if (!languageToLearn) {
             throw new Error('Language to learn is not defined');
         }
-        setSpeechCount((prev) => prev + 1);
+
         const voiceId: PollyVoice = speaker.voice[languageToLearn];
+
         handlePlayAudio(speechBubbleText, voiceId);
+        incrementSpeechCount && setSpeechCount((prev) => prev + 1);
     }, 500);
 
     useEffect(() => {
@@ -46,7 +48,7 @@ export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps
 
     return (
         <View style={s.speaker}>
-            <TouchableOpacity onPress={handleBubbleSpeech}>
+            <TouchableOpacity onPress={(): void => handleBubbleSpeech(true)}>
                 <Image style={s.speaker_image as StyleProp<ImageStyle>} source={speaker.image} />
                 <View style={s.speaker_text_container}>
                     <Text style={s.speaker_text}>{viewText}</Text>
