@@ -27,10 +27,7 @@ export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps
     const speechBubbleText: string = `${preText}${currCardText}${postText}`;
     const isChallengeLevel: boolean = !!gameSettings.currentLevel && gameSettings.currentLevel % CHALLENGE_LEVEL_MULTIPLE === 0;
     const viewText: string = speechCount < 3 && isChallengeLevel ? '...' : speechBubbleText;
-
-    if (languageToLearn && !currCardText) {
-        throw new Error('Card Text not found');
-    }
+    const isGameNotReady: boolean = !!languageToLearn && !currCardText;
 
     // These throttles are needed to prevent the speech bubble from playing the audio multiple times on incorrect card choice
     const handleBubbleSpeech = throttle((incrementSpeechCount: boolean = false): void => {
@@ -50,7 +47,9 @@ export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps
         }
     }, [speechBubbleText]);
 
-    return (
+    return isGameNotReady ? (
+        <View />
+    ) : (
         <View style={s.speaker}>
             <TouchableOpacity onPress={(): void => handleBubbleSpeech(true)}>
                 <Image style={s.speaker_image as StyleProp<ImageStyle>} source={speaker.image} />
