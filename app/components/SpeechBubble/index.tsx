@@ -1,10 +1,11 @@
 import { throttle } from 'lodash';
 import { Dispatch, SetStateAction, useEffect } from 'react';
-import { Image, ImageStyle, StyleProp, TouchableOpacity, View } from 'react-native';
+import { Image, TouchableOpacity, View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
+import { styleProps } from '../../ts/types/styleProps';
 import { useAudio } from '../../utils/audioLogic/useAudio';
 import { CHALLENGE_LEVEL_MULTIPLE } from '../../utils/constants';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
@@ -52,7 +53,7 @@ export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps
     ) : (
         <View style={s.speaker}>
             <TouchableOpacity onPress={(): void => handleBubbleSpeech(true)}>
-                <Image style={s.speaker_image as StyleProp<ImageStyle>} source={speaker.image} />
+                <Image style={s.speaker_image as styleProps} source={speaker.image} />
                 <View style={s.speaker_text_container}>
                     <Text style={s.speaker_text}>{viewText}</Text>
                 </View>

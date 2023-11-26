@@ -1,18 +1,18 @@
 import { StyleSheet } from 'react-native';
 
-// import { border } from '../../styles/styles';
-// TODO: Use "gap"  here when changing to rn>=0.70"
+const cardGap = 10;
 
 export default StyleSheet.create({
     columnWrapper: {
-        justifyContent: 'space-between',
+        gap: cardGap,
+    },
+    container: {
+        width: '90%',
     },
     contentContainerStyle: {
-    },
-    game_cards_container: {
-        alignSelf: 'center',
-        justifyContent: 'space-between',
-        padding: 5, // gap
-        width: '76%', // gap
+        alignItems: 'center',
+        gap: cardGap,
+        height: '80%',
+        justifyContent: 'center',
     },
 });

@@ -1,4 +1,4 @@
-import { FlatList, View } from 'react-native';
+import { FlatList } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
@@ -13,16 +13,15 @@ export const GameCardsContainer = (props: IGameCardsContainer): JSX.Element => {
     const { currentDeck } = useAppContext();
 
     return (
-        <View style={s.game_cards_container}>
-            <FlatList
-                keyExtractor={({ id }): string => id}
-                data={currentDeck}
-                numColumns={3}
-                contentContainerStyle={s.contentContainerStyle}
-                columnWrapperStyle={s.columnWrapper}
-                scrollEnabled={false}
-                renderItem={({ item }): JSX.Element => <GameCard card={item} handleCardTap={handleCardTap} />}
-            />
-        </View>
+        <FlatList
+            style={s.container}
+            keyExtractor={({ id }): string => id}
+            data={currentDeck}
+            numColumns={3}
+            contentContainerStyle={s.contentContainerStyle}
+            columnWrapperStyle={s.columnWrapper}
+            scrollEnabled={false}
+            renderItem={({ item }): JSX.Element => <GameCard card={item} handleCardTap={handleCardTap} />}
+        />
     );
 };

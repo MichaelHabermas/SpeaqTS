@@ -20,7 +20,7 @@ export default StyleSheet.create({
     main_button: {
         ...centered,
         borderRadius: baseUnit,
-        marginVertical: baseUnit,
+        marginVertical: baseUnit, // TODO: remove all margins
         width: '100%',
     },
     text: {

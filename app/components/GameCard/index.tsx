@@ -1,19 +1,11 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { Animated, ImageStyle, Pressable, RegisteredStyle, View } from 'react-native';
+import { Animated, Pressable, View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { IGameCard } from '../../ts/interfaces/ICard';
-
-type AnimatedStyle =
-    | false
-    | RegisteredStyle<ImageStyle>
-    | Animated.Value
-    | Animated.AnimatedInterpolation<string | number>
-    | Animated.WithAnimatedObject<ImageStyle>
-    | null
-    | undefined;
+import { AnimatedStyle } from '../../ts/types/AnimatedStyle';
 
 interface IGameCardProps {
     card: IGameCard;
@@ -28,6 +20,10 @@ export const GameCard = (props: IGameCardProps): JSX.Element => {
     const flipAnimation = useRef(new Animated.Value(0)).current;
 
     const isHidden: boolean = card.isFlipped;
+    const flipToFrontStyle: { transform: { rotateY: Animated.AnimatedInterpolation<string | number> }[] } = {
+        transform: [{ rotateY: flipAnimation.interpolate({ inputRange: [0, 180], outputRange: ['0deg', '180deg'] }) }],
+    };
+    const frontStyle = { ...s.game_card, ...flipToFrontStyle, ...(isHidden && s.hidden_card) } as AnimatedStyle;
 
     useEffect(() => {
         let flipRotation = 0;
@@ -38,17 +34,6 @@ export const GameCard = (props: IGameCardProps): JSX.Element => {
     useLayoutEffect(() => {
         flipToBack(flipAnimation);
     }, [currentDeck]);
-
-    const flipToFrontStyle: { transform: { rotateY: Animated.AnimatedInterpolation<string | number> }[] } = {
-        transform: [
-            {
-                rotateY: flipAnimation.interpolate({
-                    inputRange: [0, 180],
-                    outputRange: ['0deg', '180deg'],
-                }),
-            },
-        ],
-    };
 
     const flipToBackStyle: { transform: { rotateY: Animated.AnimatedInterpolation<string | number> }[] } = {
         transform: [
@@ -88,32 +73,9 @@ export const GameCard = (props: IGameCardProps): JSX.Element => {
     return (
         <View style={s.game_card_container}>
             <Pressable onPress={handleValidCardFlip}>
-                <Animated.Image
-                    style={{ ...flipToBackStyle } as AnimatedStyle}
-                    source={assets.cards.otherCards.cBack}
-                />
-                <Animated.Image
-                    style={
-                        {
-                            ...s.game_card,
-                            ...s.game_card_front,
-                            ...flipToFrontStyle,
-                            ...(isHidden && s.hidden_card),
-                        } as AnimatedStyle
-                    }
-                    source={assets.cards.otherCards.cFront}
-                />
-                <Animated.Image
-                    style={
-                        {
-                            ...s.game_card,
-                            ...s.game_card_front,
-                            ...flipToFrontStyle,
-                            ...(isHidden && s.hidden_card),
-                        } as AnimatedStyle
-                    }
-                    source={card.image}
-                />
+                <Animated.Image style={{ ...flipToBackStyle } as AnimatedStyle} source={assets.cards.otherCards.cBack} />
+                <Animated.Image style={frontStyle} source={assets.cards.otherCards.cFront} />
+                <Animated.Image style={frontStyle} source={card.image} />
             </Pressable>
         </View>
     );

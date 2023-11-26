@@ -5,7 +5,6 @@ import { defaultTheme } from '../../styles/themes';
 
 const { color, baseUnit } = defaultTheme;
 
-// TODO: use "gap" instead of "margin" for spacing
 export default StyleSheet.create({
     level_option_container: {
         borderRadius: baseUnit * 1.5,

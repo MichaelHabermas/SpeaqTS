@@ -20,7 +20,7 @@ export default StyleSheet.create({
         color: color.white,
         fontSize: 60,
         lineHeight: 60,
-        marginTop: 80,
+        marginTop: 80, // TODO: remove all margins
         paddingTop: 20,
         textAlign: 'center',
     },

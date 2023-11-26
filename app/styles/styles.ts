@@ -30,7 +30,7 @@ export const fullSize: StyleSheetTypes = {
 export const lockedOption: StyleSheetTypes = {
     position: 'absolute',
     backgroundColor: color.black,
-    opacity: 0.3
+    opacity: 0.3,
 };
 
 export const transparentTextShadow: StyleSheetTypes = {
@@ -46,7 +46,7 @@ export const baseContainer: StyleSheetTypes = {
     borderRadius: 15,
     height: 70,
     justifyContent: 'center',
-    marginBottom: baseUnit,
+    marginBottom: baseUnit, // TODO: remove all margins
     width: '100%',
 };
 

@@ -20,14 +20,14 @@ export default StyleSheet.create({
         color: color.white,
         fontSize: 60,
         lineHeight: 60,
-        marginTop: 80,
+        marginTop: 80, // TODO: remove all margins
         paddingTop: 20,
         textAlign: 'center',
     },
     options_screen_sub_message: {
         color: color.gold,
         fontSize: 19,
-        marginBottom: 100,
+        marginBottom: 100, // TODO: remove all margins
         textAlign: 'center',
     },
 });

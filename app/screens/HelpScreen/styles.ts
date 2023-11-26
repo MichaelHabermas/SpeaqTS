@@ -7,7 +7,7 @@ export default StyleSheet.create({
         alignSelf: 'center',
         bottom: 0,
         height: '90%',
-        marginBottom: platformBottom,
+        marginBottom: platformBottom, // TODO: remove all margins
         position: 'absolute',
         width: '90%',
     },

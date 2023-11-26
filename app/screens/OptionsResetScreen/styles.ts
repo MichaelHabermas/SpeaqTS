@@ -16,8 +16,8 @@ export default StyleSheet.create({
         color: color.white,
         fontSize: 50,
         lineHeight: 60,
-        marginBottom: 20,
-        marginTop: 30,
+        marginBottom: 20, // TODO: remove all margins
+        marginTop: 30, // TODO: remove all margins
         paddingTop: 20,
         textAlign: 'center',
         width: '90%',
@@ -29,7 +29,7 @@ export default StyleSheet.create({
     sub_message: {
         color: color.gold,
         fontSize: 19,
-        marginBottom: 70,
+        marginBottom: 70, // TODO: remove all margins
         textAlign: 'center',
         width: '90%',
     },

@@ -15,11 +15,11 @@ export default StyleSheet.create({
     },
     centered_view: {
         ...flexCentered,
-        marginBottom: 22,
+        marginBottom: 22, // TODO: remove all margins
     },
     modal_text: {
         fontSize: baseUnit * 2.5,
-        marginBottom: baseUnit * 1.5,
+        marginBottom: baseUnit * 1.5, // TODO: remove all margins
         paddingHorizontal: 10,
         paddingVertical: 15,
     },
@@ -27,7 +27,7 @@ export default StyleSheet.create({
         alignItems: 'center',
         backgroundColor: color.gorse,
         borderRadius: baseUnit * 2,
-        margin: baseUnit * 2,
+        margin: baseUnit * 2, // TODO: remove all margins
         padding: 15,
         shadowColor: color.black,
         // shadowOffset: {

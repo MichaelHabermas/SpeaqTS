@@ -8,7 +8,7 @@ const { color, spacing, font } = defaultTheme;
 export default StyleSheet.create({
     banner_container: {
         height: '35%',
-        marginTop: '5%',
+        marginTop: '5%', // TODO: remove all margins
         width: '100%',
     },
     banner_text: {
@@ -19,7 +19,7 @@ export default StyleSheet.create({
     banner_text_container: {
         ...centered,
         height: '100%',
-        marginTop: '5%',
+        marginTop: '5%', // TODO: remove all margins
         width: '100%',
     },
     blue_banner: {
@@ -42,7 +42,7 @@ export default StyleSheet.create({
     },
     game_over_text: {
         fontSize: font.L,
-        marginVertical: spacing.M,
+        marginVertical: spacing.M, // TODO: remove all margins
     },
     game_over_text_container: {
         ...flexCentered,

@@ -29,6 +29,7 @@ export const ScreenHeader = (props: IScreenHeader): JSX.Element => {
         titleOffset,
     } = props;
 
+    // TODO: remove all margins
     return (
         <View style={s.screen_header_container}>
             {showTitle && (
@@ -36,12 +37,8 @@ export const ScreenHeader = (props: IScreenHeader): JSX.Element => {
                     {title}
                 </Text>
             )}
-            {showLeftButton && (
-                <NavButton icon={navLeftIcon} onPress={navLeft} positionAndSize={[s.button_pos, s.left_button]} />
-            )}
-            {showRightButton && (
-                <NavButton icon={navRightIcon} onPress={navRight} positionAndSize={[s.button_pos, s.right_button]} />
-            )}
+            {showLeftButton && <NavButton icon={navLeftIcon} onPress={navLeft} positionAndSize={[s.button_pos, s.left_button]} />}
+            {showRightButton && <NavButton icon={navRightIcon} onPress={navRight} positionAndSize={[s.button_pos, s.right_button]} />}
         </View>
     );
 };

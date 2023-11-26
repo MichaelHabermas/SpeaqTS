@@ -7,7 +7,7 @@ export default StyleSheet.create({
         alignSelf: 'center',
         bottom: -10,
         height: 170,
-        marginBottom: Platform.OS === 'ios' ? -30 : 0, // adjust to Constant
+        marginBottom: Platform.OS === 'ios' ? -30 : 0, // adjust to Constant // TODO: remove all margins
         position: 'absolute',
         width: '100%',
     },

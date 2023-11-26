@@ -8,7 +8,7 @@ const { color } = defaultTheme;
 export default StyleSheet.create({
     card: {
         height: '100%',
-        marginRight: 10,
+        marginRight: 10, // TODO: remove all margins
         shadowColor: color.black,
         // shadowOffset: {
         //     width: 2,

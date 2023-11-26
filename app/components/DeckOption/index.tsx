@@ -3,17 +3,17 @@ import { Pressable, View } from 'react-native';
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { Deck } from '../../ts/enums/Deck';
+import { IGameDeck } from '../../ts/interfaces/IGameDeck';
 import { DeckNamesMap } from '../../utils/DeckNamesMap';
 import { useTranslations } from '../../utils/translations/useTranslations';
 import Text from '../Text';
-import { IGameDeck } from '../../ts/interfaces/IGameDeck';
 
 interface DeckOptionProps {
     deckOption: IGameDeck;
 }
 
 export const DeckOption = ({ deckOption }: DeckOptionProps): JSX.Element => {
-    const { name, unlocked} = deckOption;
+    const { name, unlocked } = deckOption;
     const { t } = useTranslations();
     const { handleDeckSelection, gameSettings } = useAppContext();
 

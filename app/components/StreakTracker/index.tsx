@@ -11,7 +11,9 @@ export const StreakTracker = (): JSX.Element => {
 
     return (
         <View style={s.streak_container}>
-            <Text style={s.streak_text}>{`${t('streak')}: ${streak}`}</Text>
+            <View style={s.streak_bubble}>
+                <Text style={s.streak_text}>{`${t('streak')}: ${streak}`}</Text>
+            </View>
         </View>
     );
 };

@@ -1,5 +1,7 @@
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { View } from 'react-native';
 
+import s from './styles';
 import { assets } from '../../assets';
 import { GameCardsContainer } from '../../components/GameCardsContainer';
 import { Screen } from '../../components/Screen';
@@ -99,9 +101,11 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
                 navRight={handleHelpBtn}
                 navRightIcon={assets.buttons.helpIconLight}
             />
-            <StreakTracker />
-            <GameCardsContainer handleCardTap={handleCardTap} />
-            <SpeechBubble speechCount={speechCount} setSpeechCount={setSpeechCount} />
+            <View style={s.view}>
+                <StreakTracker />
+                <GameCardsContainer handleCardTap={handleCardTap} />
+                <SpeechBubble speechCount={speechCount} setSpeechCount={setSpeechCount} />
+            </View>
         </Screen>
     );
 };
