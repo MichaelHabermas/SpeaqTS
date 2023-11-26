@@ -2,30 +2,30 @@ import { Image, View, ViewStyle } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
+import { imageStyleProps } from '../../ts/types/imageStyleProps';
 
-// why optional
 interface IStarSocket {
-    isFilled?: boolean;
-    isLeft?: boolean;
-    isRight?: boolean;
+    isFilled: boolean;
+    position: 'left' | 'right' | 'center';
 }
 
 export const StarSocket = (props: IStarSocket): JSX.Element => {
-    const { isFilled = false, isLeft, isRight } = props;
+    const { isFilled = false, position } = props;
 
     const socketStyle = (): ViewStyle | null => {
-        if (isLeft) {
+        if (position === 'left') {
             return s.left_star_socket;
-        } else if (isRight) {
+        }
+        if (position === 'right') {
             return s.right_star_socket;
         }
         return null;
     };
 
     return (
-        <View style={[s.star_socket_container, socketStyle()]}>
+        <View style={socketStyle()}>
             <Image source={assets.menuAssets.starSocket} style={s.star_socket} />
-            {isFilled && <Image source={assets.menuAssets.star} style={s.star} />}
+            {isFilled && <Image source={assets.menuAssets.star} style={s.star as imageStyleProps} />}
         </View>
     );
 };

@@ -1,4 +1,6 @@
 import { Image, View } from 'react-native';
+import { Stars } from '../../ts/interfaces/IGameLevel';
+import { imageStyleProps } from '../../ts/types/imageStyleProps';
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -26,7 +28,8 @@ export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
     const completeText: string = `${t('complete')}`;
     const currDeckText: string = `${t('deck')}: ${gameSettings.currentDeckName}`;
     const nextLevelText: string = `${t('next_level')}: ${nextLevel}`;
-    const starsText: string = `${t('stars')}: ${levelOptions[currLevel - 1].stars}`;
+    const { stars } = levelOptions[currLevel - 1];
+    const starsText: string = `${t('stars')}: ${stars}`;
 
     /**
      * TODO: this screen needs a LOT of work
@@ -39,13 +42,13 @@ export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
         <Screen darkScreen>
             <View style={s.game_over_info_container}>
                 <View style={s.banner_container}>
-                    <Image source={assets.menuAssets.blueBanner} style={s.blue_banner} />
+                    <Image source={assets.menuAssets.blueBanner} style={s.blue_banner as imageStyleProps} />
                     <View style={s.banner_text_container}>
                         <Text style={s.banner_text}>{currLevelText}</Text>
                         <Text style={s.banner_text}>{completeText}</Text>
                     </View>
                 </View>
-                <TriStarContainer />
+                <TriStarContainer stars={stars} />
                 <View style={s.game_over_text_container}>
                     <Text style={s.game_over_text}>{currDeckText}</Text>
                     <Text style={s.game_over_text}>{starsText}</Text>

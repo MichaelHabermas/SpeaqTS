@@ -1,11 +1,12 @@
 import { StyleSheet } from 'react-native';
 
+import { centered } from '../../styles/styles';
+
 export default StyleSheet.create({
     stars_container: {
-        alignItems: 'center',
+        ...centered,
         flexDirection: 'row',
         height: '25%',
-        justifyContent: 'center',
         width: '100%',
     },
 });

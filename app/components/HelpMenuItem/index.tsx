@@ -3,7 +3,7 @@ import { Image, TouchableOpacity, View } from 'react-native';
 import s from './styles';
 import { assets } from '../../assets';
 import { IGameCard } from '../../ts/interfaces/ICard';
-import { styleProps } from '../../ts/types/styleProps';
+import { imageStyleProps } from '../../ts/types/imageStyleProps';
 import Text, { FontEnum } from '../Text';
 
 interface IHelpMenuItemProps {
@@ -24,8 +24,8 @@ export const HelpMenuItem = (props: IHelpMenuItemProps): JSX.Element => {
                     </Text>
                 </View>
                 <View style={s.card}>
-                    <Image style={s.card_image as styleProps} source={assets.cards.otherCards.cFront} />
-                    <Image style={s.card_image as styleProps} source={card.image} />
+                    <Image style={s.card_image as imageStyleProps} source={assets.cards.otherCards.cFront} />
+                    <Image style={s.card_image as imageStyleProps} source={card.image} />
                 </View>
             </View>
         </TouchableOpacity>

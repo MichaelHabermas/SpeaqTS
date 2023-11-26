@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { flexCentered } from '../../styles/styles';
+import { baseShadow, flexCentered } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
 const { color, baseUnit } = defaultTheme;
@@ -24,18 +24,12 @@ export default StyleSheet.create({
         paddingVertical: 15,
     },
     modal_view: {
+        ...baseShadow,
         alignItems: 'center',
         backgroundColor: color.gorse,
         borderRadius: baseUnit * 2,
         margin: baseUnit * 2, // TODO: remove all margins
         padding: 15,
-        shadowColor: color.black,
-        // shadowOffset: {
-        //     width: 0,
-        //     height: 2,
-        // },
-        // shadowOpacity: 0.25,
-        // shadowRadius: 4,
     },
     text_style: {
         color: color.white,

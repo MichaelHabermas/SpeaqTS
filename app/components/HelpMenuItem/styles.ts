@@ -1,21 +1,15 @@
 import { StyleSheet } from 'react-native';
 
-import { fullSize } from '../../styles/styles';
+import { baseShadow, fullSize } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
 const { color } = defaultTheme;
 
 export default StyleSheet.create({
     card: {
+        ...baseShadow,
         height: '100%',
         marginRight: 10, // TODO: remove all margins
-        shadowColor: color.black,
-        // shadowOffset: {
-        //     width: 2,
-        //     height: 2,
-        // },
-        // shadowOpacity: 0.2,
-        // shadowRadius: 3,
         transform: [{ rotate: '10deg' }],
         width: '25%',
     },

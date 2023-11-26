@@ -33,6 +33,20 @@ export const lockedOption: StyleSheetTypes = {
     opacity: 0.3,
 };
 
+export const baseShadow: StyleSheetTypes = {
+    backgroundColor: 'transparent', // needed for shadow Android
+    // elevation: 15, // shadow for Android
+    overflow: 'visible', // needed for shadow Android
+    shadowColor: color.black, // shadow for iOS
+    shadowOffset: {
+        // shadow for iOS
+        width: 4,
+        height: 4,
+    },
+    shadowOpacity: 0.2, // shadow for iOS
+    shadowRadius: 3, // shadow for iOS
+};
+
 export const transparentTextShadow: StyleSheetTypes = {
     textShadowColor: color.black_transparent,
     textShadowOffset: {

@@ -1,36 +1,35 @@
 import { StyleSheet } from 'react-native';
 
+import { baseShadow, StyleSheetTypes } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
-const { color, baseUnit } = defaultTheme;
+const { baseUnit, color } = defaultTheme;
+
+const socketOffset = (negative: boolean): StyleSheetTypes => ({
+    top: baseUnit,
+    transform: [{ rotate: `${negative ? '-' : ''}10deg` }],
+    zIndex: 2,
+});
 
 export default StyleSheet.create({
     left_star_socket: {
+        ...socketOffset(true),
         left: baseUnit * 2,
-        top: baseUnit,
-        transform: [{ rotate: '-10deg' }],
-        zIndex: 2,
     },
     right_star_socket: {
+        ...socketOffset(false),
         right: baseUnit * 2,
-        top: baseUnit,
-        transform: [{ rotate: '10deg' }],
-        zIndex: 2,
     },
     star: {
-        overflow: 'visible',
+        ...baseShadow,
+        backgroundColor: 'rgba(255, 255, 255, 0.25)',
+        borderRadius: 35,
         position: 'absolute',
-        shadowColor: color.black,
-        // shadowOffset: {
-        //     width: 10,
-        //     height: 10,
-        // },
-        // shadowOpacity: 0.25,
-        // shadowRadius: 5,
+        shadowColor: color.white, // shadow for iOS
         zIndex: 4,
     },
     star_socket: {
         position: 'relative',
+        zIndex: 2,
     },
-    star_socket_container: {},
 });

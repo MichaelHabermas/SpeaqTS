@@ -1,20 +1,14 @@
 import { StyleSheet } from 'react-native';
 
-import { centered, transparentTextShadow } from '../../styles/styles';
+import { baseShadow, centered, transparentTextShadow } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
 const { color, baseUnit } = defaultTheme;
 
 export default StyleSheet.create({
     button: {
+        ...baseShadow,
         borderRadius: baseUnit * 2,
-        shadowColor: color.black,
-        // shadowOffset: {
-        //     width: 2,
-        //     height: 2,
-        // },
-        // shadowOpacity: 0.2,
-        // shadowRadius: 8,
         width: '70%',
     },
     main_button: {

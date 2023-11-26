@@ -4,7 +4,7 @@ import { ITEM_WIDTH } from './constants';
 import s from './styles';
 import { assets } from '../../assets';
 import { StyleSheetTypes } from '../../styles/styles';
-import { styleProps } from '../../ts/types/styleProps';
+import { imageStyleProps } from '../../ts/types/imageStyleProps';
 import Text from '../Text';
 
 interface IVertScrollSelectorProps<TItem extends string> {
@@ -35,7 +35,7 @@ export const VertScrollSelector = <TItem extends string>(props: IVertScrollSelec
 
     return (
         <View style={[s.container, style]}>
-            <Image source={assets.menuAssets.menuItemMarker} style={s.indicator as styleProps} />
+            <Image source={assets.menuAssets.menuItemMarker} style={s.indicator as imageStyleProps} />
             <FlatList
                 keyExtractor={(item): string => item}
                 contentContainerStyle={[s.contentContainer, { width: contentWidth }]}

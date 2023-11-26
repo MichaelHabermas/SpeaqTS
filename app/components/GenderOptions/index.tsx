@@ -4,7 +4,7 @@ import s from './styles';
 import { assets } from '../../assets';
 import Text, { FontEnum } from '../../components/Text';
 import { Gender } from '../../ts/enums/Gender';
-import { styleProps } from '../../ts/types/styleProps';
+import { imageStyleProps } from '../../ts/types/imageStyleProps';
 import { useTranslations } from '../../utils/translations/useTranslations';
 import { GenderButtons } from '../GenderButtons';
 
@@ -27,7 +27,7 @@ export const GenderOptions = (props: IGenderOptions): JSX.Element => {
                     {t('gender')}
                 </Text>
                 <TouchableOpacity onPress={(): void => setIsModalVisible(!isModalVisible)} style={s.gender_info_button}>
-                    <Image style={s.gender_help as styleProps} source={assets.buttons.helpIconLight} />
+                    <Image style={s.gender_help as imageStyleProps} source={assets.buttons.helpIconLight} />
                 </TouchableOpacity>
             </View>
 

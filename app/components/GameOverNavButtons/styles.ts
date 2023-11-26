@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { baseShadow } from '../../styles/styles';
 
 export default StyleSheet.create({
     nav_button_section_container: {
@@ -11,13 +12,8 @@ export default StyleSheet.create({
         borderRadius: 50,
     },
     nav_button_section_nav_button_pos: {
+        ...baseShadow,
         height: 90,
-        // shadowOffset: {
-        //     width: 3,
-        //     height: 3,
-        // },
-        // shadowOpacity: 0.3,
-        // shadowRadius: 5,
         width: 90,
     },
 });

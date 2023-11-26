@@ -7,7 +7,7 @@ export default StyleSheet.create({
         alignItems: 'center',
         bottom: 10,
         height: '75%',
-        justifyContent: 'space-between',
+        justifyContent: 'space-around',
         position: 'absolute',
     },
     save_container: {

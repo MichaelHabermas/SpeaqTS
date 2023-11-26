@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { centered, flexCentered } from '../../styles/styles';
+import { baseShadow, centered, flexCentered } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
 const { color, spacing, font } = defaultTheme;
@@ -23,17 +23,10 @@ export default StyleSheet.create({
         width: '100%',
     },
     blue_banner: {
+        ...baseShadow,
         bottom: 0,
         height: '80%',
-        overflow: 'visible',
         position: 'absolute',
-        shadowColor: color.black,
-        // shadowOffset: {
-        //     width: 0,
-        //     height: 0,
-        // },
-        // shadowOpacity: 0.25,
-        // shadowRadius: 15,
         width: '100%',
     },
     game_over_info_container: {

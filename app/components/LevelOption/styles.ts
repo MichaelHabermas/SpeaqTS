@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { lockedOption, transparentTextShadow } from '../../styles/styles';
+import { baseShadow, lockedOption, transparentTextShadow } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
 const { color, baseUnit } = defaultTheme;
@@ -15,14 +15,8 @@ export default StyleSheet.create({
         backgroundColor: color.white,
     },
     level_option_selected_container: {
+        ...baseShadow,
         backgroundColor: color.gold,
-        shadowColor: color.black,
-        // shadowOffset: {
-        //     width: 4,
-        //     height: 4,
-        // },
-        // shadowOpacity: 0.2,
-        // shadowRadius: baseUnit / 2,
     },
     level_option_text: {
         ...transparentTextShadow,

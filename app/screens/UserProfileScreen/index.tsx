@@ -78,8 +78,7 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
                     isModalVisible={isModalVisible}
                     setIsModalVisible={setIsModalVisible}
                 />
-                <VerticalSelector labelKey={'learning'} scrollOptions={scrollOptions}
-                    update={handleLanguageToLearnUpdate} />
+                <VerticalSelector labelKey={'learning'} scrollOptions={scrollOptions} update={handleLanguageToLearnUpdate} />
                 <View style={s.save_container}>
                     {tempUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} textKey={'save'} />}
                 </View>

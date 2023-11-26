@@ -7,7 +7,7 @@ import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { ScreenName } from '../../ts/enums/ScreenName';
-import { styleProps } from '../../ts/types/styleProps';
+import { imageStyleProps } from '../../ts/types/imageStyleProps';
 import { IScreenNavigationProps } from '../screenTypes';
 
 export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
@@ -28,7 +28,7 @@ export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
             />
 
             <View style={s.container}>
-                <Image source={assets.menuAssets.betaTitle} style={s.logo as styleProps} />
+                <Image source={assets.menuAssets.betaTitle} style={s.logo as imageStyleProps} />
                 <ButtonMain textKey={'start'} onPress={(): boolean => navigation.navigate(isProfileCreated ? LevelSelect : UserProfile)} />
                 {showTestButton && <ButtonMain textKey={'test'} onPress={(): boolean => navigation.navigate(Test)} />}
             </View>

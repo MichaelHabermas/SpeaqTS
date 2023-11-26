@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { centered, transparentTextShadow } from '../../styles/styles';
+import { baseShadow, centered, transparentTextShadow } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
 const { color } = defaultTheme;
@@ -14,18 +14,12 @@ export default StyleSheet.create({
         width: 160,
     },
     options_button_selected_container: {
+        ...baseShadow,
         backgroundColor: color.gold,
-        shadowColor: color.black,
-        // shadowOffset: {
-        //     width: 3,
-        //     height: 3,
-        // },
-        // shadowOpacity: 0.2,
-        // shadowRadius: 3,
     },
     options_button_text: {
+        ...transparentTextShadow,
         color: color.light_blue,
         fontSize: 30,
-        ...transparentTextShadow,
     },
 });

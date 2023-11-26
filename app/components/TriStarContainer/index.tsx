@@ -1,14 +1,20 @@
 import { View } from 'react-native';
 
 import s from './styles';
+import { Stars } from '../../ts/interfaces/IGameLevel';
 import { StarSocket } from '../StarSocket';
 
-export const TriStarContainer = (): JSX.Element => {
+interface ITriStarContainerProps {
+    stars: Stars;
+    scale?: number;
+}
+
+export const TriStarContainer = ({ stars, scale }: ITriStarContainerProps): JSX.Element => {
     return (
-        <View style={s.stars_container}>
-            <StarSocket isLeft isFilled />
-            <StarSocket />
-            <StarSocket isRight isFilled />
+        <View style={[s.stars_container, { transform: [{ scale: scale ?? 1 }] }]}>
+            <StarSocket position={'left'} isFilled={stars > 0} />
+            <StarSocket position={'center'} isFilled={stars === 3} />
+            <StarSocket position={'right'} isFilled={stars > 1} />
         </View>
     );
 };
