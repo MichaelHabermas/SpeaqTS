@@ -10,7 +10,6 @@ import { ScreenHeader } from '../../components/ScreenHeader';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { Gender } from '../../ts/enums/Gender';
 import { IGameCard } from '../../ts/interfaces/ICard';
-import { keysOf } from '../../ts/types/PickFromEnum';
 import { useAudio } from '../../utils/audioLogic/useAudio';
 import { getPollyVoice } from '../../utils/polly/pollyUtils';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
@@ -27,7 +26,7 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
     const handlePress = throttle((item: IGameCard): void => {
         if (languageToLearn) {
             const randNum: number = Math.floor(Math.random() * 2);
-            const gender = keysOf(Gender)[randNum] as Gender;
+            const gender: Gender = Object.values(Gender)[randNum];
             const voiceId: PollyVoice = getPollyVoice(gender, languageToLearn);
             handlePlayAudio(item.cardText, voiceId);
         }

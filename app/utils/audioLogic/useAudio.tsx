@@ -12,7 +12,7 @@ interface IAudioFetchBody {
 }
 
 interface IAudioFileData {
-    audio_file: Record<string, string>
+    audio_file: Record<string, string>;
 }
 
 interface IUseAudio {
@@ -62,7 +62,8 @@ export const useAudio = (): IUseAudio => {
             const soundObj = new Audio.Sound();
             setSound(soundObj);
 
-            await soundObj.loadAsync({ uri: uriToPlay })
+            await soundObj
+                .loadAsync({ uri: uriToPlay })
                 .then(() => soundObj.playAsync())
                 .catch((error) => console.error('Error loading/playing audio: ', error));
         } catch (error) {
@@ -71,7 +72,6 @@ export const useAudio = (): IUseAudio => {
     };
 
     const handlePlayAudio = async (text: string, voiceId: PollyVoice): Promise<void> => {
-        // this will come from the reducer
         const audioFileData = await checkForAudioFile(text, voiceId);
 
         if (audioFileData) {
