@@ -38,6 +38,9 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 showRightButton
                 navRight={(): boolean => navigation.goBack()}
                 navRightIcon={assets.buttons.cancelIconDark}
+                showLeftButton
+                // navLeft={(): boolean => {}} // To sentence Help screen
+                navLeftIcon={assets.buttons.helpIconDark}
                 showTitle
                 title={t('help')}
             />

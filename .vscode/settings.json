@@ -17,7 +17,8 @@
     "**/CVS": true,
     "**/.DS_Store": true,
     "**/Thumbs.db": true,
-    ".vs": true
+    ".vs": true,
+    "**/locales": true
   },
   "files.associations": {
     ".stylelint.json": "jsonc"
