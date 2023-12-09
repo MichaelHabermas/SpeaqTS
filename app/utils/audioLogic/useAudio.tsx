@@ -22,7 +22,6 @@ interface IUseAudio {
 
 export const useAudio = (): IUseAudio => {
     const { gameSettings, userProfile } = useAppContext();
-    // const { currentGame, languageToLearn } = gameSettings;
 
     const [sound, setSound] = useState<Audio.Sound | undefined>();
 
