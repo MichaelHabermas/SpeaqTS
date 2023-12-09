@@ -1,17 +1,19 @@
+import { Deck } from '../../../ts/enums/Deck';
+
 export const it = {
     close: '[IT] Close',
     complete: '[IT] Complete',
     continue: '[IT] Continue',
     deck: '[IT] Deck',
     deck_names: {
-        numbers_1: '[IT] Numbers 1',
-        numbers_2: '[IT] Numbers 2',
-        numbers_3: '[IT] Numbers 3',
-        animals_1: '[IT] Animals 1',
-        food_1: '[IT] Food 1',
-        feelings_1: '[IT] Feelings 1',
-        prepositions_1: '[IT] Prepositions 1',
-        shapes_and_colors_1: '[IT] Shapes and Colors 1',
+        [Deck.Numbers1]: '[IT] Numbers 1',
+        [Deck.Numbers2]: '[IT] Numbers 2',
+        [Deck.Numbers3]: '[IT] Numbers 3',
+        [Deck.Animals1]: '[IT] Animals 1',
+        [Deck.Food1]: '[IT] Food 1',
+        [Deck.Feelings1]: '[IT] Feelings 1',
+        [Deck.Prepositions1]: '[IT] Prepositions 1',
+        [Deck.ShapesAndColors1]: '[IT] Shapes and Colors 1',
     },
     female: '[IT] Female',
     gender: '[IT] Gender',

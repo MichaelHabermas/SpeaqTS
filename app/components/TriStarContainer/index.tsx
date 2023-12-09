@@ -10,6 +10,7 @@ interface ITriStarContainerProps {
 }
 
 export const TriStarContainer = ({ stars, scale }: ITriStarContainerProps): JSX.Element => {
+    console.log(stars);
     return (
         <View style={[s.stars_container, { transform: [{ scale: scale ?? 1 }] }]}>
             <StarSocket position={'left'} isFilled={stars > 0} />

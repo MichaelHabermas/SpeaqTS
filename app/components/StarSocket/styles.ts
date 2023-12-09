@@ -22,14 +22,14 @@ export default StyleSheet.create({
     },
     star: {
         ...baseShadow,
-        backgroundColor: 'rgba(255, 255, 255, 0.25)',
+        backgroundColor: 'rgba(255, 255, 255, 0.25)', // for Android
         borderRadius: 35,
         position: 'absolute',
-        shadowColor: color.white, // shadow for iOS
-        zIndex: 4,
+        shadowColor: color.white, // for iOS
+        zIndex: 10,
     },
     star_socket: {
         position: 'relative',
-        zIndex: 2,
+        zIndex: 1,
     },
 });
