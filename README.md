@@ -4,13 +4,12 @@ Typescript version of Speaq, a foreign language learning game
 
 ## Running the App
 
-npx expo install
-npx expo start
+git clean -fXq; npm i; npm start
 
 Open android studio, or use your phone to scan the generated QR code.
 
+(Best with Git Bash)
 npx expo-doctor
-npx expo-doctor --fix-dependencies (?)
 npx expo install --check
 
 ### Debugging

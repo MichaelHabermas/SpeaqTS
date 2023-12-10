@@ -1,10 +1,17 @@
-import { ImageStyle, Platform, TextStyle, ViewStyle } from 'react-native';
+import { osName } from 'expo-device';
+import { ImageStyle, TextStyle, ViewStyle } from 'react-native';
 
 import { defaultTheme } from './themes';
 
 export type StyleSheetTypes = ViewStyle | TextStyle | ImageStyle;
 
 const { baseUnit, color } = defaultTheme;
+
+enum OS {
+    Android = 'Android',
+    iOS = 'iOS',
+    Windows = 'Windows',
+}
 
 export const border: StyleSheetTypes = {
     borderStyle: 'solid',
@@ -54,11 +61,13 @@ export const baseWebShadow: StyleSheetTypes = {
 };
 
 export const baseShadow = (): ViewStyle | ImageStyle | null => {
-    if (Platform.OS === 'ios') {
+    console.log(osName);
+
+    if (osName === OS.iOS) {
         return baseShadowStyleIOS;
-    } else if (Platform.OS === 'android') {
+    } else if (osName === OS.Android) {
         return baseShadowStyleAndroid;
-    } else if (Platform.OS === 'web') {
+    } else if (osName === OS.Windows) {
         return baseWebShadow;
     }
     return null;
@@ -82,4 +91,4 @@ export const baseContainer: StyleSheetTypes = {
 };
 
 // TODO: fix all these with Constants?
-export const platformBottom: number = Platform.OS === 'ios' ? -35 : 0;
+export const platformBottom: number = osName === OS.iOS ? -35 : 0;
