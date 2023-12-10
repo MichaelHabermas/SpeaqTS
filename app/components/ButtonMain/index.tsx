@@ -5,7 +5,7 @@ import s from './styles';
 import { StyleSheetTypes } from '../../styles/styles';
 import { useTheme } from '../../styles/themes';
 import { useTranslations } from '../../utils/translations/useTranslations';
-import Text, { FontEnum } from '../Text';
+import Text from '../Text';
 
 export interface IButtonProps {
     onPress: () => void;
@@ -22,7 +22,7 @@ export const ButtonMain = (props: IButtonProps): JSX.Element => {
     return (
         <Pressable style={[s.main_button, style]} onPress={onPress} testID={'ButtonMain'}>
             <LinearGradient colors={[...th.gradients.main_button_gradient]} style={s.button}>
-                <Text style={s.text} fontFam={FontEnum.alfa}>{t(textKey)}</Text>
+                <Text style={s.text}>{t(textKey)}</Text>
             </LinearGradient>
         </Pressable>
     );

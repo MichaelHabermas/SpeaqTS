@@ -5,7 +5,7 @@ import { assets } from '../../assets';
 import { OptionsButton } from '../../components/OptionsButton';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
-import Text, { FontEnum } from '../../components/Text';
+import Text from '../../components/Text';
 import { VerticalSelector } from '../../components/VerticalSelector';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { Language } from '../../ts/enums/Language';
@@ -52,9 +52,7 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.
             />
             <VerticalSelector labelKey={'user_language'} scrollOptions={scrollOptions} update={handleUpdate} initialItem={initialItem} />
             <Text style={s.message}>{t('options.reset_profile')}</Text>
-            <Text fontFam={FontEnum.alfa} style={s.sub_message}>
-                {t('options.reset_profile_warning')}
-            </Text>
+            <Text style={s.sub_message}>{t('options.reset_profile_warning')}</Text>
             <OptionsButton onPress={handleReset} style={s.button_text} textKey={'reset'} />
         </Screen>
     );
