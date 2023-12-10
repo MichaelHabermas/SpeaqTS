@@ -30,14 +30,7 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): JSX.Element => 
     return (
         <View>
             <Pressable onPress={(): void => handleLevelSelection(Number(level))}>
-                <View
-                    style={[
-                        s.level_option_container,
-                        isSelected ? s.level_option_selected_container : s.level_option_not_selected_container,
-                    ]}
-                >
-                    {textContents}
-                </View>
+                <View style={[s.level_option_container, isSelected && s.level_option_selected_container]}>{textContents}</View>
             </Pressable>
             {!unlocked && <View style={[s.level_option_container, s.locked]} />}
         </View>
