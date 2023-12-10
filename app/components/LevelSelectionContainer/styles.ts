@@ -4,15 +4,14 @@ import { platformBottom } from '../../styles/styles';
 
 export default StyleSheet.create({
     column_wrapper: {
-        justifyContent: 'space-between',
-        paddingBottom: 6,
+        columnGap: 20,
+        marginBottom: 20,
     },
     level_selection_container: {
         alignSelf: 'center',
         bottom: 0,
         height: '70%',
-        marginBottom: platformBottom, // TODO: remove all margins
+        marginBottom: platformBottom, // This sets the bottom of the container properly according to the OS.
         position: 'absolute',
-        width: '80%',
     },
 });

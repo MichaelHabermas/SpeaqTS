@@ -10,7 +10,7 @@ export default StyleSheet.create({
         borderRadius: 35,
     },
     nav_button_over_container: {
-        ...baseShadow,
+        ...baseShadow(),
         height: 69,
         width: 69,
     },

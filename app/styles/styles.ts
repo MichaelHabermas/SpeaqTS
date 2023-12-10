@@ -33,21 +33,36 @@ export const lockedOption: StyleSheetTypes = {
     opacity: 0.3,
 };
 
-export const baseShadow: StyleSheetTypes = {
-    // backgroundColor: 'rgba(255, 255, 255 0)', // needed for shadow Android
-    // elevation: 15, // shadow for Android, this needs help
-    overflow: 'visible', // needed for shadow Android
-    shadowColor: color.black, // shadow for iOS
+export const baseShadowStyleIOS: StyleSheetTypes = {
+    shadowColor: color.black,
     shadowOffset: {
-        // shadow for iOS
         width: 4,
         height: 4,
     },
-    shadowOpacity: 0.2, // shadow for iOS
-    shadowRadius: 3, // shadow for iOS
+    shadowOpacity: 0.2,
+    shadowRadius: 3,
 };
 
-export const iOSShadow = (): ViewStyle | ImageStyle | null => (Platform.OS === 'ios' ? baseShadow : null);
+export const baseShadowStyleAndroid: StyleSheetTypes = {
+    backgroundColor: 'rgba(255, 255, 255 0)',
+    elevation: 15,
+    overflow: 'visible',
+};
+
+export const baseWebShadow: StyleSheetTypes = {
+    // TODO: Make web shadows
+};
+
+export const baseShadow = (): ViewStyle | ImageStyle | null => {
+    if (Platform.OS === 'ios') {
+        return baseShadowStyleIOS;
+    } else if (Platform.OS === 'android') {
+        return baseShadowStyleAndroid;
+    } else if (Platform.OS === 'web') {
+        return baseWebShadow;
+    }
+    return null;
+};
 
 export const transparentTextShadow: StyleSheetTypes = {
     textShadowColor: color.black_transparent,

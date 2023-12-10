@@ -14,7 +14,7 @@ export default StyleSheet.create({
         width: 160,
     },
     options_button_selected_container: {
-        ...baseShadow,
+        ...baseShadow(),
         backgroundColor: color.gold,
     },
     options_button_text: {

@@ -1,13 +1,13 @@
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
-import { flexCentered, fullSize } from '../../styles/styles';
+import { flexCentered, fullSize, platformBottom } from '../../styles/styles';
 
 export default StyleSheet.create({
     speaker: {
         alignSelf: 'center',
         bottom: -10,
         height: 170,
-        marginBottom: Platform.OS === 'ios' ? -30 : 0, // adjust to Constant // TODO: remove all margins
+        marginBottom: platformBottom,
         position: 'absolute',
         width: '100%',
     },

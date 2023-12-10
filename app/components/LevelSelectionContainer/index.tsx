@@ -3,10 +3,26 @@ import { FlatList, View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { defaultTheme } from '../../styles/themes';
+import { WINDOW_WIDTH } from '../../utils/constants';
 import { LevelOption } from '../LevelOption';
+const { baseUnit } = defaultTheme;
 
 export const LevelSelectionContainer = (): JSX.Element => {
     const { levelOptions, resetLevelOptions } = useAppContext();
+
+    const itemWidth = baseUnit * 10.5 + 20;
+
+    const numOfColumns = (): number => {
+        let columns = Math.floor(WINDOW_WIDTH / itemWidth);
+
+        if (columns > 5) {
+            return 5;
+        } else if (columns < 3) {
+            return 3;
+        }
+        return columns;
+    };
 
     useEffect(() => {
         if (!levelOptions.length) {
@@ -19,7 +35,7 @@ export const LevelSelectionContainer = (): JSX.Element => {
             <FlatList
                 keyExtractor={(item): string => String(item.level)}
                 data={levelOptions}
-                numColumns={3}
+                numColumns={numOfColumns()}
                 showsVerticalScrollIndicator={false}
                 columnWrapperStyle={s.column_wrapper}
                 renderItem={({ item }): JSX.Element => <LevelOption levelOption={item} />}

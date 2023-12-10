@@ -24,7 +24,7 @@ export default StyleSheet.create({
         paddingVertical: 15,
     },
     modal_view: {
-        ...baseShadow,
+        ...baseShadow(),
         alignItems: 'center',
         backgroundColor: color.gorse,
         borderRadius: baseUnit * 2,

@@ -6,14 +6,14 @@ import { defaultTheme } from '../../styles/themes';
 const { color, baseUnit } = defaultTheme;
 
 export default StyleSheet.create({
-    level_option_container: {
+    level_option_card: {
         backgroundColor: color.white,
         borderRadius: baseUnit * 1.5,
         height: baseUnit * 15,
         width: baseUnit * 10.5,
     },
     level_option_selected_container: {
-        ...baseShadow,
+        ...baseShadow(),
         borderColor: color.gold,
         borderStyle: 'solid',
         borderWidth: 5,

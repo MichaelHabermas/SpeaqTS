@@ -12,7 +12,7 @@ export default StyleSheet.create({
         borderRadius: 50,
     },
     nav_button_section_nav_button_pos: {
-        ...baseShadow,
+        ...baseShadow(),
         height: 90,
         width: 90,
     },

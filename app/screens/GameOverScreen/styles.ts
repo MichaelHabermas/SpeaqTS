@@ -23,7 +23,7 @@ export default StyleSheet.create({
         width: '100%',
     },
     blue_banner: {
-        ...baseShadow,
+        ...baseShadow(),
         bottom: 0,
         height: '80%',
         position: 'absolute',

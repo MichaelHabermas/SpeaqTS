@@ -7,7 +7,7 @@ const { color } = defaultTheme;
 
 export default StyleSheet.create({
     card: {
-        ...baseShadow,
+        ...baseShadow(),
         height: '100%',
         marginRight: 10, // TODO: remove all margins
         transform: [{ rotate: '10deg' }],

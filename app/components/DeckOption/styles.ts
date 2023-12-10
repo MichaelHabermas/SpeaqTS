@@ -24,7 +24,7 @@ export default StyleSheet.create({
         backgroundColor: color.white,
     },
     selected_container: {
-        ...baseShadow,
+        ...baseShadow(),
         backgroundColor: color.gold,
     },
     small_text: {

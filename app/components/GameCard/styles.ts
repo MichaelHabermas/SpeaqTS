@@ -9,7 +9,7 @@ export default StyleSheet.create({
         position: 'absolute',
     },
     game_card_container: {
-        ...baseShadow,
+        ...baseShadow(),
     },
     hidden_card: {
         opacity: 0,

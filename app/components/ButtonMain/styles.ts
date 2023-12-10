@@ -1,13 +1,13 @@
 import { StyleSheet } from 'react-native';
 
-import { centered, iOSShadow, transparentTextShadow } from '../../styles/styles';
+import { baseShadow, centered, transparentTextShadow } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
 const { color, baseUnit } = defaultTheme;
 
 export default StyleSheet.create({
     button: {
-        ...iOSShadow(),
+        ...baseShadow(),
         borderRadius: baseUnit * 2,
         width: '70%',
     },
