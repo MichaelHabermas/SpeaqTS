@@ -17,7 +17,7 @@ import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { getKeyByValue } from '../../ts/types/PickFromEnum';
-import { CHOOSE_OPTION, scrollOptions2 } from '../../utils/constants';
+import { appLanguageScrollOptions, CHOOSE_OPTION_TRANSLATION_KEY } from '../../utils/constants';
 import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
 import { useTranslations } from '../../utils/translations/useTranslations';
 import { IScreenNavigationProps } from '../screenTypes';
@@ -31,7 +31,9 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
     const [tempUserProfile, setTempUserProfile] = useState<IUserProfile>(defaultUserProfile);
 
     const isUserFemale: boolean = tempUserProfile.gender === Gender.Female;
-    const scrollOptions: string[] = scrollOptions2.map((lang: Language | string) => LanguageNamesMap[lang]);
+    const scrollOptions: string[] = appLanguageScrollOptions.map((lang: Language | string) =>
+        lang !== CHOOSE_OPTION_TRANSLATION_KEY ? LanguageNamesMap[lang] : t('choose'),
+    );
 
     const handleSelectGender = (gender: Gender): void => {
         if (gender !== tempUserProfile?.gender) {
@@ -53,8 +55,8 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
     };
 
     const handleLanguageToLearnUpdate = throttle((item: string): void => {
-        const langKey: Language | typeof CHOOSE_OPTION | undefined = getKeyByValue(LanguageNamesMap, item);
-        const newLangToLearn: Language | null = !langKey || langKey === CHOOSE_OPTION ? null : langKey;
+        const langKey: Language | typeof CHOOSE_OPTION_TRANSLATION_KEY | undefined = getKeyByValue(LanguageNamesMap, item);
+        const newLangToLearn: Language | null = !langKey || langKey === CHOOSE_OPTION_TRANSLATION_KEY ? null : langKey;
 
         setTempUserProfile((prev) => ({ ...prev, languageToLearn: newLangToLearn }));
     }, 200);

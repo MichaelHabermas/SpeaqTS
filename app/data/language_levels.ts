@@ -3,10 +3,11 @@ import { Language } from '../ts/enums/Language';
 import { GameLevels } from '../ts/types';
 
 // TODO: move to outside database?
+// Level number keys must be a string
 export const language_levels: GameLevels = {
     [Game.MatchAndMemory]: {
         [Language.English]: {
-            '1': [ // TODO: Must be a string, parsed as a number
+            '1': [
                 {
                     pre: '',
                     post: '',
@@ -612,6 +613,8 @@ export const language_levels: GameLevels = {
             ],
             '10': [],
         },
+        // [Language.Korean]: {},
+        // [Language.Mandarin]: {},
     },
     [Game.GoFish]: {
         [Language.English]: {},
@@ -620,5 +623,7 @@ export const language_levels: GameLevels = {
         [Language.Italian]: {},
         [Language.German]: {},
         [Language.Russian]: {},
+        // [Language.Korean]: {},
+        // [Language.Mandarin]: {},
     },
 };

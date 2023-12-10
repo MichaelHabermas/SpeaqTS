@@ -14,6 +14,8 @@ export const characters: readonly ICharacter[] = [
             [Language.Italian]: 'Mattia',
             [Language.German]: 'Siegfried',
             [Language.Russian]: 'Борис',
+            // [Language.Korean]: 'Seoyeon',
+            // [Language.Mandarin]: 'Zhiyu',
         },
         image: assets.charBubbles.toby,
         gender: Gender.Male,
@@ -24,7 +26,9 @@ export const characters: readonly ICharacter[] = [
             [Language.Italian]: PollyVoice.Giorgio,
             [Language.Russian]: PollyVoice.Maxim,
             [Language.Spanish]: PollyVoice.Pedro,
-        }
+            // [Language.Korean]: 'Seoyeon',
+            // [Language.Mandarin]: 'Zhiyu',
+        },
     },
     {
         id: 'Sasha',
@@ -35,6 +39,8 @@ export const characters: readonly ICharacter[] = [
             [Language.Italian]: 'Francesca',
             [Language.German]: 'Zelda',
             [Language.Russian]: 'Наташа',
+            // [Language.Korean]: 'Seoyeon',
+            // [Language.Mandarin]: 'Zhiyu',
         },
         image: assets.charBubbles.sasha,
         gender: Gender.Female,
@@ -45,7 +51,9 @@ export const characters: readonly ICharacter[] = [
             [Language.Italian]: PollyVoice.Carla,
             [Language.Russian]: PollyVoice.Tatyana,
             [Language.Spanish]: PollyVoice.Mia,
-        }
+            // [Language.Korean]: 'Seoyeon',
+            // [Language.Mandarin]: 'Zhiyu',
+        },
     },
     {
         id: 'Steven',
@@ -56,6 +64,8 @@ export const characters: readonly ICharacter[] = [
             [Language.Italian]: 'Giovanni',
             [Language.German]: 'Jürgen',
             [Language.Russian]: 'Гриша',
+            // [Language.Korean]: 'Seoyeon',
+            // [Language.Mandarin]: 'Zhiyu',
         },
         image: assets.charBubbles.steven,
         gender: Gender.Male,
@@ -66,7 +76,9 @@ export const characters: readonly ICharacter[] = [
             [Language.Italian]: PollyVoice.Adriano,
             [Language.Russian]: PollyVoice.Maxim,
             [Language.Spanish]: PollyVoice.Andres,
-        }
+            // [Language.Korean]: 'Seoyeon',
+            // [Language.Mandarin]: 'Zhiyu',
+        },
     },
     {
         id: 'Andrea',
@@ -77,6 +89,8 @@ export const characters: readonly ICharacter[] = [
             [Language.Italian]: 'Bella',
             [Language.German]: 'Hilde',
             [Language.Russian]: 'Anastassia',
+            // [Language.Korean]: 'Seoyeon',
+            // [Language.Mandarin]: 'Zhiyu',
         },
         image: assets.charBubbles.andrea,
         gender: Gender.Female,
@@ -87,7 +101,9 @@ export const characters: readonly ICharacter[] = [
             [Language.Italian]: PollyVoice.Bianca,
             [Language.Russian]: PollyVoice.Tatyana,
             [Language.Spanish]: PollyVoice.Lupe,
-        }
+            // [Language.Korean]: 'Seoyeon',
+            // [Language.Mandarin]: 'Zhiyu',
+        },
     },
     {
         id: 'Jessica',
@@ -98,6 +114,8 @@ export const characters: readonly ICharacter[] = [
             [Language.Italian]: 'Giorgia',
             [Language.German]: 'Gretchen',
             [Language.Russian]: 'Оксана',
+            // [Language.Korean]: 'Seoyeon',
+            // [Language.Mandarin]: 'Zhiyu',
         },
         image: assets.charBubbles.jessica,
         gender: Gender.Female,
@@ -108,6 +126,8 @@ export const characters: readonly ICharacter[] = [
             [Language.Italian]: PollyVoice.Bianca,
             [Language.Russian]: PollyVoice.Tatyana,
             [Language.Spanish]: PollyVoice.Penelope,
-        }
+            // [Language.Korean]: 'Seoyeon',
+            // [Language.Mandarin]: 'Zhiyu',
+        },
     },
 ] as const;

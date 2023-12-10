@@ -2,8 +2,8 @@ import { PollyVoice } from './PollyVoice';
 import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 
-type PollyGenderVoiceMap = Record<Gender, PollyVoice>
-type PollyLanguageVoiceMap = Record<Language, PollyGenderVoiceMap>
+type PollyGenderVoiceMap = Record<Gender, PollyVoice>;
+type PollyLanguageVoiceMap = Record<Language, PollyGenderVoiceMap>;
 
 export const pollyVoiceMap: PollyLanguageVoiceMap = {
     [Language.English]: {
@@ -30,4 +30,12 @@ export const pollyVoiceMap: PollyLanguageVoiceMap = {
         [Gender.Female]: PollyVoice.Mia,
         [Gender.Male]: PollyVoice.Andres,
     },
+    // [Language.Korean]: { // Only has 1 voice atm, F
+    //     [Gender.Female]: PollyVoice.Seoyeon,
+    //     [Gender.Male]: PollyVoice.Seoyeon,
+    // },
+    // [Language.Mandarin]: { // Only has 1 voice atm, F
+    //     [Gender.Female]: PollyVoice.Zhiyu,
+    //     [Gender.Male]: PollyVoice.Zhiyu,
+    // },
 };

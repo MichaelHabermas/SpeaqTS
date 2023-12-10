@@ -1,6 +1,7 @@
 import { Deck } from '../../../ts/enums/Deck';
 
 export const ko = {
+    choose: '고르다',
     close: '닫기',
     complete: '완료',
     continue: '계속',

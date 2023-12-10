@@ -11,7 +11,7 @@ import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { getKeyByValue } from '../../ts/types/PickFromEnum';
-import { CHOOSE_OPTION } from '../../utils/constants';
+import { CHOOSE_OPTION_TRANSLATION_KEY, languageLearningOptions } from '../../utils/constants';
 import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
 import { useTranslations } from '../../utils/translations/useTranslations';
 import { IScreenNavigationProps } from '../screenTypes';
@@ -21,9 +21,10 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.
 
     const { resetProfile, userProfile, updateUserProfile } = useAppContext();
 
-    // const scrollOptions: string[] = scrollOptions1.map((lang: Language | string) => LanguageNamesMap[lang]);
-    const scrollOptions: string[] = [LanguageNamesMap[Language.English]];
-    const initialItem: string | undefined = scrollOptions.find((scrollOption) => scrollOption === LanguageNamesMap[userProfile.userLanguage]);
+    const scrollOptions: string[] = languageLearningOptions.map((lang: Language | string) => LanguageNamesMap[lang]);
+    const initialItem: string | undefined = scrollOptions.find(
+        (scrollOption) => scrollOption === LanguageNamesMap[userProfile.userLanguage],
+    );
 
     const handleReset = (): void => {
         resetProfile();
@@ -31,9 +32,9 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.
     };
 
     const handleUpdate = throttle((item: string): void => {
-        const newUserLang: Language | typeof CHOOSE_OPTION | undefined = getKeyByValue(LanguageNamesMap, item);
+        const newUserLang: Language | typeof CHOOSE_OPTION_TRANSLATION_KEY | undefined = getKeyByValue(LanguageNamesMap, item);
 
-        if (!newUserLang || newUserLang === CHOOSE_OPTION) {
+        if (!newUserLang || newUserLang === CHOOSE_OPTION_TRANSLATION_KEY) {
             return;
         }
         updateUserProfile({ userLanguage: newUserLang });
@@ -49,14 +50,11 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.
                 title={t('options.options')}
                 titleOffset={80}
             />
-            <VerticalSelector
-                labelKey={'user_language'}
-                scrollOptions={scrollOptions}
-                update={handleUpdate}
-                initialItem={initialItem}
-            />
+            <VerticalSelector labelKey={'user_language'} scrollOptions={scrollOptions} update={handleUpdate} initialItem={initialItem} />
             <Text style={s.message}>{t('options.reset_profile')}</Text>
-            <Text fontFam={FontEnum.alfa} style={s.sub_message}>{t('options.reset_profile_warning')}</Text>
+            <Text fontFam={FontEnum.alfa} style={s.sub_message}>
+                {t('options.reset_profile_warning')}
+            </Text>
             <OptionsButton onPress={handleReset} style={s.button_text} textKey={'reset'} />
         </Screen>
     );

@@ -1,6 +1,7 @@
 import { Deck } from '../../../ts/enums/Deck';
 
 export const de = {
+    choose: 'Wählen',
     close: 'Schließen',
     complete: 'Fertig',
     continue: 'Fortsetzen',
