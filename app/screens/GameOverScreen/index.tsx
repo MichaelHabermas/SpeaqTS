@@ -1,5 +1,4 @@
 import { Image, View } from 'react-native';
-import { imageStyleProps } from '../../ts/types/imageStyleProps';
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -9,6 +8,8 @@ import Text from '../../components/Text';
 import { TriStarContainer } from '../../components/TriStarContainer';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { IScreenNavigationProps } from '../../navigation/navigationTypes';
+import { IGameLevel } from '../../ts/interfaces/IGameLevel';
+import { imageStyleProps } from '../../ts/types/imageStyleProps';
 import { useTranslations } from '../../utils/translations/useTranslations';
 
 export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
@@ -28,7 +29,7 @@ export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
     const translatedDeckName = t(`deck_names.${gameSettings.currentDeckName}`);
     const currDeckText: string = `${t('deck')}: ${translatedDeckName}`;
     const nextLevelText: string = `${t('next_level')}: ${nextLevel}`;
-    const { stars } = levelOptions[currLevel];
+    const currentGameLevel: IGameLevel | undefined = levelOptions.find(({ level }) => Number(level) === currLevel);
 
     return (
         <Screen darkScreen>
@@ -41,7 +42,7 @@ export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
                     </View>
                 </View>
 
-                <TriStarContainer stars={stars} />
+                <TriStarContainer stars={currentGameLevel?.stars ?? 0} />
 
                 <View style={s.game_over_text_container}>
                     <Text style={s.game_over_text}>{currDeckText}</Text>

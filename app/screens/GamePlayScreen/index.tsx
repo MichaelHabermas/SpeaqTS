@@ -14,15 +14,18 @@ import { ScreenName } from '../../ts/enums/ScreenName';
 import { isStar, Stars } from '../../ts/interfaces/IGameLevel';
 import { CHALLENGE_LEVEL_MULTIPLE } from '../../utils/constants';
 
+const INITIAL_GAME_STARS = 3;
+const INITIAL_CLICKS = 0;
+
 export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { streak, gameSettings, levelOptions, currCardToChoose, setCurrentGameDeck, resetGame, handleGameOver, handleCorrectCardChoice } =
         useAppContext();
 
     const [speechCount, setSpeechCount] = useState<number>(0);
-    const [gameStars, setGameStars] = useState<Stars>(3);
-    const [, setHelpClicks] = useState<number>(0);
-    const [, setChallengeHelpClicks] = useState<number>(0);
-    const [, setWrongChoiceClicks] = useState<number>(0);
+    const [gameStars, setGameStars] = useState<Stars>(INITIAL_GAME_STARS);
+    const [, setHelpClicks] = useState<number>(INITIAL_CLICKS);
+    const [, setChallengeHelpClicks] = useState<number>(INITIAL_CLICKS);
+    const [, setWrongChoiceClicks] = useState<number>(INITIAL_CLICKS);
 
     const isChallengeLevel: boolean = !!gameSettings.currentLevel && gameSettings.currentLevel % CHALLENGE_LEVEL_MULTIPLE === 0;
 
@@ -46,6 +49,13 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
         });
     };
 
+    const resetCurrGame = (): void => {
+        setGameStars(INITIAL_GAME_STARS);
+        setHelpClicks(INITIAL_CLICKS);
+        setChallengeHelpClicks(INITIAL_CLICKS);
+        setWrongChoiceClicks(INITIAL_CLICKS);
+    };
+
     const handleCardTap = (cardText: string): void => {
         // prevents over-selecting cards
         if (streak <= 0) {
@@ -61,6 +71,7 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
             const newStars: Stars = gameStars > currentLevelStars ? gameStars : currentLevelStars;
 
             handleGameOver(navigation, newStars);
+            resetCurrGame();
         } else if (isCorrectChoice) {
             handleCorrectCardChoice();
         } else {
