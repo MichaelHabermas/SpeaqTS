@@ -18,7 +18,7 @@ import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { getKeyByValue } from '../../ts/types/PickFromEnum';
-import { appLanguageScrollOptions, CHOOSE_OPTION_TRANSLATION_KEY } from '../../utils/constants';
+import { CHOOSE_OPTION_TRANSLATION_KEY, LanguageLearningScrollOptions } from '../../utils/constants';
 import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
 import { useTranslations } from '../../utils/translations/useTranslations';
 
@@ -31,7 +31,7 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
     const [tempUserProfile, setTempUserProfile] = useState<IUserProfile>(defaultUserProfile);
 
     const isUserFemale: boolean = tempUserProfile.gender === Gender.Female;
-    const scrollOptions: string[] = appLanguageScrollOptions.map((lang: Language | string) =>
+    const scrollOptions: string[] = LanguageLearningScrollOptions.map((lang: Language | string) =>
         lang !== CHOOSE_OPTION_TRANSLATION_KEY ? LanguageNamesMap[lang] : t('choose'),
     );
 

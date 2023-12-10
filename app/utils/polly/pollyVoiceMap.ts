@@ -1,9 +1,10 @@
 import { PollyVoice } from './PollyVoice';
 import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
+import { LanguageLearningOptionsType } from '../constants';
 
 type PollyGenderVoiceMap = Record<Gender, PollyVoice>;
-type PollyLanguageVoiceMap = Record<Language, PollyGenderVoiceMap>;
+type PollyLanguageVoiceMap = Record<LanguageLearningOptionsType, PollyGenderVoiceMap>;
 
 export const pollyVoiceMap: PollyLanguageVoiceMap = {
     [Language.English]: {

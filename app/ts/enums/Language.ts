@@ -5,6 +5,6 @@ export enum Language {
     Italian = 'ITALIAN',
     German = 'GERMAN',
     Russian = 'RUSSIAN',
-    // Korean = 'KOREAN',
-    // Mandarin = 'MANDARIN',
+    Korean = 'KOREAN',
+    Mandarin = 'MANDARIN',
 }

@@ -8,6 +8,6 @@ export const translationMap: Record<Language, TranslationCodes> = {
     [Language.French]: 'fr',
     [Language.Italian]: 'it',
     [Language.Russian]: 'ru',
-    // [Language.Korean]: 'ko',
-    // [Language.Mandarin]: 'cn',
+    [Language.Korean]: 'ko',
+    [Language.Mandarin]: 'cn',
 };

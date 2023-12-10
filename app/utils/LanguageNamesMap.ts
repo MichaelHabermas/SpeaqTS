@@ -9,6 +9,6 @@ export const LanguageNamesMap: Record<Language | typeof CHOOSE_OPTION_TRANSLATIO
     [Language.Italian]: 'Italiano',
     [Language.German]: 'Deutsch',
     [Language.Russian]: 'Русский',
-    // [Language.Korean]: '한국어',
-    // [Language.Mandarin]: '中文',
+    [Language.Korean]: '한국어',
+    [Language.Mandarin]: '中文',
 };

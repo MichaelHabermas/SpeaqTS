@@ -12,7 +12,7 @@ import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { getKeyByValue } from '../../ts/types/PickFromEnum';
-import { CHOOSE_OPTION_TRANSLATION_KEY, languageLearningOptions } from '../../utils/constants';
+import { appLanguageOptions, CHOOSE_OPTION_TRANSLATION_KEY, languageLearningOptions } from '../../utils/constants';
 import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
 import { useTranslations } from '../../utils/translations/useTranslations';
 
@@ -21,7 +21,7 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.
 
     const { resetProfile, userProfile, updateUserProfile } = useAppContext();
 
-    const scrollOptions: string[] = languageLearningOptions.map((lang: Language | string) => LanguageNamesMap[lang]);
+    const scrollOptions: string[] = appLanguageOptions.map((lang: Language | string) => LanguageNamesMap[lang]);
     const initialItem: string | undefined = scrollOptions.find(
         (scrollOption) => scrollOption === LanguageNamesMap[userProfile.userLanguage],
     );

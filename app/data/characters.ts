@@ -4,7 +4,7 @@ import { Language } from '../ts/enums/Language';
 import { ICharacter } from '../ts/interfaces/ICharacter';
 import { PollyVoice } from '../utils/polly/PollyVoice';
 
-export const characters: readonly ICharacter[] = [
+export const characters: ICharacter[] = [
     {
         id: 'Toby',
         name: {
@@ -130,4 +130,4 @@ export const characters: readonly ICharacter[] = [
             // [Language.Mandarin]: 'Zhiyu',
         },
     },
-] as const;
+];
