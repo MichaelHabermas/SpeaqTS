@@ -7,7 +7,7 @@ import { IAppContext } from './IAppContext';
 import { characters } from '../../data/characters';
 import { decks } from '../../data/decks';
 import { language_levels } from '../../data/language_levels';
-import { Navigation } from '../../screens/screenTypes';
+import { Navigation } from '../../navigation/navigationTypes';
 import { Deck } from '../../ts/enums/Deck';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';

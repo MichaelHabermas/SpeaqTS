@@ -8,13 +8,13 @@ import { ScreenHeader } from '../../components/ScreenHeader';
 import Text from '../../components/Text';
 import { VerticalSelector } from '../../components/VerticalSelector';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { getKeyByValue } from '../../ts/types/PickFromEnum';
 import { CHOOSE_OPTION_TRANSLATION_KEY, languageLearningOptions } from '../../utils/constants';
 import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
 import { useTranslations } from '../../utils/translations/useTranslations';
-import { IScreenNavigationProps } from '../screenTypes';
 
 export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { t } = useTranslations();

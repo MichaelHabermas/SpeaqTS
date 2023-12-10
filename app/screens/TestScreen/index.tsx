@@ -6,10 +6,10 @@ import { ButtonMain } from '../../components/ButtonMain';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { useAudio } from '../../utils/audioLogic/useAudio';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
-import { IScreenNavigationProps } from '../screenTypes';
 
 export const TestScreen = (props: IScreenNavigationProps): JSX.Element => {
     const { navigation } = props;

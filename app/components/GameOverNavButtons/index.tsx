@@ -5,7 +5,7 @@ import next from '../../assets/buttons/forward_icon_dark.png';
 import home from '../../assets/buttons/home_icon_dark.png';
 import replay from '../../assets/buttons/replay_icon_dark.png';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
-import { IScreenNavigationProps } from '../../screens/screenTypes';
+import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { NavButton } from '../NavButton';
 

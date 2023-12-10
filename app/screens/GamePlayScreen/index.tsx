@@ -9,10 +9,10 @@ import { ScreenHeader } from '../../components/ScreenHeader';
 import { SpeechBubble } from '../../components/SpeechBubble';
 import { StreakTracker } from '../../components/StreakTracker';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { isStar, Stars } from '../../ts/interfaces/IGameLevel';
 import { CHALLENGE_LEVEL_MULTIPLE } from '../../utils/constants';
-import { IScreenNavigationProps } from '../screenTypes';
 
 export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { streak, gameSettings, levelOptions, currCardToChoose, setCurrentGameDeck, resetGame, handleGameOver, handleCorrectCardChoice } =

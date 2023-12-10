@@ -4,9 +4,9 @@ import { OptionsButton } from '../../components/OptionsButton';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import Text from '../../components/Text';
+import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { useTranslations } from '../../utils/translations/useTranslations';
-import { IScreenNavigationProps } from '../screenTypes';
 
 export const OptionsScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { t } = useTranslations();

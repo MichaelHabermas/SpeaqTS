@@ -1,6 +1,6 @@
 import { MutableRefObject } from 'react';
 
-import { Navigation } from '../../screens/screenTypes';
+import { Navigation } from '../../navigation/navigationTypes';
 import { Deck } from '../../ts/enums/Deck';
 import { Language } from '../../ts/enums/Language';
 import { IGameCard } from '../../ts/interfaces/ICard';

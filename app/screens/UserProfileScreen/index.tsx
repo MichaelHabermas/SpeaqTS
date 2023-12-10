@@ -12,6 +12,7 @@ import { ScreenHeader } from '../../components/ScreenHeader';
 import { VerticalSelector } from '../../components/VerticalSelector';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { defaultUserProfile } from '../../contexts/appContext/defaultAppData';
+import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
@@ -20,7 +21,6 @@ import { getKeyByValue } from '../../ts/types/PickFromEnum';
 import { appLanguageScrollOptions, CHOOSE_OPTION_TRANSLATION_KEY } from '../../utils/constants';
 import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
 import { useTranslations } from '../../utils/translations/useTranslations';
-import { IScreenNavigationProps } from '../screenTypes';
 
 export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { t } = useTranslations();

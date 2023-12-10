@@ -8,13 +8,13 @@ import { HelpMenuItem } from '../../components/HelpMenuItem';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { Gender } from '../../ts/enums/Gender';
 import { IGameCard } from '../../ts/interfaces/ICard';
 import { useAudio } from '../../utils/audioLogic/useAudio';
 import { getPollyVoice } from '../../utils/polly/pollyUtils';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
 import { useTranslations } from '../../utils/translations/useTranslations';
-import { IScreenNavigationProps } from '../screenTypes';
 
 export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { t } = useTranslations();

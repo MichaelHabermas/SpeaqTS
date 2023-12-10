@@ -5,9 +5,9 @@ import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import Text from '../../components/Text';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { useTranslations } from '../../utils/translations/useTranslations';
-import { IScreenNavigationProps } from '../screenTypes';
 
 export const SentenceHelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { t } = useTranslations();
@@ -28,10 +28,7 @@ export const SentenceHelpScreen = ({ navigation }: IScreenNavigationProps): JSX.
                 titleOffset={80}
             />
             <Text style={s.options_screen_message}>{'Dame ____, per favore. = Give me _____, please.'}</Text>
-            <ButtonMain
-                onPress={(): boolean => navigation.navigate(ScreenName.Start)}
-                textKey={'continue'}
-            />
+            <ButtonMain onPress={(): boolean => navigation.navigate(ScreenName.Start)} textKey={'continue'} />
         </Screen>
     );
 };

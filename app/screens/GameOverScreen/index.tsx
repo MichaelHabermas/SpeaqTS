@@ -8,8 +8,8 @@ import { Screen } from '../../components/Screen';
 import Text from '../../components/Text';
 import { TriStarContainer } from '../../components/TriStarContainer';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { useTranslations } from '../../utils/translations/useTranslations';
-import { IScreenNavigationProps } from '../screenTypes';
 
 export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
     const { t } = useTranslations();
