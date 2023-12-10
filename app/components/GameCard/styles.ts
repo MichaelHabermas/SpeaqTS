@@ -1,6 +1,7 @@
+import { osName } from 'expo-device';
 import { StyleSheet } from 'react-native';
 
-import { baseShadow, fullSize } from '../../styles/styles';
+import { baseShadow, fullSize, OS } from '../../styles/styles';
 
 export default StyleSheet.create({
     game_card: {
@@ -9,9 +10,12 @@ export default StyleSheet.create({
         position: 'absolute',
     },
     game_card_container: {
-        ...baseShadow(),
+        ...(osName === OS.Android ? baseShadow() : null),
     },
     hidden_card: {
         opacity: 0,
+    },
+    pressable_container: {
+        ...(osName === OS.iOS ? baseShadow() : null),
     },
 });

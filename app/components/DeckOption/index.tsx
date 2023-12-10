@@ -17,17 +17,17 @@ export const DeckOption = ({ deckOption }: DeckOptionProps): JSX.Element => {
     const { handleDeckSelection, gameSettings } = useAppContext();
 
     const deckName: string = t(`deck_names.${name}`);
-    const textStyle = name === Deck.ShapesAndColors1 ? { ...s.deck_option_text, ...s.small_text } : s.deck_option_text;
+    const textStyle = name === Deck.ShapesAndColors1 ? { ...s.deck_option_text, ...s.small_text } : s.deck_option_text; // TODO: I hate this
     const isSelected: boolean = name === gameSettings.currentDeckName;
 
     return (
-        <View>
-            <Pressable onPress={(): void => handleDeckSelection(name)}>
-                <View style={[s.container, isSelected ? s.selected_container : s.not_selected_container]}>
+        <View style={s.container}>
+            <Pressable style={s.container} onPress={(): void => handleDeckSelection(name)}>
+                <View style={[s.deck_container, isSelected ? s.selected_container : s.not_selected_container]}>
                     <Text style={textStyle}>{deckName}</Text>
                 </View>
             </Pressable>
-            {!unlocked && <View style={[s.container, s.locked]} />}
+            {!unlocked && <View style={[s.deck_container, s.locked]} />}
         </View>
     );
 };

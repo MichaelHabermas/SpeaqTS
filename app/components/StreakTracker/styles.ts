@@ -15,11 +15,14 @@ export default StyleSheet.create({
     },
     streak_container: {
         ...centered,
-        height: '10%',
+        alignSelf: 'center',
+        paddingTop: 10,
+        position: 'absolute',
     },
     streak_text: {
         fontSize: 25,
-        paddingBottom: 1,
+        paddingVertical: 5,
         textAlign: 'center',
+        textAlignVertical: 'center',
     },
 });

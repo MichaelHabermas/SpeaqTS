@@ -7,6 +7,10 @@ const { color, font, baseUnit } = defaultTheme;
 
 export default StyleSheet.create({
     container: {
+        paddingHorizontal: 20,
+        width: '100%',
+    },
+    deck_container: {
         ...baseContainer,
         paddingHorizontal: 10,
     },
@@ -16,6 +20,7 @@ export default StyleSheet.create({
         fontSize: font.L,
         paddingHorizontal: baseUnit,
         textAlign: 'center',
+        textAlignVertical: 'center',
     },
     locked: {
         ...lockedOption,

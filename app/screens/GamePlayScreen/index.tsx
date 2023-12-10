@@ -103,7 +103,7 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
     }, [speechCount]);
 
     return (
-        <Screen>
+        <Screen style={s.screen}>
             <ScreenHeader
                 showLeftButton
                 showRightButton
@@ -112,8 +112,8 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
                 navRight={handleHelpBtn}
                 navRightIcon={assets.buttons.helpIconLight}
             />
+            <StreakTracker />
             <View style={s.view}>
-                <StreakTracker />
                 <GameCardsContainer handleCardTap={handleCardTap} />
                 <SpeechBubble speechCount={speechCount} setSpeechCount={setSpeechCount} />
             </View>

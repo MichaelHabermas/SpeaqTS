@@ -1,17 +1,17 @@
+import { osName } from 'expo-device';
 import { StyleSheet } from 'react-native';
 
-import { baseShadow, fullSize } from '../../styles/styles';
+import { baseShadow, fullSize, OS } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
-const { color } = defaultTheme;
+const { color, baseUnit } = defaultTheme;
 
 export default StyleSheet.create({
     card: {
-        ...baseShadow(),
-        height: '100%',
-        marginRight: 10, // TODO: remove all margins
+        ...(osName === OS.iOS ? baseShadow() : null),
+        height: baseUnit * 10,
         transform: [{ rotate: '10deg' }],
-        width: '25%',
+        width: baseUnit * 7,
     },
     card_image: {
         ...fullSize,
@@ -19,19 +19,23 @@ export default StyleSheet.create({
         resizeMode: 'contain',
     },
     help_menu_item_container: {
+        ...(osName === OS.Android ? baseShadow() : null), // not working?
         alignItems: 'center',
         flexDirection: 'row',
-        height: 150,
-        justifyContent: 'space-between',
+        justifyContent: 'space-evenly',
         width: '100%',
     },
     help_menu_item_text: {
         color: color.white,
         fontSize: 25,
     },
+    list_item: {
+        paddingHorizontal: 25,
+        paddingVertical: 5,
+        width: '100%',
+    },
     text_container: {
-        height: '100%',
         justifyContent: 'center',
-        width: '70%',
+        width: '80%',
     },
 });

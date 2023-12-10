@@ -4,11 +4,11 @@ import { platformBottom } from '../../styles/styles';
 
 export default StyleSheet.create({
     deck_selection_container: {
-        alignSelf: 'center',
+        alignItems: 'center',
         bottom: 0,
         height: '70%',
-        marginBottom: platformBottom, // TODO: remove all margins
+        marginBottom: platformBottom,
         position: 'absolute',
-        width: '80%',
+        width: '100%',
     },
 });

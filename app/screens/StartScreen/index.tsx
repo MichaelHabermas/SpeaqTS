@@ -1,4 +1,5 @@
 import { Image, View } from 'react-native';
+import shopIconLight from '../../assets/buttons/shop_icon_light.png';
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -24,7 +25,9 @@ export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
                 showLeftButton
                 navLeft={(): boolean => navigation.navigate(OptionsReset)}
                 navLeftIcon={assets.buttons.optionsIconLight}
-                // TODO: this is where the store btn will go
+                showRightButton
+                // navRight={(): boolean => navigation.navigate("THE STORE")}
+                navRightIcon={assets.buttons.shopIconLight}
             />
 
             <View style={s.container}>

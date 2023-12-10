@@ -1,6 +1,5 @@
-import { FlashList } from '@shopify/flash-list';
 import { throttle } from 'lodash';
-import { View } from 'react-native';
+import { FlatList, View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -12,6 +11,7 @@ import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { Gender } from '../../ts/enums/Gender';
 import { IGameCard } from '../../ts/interfaces/ICard';
 import { useAudio } from '../../utils/audioLogic/useAudio';
+import { deckShuffle } from '../../utils/gameLogic';
 import { getPollyVoice } from '../../utils/polly/pollyUtils';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
 import { useTranslations } from '../../utils/translations/useTranslations';
@@ -45,11 +45,10 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
                 title={t('help')}
             />
             <View style={s.help_screen_container}>
-                <FlashList
-                    data={currentDeck}
+                <FlatList
+                    data={deckShuffle(currentDeck)}
                     keyExtractor={({ id }): string => id}
                     showsVerticalScrollIndicator={false}
-                    estimatedItemSize={12}
                     renderItem={({ item }): JSX.Element => <HelpMenuItem card={item} onPress={handlePress} />}
                 />
             </View>

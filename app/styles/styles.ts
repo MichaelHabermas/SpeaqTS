@@ -3,11 +3,11 @@ import { ImageStyle, TextStyle, ViewStyle } from 'react-native';
 
 import { defaultTheme } from './themes';
 
-export type StyleSheetTypes = ViewStyle | TextStyle | ImageStyle;
-
 const { baseUnit, color } = defaultTheme;
 
-enum OS {
+export type StyleSheetTypes = ViewStyle | TextStyle | ImageStyle;
+
+export enum OS {
     Android = 'Android',
     iOS = 'iOS',
     Windows = 'Windows',
@@ -61,8 +61,6 @@ export const baseWebShadow: StyleSheetTypes = {
 };
 
 export const baseShadow = (): ViewStyle | ImageStyle | null => {
-    console.log(osName);
-
     if (osName === OS.iOS) {
         return baseShadowStyleIOS;
     } else if (osName === OS.Android) {

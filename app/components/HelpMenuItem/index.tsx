@@ -15,8 +15,10 @@ interface IHelpMenuItemProps {
 export const HelpMenuItem = (props: IHelpMenuItemProps): JSX.Element => {
     const { card, onPress, fontFam = FontEnum.bowlby } = props;
 
+    const helpCardStyle = s.card_image as imageStyleProps;
+
     return (
-        <TouchableOpacity onPress={(): void => onPress(card)}>
+        <TouchableOpacity style={s.list_item} onPress={(): void => onPress(card)}>
             <View style={s.help_menu_item_container}>
                 <View style={s.text_container}>
                     <Text fontFam={fontFam} style={s.help_menu_item_text}>
@@ -24,8 +26,8 @@ export const HelpMenuItem = (props: IHelpMenuItemProps): JSX.Element => {
                     </Text>
                 </View>
                 <View style={s.card}>
-                    <Image style={s.card_image as imageStyleProps} source={assets.cards.otherCards.cFront} />
-                    <Image style={s.card_image as imageStyleProps} source={card.image} />
+                    <Image style={helpCardStyle} source={assets.cards.otherCards.cFront} />
+                    <Image style={helpCardStyle} source={card.image} />
                 </View>
             </View>
         </TouchableOpacity>

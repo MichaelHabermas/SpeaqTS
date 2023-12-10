@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { Animated, Pressable, View } from 'react-native';
+import { Animated, Pressable } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -26,6 +26,7 @@ export const GameCard = (props: IGameCardProps): JSX.Element => {
     const frontStyle = { ...s.game_card, ...flipToFrontStyle, ...(isHidden && s.hidden_card) } as AnimatedStyle;
 
     useEffect(() => {
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         let flipRotation = 0;
         const listenerId = flipAnimation.addListener(({ value }) => (flipRotation = value));
         return () => flipAnimation.removeListener(listenerId);
@@ -71,12 +72,10 @@ export const GameCard = (props: IGameCardProps): JSX.Element => {
     };
 
     return (
-        <View style={s.game_card_container}>
-            <Pressable onPress={handleValidCardFlip}>
-                <Animated.Image style={{ ...flipToBackStyle } as AnimatedStyle} source={assets.cards.otherCards.cBack} />
-                <Animated.Image style={frontStyle} source={assets.cards.otherCards.cFront} />
-                <Animated.Image style={frontStyle} source={card.image} />
-            </Pressable>
-        </View>
+        <Pressable style={s.pressable_container} onPress={handleValidCardFlip}>
+            <Animated.Image style={{ ...flipToBackStyle } as AnimatedStyle} source={assets.cards.otherCards.cBack} />
+            <Animated.Image style={frontStyle} source={assets.cards.otherCards.cFront} />
+            <Animated.Image style={frontStyle} source={card.image} />
+        </Pressable>
     );
 };
