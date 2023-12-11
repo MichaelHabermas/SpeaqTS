@@ -8,12 +8,12 @@ const { color, baseUnit } = defaultTheme;
 
 export default StyleSheet.create({
     button: {
-        ...(osName === OS.Android ? baseShadow() : null),
+        ...baseShadow(), // Android
         borderRadius: baseUnit * 2,
         width: '70%',
     },
     main_button: {
-        ...(osName === OS.iOS ? baseShadow() : null),
+        ...baseShadow(), // iOS
         ...centered,
         borderRadius: baseUnit,
         width: '100%',

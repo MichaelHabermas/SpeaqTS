@@ -8,11 +8,11 @@ export default StyleSheet.create({
         ...fullSize,
     },
     nav_button_container: {
-        ...(osName === OS.Android ? baseShadow() : null),
+        ...baseShadow(), // Android
         borderRadius: 35,
     },
     nav_button_over_container: {
-        ...(osName === OS.iOS ? baseShadow() : null),
+        ...baseShadow(), // iOS
         height: 69,
         width: 69,
     },

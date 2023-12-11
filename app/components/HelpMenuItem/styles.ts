@@ -1,14 +1,13 @@
-import { osName } from 'expo-device';
 import { StyleSheet } from 'react-native';
 
-import { baseShadow, fullSize, OS } from '../../styles/styles';
+import { baseShadow, fullSize } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
 const { color, baseUnit } = defaultTheme;
 
 export default StyleSheet.create({
     card: {
-        ...(osName === OS.iOS ? baseShadow() : null),
+        ...baseShadow(), // Why doesn't the Android shadow work here?
         height: baseUnit * 13,
         transform: [{ rotate: '10deg' }],
         width: baseUnit * 9,
@@ -19,7 +18,6 @@ export default StyleSheet.create({
         resizeMode: 'contain',
     },
     help_menu_item_container: {
-        ...(osName === OS.Android ? baseShadow() : null), // not working?
         alignItems: 'center',
         flexDirection: 'row',
         justifyContent: 'space-evenly',

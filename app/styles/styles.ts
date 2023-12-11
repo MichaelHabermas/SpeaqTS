@@ -60,7 +60,7 @@ export const baseWebShadow: StyleSheetTypes = {
     // TODO: Make web shadows
 };
 
-export const baseShadow = (): ViewStyle | ImageStyle | null => {
+export const baseShadow = (): ViewStyle | ImageStyle => {
     if (osName === OS.iOS) {
         return baseShadowStyleIOS;
     } else if (osName === OS.Android) {
@@ -68,7 +68,7 @@ export const baseShadow = (): ViewStyle | ImageStyle | null => {
     } else if (osName === OS.Windows) {
         return baseWebShadow;
     }
-    return null;
+    return {};
 };
 
 export const transparentTextShadow: StyleSheetTypes = {
