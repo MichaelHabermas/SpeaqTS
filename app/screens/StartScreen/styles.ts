@@ -1,9 +1,9 @@
-import { StyleSheet, Dimensions } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { centered } from '../../styles/styles';
-const { width } = Dimensions.get('window');
+import { WINDOW_WIDTH } from '../../utils/constants';
 
-const imageWidth = width * 0.7; // Calculate 70% of the device width
+const imageWidth = WINDOW_WIDTH * 0.7; // Calculate 70% of the device width
 
 export default StyleSheet.create({
     container: {

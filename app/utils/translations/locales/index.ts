@@ -6,11 +6,11 @@ import { fr } from './fr';
 import { it } from './it';
 import { ko } from './ko';
 import { ru } from './ru';
+import { TranslationType } from '../useTranslations';
 
 export type TranslationCodes = 'en' | 'es' | 'de' | 'fr' | 'it' | 'ru' | 'ko' | 'cn';
 
-// TODO: find a way to type this any
-export const translationCodes: Record<TranslationCodes, any> = {
+export const translationCodes: Record<TranslationCodes, TranslationType> = {
     de,
     en,
     es,
@@ -19,4 +19,4 @@ export const translationCodes: Record<TranslationCodes, any> = {
     ru,
     ko,
     cn,
-} as const;
+};

@@ -44,4 +44,4 @@ export const en = {
     unlock_levels: 'Unlock Levels',
     user_language: 'User Lang',
     user_profile: 'User Profile',
-} as const;
+};

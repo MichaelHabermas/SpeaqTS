@@ -9,9 +9,9 @@ const { color, baseUnit } = defaultTheme;
 export default StyleSheet.create({
     card: {
         ...(osName === OS.iOS ? baseShadow() : null),
-        height: baseUnit * 10,
+        height: baseUnit * 13,
         transform: [{ rotate: '10deg' }],
-        width: baseUnit * 7,
+        width: baseUnit * 9,
     },
     card_image: {
         ...fullSize,

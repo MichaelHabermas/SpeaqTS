@@ -1,6 +1,7 @@
 import { Deck } from '../../../ts/enums/Deck';
+import { TranslationType } from '../useTranslations';
 
-export const ko = {
+export const ko: TranslationType = {
     choose: '고르다',
     close: '닫기',
     complete: '완료',
@@ -43,4 +44,4 @@ export const ko = {
     unlock_levels: '레벨 잠금 해제',
     user_language: '사용자 언어',
     user_profile: '사용자 프로필',
-} as const;
+};

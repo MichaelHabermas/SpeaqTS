@@ -3,13 +3,13 @@ import { Image, Pressable, View } from 'react-native';
 import s from './styles';
 import { assets } from '../../assets';
 import { imageStyleProps } from '../../ts/types/imageStyleProps';
-import { useTranslations } from '../../utils/translations/useTranslations';
+import { TranslationKey, useTranslations } from '../../utils/translations/useTranslations';
 import Text, { FontEnum } from '../Text';
 
 interface IMenuButton {
     chosen: boolean;
     onPress: () => void;
-    titleKey: string;
+    titleKey: TranslationKey;
 }
 
 export const MenuButton = (props: IMenuButton): JSX.Element => {

@@ -19,7 +19,7 @@ export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
 
     const currLevel: number | null = gameSettings.currentLevel;
 
-    if (!currLevel) {
+    if (!currLevel || !gameSettings.currentDeckName) {
         throw new Error('Current level number not set.');
     }
 

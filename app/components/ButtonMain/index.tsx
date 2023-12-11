@@ -4,12 +4,12 @@ import { Pressable } from 'react-native';
 import s from './styles';
 import { StyleSheetTypes } from '../../styles/styles';
 import { useTheme } from '../../styles/themes';
-import { useTranslations } from '../../utils/translations/useTranslations';
+import { TranslationKey, useTranslations } from '../../utils/translations/useTranslations';
 import Text from '../Text';
 
 export interface IButtonProps {
     onPress: () => void;
-    textKey: string;
+    textKey: TranslationKey;
     style?: StyleSheetTypes;
 }
 

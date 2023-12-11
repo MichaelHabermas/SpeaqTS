@@ -17,8 +17,8 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): JSX.Element => 
     const { handleLevelSelection, gameSettings } = useAppContext();
 
     const isSelected = Number(level) === gameSettings.currentLevel;
-    const textStyle: StyleSheetTypes[] =
-        Number(level) % CHALLENGE_LEVEL_MULTIPLE === 0 ? [s.level_option_text, s.red_text] : [s.level_option_text];
+    const isChallengeLevel = Number(level) % CHALLENGE_LEVEL_MULTIPLE === 0;
+    const textStyle: StyleSheetTypes[] = [s.level_option_text, isChallengeLevel ? s.red_text : {}];
 
     const textContents: JSX.Element = (
         <>
@@ -28,9 +28,9 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): JSX.Element => 
     );
 
     return (
-        <View>
+        <View style={s.container}>
             <Pressable onPress={(): void => handleLevelSelection(Number(level))}>
-                <View style={[s.level_option_card, isSelected && s.level_option_selected_container]}>{textContents}</View>
+                <View style={[s.level_option_card, isSelected ? s.level_option_selected_container : null]}>{textContents}</View>
             </Pressable>
             {!unlocked && <View style={[s.level_option_card, s.locked]} />}
         </View>

@@ -1,6 +1,7 @@
 import { Deck } from '../../../ts/enums/Deck';
+import { TranslationType } from '../useTranslations';
 
-export const it = {
+export const it: TranslationType = {
     choose: 'Scegliere',
     close: 'Chiudi',
     complete: 'Completa',
@@ -44,4 +45,4 @@ export const it = {
     unlock_levels: 'Sblocca Livelli',
     user_language: "Lingua dell'Utente",
     user_profile: "Profilo dell'Utente",
-} as const;
+};

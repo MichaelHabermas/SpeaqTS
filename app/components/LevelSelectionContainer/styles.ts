@@ -3,15 +3,13 @@ import { StyleSheet } from 'react-native';
 import { platformBottom } from '../../styles/styles';
 
 export default StyleSheet.create({
-    column_wrapper: {
-        columnGap: 20,
-        marginBottom: 20,
-    },
+    column_wrapper: {},
     level_selection_container: {
-        alignSelf: 'center',
+        alignItems: 'center',
         bottom: 0,
         height: '70%',
         marginBottom: platformBottom, // This sets the bottom of the container properly according to the OS.
         position: 'absolute',
+        width: '100%',
     },
 });

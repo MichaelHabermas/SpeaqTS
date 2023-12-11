@@ -2,13 +2,13 @@ import { Pressable, View } from 'react-native';
 
 import s from './styles';
 import { StyleSheetTypes } from '../../styles/styles';
-import { useTranslations } from '../../utils/translations/useTranslations';
+import { TranslationKey, useTranslations } from '../../utils/translations/useTranslations';
 import Text from '../Text';
 
 interface IOptionsButton {
     isSelected?: boolean;
     onPress: () => void;
-    textKey: string;
+    textKey: TranslationKey;
     style?: StyleSheetTypes;
 }
 

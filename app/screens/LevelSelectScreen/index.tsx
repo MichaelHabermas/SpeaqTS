@@ -35,14 +35,14 @@ export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.E
     return (
         <Screen darkScreen>
             <ScreenHeader
+                showTitle
+                title={t('level_select')}
                 showLeftButton
                 navLeft={handleGoBack}
                 navLeftIcon={assets.buttons.backIconDark}
                 showRightButton={!!gameSettings.currentLevel && !!gameSettings.currentDeckName}
                 navRight={handleStartGame}
                 navRightIcon={assets.buttons.forwardIconDark}
-                showTitle
-                title={t('level_select')}
             />
             <View style={s.selections}>
                 <MenuButton chosen={menuChoice} onPress={(): void => setMenuChoice(true)} titleKey={'level'} />

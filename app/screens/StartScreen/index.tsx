@@ -1,5 +1,4 @@
 import { Image, View } from 'react-native';
-import shopIconLight from '../../assets/buttons/shop_icon_light.png';
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -9,7 +8,6 @@ import { ScreenHeader } from '../../components/ScreenHeader';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { ScreenName } from '../../ts/enums/ScreenName';
-import { imageStyleProps } from '../../ts/types/imageStyleProps';
 
 export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
     const { navigation } = props;
@@ -31,7 +29,7 @@ export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
             />
 
             <View style={s.container}>
-                <Image source={assets.menuAssets.betaTitle} style={s.logo as imageStyleProps} />
+                <Image source={assets.menuAssets.betaTitle} style={s.logo} />
                 <ButtonMain textKey={'start'} onPress={(): boolean => navigation.navigate(isProfileCreated ? LevelSelect : UserProfile)} />
                 {showTestButton && <ButtonMain textKey={'test'} onPress={(): boolean => navigation.navigate(Test)} />}
             </View>

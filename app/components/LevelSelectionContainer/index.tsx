@@ -8,13 +8,15 @@ import { WINDOW_WIDTH } from '../../utils/constants';
 import { LevelOption } from '../LevelOption';
 const { baseUnit } = defaultTheme;
 
+const CARD_PADDING = 7;
+const CARD_WIDTH = baseUnit * 10.5;
+const ITEM_WIDTH = CARD_WIDTH + CARD_PADDING;
+
 export const LevelSelectionContainer = (): JSX.Element => {
     const { levelOptions, resetLevelOptions } = useAppContext();
 
-    const itemWidth = baseUnit * 10.5 + 20;
-
     const numOfColumns = (): number => {
-        let columns = Math.floor(WINDOW_WIDTH / itemWidth);
+        let columns = Math.floor(WINDOW_WIDTH / ITEM_WIDTH);
 
         if (columns > 5) {
             return 5;

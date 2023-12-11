@@ -1,21 +1,45 @@
-import * as Localization from 'expo-localization';
+import { locale as i18Locale } from 'expo-localization';
 import { useEffect, useState } from 'react';
 
 import { i18n } from './i18n';
 import { TranslationCodes } from './locales';
+import { en } from './locales/en';
 import { translationMap } from './translationMap';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { Language } from '../../ts/enums/Language';
 
+export type KeyType = string | number | bigint | boolean;
+
+export type Leaves<T> = keyof {
+    [Property in keyof T as T[Property] extends string
+        ? Property
+        : `${KeyType & Property}.${KeyType & Leaves<T[Property]>}` & string]: true;
+};
+
+export type Nodes<T, Cache extends string = ''> = T extends PropertyKey
+    ? Cache
+    : {
+          [P in keyof T]: T[P] extends string
+              ? Cache
+              : P extends string
+              ? Cache extends ''
+                  ? Nodes<T[P], `${P}`>
+                  : Cache | Nodes<T[P], `${Cache}.${P}`>
+              : never;
+      }[keyof T];
+
+export type TranslationType = typeof en;
+export type TranslationKey = Leaves<TranslationType>;
+export type TFunction = (path: TranslationKey, variables?: Record<string, string | number>) => string;
+
 interface IUseTranslations {
-    t: (key: string) => string;
+    t: TFunction;
 }
 
-// TODO: make a TranslationKey type
 export const useTranslations = (): IUseTranslations => {
     const { userProfile } = useAppContext();
 
-    const loadedLocale = Localization.locale as TranslationCodes;
+    const loadedLocale = i18Locale as TranslationCodes;
     const defaultLocale: TranslationCodes = Object.values(translationMap).includes(loadedLocale) ? loadedLocale : 'en';
     const [locale, setLocale] = useState<TranslationCodes>(defaultLocale); // Default language
 
@@ -27,7 +51,7 @@ export const useTranslations = (): IUseTranslations => {
         setLocale(translationMap[newLanguage]);
     };
 
-    const translate = (key: string): string => i18n.t(key);
+    const translate: TFunction = (path: TranslationKey, variables?: Record<string, string | number>) => i18n.t(path, variables);
 
     useEffect(() => {
         updateLanguage(userProfile.userLanguage);

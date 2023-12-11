@@ -6,6 +6,9 @@ import { defaultTheme } from '../../styles/themes';
 const { color, baseUnit } = defaultTheme;
 
 export default StyleSheet.create({
+    container: {
+        padding: 7,
+    },
     level_option_card: {
         backgroundColor: color.white,
         borderRadius: baseUnit * 1.5,
@@ -13,7 +16,7 @@ export default StyleSheet.create({
         width: baseUnit * 10.5,
     },
     level_option_selected_container: {
-        ...baseShadow(),
+        ...baseShadow(), // issue with initial Android
         borderColor: color.gold,
         borderStyle: 'solid',
         borderWidth: 5,
