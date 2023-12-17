@@ -52,7 +52,7 @@ export const defaultTheme: ITheme = {
         L: baseUnit * 3,
         XL: baseUnit * 5,
     },
-};
+} as const;
 
 // this can be modified to include more themes in the future
 export const useTheme = (): ITheme => defaultTheme;

@@ -21,7 +21,7 @@ export default StyleSheet.create({
         right: baseUnit * 2,
     },
     star: {
-        ...baseShadow(),
+        // ...baseShadow(), // this is a problem? causes error
         backgroundColor: 'rgba(255, 255, 255, 0.25)', // for Android
         borderRadius: 35,
         position: 'absolute',

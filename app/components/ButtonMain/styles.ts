@@ -1,19 +1,19 @@
-import { osName } from 'expo-device';
 import { StyleSheet } from 'react-native';
 
-import { baseShadow, centered, OS, transparentTextShadow } from '../../styles/styles';
+import { baseShadow, centered, transparentTextShadow } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
 const { color, baseUnit } = defaultTheme;
 
 export default StyleSheet.create({
     button: {
-        ...baseShadow(), // Android
+        backgroundColor: color.paris_daisy_yellow,
         borderRadius: baseUnit * 2,
         width: '70%',
+        ...baseShadow(), // Android
     },
     main_button: {
-        ...baseShadow(), // iOS
+        // ...baseShadow(), // iOS
         ...centered,
         borderRadius: baseUnit,
         width: '100%',

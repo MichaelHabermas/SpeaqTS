@@ -1,5 +1,5 @@
 import { osName } from 'expo-device';
-import { ImageStyle, TextStyle, ViewStyle } from 'react-native';
+import { ImageStyle, Platform, TextStyle, ViewStyle } from 'react-native';
 
 import { defaultTheme } from './themes';
 
@@ -8,8 +8,8 @@ const { baseUnit, color } = defaultTheme;
 export type StyleSheetTypes = ViewStyle | TextStyle | ImageStyle;
 
 export enum OS {
-    Android = 'Android',
-    iOS = 'iOS',
+    Android = 'android', // 'Android',
+    iOS = 'ios', // 'iOS',
     Windows = 'Windows',
 }
 
@@ -38,6 +38,7 @@ export const lockedOption: StyleSheetTypes = {
     position: 'absolute',
     backgroundColor: color.black,
     opacity: 0.3,
+    // top: 5,
 };
 
 export const baseShadowStyleIOS: StyleSheetTypes = {
@@ -51,9 +52,9 @@ export const baseShadowStyleIOS: StyleSheetTypes = {
 };
 
 export const baseShadowStyleAndroid: StyleSheetTypes = {
-    backgroundColor: 'rgba(255, 255, 255 0)',
+    // backgroundColor: 'rgba(255, 255, 255 0)',
     elevation: 15,
-    overflow: 'visible',
+    // overflow: 'visible',
 };
 
 export const baseWebShadow: StyleSheetTypes = {
@@ -61,13 +62,15 @@ export const baseWebShadow: StyleSheetTypes = {
 };
 
 export const baseShadow = (): ViewStyle | ImageStyle => {
-    if (osName === OS.iOS) {
+    console.log(Platform.OS);
+    if (Platform.OS === OS.iOS) {
         return baseShadowStyleIOS;
-    } else if (osName === OS.Android) {
+    } else if (Platform.OS === OS.Android) {
         return baseShadowStyleAndroid;
-    } else if (osName === OS.Windows) {
-        return baseWebShadow;
     }
+    // else if (osName === OS.Windows) {
+    //     return baseWebShadow;
+    // }
     return {};
 };
 

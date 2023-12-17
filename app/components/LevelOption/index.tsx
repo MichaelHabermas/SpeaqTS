@@ -27,12 +27,16 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): JSX.Element => 
         </>
     );
 
+    const handleCardPress = (): void => {
+        unlocked && handleLevelSelection(Number(level));
+    };
+
     return (
         <View style={s.container}>
-            <Pressable onPress={(): void => handleLevelSelection(Number(level))}>
+            <Pressable onPress={handleCardPress}>
                 <View style={[s.level_option_card, isSelected ? s.level_option_selected_container : null]}>{textContents}</View>
+                {!unlocked ? <View style={[s.level_option_card, s.locked]} /> : null}
             </Pressable>
-            {!unlocked && <View style={[s.level_option_card, s.locked]} />}
         </View>
     );
 };

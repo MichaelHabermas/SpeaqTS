@@ -1,5 +1,4 @@
-import { LinearGradient } from 'expo-linear-gradient';
-import { Image, ImageSourcePropType, Pressable } from 'react-native';
+import { Image, ImageSourcePropType, Pressable, View } from 'react-native';
 
 import s from './styles';
 import { StyleSheetTypes } from '../../styles/styles';
@@ -19,9 +18,7 @@ export const NavButton = (props: INavButton): JSX.Element => {
 
     return (
         <Pressable onPress={onPress} style={[s.nav_button_over_container, positionAndSize]}>
-            <LinearGradient colors={[...gradients.main_button_gradient]} style={[s.nav_button_container, shape]}>
-                {icon && <Image source={icon} style={s.icon as imageStyleProps} />}
-            </LinearGradient>
+            <View style={[s.nav_button_container, shape]}>{icon && <Image source={icon} style={s.icon as imageStyleProps} />}</View>
         </Pressable>
     );
 };

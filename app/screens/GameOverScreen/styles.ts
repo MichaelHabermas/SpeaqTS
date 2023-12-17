@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 import { baseShadow, centered, flexCentered } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
-const { color, spacing, font } = defaultTheme;
+const { spacing, font } = defaultTheme;
 
 export default StyleSheet.create({
     banner_container: {
