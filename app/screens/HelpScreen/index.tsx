@@ -1,4 +1,5 @@
 import { throttle } from 'lodash';
+import { ReactElement, useRef } from 'react';
 import { FlatList, View } from 'react-native';
 
 import s from './styles';
@@ -16,12 +17,15 @@ import { getPollyVoice } from '../../utils/polly/pollyUtils';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
 import { useTranslations } from '../../utils/translations/useTranslations';
 
-export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const HelpScreen = ({ navigation }: IScreenNavigationProps): ReactElement => {
     const { t } = useTranslations();
 
     const { currentDeck, userProfile } = useAppContext();
     const { handlePlayAudio } = useAudio();
     const { languageToLearn } = userProfile;
+
+    // This is a ref to prevent shuffle on each card tap, but a shuffle for every time returned to screen.
+    const listData = useRef<IGameCard[]>(deckShuffle(currentDeck));
 
     const handlePress = throttle((item: IGameCard): void => {
         if (languageToLearn) {
@@ -46,10 +50,10 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element 
             />
             <View style={s.help_screen_container}>
                 <FlatList
-                    data={deckShuffle(currentDeck)}
+                    data={listData.current}
                     keyExtractor={({ id }): string => id}
                     showsVerticalScrollIndicator={false}
-                    renderItem={({ item }): JSX.Element => <HelpMenuItem card={item} onPress={handlePress} />}
+                    renderItem={({ item }): ReactElement => <HelpMenuItem card={item} onPress={handlePress} />}
                 />
             </View>
         </Screen>

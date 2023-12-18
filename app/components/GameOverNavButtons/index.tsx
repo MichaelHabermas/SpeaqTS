@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { View } from 'react-native';
 
 import s from './styles';
@@ -9,7 +10,7 @@ import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { NavButton } from '../NavButton';
 
-export const GameOverNavButtons = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const GameOverNavButtons = ({ navigation }: IScreenNavigationProps): ReactElement => {
     const { incrementGameLevel, resetGame, isGameInPlay } = useAppContext();
 
     const handleNavigation = (route: ScreenName, shouldProgress: boolean): void => {

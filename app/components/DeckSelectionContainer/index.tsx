@@ -1,10 +1,11 @@
+import { ReactElement } from 'react';
 import { FlatList, View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { DeckOption } from '../DeckOption';
 
-export const DeckSelectionContainer = (): JSX.Element => {
+export const DeckSelectionContainer = (): ReactElement => {
     const { deckOptions } = useAppContext();
 
     return (
@@ -13,7 +14,7 @@ export const DeckSelectionContainer = (): JSX.Element => {
                 keyExtractor={({ name }): string => name}
                 data={deckOptions}
                 showsVerticalScrollIndicator={false}
-                renderItem={({ item }): JSX.Element => <DeckOption deckOption={item} />}
+                renderItem={({ item }): ReactElement => <DeckOption deckOption={item} />}
             />
         </View>
     );

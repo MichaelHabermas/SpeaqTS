@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { ReactElement, useEffect, useLayoutEffect, useRef } from 'react';
 import { Animated, Pressable } from 'react-native';
 
 import s from './styles';
@@ -12,7 +12,7 @@ interface IGameCardProps {
     handleCardTap: (cardText: string) => void;
 }
 
-export const GameCard = (props: IGameCardProps): JSX.Element => {
+export const GameCard = (props: IGameCardProps): ReactElement => {
     const { card, handleCardTap } = props;
 
     const { currentDeck } = useAppContext();

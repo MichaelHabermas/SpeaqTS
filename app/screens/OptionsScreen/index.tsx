@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import s from './styles';
 import { assets } from '../../assets';
 import { OptionsButton } from '../../components/OptionsButton';
@@ -8,7 +9,7 @@ import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { useTranslations } from '../../utils/translations/useTranslations';
 
-export const OptionsScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const OptionsScreen = ({ navigation }: IScreenNavigationProps): ReactElement => {
     const { t } = useTranslations();
 
     return (

@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactElement, ReactNode } from 'react';
 import { Text } from 'react-native';
 
 import s from './styles';
@@ -16,7 +16,7 @@ interface IAppText {
     style?: StyleSheetTypes | StyleSheetTypes[];
 }
 
-const AppText = (props: IAppText): JSX.Element => {
+const AppText = (props: IAppText): ReactElement => {
     const { children, fontFam = FontEnum.alfa, style, maxLines } = props;
 
     const numberOfLines = maxLines ?? 4;

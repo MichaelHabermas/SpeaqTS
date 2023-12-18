@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactElement, ReactNode } from 'react';
 import { ImageBackground, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -12,7 +12,7 @@ interface IScreenProps {
     style?: StyleSheetTypes;
 }
 
-export const Screen = (props: IScreenProps): JSX.Element => {
+export const Screen = (props: IScreenProps): ReactElement => {
     const { children, darkScreen = false, style } = props;
 
     return (

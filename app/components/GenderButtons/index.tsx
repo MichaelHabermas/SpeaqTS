@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { View } from 'react-native';
 
 import s from './styles';
@@ -9,21 +10,13 @@ interface IGenderButtons {
     handleSelectGender: (gender: Gender) => void;
 }
 
-export const GenderButtons = (props: IGenderButtons): JSX.Element => {
+export const GenderButtons = (props: IGenderButtons): ReactElement => {
     const { isUserFemale, handleSelectGender } = props;
 
     return (
         <View style={s.gender_buttons}>
-            <OptionsButton
-                isSelected={isUserFemale}
-                onPress={(): void => handleSelectGender(Gender.Female)}
-                textKey={'female'}
-            />
-            <OptionsButton
-                isSelected={!isUserFemale}
-                onPress={(): void => handleSelectGender(Gender.Male)}
-                textKey={'male'}
-            />
+            <OptionsButton isSelected={isUserFemale} onPress={(): void => handleSelectGender(Gender.Female)} textKey={'female'} />
+            <OptionsButton isSelected={!isUserFemale} onPress={(): void => handleSelectGender(Gender.Male)} textKey={'male'} />
         </View>
     );
 };

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { ReactElement, useState } from 'react';
 import { View } from 'react-native';
 
 import s from './styles';
@@ -13,7 +13,7 @@ import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { useTranslations } from '../../utils/translations/useTranslations';
 
-export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const LevelSelectScreen = ({ navigation }: IScreenNavigationProps): ReactElement => {
     const { t } = useTranslations();
     const { navigate } = navigation;
 

@@ -1,10 +1,10 @@
+import { ReactElement } from 'react';
 import { FlatList, Image, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native';
 
 import { ITEM_WIDTH } from './constants';
 import s from './styles';
 import { assets } from '../../assets';
 import { StyleSheetTypes } from '../../styles/styles';
-import { imageStyleProps } from '../../ts/types/imageStyleProps';
 import Text from '../Text';
 
 interface IVertScrollSelectorProps<TItem extends string> {
@@ -14,7 +14,7 @@ interface IVertScrollSelectorProps<TItem extends string> {
     style?: StyleSheetTypes;
 }
 
-export const VertScrollSelector = <TItem extends string>(props: IVertScrollSelectorProps<TItem>): JSX.Element => {
+export const VertScrollSelector = <TItem extends string>(props: IVertScrollSelectorProps<TItem>): ReactElement => {
     const { scrollOptions, style, update, initialItem } = props;
 
     const contentWidth: number = scrollOptions.length * ITEM_WIDTH;
@@ -25,7 +25,7 @@ export const VertScrollSelector = <TItem extends string>(props: IVertScrollSelec
         update(scrollOptions[index]);
     };
 
-    const renderItem = ({ item }: { item: string }): JSX.Element => {
+    const renderItem = ({ item }: { item: string }): ReactElement => {
         return (
             <View style={s.option}>
                 <Text style={s.optionText}>{item}</Text>
@@ -35,7 +35,7 @@ export const VertScrollSelector = <TItem extends string>(props: IVertScrollSelec
 
     return (
         <View style={[s.container, style]}>
-            <Image source={assets.menuAssets.menuItemMarker} style={s.indicator as imageStyleProps} />
+            <Image source={assets.menuAssets.menuItemMarker} style={s.indicator} />
             <FlatList
                 keyExtractor={(item): string => item}
                 contentContainerStyle={[s.contentContainer, { width: contentWidth }]}

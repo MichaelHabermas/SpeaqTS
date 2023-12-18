@@ -1,9 +1,17 @@
 import { StyleSheet } from 'react-native';
 
-import { baseShadow, fullSize } from '../../styles/styles';
+import { baseShadow } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
+import { imageStyleProps } from '../../ts/types/imageStyleProps';
 
 const { color, baseUnit } = defaultTheme;
+
+const helpCardStyle: imageStyleProps = {
+    height: '100%',
+    width: '100%',
+    position: 'absolute',
+    resizeMode: 'contain',
+};
 
 export default StyleSheet.create({
     card: {
@@ -12,11 +20,7 @@ export default StyleSheet.create({
         transform: [{ rotate: '10deg' }],
         width: baseUnit * 9,
     },
-    card_image: {
-        ...fullSize,
-        position: 'absolute',
-        resizeMode: 'contain',
-    },
+    card_image: helpCardStyle,
     help_menu_item_container: {
         alignItems: 'center',
         flexDirection: 'row',

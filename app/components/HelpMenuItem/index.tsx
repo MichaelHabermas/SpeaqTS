@@ -1,9 +1,9 @@
+import { ReactElement } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
 import { IGameCard } from '../../ts/interfaces/ICard';
-import { imageStyleProps } from '../../ts/types/imageStyleProps';
 import Text, { FontEnum } from '../Text';
 
 interface IHelpMenuItemProps {
@@ -12,10 +12,8 @@ interface IHelpMenuItemProps {
     fontFam?: FontEnum;
 }
 
-export const HelpMenuItem = (props: IHelpMenuItemProps): JSX.Element => {
+export const HelpMenuItem = (props: IHelpMenuItemProps): ReactElement => {
     const { card, onPress, fontFam = FontEnum.bowlby } = props;
-
-    const helpCardStyle = s.card_image as imageStyleProps;
 
     return (
         <TouchableOpacity style={s.list_item} onPress={(): void => onPress(card)}>
@@ -26,8 +24,8 @@ export const HelpMenuItem = (props: IHelpMenuItemProps): JSX.Element => {
                     </Text>
                 </View>
                 <View style={s.card}>
-                    <Image style={helpCardStyle} source={assets.cards.otherCards.cFront} />
-                    <Image style={helpCardStyle} source={card.image} />
+                    <Image style={s.card_image} source={assets.cards.otherCards.cFront} />
+                    <Image style={s.card_image} source={card.image} />
                 </View>
             </View>
         </TouchableOpacity>

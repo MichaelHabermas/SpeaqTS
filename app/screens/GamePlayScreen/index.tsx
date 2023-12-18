@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { Dispatch, ReactElement, SetStateAction, useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import s from './styles';
@@ -17,7 +17,7 @@ import { CHALLENGE_LEVEL_MULTIPLE } from '../../utils/constants';
 const INITIAL_GAME_STARS = 3;
 const INITIAL_CLICKS = 0;
 
-export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): ReactElement => {
     const { streak, gameSettings, levelOptions, currCardToChoose, setCurrentGameDeck, resetGame, handleGameOver, handleCorrectCardChoice } =
         useAppContext();
 

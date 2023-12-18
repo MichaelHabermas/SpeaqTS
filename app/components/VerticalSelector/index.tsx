@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { View } from 'react-native';
 
 import s from './styles';
@@ -20,7 +21,7 @@ export const VerticalSelector = <TItem extends string>({
     update,
     style,
     initialItem,
-}: IVerticalSelector<TItem>): JSX.Element => {
+}: IVerticalSelector<TItem>): ReactElement => {
     const { t } = useTranslations();
 
     return (
@@ -31,7 +32,7 @@ export const VerticalSelector = <TItem extends string>({
                 </Text>
             </View>
             <View style={s.language_field}>
-                <VertScrollSelector scrollOptions={scrollOptions} update={update} style={style} initialItem={initialItem} />
+                <VertScrollSelector scrollOptions={scrollOptions} initialItem={initialItem} update={update} style={style} />
             </View>
         </View>
     );

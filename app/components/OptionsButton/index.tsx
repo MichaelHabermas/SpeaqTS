@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { Pressable, View } from 'react-native';
 
 import s from './styles';
@@ -12,7 +13,7 @@ interface IOptionsButton {
     style?: StyleSheetTypes;
 }
 
-export const OptionsButton = (props: IOptionsButton): JSX.Element => {
+export const OptionsButton = (props: IOptionsButton): ReactElement => {
     const { isSelected = false, onPress, style, textKey = 'test' } = props;
 
     const { t } = useTranslations();

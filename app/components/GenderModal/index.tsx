@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { Modal, Pressable, View } from 'react-native';
 
 import s from './styles';
@@ -9,7 +10,7 @@ interface IGenderModal {
     setIsModalVisible: (val: boolean) => void;
 }
 
-export const GenderModal = (props: IGenderModal): JSX.Element => {
+export const GenderModal = (props: IGenderModal): ReactElement => {
     const { isModalVisible, setIsModalVisible } = props;
 
     const { t } = useTranslations();
@@ -23,11 +24,10 @@ export const GenderModal = (props: IGenderModal): JSX.Element => {
         >
             <View style={s.centered_view}>
                 <View style={s.modal_view}>
-                    <Text style={s.modal_text} maxLines={10}>{t('gender_modal_text')}</Text>
-                    <Pressable
-                        style={[s.button, s.button_close]}
-                        onPress={(): void => setIsModalVisible(!isModalVisible)}
-                    >
+                    <Text style={s.modal_text} maxLines={10}>
+                        {t('gender_modal_text')}
+                    </Text>
+                    <Pressable style={[s.button, s.button_close]} onPress={(): void => setIsModalVisible(!isModalVisible)}>
                         <Text style={s.text_style}>{t('close')}</Text>
                     </Pressable>
                 </View>

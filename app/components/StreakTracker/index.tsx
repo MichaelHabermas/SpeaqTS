@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { View } from 'react-native';
 
 import s from './styles';
@@ -5,7 +6,7 @@ import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { useTranslations } from '../../utils/translations/useTranslations';
 import Text from '../Text';
 
-export const StreakTracker = (): JSX.Element => {
+export const StreakTracker = (): ReactElement => {
     const { streak } = useAppContext();
     const { t } = useTranslations();
 

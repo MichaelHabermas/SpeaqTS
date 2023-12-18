@@ -32,12 +32,12 @@ export const defaultTheme: ITheme = {
         gold: palette.gold,
         paris_daisy_yellow: palette.paris_daisy_yellow,
         gorse: palette.gorse,
-        Elphaba_green: palette.Elphaba_green,
+        elphaba_green: palette.elphaba_green,
         red: palette.red,
     },
     gradients: {
         // needs to be cst as string[] for the Linear Gradient module
-        main_button_gradient: [palette.paris_daisy_yellow, palette.Elphaba_green] as string[],
+        main_button_gradient: [palette.paris_daisy_yellow, palette.elphaba_green] as string[],
     },
     baseUnit,
     spacing: {

@@ -1,4 +1,5 @@
 import { throttle } from 'lodash';
+import { ReactElement } from 'react';
 
 import s from './styles';
 import { assets } from '../../assets';
@@ -16,7 +17,7 @@ import { appLanguageOptions, CHOOSE_OPTION_TRANSLATION_KEY, languageLearningOpti
 import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
 import { useTranslations } from '../../utils/translations/useTranslations';
 
-export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): ReactElement => {
     const { t } = useTranslations();
 
     const { resetProfile, userProfile, updateUserProfile } = useAppContext();

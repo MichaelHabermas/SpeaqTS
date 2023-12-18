@@ -1,4 +1,5 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { ReactElement } from 'react';
 import { enableScreens } from 'react-native-screens';
 
 import { RootStackParamList } from './RootStackParams';
@@ -13,13 +14,13 @@ import { TestScreen } from '../screens/TestScreen';
 import { UserProfileScreen } from '../screens/UserProfileScreen';
 import { ScreenName } from '../ts/enums/ScreenName';
 
-export const Navigator = (): JSX.Element => {
+export const Navigator = (): ReactElement => {
     // Enable screens for better performance // When the hell did this happen?
     enableScreens();
 
     const Stack = createNativeStackNavigator<RootStackParamList>();
 
-    const StackNavigator = (): JSX.Element => (
+    const StackNavigator = (): ReactElement => (
         <Stack.Navigator screenOptions={{ headerShown: false }}>
             <Stack.Screen name={ScreenName.Start} component={StartScreen} />
             <Stack.Screen name={ScreenName.Test} component={TestScreen} />

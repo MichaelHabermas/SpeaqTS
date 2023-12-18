@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { Image, View } from 'react-native';
 
 import s from './styles';
@@ -9,7 +10,7 @@ import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { ScreenName } from '../../ts/enums/ScreenName';
 
-export const StartScreen = (props: IScreenNavigationProps): JSX.Element => {
+export const StartScreen = (props: IScreenNavigationProps): ReactElement => {
     const { navigation } = props;
 
     const { isProfileCreated } = useAppContext();

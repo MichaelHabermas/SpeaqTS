@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { Image, View } from 'react-native';
 
 import s from './styles';
@@ -9,10 +10,9 @@ import { TriStarContainer } from '../../components/TriStarContainer';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { IGameLevel } from '../../ts/interfaces/IGameLevel';
-import { imageStyleProps } from '../../ts/types/imageStyleProps';
 import { useTranslations } from '../../utils/translations/useTranslations';
 
-export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const GameOverScreen = ({ navigation }: IScreenNavigationProps): ReactElement => {
     const { t } = useTranslations();
 
     const { gameSettings, levelOptions } = useAppContext();
@@ -35,7 +35,7 @@ export const GameOverScreen = ({ navigation }: IScreenNavigationProps): JSX.Elem
         <Screen darkScreen>
             <View style={s.game_over_info_container}>
                 <View style={s.banner_container}>
-                    <Image source={assets.menuAssets.blueBanner} style={s.blue_banner as imageStyleProps} />
+                    <Image source={assets.menuAssets.blueBanner} style={s.blue_banner} />
                     <View style={s.banner_text_container}>
                         <Text style={s.banner_text}>{currLevelText}</Text>
                         <Text style={s.banner_text}>{completeText}</Text>

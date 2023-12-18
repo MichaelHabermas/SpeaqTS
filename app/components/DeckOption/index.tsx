@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { Pressable, View } from 'react-native';
 
 import s from './styles';
@@ -11,7 +12,7 @@ interface DeckOptionProps {
     deckOption: IGameDeck;
 }
 
-export const DeckOption = ({ deckOption }: DeckOptionProps): JSX.Element => {
+export const DeckOption = ({ deckOption }: DeckOptionProps): ReactElement => {
     const { name, unlocked } = deckOption;
     const { t } = useTranslations();
     const { handleDeckSelection, gameSettings } = useAppContext();
@@ -20,9 +21,13 @@ export const DeckOption = ({ deckOption }: DeckOptionProps): JSX.Element => {
     const textStyle = name === Deck.ShapesAndColors1 ? { ...s.deck_option_text, ...s.small_text } : s.deck_option_text; // TODO: I hate this
     const isSelected: boolean = name === gameSettings.currentDeckName;
 
+    const handleCardPress = (): void => {
+        unlocked && handleDeckSelection(name);
+    };
+
     return (
         <View style={s.container}>
-            <Pressable style={s.container} onPress={(): void => handleDeckSelection(name)}>
+            <Pressable style={s.container} onPress={handleCardPress}>
                 <View style={[s.deck_container, isSelected ? s.selected_container : s.not_selected_container]}>
                     <Text style={textStyle}>{deckName}</Text>
                 </View>

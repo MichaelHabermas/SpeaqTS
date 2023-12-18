@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { ImageSourcePropType, View } from 'react-native';
 
 import s from './styles';
@@ -16,7 +17,7 @@ interface IScreenHeader {
     titleOffset?: number;
 }
 
-export const ScreenHeader = (props: IScreenHeader): JSX.Element => {
+export const ScreenHeader = (props: IScreenHeader): ReactElement => {
     const {
         navLeftIcon,
         navRightIcon,

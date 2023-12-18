@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { Pressable, View } from 'react-native';
 
 import s from './styles';
@@ -12,7 +13,7 @@ interface ILevelOptionProps {
     levelOption: IGameLevel;
 }
 
-export const LevelOption = ({ levelOption }: ILevelOptionProps): JSX.Element => {
+export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement => {
     const { level, stars, unlocked } = levelOption;
     const { handleLevelSelection, gameSettings } = useAppContext();
 
@@ -20,7 +21,7 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): JSX.Element => 
     const isChallengeLevel = Number(level) % CHALLENGE_LEVEL_MULTIPLE === 0;
     const textStyle: StyleSheetTypes[] = [s.level_option_text, isChallengeLevel ? s.red_text : {}];
 
-    const textContents: JSX.Element = (
+    const textContents: ReactElement = (
         <>
             <Text style={textStyle}>{level}</Text>
             <TriStarContainer stars={stars} scale={0.38} />

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { ReactElement, useEffect } from 'react';
 import { FlatList, View } from 'react-native';
 
 import s from './styles';
@@ -12,7 +12,7 @@ const CARD_PADDING = 7;
 const CARD_WIDTH = baseUnit * 10.5;
 const ITEM_WIDTH = CARD_WIDTH + CARD_PADDING;
 
-export const LevelSelectionContainer = (): JSX.Element => {
+export const LevelSelectionContainer = (): ReactElement => {
     const { levelOptions, resetLevelOptions } = useAppContext();
 
     const numOfColumns = (): number => {
@@ -40,7 +40,7 @@ export const LevelSelectionContainer = (): JSX.Element => {
                 numColumns={numOfColumns()}
                 showsVerticalScrollIndicator={false}
                 columnWrapperStyle={s.column_wrapper}
-                renderItem={({ item }): JSX.Element => <LevelOption levelOption={item} />}
+                renderItem={({ item }): ReactElement => <LevelOption levelOption={item} />}
             />
         </View>
     );
