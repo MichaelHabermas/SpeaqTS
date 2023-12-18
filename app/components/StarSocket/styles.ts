@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { baseShadow, StyleSheetTypes } from '../../styles/styles';
+import { StyleSheetTypes } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
 
 const { baseUnit, color } = defaultTheme;

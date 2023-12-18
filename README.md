@@ -10,7 +10,9 @@ Open android studio, or use your phone to scan the generated QR code.
 
 (Best with Git Bash)
 npx expo-doctor
+npx expo-doctor@latest
 npx expo install --check
+npx expo install --fix
 
 ### Debugging
 

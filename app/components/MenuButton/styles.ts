@@ -2,13 +2,16 @@ import { StyleSheet } from 'react-native';
 
 import { centered } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
+import { imageStyleProps } from '../../ts/types/imageStyleProps';
 
 const { color } = defaultTheme;
 
+const clubStyle: imageStyleProps = {
+    position: 'absolute',
+};
+
 export default StyleSheet.create({
-    club: {
-        position: 'absolute',
-    },
+    club: clubStyle,
     menu_button_container: {
         ...centered,
     },

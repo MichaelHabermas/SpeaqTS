@@ -1,15 +1,18 @@
 import { StyleSheet } from 'react-native';
 
-import { fullSize } from '../../styles/styles';
 import { defaultTheme } from '../../styles/themes';
+import { imageStyleProps } from '../../ts/types/imageStyleProps';
 
 const { color, font } = defaultTheme;
 
+export const genderHelp: imageStyleProps = {
+    height: '100%',
+    width: '100%',
+    resizeMode: 'contain',
+};
+
 export default StyleSheet.create({
-    gender_help: {
-        ...fullSize,
-        resizeMode: 'contain',
-    },
+    gender_help: genderHelp,
     gender_info_button: {
         backgroundColor: color.gold,
         borderRadius: 13,

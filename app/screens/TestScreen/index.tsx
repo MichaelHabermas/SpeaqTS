@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { View } from 'react-native';
 
 import s from './../StartScreen/styles';
@@ -11,7 +12,7 @@ import { ScreenName } from '../../ts/enums/ScreenName';
 import { useAudio } from '../../utils/audioLogic/useAudio';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
 
-export const TestScreen = (props: IScreenNavigationProps): JSX.Element => {
+export const TestScreen = (props: IScreenNavigationProps): ReactElement => {
     const { navigation } = props;
 
     const { unlockAllLevelOptions } = useAppContext();

@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { FlatList } from 'react-native';
 
 import s from './styles';
@@ -8,7 +9,7 @@ interface IGameCardsContainer {
     handleCardTap: (cardText: string) => void;
 }
 
-export const GameCardsContainer = (props: IGameCardsContainer): JSX.Element => {
+export const GameCardsContainer = (props: IGameCardsContainer): ReactElement => {
     const { handleCardTap } = props;
     const { currentDeck } = useAppContext();
 
@@ -21,7 +22,7 @@ export const GameCardsContainer = (props: IGameCardsContainer): JSX.Element => {
             contentContainerStyle={s.contentContainerStyle}
             columnWrapperStyle={s.columnWrapper}
             scrollEnabled={false}
-            renderItem={({ item }): JSX.Element => <GameCard card={item} handleCardTap={handleCardTap} />}
+            renderItem={({ item }): ReactElement => <GameCard card={item} handleCardTap={handleCardTap} />}
         />
     );
 };

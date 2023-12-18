@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { View } from 'react-native';
 
 import s from './styles';
@@ -9,7 +10,7 @@ interface ITriStarContainerProps {
     scale?: number;
 }
 
-export const TriStarContainer = ({ stars, scale }: ITriStarContainerProps): JSX.Element => {
+export const TriStarContainer = ({ stars, scale }: ITriStarContainerProps): ReactElement => {
     return (
         <View style={[s.stars_container, { transform: [{ scale: scale ?? 1 }] }]}>
             <StarSocket position={'left'} isFilled={stars > 0} />

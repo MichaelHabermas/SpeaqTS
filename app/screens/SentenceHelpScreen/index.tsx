@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import s from './styles';
 import { assets } from '../../assets';
 import { ButtonMain } from '../../components/ButtonMain';
@@ -9,7 +10,7 @@ import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { useTranslations } from '../../utils/translations/useTranslations';
 
-export const SentenceHelpScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const SentenceHelpScreen = ({ navigation }: IScreenNavigationProps): ReactElement => {
     const { t } = useTranslations();
 
     const { gameSettings } = useAppContext();

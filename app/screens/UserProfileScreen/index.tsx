@@ -1,5 +1,5 @@
 import { throttle } from 'lodash';
-import { useState } from 'react';
+import { ReactElement, useState } from 'react';
 import { View } from 'react-native';
 
 import s from './styles';
@@ -22,7 +22,7 @@ import { CHOOSE_OPTION_TRANSLATION_KEY, LanguageLearningScrollOptions } from '..
 import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
 import { useTranslations } from '../../utils/translations/useTranslations';
 
-export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.Element => {
+export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): ReactElement => {
     const { t } = useTranslations();
 
     const { updateUserProfile, resetLevelOptions } = useAppContext();
@@ -31,7 +31,7 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
     const [tempUserProfile, setTempUserProfile] = useState<IUserProfile>(defaultUserProfile);
 
     const isUserFemale: boolean = tempUserProfile.gender === Gender.Female;
-    const scrollOptions: string[] = LanguageLearningScrollOptions.map((lang: Language | string) =>
+    const scrollOptions: Array<Language | string> = LanguageLearningScrollOptions.map((lang: Language | string) =>
         lang !== CHOOSE_OPTION_TRANSLATION_KEY ? LanguageNamesMap[lang] : t('choose'),
     );
 
@@ -54,7 +54,7 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): JSX.E
         navigation.navigate(ScreenName.Start);
     };
 
-    const handleLanguageToLearnUpdate = throttle((item: string): void => {
+    const handleLanguageToLearnUpdate = throttle((item: Language | string): void => {
         const langKey: Language | typeof CHOOSE_OPTION_TRANSLATION_KEY | undefined = getKeyByValue(LanguageNamesMap, item);
         const newLangToLearn: Language | null = !langKey || langKey === CHOOSE_OPTION_TRANSLATION_KEY ? null : langKey;
 

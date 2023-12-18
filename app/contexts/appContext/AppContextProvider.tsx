@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useReducer, useRef, useState } from 'react';
+import { createContext, ReactElement, useContext, useEffect, useReducer, useRef, useState } from 'react';
 
 import { AppDataActionType } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';
@@ -273,7 +273,7 @@ export function useAppContext(): IAppContext {
     return useContext(AppContext);
 }
 
-export function ProvideAppContext({ children }): JSX.Element {
+export function ProvideAppContext({ children }): ReactElement {
     const contextValue: IAppContext = useProvideApp();
     return <AppContext.Provider value={contextValue}>{children}</AppContext.Provider>;
 }

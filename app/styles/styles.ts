@@ -38,7 +38,7 @@ export const lockedOption: StyleSheetTypes = {
     position: 'absolute',
     backgroundColor: color.black,
     opacity: 0.3,
-    // top: 5,
+    alignSelf: 'center',
 };
 
 export const baseShadowStyleIOS: StyleSheetTypes = {
@@ -52,9 +52,7 @@ export const baseShadowStyleIOS: StyleSheetTypes = {
 };
 
 export const baseShadowStyleAndroid: StyleSheetTypes = {
-    // backgroundColor: 'rgba(255, 255, 255 0)',
     elevation: 15,
-    // overflow: 'visible',
 };
 
 export const baseWebShadow: StyleSheetTypes = {

@@ -1,3 +1,4 @@
+import { ReactElement } from 'react';
 import { Pressable, View } from 'react-native';
 
 import s from './styles';
@@ -11,7 +12,7 @@ export interface IButtonProps {
     style?: StyleSheetTypes;
 }
 
-export const ButtonMain = (props: IButtonProps): JSX.Element => {
+export const ButtonMain = (props: IButtonProps): ReactElement => {
     const { onPress, style, textKey = 'press' } = props;
 
     const { t } = useTranslations();

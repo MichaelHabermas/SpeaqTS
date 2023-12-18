@@ -9,7 +9,7 @@ export const palette: Record<string, ColorValue> = {
     black_transparent: 'rgba(0, 0, 0, 0.0)',
     white: '#fff',
     paris_daisy_yellow: '#F0FF49',
-    Elphaba_green: '#FFF494',
+    elphaba_green: '#FFF494',
     gorse: '#FFEB5C',
     red: '#FF0000',
 };

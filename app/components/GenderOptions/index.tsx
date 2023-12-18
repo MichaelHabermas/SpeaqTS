@@ -1,10 +1,10 @@
+import { ReactElement } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
 import Text, { FontEnum } from '../../components/Text';
 import { Gender } from '../../ts/enums/Gender';
-import { imageStyleProps } from '../../ts/types/imageStyleProps';
 import { useTranslations } from '../../utils/translations/useTranslations';
 import { GenderButtons } from '../GenderButtons';
 
@@ -15,9 +15,8 @@ interface IGenderOptions {
     setIsModalVisible: (modalVisible: boolean) => void;
 }
 
-export const GenderOptions = (props: IGenderOptions): JSX.Element => {
+export const GenderOptions = (props: IGenderOptions): ReactElement => {
     const { isUserFemale, handleSelectGender, setIsModalVisible, isModalVisible } = props;
-
     const { t } = useTranslations();
 
     return (
@@ -27,7 +26,7 @@ export const GenderOptions = (props: IGenderOptions): JSX.Element => {
                     {t('gender')}
                 </Text>
                 <TouchableOpacity onPress={(): void => setIsModalVisible(!isModalVisible)} style={s.gender_info_button}>
-                    <Image style={s.gender_help as imageStyleProps} source={assets.buttons.helpIconLight} />
+                    <Image style={s.gender_help} source={assets.buttons.helpIconLight} />
                 </TouchableOpacity>
             </View>
 
