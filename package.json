@@ -26,7 +26,6 @@
     "expo": "^49.0.21",
     "expo-av": "~13.4.1",
     "expo-dev-client": "~2.4.12",
-    "expo-device": "~5.4.0",
     "expo-localization": "~14.3.0",
     "expo-splash-screen": "~0.20.5",
     "i18n-js": "^4.3.0",
