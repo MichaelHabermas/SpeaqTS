@@ -8,7 +8,6 @@ const { color, font, baseUnit } = defaultTheme;
 export default StyleSheet.create({
     container: {
         paddingHorizontal: 20,
-        width: '100%',
     },
     deck_container: {
         ...baseContainer,

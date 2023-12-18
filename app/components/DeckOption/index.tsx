@@ -26,8 +26,8 @@ export const DeckOption = ({ deckOption }: DeckOptionProps): JSX.Element => {
                 <View style={[s.deck_container, isSelected ? s.selected_container : s.not_selected_container]}>
                     <Text style={textStyle}>{deckName}</Text>
                 </View>
+                {!unlocked ? <View style={[s.deck_container, s.locked]} /> : null}
             </Pressable>
-            {!unlocked && <View style={[s.deck_container, s.locked]} />}
         </View>
     );
 };

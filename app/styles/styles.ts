@@ -38,7 +38,6 @@ export const lockedOption: StyleSheetTypes = {
     position: 'absolute',
     backgroundColor: color.black,
     opacity: 0.3,
-    // top: 5,
 };
 
 export const baseShadowStyleIOS: StyleSheetTypes = {
