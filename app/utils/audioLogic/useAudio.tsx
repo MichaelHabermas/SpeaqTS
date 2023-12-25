@@ -32,8 +32,8 @@ export const useAudio = (): IUseAudio => {
         const fetchBody: IAudioFetchBody = { table_name: newAudioTableName, audio_key: audioKey };
 
         if (gameSettings.currentGame && userProfile.languageToLearn) {
-            // const reqUri = 'http://10.0.2.2:5000/get_audio_data';
-            const reqUri = 'http://192.168.1.207:5000/get_audio_data';
+            // const reqUri = 'http://192.168.1.207:5000/get_audio_data';
+            const reqUri = 'https://speaqbe-ng10ml8q.b4a.run/get_audio_data';
             const reqData = {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -41,10 +41,10 @@ export const useAudio = (): IUseAudio => {
                 timeout: 30000,
             };
 
-            const resp = await fetch(reqUri, reqData);
-            const audioFileData: IAudioFileData = await resp.json();
+            const resp = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching audio: ', e));
+            const audioFileData: IAudioFileData = await resp?.json().catch((e) => console.warn('Error fetching audio: ', e));
             // TODO: create error check
-            return audioFileData.audio_file[audioKey];
+            return audioFileData.audio_file?.[audioKey];
         } else {
             throw new Error('No audio data found');
         }

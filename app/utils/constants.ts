@@ -10,6 +10,24 @@ export const WINDOW = Dimensions.get('window');
 export const WINDOW_WIDTH = WINDOW.width;
 export const WINDOW_HEIGHT = WINDOW.height;
 
+const isValidPercentValue = (val: number): boolean => {
+    return val > 0 || val <= 100;
+};
+
+export const responsiveHeight = (percentage: number): number => {
+    if (isValidPercentValue(percentage)) {
+        return (percentage / 100) * WINDOW_HEIGHT;
+    }
+    throw new Error('Invalid Percentage input.');
+};
+
+export const responsiveWidth = (percentage: number): number => {
+    if (isValidPercentValue(percentage)) {
+        return (percentage / 100) * WINDOW_WIDTH;
+    }
+    throw new Error('Invalid Percentage input.');
+};
+
 export type LanguageLearningOptionsType =
     | Language.English
     | Language.Spanish
@@ -17,6 +35,7 @@ export type LanguageLearningOptionsType =
     | Language.German
     | Language.Russian
     | Language.Italian;
+
 export const languageLearningOptions: LanguageLearningOptionsType[] = [
     Language.English,
     Language.Spanish,
@@ -27,6 +46,7 @@ export const languageLearningOptions: LanguageLearningOptionsType[] = [
 ];
 
 export type AppLanguageOptionsType = readonly Language[];
+
 export const appLanguageOptions: AppLanguageOptionsType = [
     Language.English,
     Language.Spanish,
