@@ -1,16 +1,44 @@
-import {
-    GenderedIncidentals,
-    GenderTarget,
-    GeneralIncidentals,
-    IIncidentals,
-    IncidentalCategory,
-    TimeOfDay,
-    TimeOfDayIncidentals,
-} from './types';
+import { GenderedIncidentals, GenderTarget, GeneralIncidentals, IIncidentals, IncidentalCategory, TimeOfDayIncidentals } from './types';
 import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
+import { TimeOfDay } from '../../utils/getTimeOfDay';
 
-const genderedOpeners: GenderedIncidentals = {
+const GENERAL_OPENERS: GeneralIncidentals = {
+    '1': {
+        [Language.English]: ['Hello', 'Hi!', 'Ready?'],
+        [Language.Spanish]: ['¡Hola!', '¿Cómo va?'],
+        [Language.French]: ['Bonjour', 'Salut'],
+        [Language.Italian]: ['Ciao', 'Buongiorno', 'Piacere', 'Pronto!'],
+        [Language.German]: ['Hallo', 'Freut mich, Sie kennenzulernen'],
+        [Language.Russian]: ['Здравствуйте', 'Привет', 'Как дела?'],
+    },
+    '2': {
+        [Language.English]: ['Hey', 'How are you?'],
+        [Language.Spanish]: ['¿Cómo estás?', 'Buenas', '¿Como te va?'],
+        [Language.French]: ['Comment tu vas ?'],
+        [Language.Italian]: ['Salve', 'Prego', 'Che piacere vederti!', 'Buona fortuna!'],
+        [Language.German]: ['Wie geht es Ihnen?', 'Grüß dich'],
+        [Language.Russian]: ['Здорово!', 'Погнали!'],
+    },
+    '3': {
+        [Language.English]: ["Let's go!", "What's going on?"],
+        [Language.Spanish]: ['¿Qué tal?', '¿Qué tal tu día?', "Comment allez-vous aujourd'hui?"],
+        [Language.French]: ['Bonsoir', 'Coucou', 'Ça roule ?'],
+        [Language.Italian]: ['Come stai?', 'Come va?', 'Buon pomeriggio', 'Come stai?', 'Buongiorno a tutti'],
+        [Language.German]: ['Servus!', 'Wie gehts?'],
+        [Language.Russian]: ['Всё хорошо?', 'Приветствую!', 'Привет, кореш!'],
+    },
+    '4': {
+        [Language.English]: ["How's it going?", 'Ready to play?'],
+        [Language.Spanish]: ['Mucho gusto', '¿Cómo te vas?', '¡Venga!'],
+        [Language.French]: ['Ça va ?', 'Comment allez-vous ?'],
+        [Language.Italian]: ['Buonasera', 'Contento di vederti!', 'Tutto bene?', 'Buongiorno a te'],
+        [Language.German]: ["Wie läuft's?"],
+        [Language.Russian]: ['Ну привет!', 'Как жизнь?', 'Давно не виделись!', 'Здорово, земляк!', 'Ни пуха, ни пер'],
+    },
+};
+
+const GENDERED_OPENERS: GenderedIncidentals = {
     [GenderTarget.User]: {
         [Gender.Female]: {
             [Language.English]: [],
@@ -49,42 +77,7 @@ const genderedOpeners: GenderedIncidentals = {
     },
 };
 
-const generalOpeners: GeneralIncidentals = {
-    '1': {
-        [Language.English]: ['Hello', 'Hi!', 'Ready?'],
-        [Language.Spanish]: ['¡Hola!', '¿Cómo va?'],
-        [Language.French]: ['Bonjour', 'Salut'],
-        [Language.Italian]: ['Ciao', 'Buongiorno', 'Piacere', 'Pronto!'],
-        [Language.German]: ['Hallo', 'Freut mich, Sie kennenzulernen'],
-        [Language.Russian]: ['Здравствуйте', 'Привет', 'Как дела?'],
-    },
-    '2': {
-        [Language.English]: ['Hey', 'How are you?'],
-        [Language.Spanish]: ['¿Cómo estás?', 'Buenas', '¿Como te va?'],
-        [Language.French]: ['Comment tu vas?'],
-        [Language.Italian]: ['Salve', 'Prego', 'Che piacere vederti!', 'Buona fortuna!'],
-        [Language.German]: ['Wie geht es Ihnen?', 'Grüß dich'],
-        [Language.Russian]: ['Здорово!', 'Погнали!'],
-    },
-    '3': {
-        [Language.English]: ["Let's go!", "What's going on?"],
-        [Language.Spanish]: ['¿Qué tal?', '¿Qué tal tu día?', "Comment allez-vous aujourd'hui?"],
-        [Language.French]: ['Bonsoir', 'Coucou', 'Ça roule?'],
-        [Language.Italian]: ['Come stai?', 'Come va?', 'Buon pomeriggio', 'Come stai?', 'Buongiorno a tutti'],
-        [Language.German]: ['Servus!', 'Wie gehts?'],
-        [Language.Russian]: ['Всё хорошо?', 'Приветствую!', 'Привет, кореш!'],
-    },
-    '4': {
-        [Language.English]: ["How's it going?", 'Ready to play?'],
-        [Language.Spanish]: ['Mucho gusto', '¿Cómo te vas?', '¡Venga!'],
-        [Language.French]: ['Ça va?', 'Comment allez-vous?'],
-        [Language.Italian]: ['Buonasera', 'Contento di vederti!', 'Tutto bene?', 'Buongiorno a te'],
-        [Language.German]: ["Wie läuft's?"],
-        [Language.Russian]: ['Ну привет!', 'Как жизнь?', 'Давно не виделись!', 'Здорово, земляк!', 'Ни пуха, ни пер'],
-    },
-};
-
-const timeOfDayOpeners: TimeOfDayIncidentals = {
+const TIME_OF_DAY_OPENERS: TimeOfDayIncidentals = {
     [TimeOfDay.Morning]: {
         [Language.English]: ['Good Morning'],
         [Language.Spanish]: ['Buenos días'],
@@ -112,7 +105,7 @@ const timeOfDayOpeners: TimeOfDayIncidentals = {
 };
 
 export const openers: IIncidentals = {
-    [IncidentalCategory.General]: generalOpeners,
-    [IncidentalCategory.TimeOfDay]: timeOfDayOpeners,
-    [IncidentalCategory.Gender]: genderedOpeners,
+    [IncidentalCategory.General]: GENERAL_OPENERS,
+    [IncidentalCategory.TimeOfDay]: TIME_OF_DAY_OPENERS,
+    [IncidentalCategory.Gender]: GENDERED_OPENERS,
 };

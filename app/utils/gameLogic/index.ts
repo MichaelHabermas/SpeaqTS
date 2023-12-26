@@ -2,9 +2,18 @@ import { IGameCard } from '../../ts/interfaces/ICard';
 
 export const getRandomIdx = (length: number): number => Math.floor(Math.random() * length);
 
+export const getRandomArrayElement = <T>(arr: T[]): T => {
+    if (!arr.length) {
+        throw new Error('Array for random element must have length.');
+    }
+
+    const randomIndex: number = getRandomIdx(arr.length);
+    return arr[randomIndex];
+};
+
 const shuffler = <T>(arr: T[]): T[] => {
     for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = getRandomIdx(i + 1);
         [arr[i], arr[j]] = [arr[j], arr[i]];
     }
     return arr;

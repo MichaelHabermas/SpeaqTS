@@ -1,16 +1,9 @@
-import {
-    GenderedIncidentals,
-    GenderTarget,
-    GeneralIncidentals,
-    IIncidentals,
-    IncidentalCategory,
-    TimeOfDay,
-    TimeOfDayIncidentals,
-} from './types';
+import { GenderedIncidentals, GenderTarget, GeneralIncidentals, IIncidentals, IncidentalCategory, TimeOfDayIncidentals } from './types';
 import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
+import { TimeOfDay } from '../../utils/getTimeOfDay';
 
-const genderedClosers: GenderedIncidentals = {
+const GENDERED_CLOSERS: GenderedIncidentals = {
     [GenderTarget.User]: {
         [Gender.Female]: {
             [Language.English]: [],
@@ -49,7 +42,7 @@ const genderedClosers: GenderedIncidentals = {
     },
 };
 
-const generalClosers: GeneralIncidentals = {
+const GENERAL_CLOSERS: GeneralIncidentals = {
     '1': {
         [Language.English]: ['Goodbye', 'See you later!'],
         [Language.Spanish]: ['¡Chao!', 'Adiós', 'Mucho gusto'],
@@ -84,7 +77,7 @@ const generalClosers: GeneralIncidentals = {
     },
 };
 
-const timeOfDayClosers: TimeOfDayIncidentals = {
+const TIME_OF_DAY_CLOSERS: TimeOfDayIncidentals = {
     [TimeOfDay.Morning]: {
         [Language.English]: [],
         [Language.Spanish]: ['Que tengas un buen día'],
@@ -112,7 +105,7 @@ const timeOfDayClosers: TimeOfDayIncidentals = {
 };
 
 export const closers: IIncidentals = {
-    [IncidentalCategory.General]: generalClosers,
-    [IncidentalCategory.TimeOfDay]: timeOfDayClosers,
-    [IncidentalCategory.Gender]: genderedClosers,
+    [IncidentalCategory.General]: GENERAL_CLOSERS,
+    [IncidentalCategory.TimeOfDay]: TIME_OF_DAY_CLOSERS,
+    [IncidentalCategory.Gender]: GENDERED_CLOSERS,
 };

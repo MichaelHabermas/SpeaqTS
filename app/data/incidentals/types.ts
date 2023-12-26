@@ -1,5 +1,6 @@
 import { Gender } from '../../ts/enums/Gender';
 import { LanguageLearningOptionsType } from '../../utils/constants';
+import { TimeOfDay } from '../../utils/getTimeOfDay';
 
 export enum GenderTarget {
     User = 'USER',
@@ -12,14 +13,8 @@ export enum IncidentalCategory {
     Gender = 'GENDER',
 }
 
-// TODO: Find a way to check the internal clock, and use these when appropriate
-export enum TimeOfDay {
-    Morning = 'MORNING', // Between < 4AM and 10AM
-    Day = 'DAY', // Between < 10AM and 5PM
-    Evening = 'EVENING', // Between < 5PM and 4AM
-}
-
 type IncidentalGroup = Record<LanguageLearningOptionsType, string[]>;
+
 type GenericIncidentals<T extends string> = Record<T, IncidentalGroup>;
 
 export type TimeOfDayIncidentals = GenericIncidentals<TimeOfDay>;
