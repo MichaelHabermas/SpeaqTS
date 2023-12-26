@@ -22,10 +22,10 @@ export type Nodes<T, Cache extends string = ''> = T extends PropertyKey
           [P in keyof T]: T[P] extends string
               ? Cache
               : P extends string
-              ? Cache extends ''
-                  ? Nodes<T[P], `${P}`>
-                  : Cache | Nodes<T[P], `${Cache}.${P}`>
-              : never;
+                ? Cache extends ''
+                    ? Nodes<T[P], `${P}`>
+                    : Cache | Nodes<T[P], `${Cache}.${P}`>
+                : never;
       }[keyof T];
 
 export type TranslationType = typeof en;

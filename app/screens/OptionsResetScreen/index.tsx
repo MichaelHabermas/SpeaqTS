@@ -13,7 +13,7 @@ import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { getKeyByValue } from '../../ts/types/PickFromEnum';
-import { appLanguageOptions, CHOOSE_OPTION_TRANSLATION_KEY, languageLearningOptions } from '../../utils/constants';
+import { appLanguageOptions, CHOOSE_OPTION_TRANSLATION_KEY } from '../../utils/constants';
 import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
 import { useTranslations } from '../../utils/translations/useTranslations';
 
