@@ -10,7 +10,7 @@ import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { createDeckOptions } from '../../utils/createDeckOptions';
 
 export const defaultUserProfile: IUserProfile = {
-    gender: Gender.Female,
+    userGender: Gender.Female,
     userLanguage: Language.English,
     languageToLearn: null,
 } as const;

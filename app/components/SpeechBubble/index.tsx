@@ -4,37 +4,44 @@ import { Image, TouchableOpacity, View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
-import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
+import { StyleSheetTypes } from '../../styles/styles';
+import { ICharacter } from '../../ts/interfaces/ICharacter';
 import { useAudio } from '../../utils/audioLogic/useAudio';
 import { CHALLENGE_LEVEL_MULTIPLE } from '../../utils/constants';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
 import Text from '../Text';
 
+const BUBBLE_TEXT_REPLACEMENT = '...'; // See about using an emoji?
+
 interface ISpeechBubbleProps {
     speechCount: number;
     setSpeechCount: Dispatch<SetStateAction<number>>;
+    speechBubbleText: string;
+    speaker: ICharacter;
+    speakerStyle?: StyleSheetTypes;
 }
 
-export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps): ReactElement => {
-    const { speaker, currCardToChoose, requests, requestIdx, userProfile, gameSettings, isGameInPlay } = useAppContext();
+export const SpeechBubble = ({
+    speaker,
+    speakerStyle,
+    speechCount,
+    setSpeechCount,
+    speechBubbleText,
+}: ISpeechBubbleProps): ReactElement => {
+    const { currCardToChoose, gameSettings, userProfile, isGameInPlay } = useAppContext();
     const { languageToLearn } = userProfile;
     const { handlePlayAudio } = useAudio();
 
-    const request: ISentenceParts | undefined = requests[requestIdx];
-    const preText: string = request?.pre ?? '';
-    const postText: string = request?.post ?? '';
-    const currCardText: string | undefined = currCardToChoose?.cardText;
-    const speechBubbleText: string = `${preText}${currCardText}${postText}`;
     const isChallengeLevel: boolean = !!gameSettings.currentLevel && gameSettings.currentLevel % CHALLENGE_LEVEL_MULTIPLE === 0;
-    const viewText: string = speechCount < 3 && isChallengeLevel ? '...' : speechBubbleText;
-    const isGameNotReady: boolean = !!languageToLearn && !currCardText;
+    const viewText: string = speechCount < 3 && isChallengeLevel ? BUBBLE_TEXT_REPLACEMENT : speechBubbleText;
+    const currCardText: string | undefined = currCardToChoose?.cardText;
+    const isGameReady: boolean = !!languageToLearn && !!currCardText;
 
     // These throttles are needed to prevent the speech bubble from playing the audio multiple times on incorrect card choice
     const handleBubbleSpeech = throttle((incrementSpeechCount: boolean = false): void => {
         if (!languageToLearn) {
             throw new Error('Language to learn is not defined');
         }
-
         const voiceId: PollyVoice = speaker.voice[languageToLearn];
 
         handlePlayAudio(speechBubbleText, voiceId);
@@ -47,10 +54,8 @@ export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps
         }
     }, [speechBubbleText]);
 
-    return isGameNotReady ? (
-        <View />
-    ) : (
-        <View style={s.speaker}>
+    return isGameReady ? (
+        <View style={speakerStyle ?? s.speaker}>
             <TouchableOpacity onPress={(): void => handleBubbleSpeech(true)}>
                 <Image style={s.speaker_image} source={speaker.image} />
                 <View style={s.speaker_text_container}>
@@ -58,5 +63,7 @@ export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps
                 </View>
             </TouchableOpacity>
         </View>
+    ) : (
+        <View />
     );
 };

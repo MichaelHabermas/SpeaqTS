@@ -1,8 +1,9 @@
+import { LanguageLearningOptionsType } from '../../utils/constants';
 import { Gender } from '../enums/Gender';
 import { Language } from '../enums/Language';
 
 export interface IUserProfile {
-    gender: Gender;
+    userGender: Gender;
     userLanguage: Language;
-    languageToLearn: Language | null;
+    languageToLearn: LanguageLearningOptionsType | null;
 }

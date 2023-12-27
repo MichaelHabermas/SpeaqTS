@@ -1,7 +1,9 @@
-import { CHOOSE_OPTION_TRANSLATION_KEY } from './constants';
+import { CHOOSE_OPTION_TRANSLATION_KEY, LanguageLearningOptionsType } from './constants';
 import { Language } from '../ts/enums/Language';
 
-export const LanguageNamesMap: Record<Language | typeof CHOOSE_OPTION_TRANSLATION_KEY, string> = {
+type LanguageMap<T extends string> = Record<T | typeof CHOOSE_OPTION_TRANSLATION_KEY, string>;
+
+export const LanguageLearningNamesMap: LanguageMap<LanguageLearningOptionsType> = {
     [CHOOSE_OPTION_TRANSLATION_KEY]: CHOOSE_OPTION_TRANSLATION_KEY,
     [Language.English]: 'English',
     [Language.Spanish]: 'Español',
@@ -9,6 +11,10 @@ export const LanguageNamesMap: Record<Language | typeof CHOOSE_OPTION_TRANSLATIO
     [Language.Italian]: 'Italiano',
     [Language.German]: 'Deutsch',
     [Language.Russian]: 'Русский',
+};
+
+export const AppLanguageNamesMap: LanguageMap<Language> = {
+    ...LanguageLearningNamesMap,
     [Language.Korean]: '한국어',
     [Language.Mandarin]: '中文',
 };

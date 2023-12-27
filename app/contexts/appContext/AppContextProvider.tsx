@@ -18,7 +18,7 @@ import { IGameSettings } from '../../ts/interfaces/IGameSettings';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { Levels } from '../../ts/types';
-import { keysOf } from '../../ts/types/PickFromEnum';
+import { keysOf } from '../../ts/types/utils';
 import { useStorage } from '../../utils/appStorage/useStorage';
 import { CHALLENGE_LEVEL_MULTIPLE, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
 import { deckShuffle, getRandomArrayElement, getRandomIdx } from '../../utils/gameLogic';
@@ -159,10 +159,13 @@ const useProvideApp = (): IAppContext => {
 
     const determineNextCard = (): void => {
         const currentAvailableCards: IGameCard[] = currentDeck.map((c) => (c.isFlipped ? null : c)).filter((c): c is IGameCard => !!c);
-        const newCardToChoose: IGameCard = getRandomArrayElement(currentAvailableCards);
 
-        requests.length > 1 && setRandomRequestIdx();
-        setCurrCardToChoose(newCardToChoose);
+        if (currentAvailableCards.length) {
+            const newCardToChoose: IGameCard = getRandomArrayElement(currentAvailableCards);
+
+            requests.length > 1 && setRandomRequestIdx();
+            setCurrCardToChoose(newCardToChoose);
+        }
     };
 
     const resetGame = (): void => {

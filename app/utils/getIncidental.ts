@@ -3,7 +3,7 @@ import { getRandomArrayElement } from './gameLogic';
 import { getTimeOfDay, TimeOfDay } from './getTimeOfDay';
 import { GenderedIncidentals, GenderTarget, GeneralIncidentals, IIncidentals, IncidentalCategory } from '../data/incidentals/types';
 import { Gender } from '../ts/enums/Gender';
-import { keysOf } from '../ts/types/PickFromEnum';
+import { keysOf } from '../ts/types/utils';
 
 interface GetOpenerProps {
     incidentals: IIncidentals;
