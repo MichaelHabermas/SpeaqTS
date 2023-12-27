@@ -7,7 +7,7 @@ const { color, baseUnit } = defaultTheme;
 
 export default StyleSheet.create({
     button: {
-        backgroundColor: color.paris_daisy_yellow,
+        backgroundColor: color.yellow,
         borderRadius: baseUnit * 2,
         width: '70%',
         ...baseShadow(), // Android

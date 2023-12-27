@@ -22,7 +22,12 @@ const AppText = (props: IAppText): ReactElement => {
     const numberOfLines = maxLines ?? 4;
 
     return (
-        <Text numberOfLines={numberOfLines} style={[s.base_text, style, { fontFamily: fontFam }]}>
+        <Text
+            adjustsFontSizeToFit={true}
+            allowFontScaling={true}
+            numberOfLines={numberOfLines}
+            style={[s.base_text, style, { fontFamily: fontFam }]}
+        >
             {children}
         </Text>
     );

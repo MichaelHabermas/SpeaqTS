@@ -1,14 +1,14 @@
 import { throttle } from 'lodash';
 import { Dispatch, ReactElement, SetStateAction, useEffect } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
-import { imageStyleProps } from '../../ts/types/imageStyleProps';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { StyleSheetTypes } from '../../styles/styles';
 import { ICharacter } from '../../ts/interfaces/ICharacter';
+import { imageStyleProps } from '../../ts/types/imageStyleProps';
 import { useAudio } from '../../utils/audioLogic/useAudio';
-import { CHALLENGE_LEVEL_MULTIPLE } from '../../utils/constants';
+import { getIsChallengeLevel } from '../../utils/getIsChallengeLevel';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
 import Text from '../Text';
 
@@ -21,6 +21,7 @@ interface ISpeechBubbleProps {
     speaker: ICharacter;
     speakerStyle?: StyleSheetTypes;
     isReversed?: boolean;
+    isGameplayBubble?: boolean;
 }
 
 export const SpeechBubble = ({
@@ -30,15 +31,16 @@ export const SpeechBubble = ({
     setSpeechCount,
     speechBubbleText,
     isReversed,
+    isGameplayBubble,
 }: ISpeechBubbleProps): ReactElement => {
     const { currCardToChoose, gameSettings, userProfile, isGameInPlay } = useAppContext();
     const { languageToLearn } = userProfile;
+    const { currentLevel } = gameSettings;
     const { handlePlayAudio } = useAudio();
 
-    const isChallengeLevel: boolean = !!gameSettings.currentLevel && gameSettings.currentLevel % CHALLENGE_LEVEL_MULTIPLE === 0;
+    const isChallengeLevel: boolean = getIsChallengeLevel(currentLevel);
     const viewText: string = speechCount < 3 && isChallengeLevel ? BUBBLE_TEXT_REPLACEMENT : speechBubbleText;
     const currCardText: string | undefined = currCardToChoose?.cardText;
-    const isGameReady: boolean = !!languageToLearn && !!currCardText;
     const reverseStyle: imageStyleProps = isReversed ? { transform: [{ scaleX: -1 }] } : {};
 
     // These throttles are needed to prevent the speech bubble from playing the audio multiple times on incorrect card choice
@@ -52,22 +54,27 @@ export const SpeechBubble = ({
         incrementSpeechCount && setSpeechCount((prev) => prev + 1);
     }, 500);
 
+    const handleBubbleTap = (): void => {
+        if (isGameplayBubble) {
+            handleBubbleSpeech();
+        }
+    };
+
     useEffect(() => {
-        if (currCardText && isGameInPlay.current) {
+        // " && !speakerStyle " : this is a hack until we sort out the back end
+        if (currCardText && isGameInPlay.current && !speakerStyle) {
             handleBubbleSpeech();
         }
     }, [speechBubbleText]);
 
-    return isGameReady ? (
+    return (
         <View style={speakerStyle ?? s.speaker}>
-            <TouchableOpacity onPress={(): void => handleBubbleSpeech(true)}>
+            <TouchableOpacity onPress={handleBubbleTap}>
                 <Image style={[s.speaker_image, reverseStyle]} source={speaker.image} />
                 <View style={s.speaker_text_container}>
                     <Text style={s.speaker_text}>{viewText}</Text>
                 </View>
             </TouchableOpacity>
         </View>
-    ) : (
-        <View />
     );
 };

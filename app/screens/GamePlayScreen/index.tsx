@@ -3,22 +3,24 @@ import { View } from 'react-native';
 
 import s from './styles';
 import { assets } from '../../assets';
+import { CommencementModal } from '../../components/CommencementModal';
 import { GameCardsContainer } from '../../components/GameCardsContainer';
-import { IncidentalModal } from '../../components/incidentalModal';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { SpeechBubble } from '../../components/SpeechBubble';
 import { StreakTracker } from '../../components/StreakTracker';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { closers } from '../../data/incidentals/closers';
+import { openers } from '../../data/incidentals/openers';
 import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { isStar, Stars } from '../../ts/interfaces/IGameLevel';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
-import { CHALLENGE_LEVEL_MULTIPLE } from '../../utils/constants';
+import { getIsChallengeLevel } from '../../utils/getIsChallengeLevel';
 
 const INITIAL_GAME_STARS = 3;
 const INITIAL_CLICKS = 0;
+const COMMENCEMENT_SPEECH_BUFFER = 4000;
 
 export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): ReactElement => {
     const {
@@ -35,18 +37,21 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): ReactEle
         setCurrentGameDeck,
     } = useAppContext();
 
+    const [isOpenersOpen, setIsOpenersOpen] = useState<boolean>(true);
+    const [isClosersOpen, setIsClosersOpen] = useState<boolean>(false);
     const [speechCount, setSpeechCount] = useState<number>(0);
     const [gameStars, setGameStars] = useState<Stars>(INITIAL_GAME_STARS);
     const [, setHelpClicks] = useState<number>(INITIAL_CLICKS);
     const [, setChallengeHelpClicks] = useState<number>(INITIAL_CLICKS);
     const [, setWrongChoiceClicks] = useState<number>(INITIAL_CLICKS);
 
-    const isChallengeLevel: boolean = !!gameSettings.currentLevel && gameSettings.currentLevel % CHALLENGE_LEVEL_MULTIPLE === 0;
+    const { currentLevel } = gameSettings;
+    const isChallengeLevel: boolean = getIsChallengeLevel(currentLevel);
     const request: ISentenceParts | undefined = requests[requestIdx];
     const preText: string = request?.pre ?? '';
     const postText: string = request?.post ?? '';
     const currCardText: string | undefined = currCardToChoose?.cardText;
-    const speechBubbleText: string = `${preText}${currCardText}${postText}`;
+    const gameplayBubbleText: string = `${preText}${currCardText}${postText}`;
 
     const handleNavButtonTap = (screen: ScreenName): void => {
         streak > 0 && navigation.navigate(screen);
@@ -86,19 +91,25 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): ReactEle
         setSpeechCount(0);
 
         if (isCorrectChoice && isLastCard) {
-            const currentLevelStars: Stars = levelOptions.find((lvl) => Number(lvl.level) === gameSettings.currentLevel)?.stars ?? 0;
-            const newStars: Stars = gameStars > currentLevelStars ? gameStars : currentLevelStars;
-
-            // HERE
-
-            handleGameOver(navigation, newStars);
-            resetCurrGame();
+            setIsClosersOpen(true);
         } else if (isCorrectChoice) {
             handleCorrectCardChoice();
         } else {
             // Incorrect choice
             updateStars(setWrongChoiceClicks);
             resetGame();
+        }
+    };
+
+    const endCurrentGameplay = (): void => {
+        if (isClosersOpen) {
+            const currentLevelStars: Stars = levelOptions.find(({ level }) => Number(level) === currentLevel)?.stars ?? 0;
+            const newStars: Stars = gameStars > currentLevelStars ? gameStars : currentLevelStars;
+
+            setTimeout(() => {
+                handleGameOver(navigation, newStars);
+                resetCurrGame();
+            }, COMMENCEMENT_SPEECH_BUFFER);
         }
     };
 
@@ -111,9 +122,20 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): ReactEle
         handleNavButtonTap(ScreenName.Options);
     };
 
+    const initializeGame = (): void => {
+        setTimeout(() => {
+            setIsOpenersOpen(false);
+            setCurrentGameDeck();
+        }, COMMENCEMENT_SPEECH_BUFFER);
+    };
+
     useEffect(() => {
-        setCurrentGameDeck();
+        initializeGame();
     }, []);
+
+    useEffect(() => {
+        endCurrentGameplay();
+    }, [isClosersOpen]);
 
     useEffect(() => {
         const shouldDecrementStarsForBubbleClicks = speechCount === 3 && isChallengeLevel && gameStars > 0;
@@ -125,7 +147,8 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): ReactEle
 
     return (
         <Screen style={s.screen}>
-            <IncidentalModal incidentals={closers} />
+            {isOpenersOpen ? <CommencementModal incidentals={openers} isOpen={isOpenersOpen} /> : <></>}
+            {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>}
             <ScreenHeader
                 showLeftButton
                 showRightButton
@@ -135,15 +158,19 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): ReactEle
                 navRightIcon={assets.buttons.helpIconLight}
             />
             <StreakTracker />
-            <View style={s.view}>
-                <GameCardsContainer handleCardTap={handleCardTap} />
-                <SpeechBubble
-                    speaker={speaker}
-                    speechCount={speechCount}
-                    setSpeechCount={setSpeechCount}
-                    speechBubbleText={speechBubbleText}
-                />
-            </View>
+            {!isOpenersOpen ? (
+                <View style={s.view}>
+                    <GameCardsContainer handleCardTap={handleCardTap} />
+                    <SpeechBubble
+                        speaker={speaker}
+                        speechCount={speechCount}
+                        setSpeechCount={setSpeechCount}
+                        speechBubbleText={gameplayBubbleText}
+                    />
+                </View>
+            ) : (
+                <></>
+            )}
         </Screen>
     );
 };

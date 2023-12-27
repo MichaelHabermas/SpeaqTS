@@ -1,4 +1,5 @@
 import { createContext, ReactElement, useContext, useEffect, useReducer, useRef, useState } from 'react';
+import { getIsChallengeLevel } from '../../utils/getIsChallengeLevel';
 
 import { AppDataActionType } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';
@@ -202,7 +203,8 @@ const useProvideApp = (): IAppContext => {
         updateLevel(stars);
         decrementStreak();
         resetGame();
-        setTimeout(() => navigation.navigate(ScreenName.GameOver), 500);
+        // setTimeout(() => navigation.navigate(ScreenName.GameOver), 500);
+        setTimeout(() => navigation.navigate(ScreenName.GameOver), 100);
     };
 
     const constructChallengeLevel = (): void => {
@@ -218,7 +220,7 @@ const useProvideApp = (): IAppContext => {
     };
 
     const updateLevelRequests = (): void => {
-        const isChallengeLevel: boolean = !!currLvl && currLvl % CHALLENGE_LEVEL_MULTIPLE === 0;
+        const isChallengeLevel: boolean = getIsChallengeLevel(currLvl);
 
         if (isChallengeLevel) {
             constructChallengeLevel();

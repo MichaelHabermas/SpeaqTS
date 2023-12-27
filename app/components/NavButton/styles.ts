@@ -15,7 +15,7 @@ export default StyleSheet.create({
     icon: iconStyle,
     nav_button_container: {
         ...baseShadow(), // Android
-        backgroundColor: color.paris_daisy_yellow,
+        backgroundColor: color.yellow,
         borderRadius: 35,
     },
     nav_button_over_container: {

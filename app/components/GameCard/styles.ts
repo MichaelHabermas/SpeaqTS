@@ -12,6 +12,6 @@ export default StyleSheet.create({
         opacity: 0,
     },
     pressable_container: {
-        ...baseShadow(), // Why doesn't the Android shadow work here?
+        // ...baseShadow(), // Why doesn't the Android shadow work here?
     },
 });
