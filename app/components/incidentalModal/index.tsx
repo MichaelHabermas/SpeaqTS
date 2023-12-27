@@ -18,9 +18,9 @@ interface IIncidentalModalProps {
 }
 
 const speakerStyle: StyleSheetTypes = {
-    // alignSelf: 'center',
-    // justifyContent: 'space-around',
-    // height: 170,
+    alignSelf: 'center',
+    justifyContent: 'center',
+    height: 170,
     width: '100%',
 };
 
@@ -46,15 +46,13 @@ export const IncidentalModal = ({ incidentals }: IIncidentalModalProps): ReactEl
 
     const firstChar: ICharacter = getRandomArrayElement(characters);
     const secondChar: ICharacter = getRandomArrayElement(characters.filter(({ id }) => firstChar.id !== id));
-    // const firstBubbleText: string = getBubbleText(firstChar.gender);
-    // const secondBubbleText: string = getBubbleText(secondChar.gender);
-    const firstBubbleText: string = 'hi';
-    const secondBubbleText: string = 'hello';
+    const firstBubbleText: string = getBubbleText(firstChar.gender);
+    const secondBubbleText: string = getBubbleText(secondChar.gender);
 
     return (
         <Modal
             animationType={'fade'}
-            transparent={false}
+            transparent={true}
             visible={isModalVisible}
             onRequestClose={(): void => setIsModalVisible(!isModalVisible)}
         >
@@ -72,6 +70,7 @@ export const IncidentalModal = ({ incidentals }: IIncidentalModalProps): ReactEl
                     speechCount={0}
                     setSpeechCount={(): void => noop()}
                     speechBubbleText={secondBubbleText}
+                    isReversed
                 />
             </View>
         </Modal>

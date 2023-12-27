@@ -24,18 +24,18 @@ const getGenderedIncidentals = (
     const genderedIncidentals: GenderedIncidentals = incidentals[IncidentalCategory.Gender];
     let incidentalList: string[] = [];
 
-    const addOptions = (gender: Gender): void => {
-        incidentalList = [...incidentalList, ...genderedIncidentals[gender][userGender][language]];
+    const addOptions = (target: GenderTarget, gender: Gender): void => {
+        incidentalList = [...incidentalList, ...genderedIncidentals[target][gender][language]];
     };
 
     targets.forEach((target) => {
         switch (target) {
             case GenderTarget.User: {
-                addOptions(userGender);
+                addOptions(GenderTarget.User, userGender);
                 break;
             }
             case GenderTarget.Self: {
-                addOptions(speakerGender);
+                addOptions(GenderTarget.Self, speakerGender);
                 break;
             }
             default: {
@@ -70,10 +70,13 @@ const getTimeOfDayIncidentals = (incidentals: IIncidentals, language: LanguageLe
 
 // commencement?
 export const getIncidental = ({ incidentals, language, speakerGender, userGender, gameLevel }: GetOpenerProps): string => {
-    const generalIncidentals: string[] = getGeneralIncidentals(incidentals, language, gameLevel);
-    const genderedIncidentals: string[] = getGenderedIncidentals(incidentals, language, speakerGender, userGender);
-    const timeOfDayIncidentals: string[] = getTimeOfDayIncidentals(incidentals, language);
-    const incidentalOptions: string[] = [...generalIncidentals, ...genderedIncidentals, ...timeOfDayIncidentals];
+    let incidentalOptions: string[] = getGeneralIncidentals(incidentals, language, gameLevel);
+
+    if (gameLevel > 10) {
+        const genderedIncidentals: string[] = getGenderedIncidentals(incidentals, language, speakerGender, userGender);
+        const timeOfDayIncidentals: string[] = getTimeOfDayIncidentals(incidentals, language);
+        incidentalOptions = [...incidentalOptions, ...genderedIncidentals, ...timeOfDayIncidentals];
+    }
 
     return getRandomArrayElement(incidentalOptions);
 };

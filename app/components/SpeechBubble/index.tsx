@@ -1,6 +1,7 @@
 import { throttle } from 'lodash';
 import { Dispatch, ReactElement, SetStateAction, useEffect } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
+import { imageStyleProps } from '../../ts/types/imageStyleProps';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
@@ -19,6 +20,7 @@ interface ISpeechBubbleProps {
     speechBubbleText: string;
     speaker: ICharacter;
     speakerStyle?: StyleSheetTypes;
+    isReversed?: boolean;
 }
 
 export const SpeechBubble = ({
@@ -27,6 +29,7 @@ export const SpeechBubble = ({
     speechCount,
     setSpeechCount,
     speechBubbleText,
+    isReversed,
 }: ISpeechBubbleProps): ReactElement => {
     const { currCardToChoose, gameSettings, userProfile, isGameInPlay } = useAppContext();
     const { languageToLearn } = userProfile;
@@ -36,6 +39,7 @@ export const SpeechBubble = ({
     const viewText: string = speechCount < 3 && isChallengeLevel ? BUBBLE_TEXT_REPLACEMENT : speechBubbleText;
     const currCardText: string | undefined = currCardToChoose?.cardText;
     const isGameReady: boolean = !!languageToLearn && !!currCardText;
+    const reverseStyle: imageStyleProps = isReversed ? { transform: [{ scaleX: -1 }] } : {};
 
     // These throttles are needed to prevent the speech bubble from playing the audio multiple times on incorrect card choice
     const handleBubbleSpeech = throttle((incrementSpeechCount: boolean = false): void => {
@@ -57,7 +61,7 @@ export const SpeechBubble = ({
     return isGameReady ? (
         <View style={speakerStyle ?? s.speaker}>
             <TouchableOpacity onPress={(): void => handleBubbleSpeech(true)}>
-                <Image style={s.speaker_image} source={speaker.image} />
+                <Image style={[s.speaker_image, reverseStyle]} source={speaker.image} />
                 <View style={s.speaker_text_container}>
                     <Text style={s.speaker_text}>{viewText}</Text>
                 </View>

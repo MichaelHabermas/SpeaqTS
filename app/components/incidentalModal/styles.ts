@@ -1,14 +1,11 @@
 import { StyleSheet } from 'react-native';
 
-import { border } from '../../styles/styles';
+import { responsiveHeight } from '../../utils/constants';
 
 export default StyleSheet.create({
     modal: {
-        ...border,
-        alignItems: 'center',
-        backgroundColor: 'blue',
-        flex: 1,
-        // flexDirection: 'column',
-        justifyContent: 'space-around',
+        bottom: -100,
+        height: responsiveHeight(60),
+        justifyContent: 'space-evenly',
     },
 });

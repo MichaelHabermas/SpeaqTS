@@ -1,16 +1,16 @@
 import { Dispatch, ReactElement, SetStateAction, useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { IncidentalModal } from '../../components/incidentalModal';
-import { closers } from '../../data/incidentals/closers';
 
 import s from './styles';
 import { assets } from '../../assets';
 import { GameCardsContainer } from '../../components/GameCardsContainer';
+import { IncidentalModal } from '../../components/incidentalModal';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { SpeechBubble } from '../../components/SpeechBubble';
 import { StreakTracker } from '../../components/StreakTracker';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
+import { closers } from '../../data/incidentals/closers';
 import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { isStar, Stars } from '../../ts/interfaces/IGameLevel';
