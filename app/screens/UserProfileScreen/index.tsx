@@ -14,7 +14,6 @@ import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { defaultUserProfile } from '../../contexts/appContext/defaultAppData';
 import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { Gender } from '../../ts/enums/Gender';
-import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { getKeyByValue } from '../../ts/types/utils';
@@ -31,8 +30,9 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): React
     const [tempUserProfile, setTempUserProfile] = useState<IUserProfile>(defaultUserProfile);
 
     const isUserFemale: boolean = tempUserProfile.userGender === Gender.Female;
-    const scrollOptions: Array<Language | string> = LanguageLearningScrollOptions.map((lang: LanguageLearningOptionsType | string) =>
-        lang !== CHOOSE_OPTION_TRANSLATION_KEY ? LanguageLearningNamesMap[lang] : t('choose'),
+    const scrollOptions: Array<LanguageLearningOptionsType | string> = LanguageLearningScrollOptions.map(
+        (lang: LanguageLearningOptionsType | string) =>
+            lang !== CHOOSE_OPTION_TRANSLATION_KEY ? LanguageLearningNamesMap[lang] : t('choose'),
     );
 
     const handleSelectGender = (gender: Gender): void => {

@@ -34,10 +34,10 @@ export const SpeechBubble = ({
     isGameplayBubble,
 }: ISpeechBubbleProps): ReactElement => {
     const { currCardToChoose, gameSettings, userProfile, isGameInPlay } = useAppContext();
-    const { languageToLearn } = userProfile;
-    const { currentLevel } = gameSettings;
     const { handlePlayAudio } = useAudio();
 
+    const { languageToLearn } = userProfile;
+    const { currentLevel } = gameSettings;
     const isChallengeLevel: boolean = getIsChallengeLevel(currentLevel);
     const viewText: string = speechCount < 3 && isChallengeLevel ? BUBBLE_TEXT_REPLACEMENT : speechBubbleText;
     const currCardText: string | undefined = currCardToChoose?.cardText;

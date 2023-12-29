@@ -1,5 +1,4 @@
 import { createContext, ReactElement, useContext, useEffect, useReducer, useRef, useState } from 'react';
-import { getIsChallengeLevel } from '../../utils/getIsChallengeLevel';
 
 import { AppDataActionType } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';
@@ -23,6 +22,7 @@ import { keysOf } from '../../ts/types/utils';
 import { useStorage } from '../../utils/appStorage/useStorage';
 import { CHALLENGE_LEVEL_MULTIPLE, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
 import { deckShuffle, getRandomArrayElement, getRandomIdx } from '../../utils/gameLogic';
+import { getIsChallengeLevel } from '../../utils/getIsChallengeLevel';
 
 const AppContext = createContext<IAppContext>({} as IAppContext);
 

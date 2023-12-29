@@ -18,7 +18,6 @@ export const SentenceHelpScreen = ({ navigation }: IScreenNavigationProps): Reac
 
     const screenTitle: string = `${t('level')} ${gameSettings.currentLevel}`;
 
-    // TODO: fix Text block translation
     return (
         <Screen darkScreen style={s.options_screen}>
             <ScreenHeader
