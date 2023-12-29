@@ -23,6 +23,16 @@
     }
   },
   "submit": {
-    "production": {}
+    "production": {
+      "android": {
+        "serviceAccountKeyPath": "TODO: FILL ME IN",
+        "track": "internal"
+      },
+      "ios": {
+        "appleId": "TODO: FILL ME IN",
+        "ascAppId": "TODO: FILL ME IN",
+        "appleTeamId": "TODO: FILL ME IN"
+      }
+    }
   }
 }

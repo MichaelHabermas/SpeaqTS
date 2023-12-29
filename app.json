@@ -1,14 +1,14 @@
 {
   "expo": {
     "name": "SpeaqTS",
-    "slug": "SpeaqTS",
+    "slug": "speaq",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./app/assets/icon.png",
     "userInterfaceStyle": "light",
     "extra": {
       "eas": {
-        "projectId": "f889922b-00b2-46b4-a150-9788d06c056e"
+        "projectId": "8d4b59d1-0377-4f8c-9b5a-82289414a3f5"
       }
     },
     "splash": {
@@ -51,11 +51,14 @@
         "MODIFY_AUDIO_SETTINGS",
         "READ_EXTERNAL_STORAGE",
         "RECORD_AUDIO",
-        "WRITE_EXTERNAL_STORAGE"
+        "WRITE_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
       ]
     },
     "web": {
       "favicon": "./app/assets/menuAssets/favicon.png"
-    }
+    },
+    "owner": "speaq"
   }
 }
