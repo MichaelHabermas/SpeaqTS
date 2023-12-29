@@ -36,7 +36,7 @@ export const GameCard = (props: IGameCardProps): ReactElement => {
         flipToBack(flipAnimation);
     }, [currentDeck]);
 
-    const flipToBackStyle: { transform: { rotateY: Animated.AnimatedInterpolation<string | number> }[] } = {
+    const flipToBackStyle: AnimatedStyle = {
         transform: [
             {
                 rotateY: flipAnimation.interpolate({
@@ -73,7 +73,7 @@ export const GameCard = (props: IGameCardProps): ReactElement => {
 
     return (
         <Pressable style={s.pressable_container} onPress={handleValidCardFlip}>
-            <Animated.Image style={{ ...flipToBackStyle } as AnimatedStyle} source={assets.cards.otherCards.cBack} />
+            <Animated.Image style={flipToBackStyle} source={assets.cards.otherCards.cBack} />
             <Animated.Image style={frontStyle} source={assets.cards.otherCards.cFront} />
             <Animated.Image style={frontStyle} source={card.image} />
         </Pressable>

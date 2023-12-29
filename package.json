@@ -8,6 +8,7 @@
     "buildIOS": "eas build --platform ios",
     "buildAll": "eas build --platform all",
     "android": "expo start --android",
+    "autoSubmit": "eas build --auto-submit",
     "ios": "expo start --ios",
     "web": "expo start --web",
     "eject": "expo eject",
