@@ -41,7 +41,7 @@ const useProvideApp = (): IAppContext => {
 
     const [currCardToChoose, setCurrCardToChoose] = useState<IGameCard | undefined>();
     const [streak, setStreak] = useState<number>(INIT_STREAK);
-    const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
+    const [speaker, setSpeaker] = useState<ICharacter>(getRandomArrayElement(characters));
     const [requests, setRequests] = useState<ISentenceParts[]>(currSentenceParts);
     const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
     const [currentDeck, setCurrentDeck] = useState<IGameCard[]>([]);

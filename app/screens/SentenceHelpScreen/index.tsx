@@ -21,7 +21,7 @@ export const SentenceHelpScreen = ({ navigation }: IScreenNavigationProps): Reac
     return (
         <Screen darkScreen style={s.options_screen}>
             <ScreenHeader
-                showLeftButton={true}
+                showLeftButton
                 navLeft={(): boolean => navigation.goBack()}
                 navLeftIcon={assets.buttons.backIconDark}
                 showTitle
