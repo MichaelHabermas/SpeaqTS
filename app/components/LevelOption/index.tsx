@@ -5,7 +5,7 @@ import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { StyleSheetTypes } from '../../styles/styles';
 import { IGameLevel } from '../../ts/interfaces/IGameLevel';
-import { CHALLENGE_LEVEL_MULTIPLE } from '../../utils/constants';
+import { getIsChallengeLevel } from '../../utils/getIsChallengeLevel';
 import Text from '../Text';
 import { TriStarContainer } from '../TriStarContainer';
 
@@ -17,8 +17,9 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement =>
     const { level, stars, unlocked } = levelOption;
     const { handleLevelSelection, gameSettings } = useAppContext();
 
-    const isSelected = Number(level) === gameSettings.currentLevel;
-    const isChallengeLevel = Number(level) % CHALLENGE_LEVEL_MULTIPLE === 0;
+    const levelNumber: number = Number(level);
+    const isSelected: boolean = levelNumber === gameSettings.currentLevel;
+    const isChallengeLevel: boolean = getIsChallengeLevel(levelNumber);
     const textStyle: StyleSheetTypes[] = [s.level_option_text, isChallengeLevel ? s.red_text : {}];
 
     const textContents: ReactElement = (
@@ -29,7 +30,7 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement =>
     );
 
     const handleCardPress = (): void => {
-        unlocked && handleLevelSelection(Number(level));
+        unlocked && handleLevelSelection(levelNumber);
     };
 
     return (

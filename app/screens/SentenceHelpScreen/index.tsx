@@ -1,4 +1,5 @@
 import { ReactElement } from 'react';
+
 import s from './styles';
 import { assets } from '../../assets';
 import { ButtonMain } from '../../components/ButtonMain';
@@ -17,11 +18,10 @@ export const SentenceHelpScreen = ({ navigation }: IScreenNavigationProps): Reac
 
     const screenTitle: string = `${t('level')} ${gameSettings.currentLevel}`;
 
-    // TODO: fix Text block translation
     return (
         <Screen darkScreen style={s.options_screen}>
             <ScreenHeader
-                showLeftButton={true}
+                showLeftButton
                 navLeft={(): boolean => navigation.goBack()}
                 navLeftIcon={assets.buttons.backIconDark}
                 showTitle

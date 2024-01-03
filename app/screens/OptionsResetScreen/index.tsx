@@ -12,9 +12,9 @@ import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
-import { getKeyByValue } from '../../ts/types/PickFromEnum';
-import { appLanguageOptions, CHOOSE_OPTION_TRANSLATION_KEY, languageLearningOptions } from '../../utils/constants';
-import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
+import { getKeyByValue } from '../../ts/types/utils';
+import { appLanguageOptions, CHOOSE_OPTION_TRANSLATION_KEY } from '../../utils/constants';
+import { AppLanguageNamesMap } from '../../utils/LanguageNamesMaps';
 import { useTranslations } from '../../utils/translations/useTranslations';
 
 export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): ReactElement => {
@@ -22,9 +22,9 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): Reac
 
     const { resetProfile, userProfile, updateUserProfile } = useAppContext();
 
-    const scrollOptions: string[] = appLanguageOptions.map((lang: Language | string) => LanguageNamesMap[lang]);
+    const scrollOptions: string[] = appLanguageOptions.map((lang: Language | string) => AppLanguageNamesMap[lang]);
     const initialItem: string | undefined = scrollOptions.find(
-        (scrollOption) => scrollOption === LanguageNamesMap[userProfile.userLanguage],
+        (scrollOption) => scrollOption === AppLanguageNamesMap[userProfile.userLanguage],
     );
 
     const handleReset = (): void => {
@@ -33,7 +33,7 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): Reac
     };
 
     const handleUpdate = throttle((item: string): void => {
-        const newUserLang: Language | typeof CHOOSE_OPTION_TRANSLATION_KEY | undefined = getKeyByValue(LanguageNamesMap, item);
+        const newUserLang: Language | typeof CHOOSE_OPTION_TRANSLATION_KEY | undefined = getKeyByValue(AppLanguageNamesMap, item);
 
         if (!newUserLang || newUserLang === CHOOSE_OPTION_TRANSLATION_KEY) {
             return;

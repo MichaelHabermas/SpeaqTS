@@ -18,10 +18,11 @@ import { IGameSettings } from '../../ts/interfaces/IGameSettings';
 import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
 import { Levels } from '../../ts/types';
-import { keysOf } from '../../ts/types/PickFromEnum';
+import { keysOf } from '../../ts/types/utils';
 import { useStorage } from '../../utils/appStorage/useStorage';
 import { CHALLENGE_LEVEL_MULTIPLE, INIT_STREAK, LEVEL_MIN } from '../../utils/constants';
-import { deckShuffle, getRandomIdx } from '../../utils/gameLogic';
+import { deckShuffle, getRandomArrayElement, getRandomIdx } from '../../utils/gameLogic';
+import { getIsChallengeLevel } from '../../utils/getIsChallengeLevel';
 
 const AppContext = createContext<IAppContext>({} as IAppContext);
 
@@ -40,7 +41,7 @@ const useProvideApp = (): IAppContext => {
 
     const [currCardToChoose, setCurrCardToChoose] = useState<IGameCard | undefined>();
     const [streak, setStreak] = useState<number>(INIT_STREAK);
-    const [speaker, setSpeaker] = useState<ICharacter>(characters[2]);
+    const [speaker, setSpeaker] = useState<ICharacter>(getRandomArrayElement(characters));
     const [requests, setRequests] = useState<ISentenceParts[]>(currSentenceParts);
     const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
     const [currentDeck, setCurrentDeck] = useState<IGameCard[]>([]);
@@ -159,10 +160,10 @@ const useProvideApp = (): IAppContext => {
 
     const determineNextCard = (): void => {
         const currentAvailableCards: IGameCard[] = currentDeck.map((c) => (c.isFlipped ? null : c)).filter((c): c is IGameCard => !!c);
-        const randomIdx: number = getRandomIdx(currentAvailableCards.length);
-        const newCardToChoose: IGameCard | undefined = currentAvailableCards[randomIdx];
 
-        if (newCardToChoose) {
+        if (currentAvailableCards.length) {
+            const newCardToChoose: IGameCard = getRandomArrayElement(currentAvailableCards);
+
             requests.length > 1 && setRandomRequestIdx();
             setCurrCardToChoose(newCardToChoose);
         }
@@ -173,7 +174,7 @@ const useProvideApp = (): IAppContext => {
     };
 
     const handleCorrectCardChoice = (): void => {
-        const randomChar: ICharacter = characters[getRandomIdx(characters.length)];
+        const randomChar: ICharacter = getRandomArrayElement(characters);
 
         determineNextCard();
         decrementStreak();
@@ -202,7 +203,8 @@ const useProvideApp = (): IAppContext => {
         updateLevel(stars);
         decrementStreak();
         resetGame();
-        setTimeout(() => navigation.navigate(ScreenName.GameOver), 500);
+        // setTimeout(() => navigation.navigate(ScreenName.GameOver), 500);
+        setTimeout(() => navigation.navigate(ScreenName.GameOver), 100);
     };
 
     const constructChallengeLevel = (): void => {
@@ -218,7 +220,7 @@ const useProvideApp = (): IAppContext => {
     };
 
     const updateLevelRequests = (): void => {
-        const isChallengeLevel: boolean = !!currLvl && currLvl % CHALLENGE_LEVEL_MULTIPLE === 0;
+        const isChallengeLevel: boolean = getIsChallengeLevel(currLvl);
 
         if (isChallengeLevel) {
             constructChallengeLevel();

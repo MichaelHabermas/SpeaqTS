@@ -19,7 +19,9 @@ export function keysOf<T extends object>(obj: T): Array<keyof T> {
 /**
  * Type for the property keys of an object that have corresponding property values of a specific type.
  */
-export type KeyForType<TParent extends object, TProperty> = { [key in keyof TParent]: TParent[key] extends TProperty ? key : never }[keyof TParent];
+export type KeyForType<TParent extends object, TProperty> = {
+    [key in keyof TParent]: TParent[key] extends TProperty ? key : never;
+}[keyof TParent];
 
 /**
  * This type allows you to extract specific values from an enum.

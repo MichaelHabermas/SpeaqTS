@@ -4,55 +4,73 @@ import { Image, TouchableOpacity, View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
-import { ISentenceParts } from '../../ts/interfaces/ISentenceParts';
+import { StyleSheetTypes } from '../../styles/styles';
+import { ICharacter } from '../../ts/interfaces/ICharacter';
+import { imageStyleProps } from '../../ts/types/imageStyleProps';
 import { useAudio } from '../../utils/audioLogic/useAudio';
-import { CHALLENGE_LEVEL_MULTIPLE } from '../../utils/constants';
+import { getIsChallengeLevel } from '../../utils/getIsChallengeLevel';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
 import Text from '../Text';
+
+const BUBBLE_TEXT_REPLACEMENT = '...'; // See about using an emoji?
 
 interface ISpeechBubbleProps {
     speechCount: number;
     setSpeechCount: Dispatch<SetStateAction<number>>;
+    speechBubbleText: string;
+    speaker: ICharacter;
+    speakerStyle?: StyleSheetTypes;
+    isReversed?: boolean;
+    isGameplayBubble?: boolean;
 }
 
-export const SpeechBubble = ({ speechCount, setSpeechCount }: ISpeechBubbleProps): ReactElement => {
-    const { speaker, currCardToChoose, requests, requestIdx, userProfile, gameSettings, isGameInPlay } = useAppContext();
-    const { languageToLearn } = userProfile;
+export const SpeechBubble = ({
+    speaker,
+    speakerStyle,
+    speechCount,
+    setSpeechCount,
+    speechBubbleText,
+    isReversed,
+    isGameplayBubble,
+}: ISpeechBubbleProps): ReactElement => {
+    const { currCardToChoose, gameSettings, userProfile, isGameInPlay } = useAppContext();
     const { handlePlayAudio } = useAudio();
 
-    const request: ISentenceParts | undefined = requests[requestIdx];
-    const preText: string = request?.pre ?? '';
-    const postText: string = request?.post ?? '';
+    const { languageToLearn } = userProfile;
+    const { currentLevel } = gameSettings;
+    const isChallengeLevel: boolean = getIsChallengeLevel(currentLevel);
+    const viewText: string = speechCount < 3 && isChallengeLevel ? BUBBLE_TEXT_REPLACEMENT : speechBubbleText;
     const currCardText: string | undefined = currCardToChoose?.cardText;
-    const speechBubbleText: string = `${preText}${currCardText}${postText}`;
-    const isChallengeLevel: boolean = !!gameSettings.currentLevel && gameSettings.currentLevel % CHALLENGE_LEVEL_MULTIPLE === 0;
-    const viewText: string = speechCount < 3 && isChallengeLevel ? '...' : speechBubbleText;
-    const isGameNotReady: boolean = !!languageToLearn && !currCardText;
+    const reverseStyle: imageStyleProps = isReversed ? { transform: [{ scaleX: -1 }] } : {};
 
     // These throttles are needed to prevent the speech bubble from playing the audio multiple times on incorrect card choice
     const handleBubbleSpeech = throttle((incrementSpeechCount: boolean = false): void => {
         if (!languageToLearn) {
             throw new Error('Language to learn is not defined');
         }
-
         const voiceId: PollyVoice = speaker.voice[languageToLearn];
 
         handlePlayAudio(speechBubbleText, voiceId);
         incrementSpeechCount && setSpeechCount((prev) => prev + 1);
     }, 500);
 
+    const handleBubbleTap = (): void => {
+        if (isGameplayBubble) {
+            handleBubbleSpeech();
+        }
+    };
+
     useEffect(() => {
-        if (currCardText && isGameInPlay.current) {
+        // " && !speakerStyle " : this is a hack until we sort out the back end
+        if (currCardText && isGameInPlay.current && !speakerStyle) {
             handleBubbleSpeech();
         }
     }, [speechBubbleText]);
 
-    return isGameNotReady ? (
-        <View />
-    ) : (
-        <View style={s.speaker}>
-            <TouchableOpacity onPress={(): void => handleBubbleSpeech(true)}>
-                <Image style={s.speaker_image} source={speaker.image} />
+    return (
+        <View style={speakerStyle ?? s.speaker}>
+            <TouchableOpacity onPress={handleBubbleTap}>
+                <Image style={[s.speaker_image, reverseStyle]} source={speaker.image} />
                 <View style={s.speaker_text_container}>
                     <Text style={s.speaker_text}>{viewText}</Text>
                 </View>

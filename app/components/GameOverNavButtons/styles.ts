@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+
 import { baseShadow } from '../../styles/styles';
 
 export default StyleSheet.create({

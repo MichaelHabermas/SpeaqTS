@@ -1,5 +1,5 @@
-import { LanguageLearningOptionsType } from '../../utils/constants';
 import { IImageAsset } from './IImageAsset';
+import { LanguageLearningOptionsType } from '../../utils/constants';
 import { PollyVoice } from '../../utils/polly/PollyVoice';
 import { Gender } from '../enums/Gender';
 import { LanguageMap } from '../types';

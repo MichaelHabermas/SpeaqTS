@@ -14,12 +14,11 @@ import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { defaultUserProfile } from '../../contexts/appContext/defaultAppData';
 import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { Gender } from '../../ts/enums/Gender';
-import { Language } from '../../ts/enums/Language';
 import { ScreenName } from '../../ts/enums/ScreenName';
 import { IUserProfile } from '../../ts/interfaces/IUserProfile';
-import { getKeyByValue } from '../../ts/types/PickFromEnum';
-import { CHOOSE_OPTION_TRANSLATION_KEY, LanguageLearningScrollOptions } from '../../utils/constants';
-import { LanguageNamesMap } from '../../utils/LanguageNamesMap';
+import { getKeyByValue } from '../../ts/types/utils';
+import { CHOOSE_OPTION_TRANSLATION_KEY, LanguageLearningOptionsType, LanguageLearningScrollOptions } from '../../utils/constants';
+import { LanguageLearningNamesMap } from '../../utils/LanguageNamesMaps';
 import { useTranslations } from '../../utils/translations/useTranslations';
 
 export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): ReactElement => {
@@ -30,14 +29,15 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): React
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
     const [tempUserProfile, setTempUserProfile] = useState<IUserProfile>(defaultUserProfile);
 
-    const isUserFemale: boolean = tempUserProfile.gender === Gender.Female;
-    const scrollOptions: Array<Language | string> = LanguageLearningScrollOptions.map((lang: Language | string) =>
-        lang !== CHOOSE_OPTION_TRANSLATION_KEY ? LanguageNamesMap[lang] : t('choose'),
+    const isUserFemale: boolean = tempUserProfile.userGender === Gender.Female;
+    const scrollOptions: Array<LanguageLearningOptionsType | string> = LanguageLearningScrollOptions.map(
+        (lang: LanguageLearningOptionsType | string) =>
+            lang !== CHOOSE_OPTION_TRANSLATION_KEY ? LanguageLearningNamesMap[lang] : t('choose'),
     );
 
     const handleSelectGender = (gender: Gender): void => {
-        if (gender !== tempUserProfile?.gender) {
-            setTempUserProfile({ ...tempUserProfile, gender });
+        if (gender !== tempUserProfile?.userGender) {
+            setTempUserProfile({ ...tempUserProfile, userGender: gender });
         }
     };
 
@@ -54,9 +54,12 @@ export const UserProfileScreen = ({ navigation }: IScreenNavigationProps): React
         navigation.navigate(ScreenName.Start);
     };
 
-    const handleLanguageToLearnUpdate = throttle((item: Language | string): void => {
-        const langKey: Language | typeof CHOOSE_OPTION_TRANSLATION_KEY | undefined = getKeyByValue(LanguageNamesMap, item);
-        const newLangToLearn: Language | null = !langKey || langKey === CHOOSE_OPTION_TRANSLATION_KEY ? null : langKey;
+    const handleLanguageToLearnUpdate = throttle((item: LanguageLearningOptionsType | string): void => {
+        const langKey: LanguageLearningOptionsType | typeof CHOOSE_OPTION_TRANSLATION_KEY | undefined = getKeyByValue(
+            LanguageLearningNamesMap,
+            item,
+        );
+        const newLangToLearn: LanguageLearningOptionsType | null = !langKey || langKey === CHOOSE_OPTION_TRANSLATION_KEY ? null : langKey;
 
         setTempUserProfile((prev) => ({ ...prev, languageToLearn: newLangToLearn }));
     }, 200);
