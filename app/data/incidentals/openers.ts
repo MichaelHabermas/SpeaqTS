@@ -3,9 +3,11 @@ import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { TimeOfDay } from '../../utils/getTimeOfDay';
 
+const a = [];
+
 const GENERAL_OPENERS: GeneralIncidentals = {
     '1': {
-        [Language.English]: ['Hello', 'Hi!', 'Ready?'],
+        [Language.English]: ['Hi', 'Hello', 'How are you?', 'Hey!'],
         [Language.Spanish]: ['¡Hola!', '¿Cómo va?'],
         [Language.French]: ['Bonjour', 'Salut'],
         [Language.Italian]: ['Ciao', 'Buongiorno', 'Piacere', 'Pronto!'],
@@ -13,7 +15,7 @@ const GENERAL_OPENERS: GeneralIncidentals = {
         [Language.Russian]: ['Здравствуйте', 'Привет', 'Как дела?'],
     },
     '2': {
-        [Language.English]: ['Hey', 'How are you?'],
+        [Language.English]: ['Hey, how are you?', 'Are you ready?', 'How are you doing?', 'Hey there!', "I'm ready!", "Let's play!"],
         [Language.Spanish]: ['¿Cómo estás?', 'Buenas', '¿Como te va?'],
         [Language.French]: ['Comment tu vas ?'],
         [Language.Italian]: ['Salve', 'Prego', 'Che piacere vederti!', 'Buona fortuna!'],
@@ -21,7 +23,15 @@ const GENERAL_OPENERS: GeneralIncidentals = {
         [Language.Russian]: ['Здорово!', 'Погнали!'],
     },
     '3': {
-        [Language.English]: ["Let's go!", "What's going on?"],
+        [Language.English]: [
+            "What's happening?",
+            'How have you been?',
+            'Ready?',
+            'Are you ready to play?',
+            "Let's start!",
+            "It's great to see you!",
+            "How's it going?",
+        ],
         [Language.Spanish]: ['¿Qué tal?', '¿Qué tal tu día?', "Comment allez-vous aujourd'hui?"],
         [Language.French]: ['Bonsoir', 'Coucou', 'Ça roule ?'],
         [Language.Italian]: ['Come stai?', 'Come va?', 'Buon pomeriggio', 'Come stai?', 'Buongiorno a tutti'],
@@ -29,7 +39,15 @@ const GENERAL_OPENERS: GeneralIncidentals = {
         [Language.Russian]: ['Всё хорошо?', 'Приветствую!', 'Привет, кореш!'],
     },
     '4': {
-        [Language.English]: ["How's it going?", 'Ready to play?'],
+        [Language.English]: [
+            "What's up?",
+            "Let's go!",
+            "What's going on?",
+            'Are you ready to start?',
+            "I'm feeling lucky!",
+            'Thanks for coming!',
+            "I'm ready, are you?",
+        ],
         [Language.Spanish]: ['Mucho gusto', '¿Cómo te vas?', '¡Venga!'],
         [Language.French]: ['Ça va ?', 'Comment allez-vous ?'],
         [Language.Italian]: ['Buonasera', 'Contento di vederti!', 'Tutto bene?', 'Buongiorno a te'],
