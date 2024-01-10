@@ -35,7 +35,7 @@ export const useAudio = (): IUseAudio => {
     const constructAudioTableName = (): string => `${gameSettings.currentGame}_${userProfile.languageToLearn}`;
 
     const fetchAudioJson = async (audioKey: string): Promise<string> => {
-        const newAudioTableName = constructAudioTableName();
+        const newAudioTableName: string = constructAudioTableName();
         const fetchBody: IAudioFetchBody = { table_name: newAudioTableName, audio_key: audioKey };
 
         if (gameSettings.currentGame && userProfile.languageToLearn) {
