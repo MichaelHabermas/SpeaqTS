@@ -12,7 +12,7 @@ interface IAudioFetchBody {
 }
 
 interface IAudioFileData {
-    audio_file: Record<string, string>;
+    audio_file: string;
 }
 
 interface IUseAudio {
@@ -51,8 +51,8 @@ export const useAudio = (): IUseAudio => {
 
             const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching audio: ', e));
             const audioFileData: IAudioFileData = await resp?.json().catch((e) => console.warn('Error fetching audio: ', e));
-            // TODO: create error check
-            return audioFileData.audio_file?.[audioKey];
+
+            return audioFileData.audio_file;
         } else {
             throw new Error('No audio data found');
         }
