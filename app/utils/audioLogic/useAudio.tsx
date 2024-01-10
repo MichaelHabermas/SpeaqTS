@@ -20,6 +20,13 @@ interface IUseAudio {
     handlePlayAudio: (text: string, voiceId: PollyVoice) => Promise<void>;
 }
 
+interface IRequestData {
+    method: 'POST' | 'GET' | 'PATCH' | 'DELETE';
+    headers: { 'Content-Type': 'application/json' };
+    body: string;
+    timeout: number;
+}
+
 export const useAudio = (): IUseAudio => {
     const { gameSettings, userProfile } = useAppContext();
 
@@ -33,15 +40,16 @@ export const useAudio = (): IUseAudio => {
 
         if (gameSettings.currentGame && userProfile.languageToLearn) {
             // const reqUri = 'http://192.168.1.207:5000/get_audio_data';
-            const reqUri = 'https://speaqbe-ng10ml8q.b4a.run/get_audio_data';
-            const reqData = {
+            // TODO: make this an Expo env var
+            const reqUri: string = 'https://speaqbenest-628xvj9l.b4a.run/get_audio_data';
+            const reqData: IRequestData = {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(fetchBody),
                 timeout: 30000,
             };
 
-            const resp = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching audio: ', e));
+            const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching audio: ', e));
             const audioFileData: IAudioFileData = await resp?.json().catch((e) => console.warn('Error fetching audio: ', e));
             // TODO: create error check
             return audioFileData.audio_file?.[audioKey];
