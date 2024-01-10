@@ -52,6 +52,7 @@ export const useAudio = (): IUseAudio => {
             const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching audio: ', e));
             const audioFileData: IAudioFileData = await resp?.json().catch((e) => console.warn('Error fetching audio: ', e));
 
+            // TODO: Need error handling here
             return audioFileData.audio_file;
         } else {
             throw new Error('No audio data found');
@@ -79,7 +80,7 @@ export const useAudio = (): IUseAudio => {
     };
 
     const handlePlayAudio = async (text: string, voiceId: PollyVoice): Promise<void> => {
-        const audioFileData = await checkForAudioFile(text, voiceId);
+        const audioFileData: string | undefined = await checkForAudioFile(text, voiceId);
 
         if (audioFileData) {
             await playAudio(audioFileData);
