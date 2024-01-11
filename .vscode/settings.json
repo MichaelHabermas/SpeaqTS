@@ -58,6 +58,7 @@
     ".git/objects",
     ".vscode",
     ".vscode-insiders",
-    "app/utils/translations/locales"
+    "app/utils/translations/locales",
+    "app/data/incidentals/*"
   ]
 }
