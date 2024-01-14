@@ -14,7 +14,7 @@ npx expo-doctor@latest
 npx expo install --check
 npx expo install --fix
 
-### Debugging
+## Debugging
 
 Open the developer menu:
 If you’re using a physical device, shake it.
