@@ -3,38 +3,6 @@ import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { TimeOfDay } from '../../utils/getTimeOfDay';
 
-const a = [
-    'Привет!',
-    'Здравствуйте!',
-    'Как дела?',
-    'Как ты?',
-
-    'Как твои дела?',
-    'Как у тебя дела?',
-    'Давай!',
-    'Как жизнь?',
-
-    'Как поживаешь?',
-    'Как ты поживаешь?',
-    'Давай поиграем!',
-    'Хочешь сыграть?',
-    'Здорово!',
-
-    'Сыграем?',
-    'Сыграем в картишки?',
-    'Перекинемся в картишки?',
-    'Будет весело!',
-    'Как твоё ничего?',
-    'Хочешь поиграть?',
-
-    'Готова!',
-    'Готова к игре!',
-    'Tы готова!',
-    'Готова поиграть!',
-    'Готова играть!',
-    'Ты готова к игре!',
-];
-
 const GENERAL_OPENERS: GeneralIncidentals = {
     '1': {
         [Language.English]: ['Hi', 'Hello', 'How are you?', 'Hey!'],
@@ -42,7 +10,7 @@ const GENERAL_OPENERS: GeneralIncidentals = {
         [Language.French]: ['Bonjour !', 'Comment ça va ?', 'Salut !', 'Bienvenue !'],
         [Language.Italian]: ['Ciao', 'Come stai?', 'Salve', 'Pronto!'],
         [Language.German]: ['Tschüss', 'Hallo', 'Hallöchen', "Wie geht's?", 'Salü', 'Freut mich, Sie kennenzulernen'],
-        [Language.Russian]: ['Здравствуйте', 'Привет', 'Как дела?'],
+        [Language.Russian]: ['Привет!', 'Здравствуйте!', 'Как дела?', 'Как ты?'],
     },
     '2': {
         [Language.English]: ['Hey, how are you?', 'Are you ready?', 'How are you doing?', 'Hey there!', "I'm ready!", "Let's play!"],
@@ -67,7 +35,7 @@ const GENERAL_OPENERS: GeneralIncidentals = {
         ],
         [Language.Italian]: ['Piacere!', 'Prego', 'Che piacere vederti!', 'Buona fortuna!', 'Come va?', 'Buona fortuna!', 'Cominciamo!'],
         [Language.German]: ['Wie geht es Ihnen?', 'Alles klar?', 'Schöne Grüße!', 'Freut mich!', 'Hallo Zusammen', 'Servus', 'Moin'],
-        [Language.Russian]: ['Здорово!', 'Погнали!'],
+        [Language.Russian]: ['Как твои дела?', 'Как у тебя дела?', 'Давай!', 'Как жизнь?', 'Погнали!'],
     },
     '3': {
         [Language.English]: [
@@ -115,7 +83,16 @@ const GENERAL_OPENERS: GeneralIncidentals = {
             'Tagchen!',
             'Tschüssi',
         ],
-        [Language.Russian]: ['Всё хорошо?', 'Приветствую!', 'Привет, кореш!'],
+        [Language.Russian]: [
+            'Всё хорошо?',
+            'Приветствую!',
+            'кореш!',
+            'Как поживаешь?',
+            'Как ты поживаешь?',
+            'Давай поиграем!',
+            'Хочешь сыграть?',
+            'Здорово!',
+        ],
     },
     '4': {
         [Language.English]: [
@@ -174,7 +151,18 @@ const GENERAL_OPENERS: GeneralIncidentals = {
             'Wie war dein Tag?',
             'He Servus die Burschen!',
         ],
-        [Language.Russian]: ['Ну привет!', 'Как жизнь?', 'Давно не виделись!', 'Здорово, земляк!', 'Ни пуха, ни пер'],
+        [Language.Russian]: [
+            'Ну привет!',
+            'Давно не виделись!',
+            'Здорово, земляк!',
+            'Ни пуха, ни пер',
+            'Сыграем?',
+            'Сыграем в картишки?',
+            'Перекинемся в картишки?',
+            'Будет весело!',
+            'Как твоё ничего?',
+            'Хочешь поиграть?',
+        ],
     },
 } as const;
 
