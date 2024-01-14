@@ -32,7 +32,8 @@ export const VerticalSelector = <TItem extends string>({
                 </Text>
             </View>
             <View style={s.language_field}>
-                <VertScrollSelector scrollOptions={scrollOptions} initialItem={initialItem} update={update} style={style} />
+                <VertScrollSelector scrollOptions={scrollOptions} initialItem={initialItem} update={update}
+                    style={style} />
             </View>
         </View>
     );

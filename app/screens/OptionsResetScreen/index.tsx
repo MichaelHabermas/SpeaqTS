@@ -51,7 +51,8 @@ export const OptionsResetScreen = ({ navigation }: IScreenNavigationProps): Reac
                 title={t('options.options')}
                 titleOffset={80}
             />
-            <VerticalSelector labelKey={'user_language'} scrollOptions={scrollOptions} update={handleUpdate} initialItem={initialItem} />
+            <VerticalSelector labelKey={'user_language'} scrollOptions={scrollOptions} update={handleUpdate}
+                initialItem={initialItem} />
             <Text style={s.message}>{t('options.reset_profile')}</Text>
             <Text style={s.sub_message}>{t('options.reset_profile_warning')}</Text>
             <OptionsButton onPress={handleReset} style={s.button_text} textKey={'reset'} />
