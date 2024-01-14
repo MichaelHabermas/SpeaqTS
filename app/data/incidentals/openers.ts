@@ -3,7 +3,37 @@ import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { TimeOfDay } from '../../utils/getTimeOfDay';
 
-const a = [];
+const a = [
+    'Привет!',
+    'Здравствуйте!',
+    'Как дела?',
+    'Как ты?',
+
+    'Как твои дела?',
+    'Как у тебя дела?',
+    'Давай!',
+    'Как жизнь?',
+
+    'Как поживаешь?',
+    'Как ты поживаешь?',
+    'Давай поиграем!',
+    'Хочешь сыграть?',
+    'Здорово!',
+
+    'Сыграем?',
+    'Сыграем в картишки?',
+    'Перекинемся в картишки?',
+    'Будет весело!',
+    'Как твоё ничего?',
+    'Хочешь поиграть?',
+
+    'Готова!',
+    'Готова к игре!',
+    'Tы готова!',
+    'Готова поиграть!',
+    'Готова играть!',
+    'Ты готова к игре!',
+];
 
 const GENERAL_OPENERS: GeneralIncidentals = {
     '1': {
@@ -163,7 +193,7 @@ const GENDERED_OPENERS: GenderedIncidentals = {
             [Language.French]: ['Tu es prête ?'],
             [Language.Italian]: ['Buongiorno Signora', 'Buongiorno Signorina', 'Sei pronta?'],
             [Language.German]: [],
-            [Language.Russian]: [],
+            [Language.Russian]: ['Готова?', 'Готова к игре?', 'Tы готова?', 'Готова поиграть?', 'Готова играть?', 'Ты готова к игре?'],
         },
         [Gender.Male]: {
             [Language.English]: [],
@@ -178,7 +208,7 @@ const GENDERED_OPENERS: GenderedIncidentals = {
             [Language.French]: ['Tu es prêt ?'],
             [Language.Italian]: ['Buongiorno Signore', 'Sei pronto?'],
             [Language.German]: [],
-            [Language.Russian]: [],
+            [Language.Russian]: ['Готов?', 'Готов к игре?', 'Tы готов?', 'Готов поиграть?', 'Готов играть?', 'Ты готов к игре?'],
         },
     },
     [GenderTarget.Self]: {
@@ -195,7 +225,16 @@ const GENDERED_OPENERS: GenderedIncidentals = {
             [Language.French]: ['Enchantée', 'Ravie de vous revoir', 'Je suis prête !'],
             [Language.Italian]: ['Contenta di vederti!', 'Buongiorno amore mia'],
             [Language.German]: [],
-            [Language.Russian]: ['Радa Вас видеть', 'Радa тебя видеть!'],
+            [Language.Russian]: [
+                'Радa Вас видеть',
+                'Радa тебя видеть!',
+                'Готова!',
+                'Готова к игре!',
+                'Tы готова!',
+                'Готова поиграть!',
+                'Готова играть!',
+                'Ты готова к игре!',
+            ],
         },
         [Gender.Male]: {
             [Language.English]: [],
@@ -210,7 +249,16 @@ const GENDERED_OPENERS: GenderedIncidentals = {
             [Language.French]: ['Enchanté', 'Ravi de vous revoir', 'Je suis prêt !'],
             [Language.Italian]: ['Contento di vederti!', 'Buongiorno amore mio'],
             [Language.German]: [],
-            [Language.Russian]: ['Рад Вас видеть', 'Рад тебя видеть!'],
+            [Language.Russian]: [
+                'Рад Вас видеть',
+                'Рад тебя видеть!',
+                'Готов!',
+                'Готов к игре!',
+                'Tы готов!',
+                'Готов поиграть!',
+                'Готов играть!',
+                'Ты готов к игре!',
+            ],
         },
     },
 } as const;
