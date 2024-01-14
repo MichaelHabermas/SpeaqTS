@@ -130,4 +130,4 @@ export const characters: ICharacter[] = [
             // [Language.Mandarin]: 'Zhiyu',
         },
     },
-];
+] as const;

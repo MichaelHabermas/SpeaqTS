@@ -90,7 +90,7 @@ const GENERAL_OPENERS: GeneralIncidentals = {
         [Language.German]: ["Wie läuft's?"],
         [Language.Russian]: ['Ну привет!', 'Как жизнь?', 'Давно не виделись!', 'Здорово, земляк!', 'Ни пуха, ни пер'],
     },
-};
+} as const;
 
 const GENDERED_OPENERS: GenderedIncidentals = {
     [GenderTarget.User]: {
@@ -157,7 +157,7 @@ const GENDERED_OPENERS: GenderedIncidentals = {
             [Language.Russian]: ['Рад Вас видеть', 'Рад тебя видеть!'],
         },
     },
-};
+} as const;
 
 const TIME_OF_DAY_OPENERS: TimeOfDayIncidentals = {
     [TimeOfDay.Morning]: {
@@ -184,10 +184,10 @@ const TIME_OF_DAY_OPENERS: TimeOfDayIncidentals = {
         [Language.German]: ['Guten Abend'],
         [Language.Russian]: ['Добрый вечер'],
     },
-};
+} as const;
 
 export const openers: IIncidentals = {
     [IncidentalCategory.General]: GENERAL_OPENERS,
     [IncidentalCategory.TimeOfDay]: TIME_OF_DAY_OPENERS,
     [IncidentalCategory.Gender]: GENDERED_OPENERS,
-};
+} as const;

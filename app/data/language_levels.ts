@@ -36,8 +36,16 @@ export const language_levels: GameLevels = {
             '26': [{ pre: 'What about ', post: '?' }],
             '27': [{ pre: "Why haven't you given me ", post: ', yet?' }],
             '28': [{ pre: 'Can you see ', post: '?' }],
-            '29': [{ pre: 'I see ', post: '. Grab it, please.' }],
+            '29': [
+                { pre: 'I see ', post: '. Grab it.' },
+                { pre: 'I see ', post: '. Grab it, please.' },
+            ],
             '30': [],
+            '31': [
+                { pre: 'Go get me ', post: '.' },
+                { pre: 'Go grab me ', post: '.' },
+                { pre: 'Grab me ', post: '.' },
+            ],
         },
         [Language.Spanish]: {
             '1': [{ pre: '', post: '' }],
@@ -152,4 +160,4 @@ export const language_levels: GameLevels = {
         // [Language.Korean]: {},
         // [Language.Mandarin]: {},
     },
-};
+} as const;

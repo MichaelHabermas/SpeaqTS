@@ -149,7 +149,8 @@ const food1Deck: ICard[] = [
             [Language.Russian]: 'стакан с водой',
         },
     },
-];
+] as const;
+
 const feelings1Deck: ICard[] = [
     {
         id: '1',
@@ -295,7 +296,8 @@ const feelings1Deck: ICard[] = [
             [Language.Russian]: 'уставший человек',
         },
     },
-];
+] as const;
+
 const numbers1Deck: ICard[] = [
     {
         id: '1',
@@ -441,7 +443,8 @@ const numbers1Deck: ICard[] = [
             [Language.Russian]: 'одиннадцать',
         },
     },
-];
+] as const;
+
 const numbers2Deck: ICard[] = [
     {
         id: '1',
@@ -587,7 +590,8 @@ const numbers2Deck: ICard[] = [
             [Language.Russian]: 'двадцать два',
         },
     },
-];
+] as const;
+
 const numbers3Deck: ICard[] = [
     {
         id: '1',
@@ -733,7 +737,8 @@ const numbers3Deck: ICard[] = [
             [Language.Russian]: 'десять тысяч',
         },
     },
-];
+] as const;
+
 const shapesAndColors1Deck: ICard[] = [
     {
         id: '1',
@@ -879,7 +884,8 @@ const shapesAndColors1Deck: ICard[] = [
             [Language.Russian]: 'желтый треугольник',
         },
     },
-];
+] as const;
+
 const prepositions1Deck: ICard[] = [
     {
         id: '1',
@@ -1025,7 +1031,8 @@ const prepositions1Deck: ICard[] = [
             [Language.Russian]: 'мяч под коробкой',
         },
     },
-];
+] as const;
+
 const animals1Deck: ICard[] = [
     {
         id: '1',
@@ -1171,7 +1178,7 @@ const animals1Deck: ICard[] = [
             [Language.Russian]: 'змея',
         },
     },
-];
+] as const;
 
 // TODO: move to outside database?
 export const decks: Decks = {
@@ -1183,4 +1190,4 @@ export const decks: Decks = {
     [Deck.ShapesAndColors1]: shapesAndColors1Deck,
     [Deck.Prepositions1]: prepositions1Deck,
     [Deck.Animals1]: animals1Deck,
-};
+} as const;

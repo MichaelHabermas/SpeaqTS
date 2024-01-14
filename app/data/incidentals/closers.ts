@@ -54,7 +54,7 @@ const GENERAL_CLOSERS: GeneralIncidentals = {
         [Language.German]: ['Komm gut nach Hause', 'Schön, dich'],
         [Language.Russian]: ['Бывай', 'Ну, ладно', 'Всем удачи!', 'Нужно бежать'],
     },
-};
+} as const;
 
 const GENDERED_CLOSERS: GenderedIncidentals = {
     [GenderTarget.User]: {
@@ -93,7 +93,7 @@ const GENDERED_CLOSERS: GenderedIncidentals = {
             [Language.Russian]: [],
         },
     },
-};
+} as const;
 
 const TIME_OF_DAY_CLOSERS: TimeOfDayIncidentals = {
     [TimeOfDay.Morning]: {
@@ -127,10 +127,10 @@ const TIME_OF_DAY_CLOSERS: TimeOfDayIncidentals = {
         [Language.German]: [],
         [Language.Russian]: [],
     },
-};
+} as const;
 
 export const closers: IIncidentals = {
     [IncidentalCategory.General]: GENERAL_CLOSERS,
     [IncidentalCategory.TimeOfDay]: TIME_OF_DAY_CLOSERS,
     [IncidentalCategory.Gender]: GENDERED_CLOSERS,
-};
+} as const;
