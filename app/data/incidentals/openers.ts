@@ -60,6 +60,7 @@ const GENERAL_OPENERS: GeneralIncidentals = {
         ],
         [Language.French]: [
             'Coucou',
+            'Salut les gars!',
             'Ça roule ?',
             "Comment allez-vous aujourd'hui ?",
             'Je suis ravi de faire votre connaissance',
@@ -256,7 +257,7 @@ const TIME_OF_DAY_OPENERS: TimeOfDayIncidentals = {
         [Language.English]: ['Good Morning'],
         [Language.Spanish]: ['Buenos días'],
         [Language.French]: [],
-        [Language.Italian]: ['Buongiorno!', 'Buongiorno a te', 'Buongiorno a tutti'],
+        [Language.Italian]: ['Buondì!', 'Buondì a tutti!', '‘Giorno', '‘Ngiorno', 'Buongiorno!', 'Buongiorno a te', 'Buongiorno a tutti'],
         [Language.German]: ['Guten Morgen'],
         [Language.Russian]: ['Доброе утро'],
     },
