@@ -1,6 +1,6 @@
 import { throttle } from 'lodash';
 import { Dispatch, ReactElement, SetStateAction, useEffect } from 'react';
-import { Image, TouchableOpacity, View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 
 import s from './styles';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
@@ -21,7 +21,7 @@ interface ISpeechBubbleProps {
     speaker: ICharacter;
     speakerStyle?: StyleSheetTypes;
     isReversed?: boolean;
-    isGameplayBubble?: boolean;
+    isTappable?: boolean;
 }
 
 export const SpeechBubble = ({
@@ -31,7 +31,7 @@ export const SpeechBubble = ({
     setSpeechCount,
     speechBubbleText,
     isReversed,
-    isGameplayBubble,
+    isTappable,
 }: ISpeechBubbleProps): ReactElement => {
     const { currCardToChoose, gameSettings, userProfile, isGameInPlay } = useAppContext();
     const { handlePlayAudio } = useAudio();
@@ -55,10 +55,22 @@ export const SpeechBubble = ({
     }, 500);
 
     const handleBubbleTap = (): void => {
-        if (isGameplayBubble) {
+        if (isTappable) {
             handleBubbleSpeech();
         }
     };
+
+    const bubbleContents = (
+        <View>
+            <Image style={[s.speaker_image, reverseStyle]} source={speaker.image} />
+            <View style={s.speaker_text_container}>
+                <Text style={s.speaker_text}>{viewText}</Text>
+            </View>
+        </View>
+    );
+
+    const bubbleWrap = (component: ReactElement): ReactElement =>
+        isTappable ? <Pressable onPress={handleBubbleTap}>{component}</Pressable> : component;
 
     useEffect(() => {
         // " && !speakerStyle " : this is a hack until we sort out the back end
@@ -67,14 +79,5 @@ export const SpeechBubble = ({
         }
     }, [speechBubbleText]);
 
-    return (
-        <View style={speakerStyle ?? s.speaker}>
-            <TouchableOpacity onPress={handleBubbleTap}>
-                <Image style={[s.speaker_image, reverseStyle]} source={speaker.image} />
-                <View style={s.speaker_text_container}>
-                    <Text style={s.speaker_text}>{viewText}</Text>
-                </View>
-            </TouchableOpacity>
-        </View>
-    );
+    return <View style={speakerStyle ?? s.speaker}>{bubbleWrap(bubbleContents)}</View>;
 };

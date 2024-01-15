@@ -3,8 +3,6 @@ import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { TimeOfDay } from '../../utils/getTimeOfDay';
 
-const c = [];
-
 const GENERAL_CLOSERS: GeneralIncidentals = {
     '1': {
         [Language.English]: ['See you later!', 'Good game!', 'Goodbye!', 'Well done!', 'Bye!', 'Bye bye!', 'Goodbye!'],
