@@ -3,21 +3,26 @@ import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { TimeOfDay } from '../../utils/getTimeOfDay';
 
-const a = [];
-
-//
+// Done
 const GENERAL_CONSIDERING: GeneralIncidentals = {
     '1': {
-        [Language.English]: [],
-        [Language.Spanish]: [],
+        [Language.English]: ['Wait a minute...', 'Wait a second...', 'Wait...', 'Okay...', 'One second...', 'One second, please...'],
+        [Language.Spanish]: ['Dejame ver...', 'Espera...', 'Dame un segundo...', '¿Voy yo?'],
         [Language.French]: ['Un moment...', 'Une seconde...', 'Je réfléchis...', "C'est mon tour ?,", 'Hmm, voyons voir...'],
         [Language.Italian]: ['Allora...', 'Vediamo...', 'Dunque...', "Vediamo un po'", 'Un secondo...'],
         [Language.German]: ['Einen Augenblick, bitte...', 'Lass mich nachdenken...', 'Gib mir einen Moment...', 'Mal sehen...'],
         [Language.Russian]: ['Так...', 'Нууу....', 'Вот....', 'Так-так-так...', 'Хорошо...'],
     },
     '2': {
-        [Language.English]: [],
-        [Language.Spanish]: [],
+        [Language.English]: ["Let's see...", 'Is it my turn?', "I'm ready!", 'What, me?', 'Who, me?', 'Alright...'],
+        [Language.Spanish]: [
+            'Espera, dame un segundo...',
+            'Déjame mirar...',
+            'Espera, voy a mirar...',
+            'Espera, voy a ver...',
+            'Déjame revisar...',
+            'Dejame chequiar...',
+        ],
         [Language.French]: [
             'Attends un moment...',
             'Attends une seconde...',
@@ -59,8 +64,26 @@ const GENERAL_CONSIDERING: GeneralIncidentals = {
         ],
     },
     '3': {
-        [Language.English]: [],
-        [Language.Spanish]: [],
+        [Language.English]: [
+            "I think I'm ready...",
+            'Is it my turn already?',
+            'Here we go!',
+            'One minute...',
+            'One minute, please...',
+            'Are you ready?',
+            "Let's go!",
+        ],
+        [Language.Spanish]: [
+            'Voy a ver...',
+            '¿Me toca a mí?',
+            '¿A quién le toca?',
+            '¡Por fin es mi turno!',
+            '¿De quién es el turno?',
+            'De todos modos...',
+            'O sea, ¿Me toca?',
+            'O sea, ¿Me toca a mí?',
+            'O sea, ¿A quién le toca?',
+        ],
         [Language.French]: [
             'Tout le monde est prêt ?',
             'Tu as peut-être une suggestion ?',
@@ -99,8 +122,53 @@ const GENERAL_CONSIDERING: GeneralIncidentals = {
         [Language.Russian]: ['Щас...', 'Ща...', 'Я не знаю...', 'Ну, вот...', 'Погоди...', 'Один момент...', 'Мне надо подумать...'],
     },
     '4': {
-        [Language.English]: [],
-        [Language.Spanish]: [],
+        [Language.English]: [
+            'My turn!',
+            "It's my turn...",
+            "At last, it's my turn!",
+            'Which one should I choose...',
+            'Are you ready for this?!',
+            'Whose turn is it?',
+            "Let's do this!",
+            'One sec...',
+            'Wait a sec...',
+            'LEEEEEROY JENKINS!',
+        ],
+        [Language.Spanish]: [
+            '¡Por fin!',
+            'Vale...',
+            'Espera, voy a mirar...',
+            'Espera, voy a ver...',
+            'Dame un segundo a que mire...',
+            'Dame un segundo a que vea...',
+            'Espera, dame un segundo a que mire...',
+            'Espera, dame un segundo a que vea...',
+            'Voy a mirar...',
+            'Voy a ver...',
+            'Deja que mire...',
+            'Deja que vea...',
+            'Déjame ver...',
+            'Déjame que mire...',
+            'Déjame que vea...',
+            'Espera, déjame mirar...',
+            'Espera, déjame ver...',
+            'Espera, deja que mire...',
+            'Espera, deja que vea...',
+            'Espera, déjame que mire...',
+            'Espera, déjame que vea...',
+            '¡Mi turno!',
+            '¿Es mi turno?',
+            'Al fin, ¡mi turno!',
+            '¡Por fin me toca!',
+            '¿Me toca?',
+            '¡Es mi turno!',
+            '¡Me toca!',
+            'Deja que revise...',
+            'Deja que checkee...',
+            'O sea',
+            '¿Vas tu?',
+            '¿Te toca a ti?',
+        ],
         [Language.French]: [
             'À qui le tour ?',
             "Ah, j'ai une idée !,",
@@ -191,7 +259,7 @@ const GENDERED_CONSIDERING: GenderedIncidentals = {
     [GenderTarget.User]: {
         [Gender.Female]: {
             [Language.English]: [],
-            [Language.Spanish]: [],
+            [Language.Spanish]: ['¿Estás lista?', '¿Lista?', '¿Preparada?', '¿Estás preparada?'],
             [Language.French]: ['Tu es prête ?'],
             [Language.Italian]: [],
             [Language.German]: [],
@@ -199,7 +267,7 @@ const GENDERED_CONSIDERING: GenderedIncidentals = {
         },
         [Gender.Male]: {
             [Language.English]: [],
-            [Language.Spanish]: [],
+            [Language.Spanish]: ['¿Estás listo?', '¿Listo?', '¿Preparado?', '¿Estás preparado?'],
             [Language.French]: ['Tu es prêt ?'],
             [Language.Italian]: [],
             [Language.German]: [],
@@ -209,7 +277,7 @@ const GENDERED_CONSIDERING: GenderedIncidentals = {
     [GenderTarget.Self]: {
         [Gender.Female]: {
             [Language.English]: [],
-            [Language.Spanish]: [],
+            [Language.Spanish]: ['¡Estoy lista!', '¡Lista!', '¡Preparada!', '¡Estoy preparada!'],
             [Language.French]: ['Un moment, je suis encore indécise...', 'Je suis prête !'],
             [Language.Italian]: [],
             [Language.German]: [],
@@ -217,7 +285,7 @@ const GENDERED_CONSIDERING: GenderedIncidentals = {
         },
         [Gender.Male]: {
             [Language.English]: [],
-            [Language.Spanish]: [],
+            [Language.Spanish]: ['¡Estoy listo!', '¡Listo!', '¡Preparado!', '¡Estoy preparado!'],
             [Language.French]: ['Un moment, je suis encore indécis...', 'Je suis prêt !'],
             [Language.Italian]: [],
             [Language.German]: [],

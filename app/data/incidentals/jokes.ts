@@ -4,14 +4,15 @@ import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { TimeOfDay } from '../../utils/getTimeOfDay';
 
-const a = [
-    "What did one banana say to the other banana? Nothing. It's a banana.",
-    "What's Beethoven's favorite fruit? BA - Na - Na - NAAAAAA!",
-];
+const a = [];
 //  'Je vais en profiter pour faire une mise à jour si il est pas là.',
 
+// [,{ setup: '', punchline: '' }],
 const GENERAL_CONSIDERING: Jokes = {
-    [Language.English]: [{ setup: '', punchline: '' }],
+    [Language.English]: [
+        { setup: 'What did one banana say to the other banana?', punchline: "Nothing. It's a banana." },
+        { setup: "What's Beethoven's favorite fruit?", punchline: 'BA - Na - Na - NAAAAAA!' },
+    ],
     [Language.Spanish]: [],
     [Language.French]: [],
     [Language.Italian]: [],
