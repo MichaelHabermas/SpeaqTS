@@ -37,7 +37,7 @@ export const useAudio = (): IUseAudio => {
     const fetchAudioJson = async (audioKey: string): Promise<string> => {
         const newAudioTableName: string = constructAudioTableName();
         const fetchBody: IAudioFetchBody = { table_name: newAudioTableName, audio_key: audioKey };
-
+        console.log(fetchBody);
         if (gameSettings.currentGame && userProfile.languageToLearn) {
             // const reqUri = 'http://192.168.1.207:5000/get_audio_data';
             // TODO: make this an Expo env var
@@ -51,7 +51,8 @@ export const useAudio = (): IUseAudio => {
 
             const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching audio: ', e));
             const audioFileData: IAudioFileData = await resp?.json().catch((e) => console.warn('Error fetching audio: ', e));
-
+            console.log('resp', resp);
+            console.log('audioFileData', audioFileData);
             // TODO: Need error handling here
             return audioFileData.audio_file;
         } else {

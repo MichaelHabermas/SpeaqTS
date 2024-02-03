@@ -166,6 +166,7 @@ export const GamePlayScreen = ({ navigation }: IScreenNavigationProps): ReactEle
                         speechCount={speechCount}
                         setSpeechCount={setSpeechCount}
                         speechBubbleText={gameplayBubbleText}
+                        isTappable
                     />
                 </View>
             ) : (

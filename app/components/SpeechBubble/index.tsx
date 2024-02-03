@@ -31,7 +31,7 @@ export const SpeechBubble = ({
     setSpeechCount,
     speechBubbleText,
     isReversed,
-    isTappable,
+    isTappable = false,
 }: ISpeechBubbleProps): ReactElement => {
     const { currCardToChoose, gameSettings, userProfile, isGameInPlay } = useAppContext();
     const { handlePlayAudio } = useAudio();
@@ -69,7 +69,7 @@ export const SpeechBubble = ({
         </View>
     );
 
-    const bubbleWrap = (component: ReactElement): ReactElement =>
+    const bubbleWrapper = (component: ReactElement): ReactElement =>
         isTappable ? <Pressable onPress={handleBubbleTap}>{component}</Pressable> : component;
 
     useEffect(() => {
@@ -79,5 +79,5 @@ export const SpeechBubble = ({
         }
     }, [speechBubbleText]);
 
-    return <View style={speakerStyle ?? s.speaker}>{bubbleWrap(bubbleContents)}</View>;
+    return <View style={speakerStyle ?? s.speaker}>{bubbleWrapper(bubbleContents)}</View>;
 };

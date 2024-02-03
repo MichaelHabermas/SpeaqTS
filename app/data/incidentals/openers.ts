@@ -3,6 +3,7 @@ import { Gender } from '../../ts/enums/Gender';
 import { Language } from '../../ts/enums/Language';
 import { TimeOfDay } from '../../utils/getTimeOfDay';
 
+// Done
 const GENERAL_OPENERS: GeneralIncidentals = {
     '1': {
         [Language.English]: ['Hi', 'Hello', 'How are you?', 'Hey!'],
