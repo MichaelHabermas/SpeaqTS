@@ -42,6 +42,7 @@ export const ru: TranslationType = {
     start: 'Начать',
     streak: 'Серия',
     test: 'ТЕСТ',
+    test_connections: 'TEST Cons',
     unlock_levels: 'Разблокировать Уровни',
     user_language: 'Язык Пользователя',
     user_profile: 'Профиль Пользователя',

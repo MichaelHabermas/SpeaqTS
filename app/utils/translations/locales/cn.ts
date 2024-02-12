@@ -41,6 +41,7 @@ export const cn: TranslationType = {
     start: '开始',
     streak: '连胜',
     test: '测试',
+    test_connections: 'TEST Cons',
     unlock_levels: '解锁级别',
     user_language: '用户语言',
     user_profile: '用户资料',

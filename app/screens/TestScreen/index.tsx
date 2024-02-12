@@ -1,4 +1,4 @@
-import { ReactElement } from 'react';
+import { ReactElement, useState } from 'react';
 import { View } from 'react-native';
 
 import s from './../StartScreen/styles';
@@ -6,6 +6,7 @@ import { assets } from '../../assets';
 import { ButtonMain } from '../../components/ButtonMain';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
+import Text from '../../components/Text';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { IScreenNavigationProps } from '../../navigation/navigationTypes';
 import { ScreenName } from '../../ts/enums/ScreenName';
@@ -16,7 +17,17 @@ export const TestScreen = (props: IScreenNavigationProps): ReactElement => {
     const { navigation } = props;
 
     const { unlockAllLevelOptions } = useAppContext();
-    const { handlePlayAudio } = useAudio();
+    const { handlePlayAudio, testAudioConnection } = useAudio();
+
+    const [test, setRes] = useState<string>('');
+
+    const handleTestConnection = async (): Promise<void> => {
+        setRes(await testAudioConnection());
+    };
+
+    const handleTestPlay = (): void => {
+        handlePlayAudio('Everything is Awesome.', PollyVoice.Kendra);
+    };
 
     return (
         <Screen style={s.start_screen}>
@@ -25,11 +36,10 @@ export const TestScreen = (props: IScreenNavigationProps): ReactElement => {
                 navLeft={(): boolean => navigation.navigate(ScreenName.Start)}
                 navLeftIcon={assets.buttons.optionsIconLight}
             />
-            <View style={{ marginTop: 100 }}>
-                <ButtonMain
-                    textKey={'test'}
-                    onPress={(): Promise<void> => handlePlayAudio('Hello, this is just test.', PollyVoice.Joanna)}
-                />
+            <View style={{ marginTop: 100, gap: 10 }}>
+                <ButtonMain textKey={'test'} onPress={handleTestPlay} />
+                <ButtonMain textKey={'test_connections'} onPress={handleTestConnection} />
+                <Text>{test}</Text>
                 <ButtonMain textKey={'unlock_levels'} onPress={unlockAllLevelOptions} />
             </View>
         </Screen>

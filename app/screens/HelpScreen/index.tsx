@@ -30,8 +30,8 @@ export const HelpScreen = ({ navigation }: IScreenNavigationProps): ReactElement
     const handlePress = throttle((item: IGameCard): void => {
         if (languageToLearn) {
             const randomGender: Gender = getRandomArrayElement(genders);
-            const voiceId: PollyVoice = getPollyVoice(randomGender, languageToLearn);
-            handlePlayAudio(item.cardText, voiceId);
+            const voice: PollyVoice = getPollyVoice(randomGender, languageToLearn);
+            handlePlayAudio(item.cardText, voice);
         }
     }, 1000);
 

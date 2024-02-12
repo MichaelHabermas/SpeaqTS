@@ -42,6 +42,7 @@ export const es: TranslationType = {
     start: 'Comenzar',
     streak: 'Racha',
     test: 'PRUEBA',
+    test_connections: 'TEST Cons',
     unlock_levels: 'Desbloquear Niveles',
     user_language: 'Idioma del Usuario',
     user_profile: 'Perfil del Usuario',

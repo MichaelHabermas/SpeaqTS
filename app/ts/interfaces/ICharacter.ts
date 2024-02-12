@@ -9,5 +9,5 @@ export type CharacterVoice = Record<LanguageLearningOptionsType, PollyVoice>;
 export interface ICharacter extends IImageAsset {
     readonly name: LanguageMap;
     readonly gender: Gender;
-    voice: CharacterVoice;
+    charVoice: CharacterVoice;
 }

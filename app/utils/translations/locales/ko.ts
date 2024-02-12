@@ -41,6 +41,7 @@ export const ko: TranslationType = {
     start: '시작',
     streak: '연속',
     test: '테스트',
+    test_connections: 'TEST Cons',
     unlock_levels: '레벨 잠금 해제',
     user_language: '사용자 언어',
     user_profile: '사용자 프로필',

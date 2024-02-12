@@ -19,7 +19,7 @@ export const characters: ICharacter[] = [
         },
         image: assets.charBubbles.toby,
         gender: Gender.Male,
-        voice: {
+        charVoice: {
             [Language.English]: PollyVoice.Matthew,
             [Language.French]: PollyVoice.Remi,
             [Language.German]: PollyVoice.Hans,
@@ -44,7 +44,7 @@ export const characters: ICharacter[] = [
         },
         image: assets.charBubbles.sasha,
         gender: Gender.Female,
-        voice: {
+        charVoice: {
             [Language.English]: PollyVoice.Kendra,
             [Language.French]: PollyVoice.Lea,
             [Language.German]: PollyVoice.Vicki,
@@ -69,7 +69,7 @@ export const characters: ICharacter[] = [
         },
         image: assets.charBubbles.steven,
         gender: Gender.Male,
-        voice: {
+        charVoice: {
             [Language.English]: PollyVoice.Stephen,
             [Language.French]: PollyVoice.Mathieu,
             [Language.German]: PollyVoice.Daniel,
@@ -94,7 +94,7 @@ export const characters: ICharacter[] = [
         },
         image: assets.charBubbles.andrea,
         gender: Gender.Female,
-        voice: {
+        charVoice: {
             [Language.English]: PollyVoice.Kimberly,
             [Language.French]: PollyVoice.Celine,
             [Language.German]: PollyVoice.Marlene,
@@ -119,7 +119,7 @@ export const characters: ICharacter[] = [
         },
         image: assets.charBubbles.jessica,
         gender: Gender.Female,
-        voice: {
+        charVoice: {
             [Language.English]: PollyVoice.Joanna,
             [Language.French]: PollyVoice.Lea,
             [Language.German]: PollyVoice.Hannah,

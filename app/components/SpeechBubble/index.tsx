@@ -48,9 +48,9 @@ export const SpeechBubble = ({
         if (!languageToLearn) {
             throw new Error('Language to learn is not defined');
         }
-        const voiceId: PollyVoice = speaker.voice[languageToLearn];
+        const voice: PollyVoice = speaker.charVoice[languageToLearn];
 
-        handlePlayAudio(speechBubbleText, voiceId);
+        handlePlayAudio(speechBubbleText, voice);
         incrementSpeechCount && setSpeechCount((prev) => prev + 1);
     }, 500);
 

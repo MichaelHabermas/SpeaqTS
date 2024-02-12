@@ -41,6 +41,7 @@ export const en = {
     start: 'Start',
     streak: 'Streak',
     test: 'TEST',
+    test_connections: 'TEST Cons',
     unlock_levels: 'Unlock Levels',
     user_language: 'User Lang',
     user_profile: 'User Profile',

@@ -43,6 +43,7 @@ export const de: TranslationType = {
     start: 'Start',
     streak: 'Serie',
     test: 'TEST',
+    test_connections: 'TEST Cons',
     unlock_levels: 'Level freischalten',
     user_language: 'Benutzersprache',
     user_profile: 'Benutzerprofil',
