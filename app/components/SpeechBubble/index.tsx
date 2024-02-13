@@ -64,7 +64,7 @@ export const SpeechBubble = ({
         <View>
             <Image style={[s.speaker_image, reverseStyle]} source={speaker.image} />
             <View style={s.speaker_text_container}>
-                <Text style={s.speaker_text}>{viewText}</Text>
+                <Text style={s.speaker_text}>{viewText ?? BUBBLE_TEXT_REPLACEMENT}</Text>
             </View>
         </View>
     );

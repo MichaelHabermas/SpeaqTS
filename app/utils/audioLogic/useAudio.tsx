@@ -1,23 +1,14 @@
 import { Audio } from 'expo-av';
+import { InterruptionModeAndroid } from 'expo-av/src/Audio.types';
 import { useEffect, useState } from 'react';
 
+import { IAudioFetchBody } from './IAudioFetchBody';
+import { IAudioFileData } from './IAudioFileData';
 import { useAppContext } from '../../contexts/appContext/AppContextProvider';
 import { constructAudioFileKey } from '../appStorage/memoryStorageUtils';
 import { IRequestData } from '../IRequestData';
 import { constructBase64AudioUri } from '../polly/pollyUtils';
 import { PollyVoice } from '../polly/PollyVoice';
-
-interface IAudioFetchBody {
-    table_name: string;
-    sentence: string;
-    voice: PollyVoice;
-    hashed_key: string;
-}
-
-interface IAudioFileData {
-    base64audiostring: string;
-    base64key: string;
-}
 
 interface IUseAudio {
     playAudio: (fileName: string) => Promise<void>;
@@ -43,7 +34,11 @@ export const useAudio = (): IUseAudio => {
         const audioTableName: string = constructAudioTableName();
         const fetchBody: IAudioFetchBody = { table_name: audioTableName, hashed_key: audioKey, voice, sentence };
 
-        if (gameSettings.currentGame && userProfile.languageToLearn) {
+        if (!gameSettings.currentGame || !userProfile.languageToLearn) {
+            throw new Error('Game not set up.' + gameSettings.currentGame + userProfile.languageToLearn);
+        }
+
+        try {
             // TODO: make these uris Expo env vars
             const reqUri = 'http://192.168.1.207:3333/audio/get_audio_data'; // local
             // const reqUri: string = 'https://speaqbenest-628xvj9l.b4a.run/audio/get_audio_data'; // prod
@@ -57,8 +52,8 @@ export const useAudio = (): IUseAudio => {
 
             const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching audio: ', e));
             return resp?.json().catch((e) => console.warn('Error fetching audio: ', e));
-        } else {
-            throw new Error('No audio data found');
+        } catch (e) {
+            throw new Error('No audio data found' + e);
         }
     };
 
@@ -78,16 +73,30 @@ export const useAudio = (): IUseAudio => {
         return audioDbRes.base64audiostring;
     };
 
+    const enableAudio = async (): Promise<void> => {
+        await Audio.setAudioModeAsync({
+            playsInSilentModeIOS: true,
+            staysActiveInBackground: false,
+            interruptionModeAndroid: InterruptionModeAndroid.DoNotMix,
+            shouldDuckAndroid: false,
+        });
+    };
+
     const playAudio = async (audioString: string): Promise<void> => {
+        const uriToPlay = constructBase64AudioUri(audioString);
+        const soundObj = new Audio.Sound();
+        setSound(soundObj);
+
         try {
-            const uriToPlay = constructBase64AudioUri(audioString);
-            const soundObj = new Audio.Sound();
-            setSound(soundObj);
-            console.log(uriToPlay);
+            await enableAudio();
             await soundObj
-                .loadAsync({ uri: uriToPlay })
-                .then(() => soundObj.playAsync())
-                .catch((error) => console.error('Error loading/playing audio: ', error));
+                .loadAsync({ uri: uriToPlay }, { shouldPlay: true })
+                .catch((error) => console.error('Error' + ' loading' + ' audio:' + ' ', error));
+
+            if (soundObj._loaded) {
+                console.log('loaded');
+            }
+            await soundObj.playAsync().catch((error) => console.error('Error playing audio: ', error));
         } catch (error) {
             console.error('Error playing audio:', error);
         }
@@ -104,9 +113,7 @@ export const useAudio = (): IUseAudio => {
     };
 
     const unloadSound = (sound: Audio.Sound): void => {
-        sound.unloadAsync().catch((e) => {
-            console.error('Error unloading sound: ', e);
-        });
+        sound.unloadAsync().catch((e) => console.error('Error unloading sound: ', e));
     };
 
     useEffect(() => {
