@@ -1,43 +1,8 @@
 {
   "expo": {
-    "name": "SpeaqTS",
-    "slug": "speaq",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./app/assets/icon.png",
-    "userInterfaceStyle": "light",
-    "extra": {
-      "eas": {
-        "projectId": "8d4b59d1-0377-4f8c-9b5a-82289414a3f5"
-      }
-    },
-    "splash": {
-      "image": "./app/assets/menuAssets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
-    "updates": {
-      "fallbackToCacheTimeout": 0
-    },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
-    "plugins": [
-      [
-        "expo-av",
-        {
-          "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone."
-        }
-      ],
-      "expo-localization"
-    ],
-    "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.habermoose.SpeaqTS"
-    },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./app/assets/adaptive-icon.png",
+        "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.habermoose.SpeaqTS",
@@ -56,9 +21,53 @@
         "android.permission.MODIFY_AUDIO_SETTINGS"
       ]
     },
-    "web": {
-      "favicon": "./app/assets/menuAssets/favicon.png"
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "8d4b59d1-0377-4f8c-9b5a-82289414a3f5"
+      }
     },
-    "owner": "speaq"
+    "icon": "./assets/icon.png",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.habermoose.SpeaqTS"
+    },
+    "name": "SpeaqTS",
+    "orientation": "portrait",
+    "owner": "speaq",
+    "plugins": [
+      [
+        "expo-font",
+        {
+          "fonts": ["./assets/fonts/AlfaSlabOne-Regular.ttf", "./assets/fonts/BowlbyOneSC-Regular.ttf"]
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone."
+        }
+      ],
+      "expo-localization",
+      "expo-router"
+    ],
+    "scheme": "speaq",
+    "slug": "speaq",
+    "splash": {
+      "image": "./assets/menuAssets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "userInterfaceStyle": "light",
+    "version": "1.0.0",
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/menuAssets/favicon.png"
+    }
   }
 }

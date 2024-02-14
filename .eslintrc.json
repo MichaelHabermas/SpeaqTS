@@ -34,6 +34,7 @@
         "sourceType": "module"
     },
     "plugins": [
+        "import",
         "@typescript-eslint",
         "react",
         "react-native",
@@ -49,28 +50,6 @@
         "dot-notation": "off",
         "eol-last": "warn",
         "eqeqeq": ["warn", "always"],
-        "import/order": [
-            "error",
-            {
-                "groups": [["external", "builtin"], "internal", ["sibling", "parent"], "index"],
-                "pathGroups": [
-                    {
-                        "pattern": "@(react|react-native)",
-                        "group": "external",
-                        "position": "before"
-                    },
-                    {
-                        "pattern": "@app/**",
-                        "group": "internal"
-                    }
-                ],
-                "newlines-between": "always",
-                "alphabetize": {
-                    "order": "asc",
-                    "caseInsensitive": true
-                }
-            }
-        ],
         "indent": [
             "warn",
             4,
@@ -182,9 +161,22 @@
               "avoidEscape": true,
               "allowTemplateLiterals": true
             }
-          ]
+          ],
+        "import/no-unresolved": "error"
     },
     "settings": {
+        "import/parsers": {
+            "@typescript-eslint/parser": [".ts", ".tsx"]
+        },
+        "import/resolver": {
+            "node": {
+                "extensions": [".js", ".jsx", ".ts", ".tsx"]
+            },
+            "typescript": {
+                "alwaysTryTypes": true,
+                "project": "./tsconfig.json"
+            }
+        },
         "import/ignore": ["react-native"],
         "react": {
             "version": "detect"
