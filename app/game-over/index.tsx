@@ -1,7 +1,7 @@
 import AppText from '@/components/Text';
 import { ReactElement } from 'react';
 import { Image, View } from 'react-native';
-import s from './styles';
+import s from './_styles';
 import { assets } from '@/assets';
 import { GameOverNavButtons } from '@/components/GameOverNavButtons';
 import { Screen } from '@/components/Screen';
@@ -9,11 +9,9 @@ import { TriStarContainer } from '@/components/TriStarContainer';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { IGameLevel } from '@/ts/interfaces/IGameLevel';
 import { useTranslations } from '@/utils/translations/useTranslations';
-import { useRouter } from 'expo-router';
 
 const GameOverScreen = (): ReactElement => {
     const { t } = useTranslations();
-    const router = useRouter();
     const { gameSettings, levelOptions } = useAppContext();
 
     const currLevel: number | null = gameSettings.currentLevel;

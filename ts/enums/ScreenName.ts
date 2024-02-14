@@ -1,5 +1,5 @@
 export enum ScreenName {
-    GameOver = 'game-over-screen',
+    GameOver = 'game-over',
     GamePlay = 'game-play',
     Help = 'help',
     LevelSelect = 'level-select',

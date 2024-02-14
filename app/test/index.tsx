@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
 import { View } from 'react-native';
-import s from '@/app/start/styles';
+import s from '@/app/start/_styles';
 import { assets } from '@/assets';
 import { ButtonMain } from '@/components/ButtonMain';
 import { Screen } from '@/components/Screen';

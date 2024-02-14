@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { ReactElement } from 'react';
-import s from './styles';
+import s from './_styles';
 import { assets } from '@/assets';
 import { OptionsButton } from '@/components/OptionsButton';
 import { Screen } from '@/components/Screen';

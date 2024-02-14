@@ -72,8 +72,7 @@ export const SpeechBubble = ({
         isTappable ? <Pressable onPress={handleBubbleTap}>{component}</Pressable> : component;
 
     useEffect(() => {
-        // " && !speakerStyle " : this is a hack until we sort out the back end
-        if (currCardText && isGameInPlay.current && !speakerStyle) {
+        if (currCardText && isGameInPlay.current) {
             handleBubbleSpeech();
         }
     }, [speechBubbleText]);

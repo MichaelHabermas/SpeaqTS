@@ -13,7 +13,7 @@ import { useRouter } from 'expo-router';
 import { throttle } from 'lodash';
 import { ReactElement, useRef } from 'react';
 import { FlatList, View } from 'react-native';
-import s from './styles';
+import s from './_styles';
 import { useTranslations } from '@/utils/translations/useTranslations';
 
 const HelpScreen = (): ReactElement => {

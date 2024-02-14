@@ -14,7 +14,7 @@ import { useTranslations } from '@/utils/translations/useTranslations';
 import { useRouter } from 'expo-router';
 import { throttle } from 'lodash';
 import { ReactElement } from 'react';
-import s from './styles';
+import s from './_styles';
 
 const OptionsResetScreen = (): ReactElement => {
     const { t } = useTranslations();

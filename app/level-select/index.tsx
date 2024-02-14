@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
 import { View } from 'react-native';
-import s from './styles';
+import s from './_styles';
 import { assets } from '@/assets';
 import { DeckSelectionContainer } from '@/components/DeckSelectionContainer';
 import { LevelSelectionContainer } from '@/components/LevelSelectionContainer';

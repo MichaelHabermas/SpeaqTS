@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { Dispatch, ReactElement, SetStateAction, useEffect, useState } from 'react';
 import { View } from 'react-native';
-import s from './styles';
+import s from './_styles';
 import { assets } from '@/assets';
 import { CommencementModal } from '@/components/CommencementModal';
 import { GameCardsContainer } from '@/components/GameCardsContainer';
