@@ -13,7 +13,7 @@ import { AppLanguageNamesMap } from '@/utils/LanguageNamesMaps';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { useRouter } from 'expo-router';
 import { throttle } from 'lodash';
-import { ReactElement } from 'react';
+import { ReactElement, useEffect } from 'react';
 import s from './_styles';
 
 const OptionsResetScreen = (): ReactElement => {
@@ -41,6 +41,10 @@ const OptionsResetScreen = (): ReactElement => {
         updateUserProfile({ userLanguage: newUserLang });
     }, 200);
 
+    useEffect(() => {
+        console.log('OptionsResetScreen');
+    }, []);
+
     return (
         <Screen darkScreen style={s.options_screen}>
             <ScreenHeader
@@ -51,7 +55,8 @@ const OptionsResetScreen = (): ReactElement => {
                 title={t('options.options')}
                 titleOffset={80}
             />
-            <VerticalSelector labelKey={'user_language'} scrollOptions={scrollOptions} update={handleUpdate} initialItem={initialItem} />
+            <VerticalSelector labelKey={'user_language'} scrollOptions={scrollOptions} update={handleUpdate}
+                initialItem={initialItem} />
             <AppText style={s.message}>{t('options.reset_profile')}</AppText>
             <AppText style={s.sub_message}>{t('options.reset_profile_warning')}</AppText>
             <OptionsButton onPress={handleReset} style={s.button_text} textKey={'reset'} />

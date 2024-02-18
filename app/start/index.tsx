@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ReactElement } from 'react';
+import { ReactElement, useEffect } from 'react';
 import { Image, View } from 'react-native';
 import s from './_styles';
 import { assets } from '@/assets';
@@ -16,6 +16,14 @@ const StartScreen = (): ReactElement => {
 
     const showTestButton = process.env.NODE_ENV === 'development';
 
+    const handleStartPress = (): void => router.push(isProfileCreated ? LevelSelect : UserProfile);
+
+    const handleTestPress = (): void => router.push(Test);
+
+    useEffect(() => {
+        console.log('StartScreen');
+    }, []);
+
     return (
         <Screen style={s.start_screen}>
             <ScreenHeader
@@ -29,8 +37,8 @@ const StartScreen = (): ReactElement => {
 
             <View style={s.container}>
                 <Image source={assets.menuAssets.betaTitle} style={s.logo} />
-                <ButtonMain textKey={'start'} onPress={(): void => router.push(isProfileCreated ? LevelSelect : UserProfile)} />
-                {showTestButton && <ButtonMain textKey={'test'} onPress={(): void => router.push(Test)} />}
+                <ButtonMain textKey={'start'} onPress={handleStartPress} />
+                {showTestButton && <ButtonMain textKey={'test'} onPress={handleTestPress} />}
             </View>
         </Screen>
     );

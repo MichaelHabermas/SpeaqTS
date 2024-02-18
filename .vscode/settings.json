@@ -8,7 +8,7 @@
     "**/*.code-search": true
   },
   "editor.codeActionsOnSave": {
-    "source.fixAll": true
+    "source.fixAll": "explicit"
   },
   "editor.formatOnSave": false,
   "files.exclude": {
@@ -24,6 +24,7 @@
     ".stylelint.json": "jsonc"
   },
   "cSpell.words": [
+    "audiostring",
     "bowlby",
     "Deutsch",
     "Elphaba",
@@ -45,6 +46,7 @@
     "speaq",
     "speaqts",
     "stylelint",
+    "Tappable",
     "Борис",
     "Наташа",
     "Русский"

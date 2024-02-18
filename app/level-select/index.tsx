@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ReactElement, useState } from 'react';
+import { ReactElement, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import s from './_styles';
 import { assets } from '@/assets';
@@ -30,6 +30,10 @@ const LevelSelectScreen = (): ReactElement => {
         router.push(ScreenName.GamePlay);
         resetGame();
     };
+
+    useEffect(() => {
+        console.log('LevelSelectScreen');
+    }, []);
 
     return (
         <Screen darkScreen>

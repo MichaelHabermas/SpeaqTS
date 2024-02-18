@@ -11,7 +11,7 @@ import { getPollyVoice } from '@/utils/polly/pollyUtils';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
 import { useRouter } from 'expo-router';
 import { throttle } from 'lodash';
-import { ReactElement, useRef } from 'react';
+import { ReactElement, useEffect, useRef } from 'react';
 import { FlatList, View } from 'react-native';
 import s from './_styles';
 import { useTranslations } from '@/utils/translations/useTranslations';
@@ -34,6 +34,10 @@ const HelpScreen = (): ReactElement => {
             handlePlayAudio(item.cardText, voice);
         }
     }, 1000);
+
+    useEffect(() => {
+        console.log('GameOverScreen');
+    }, []);
 
     return (
         <Screen darkScreen style={s.help_screen_screen}>

@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ReactElement, useState } from 'react';
+import { ReactElement, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import s from '@/app/start/_styles';
 import { assets } from '@/assets';
@@ -26,6 +26,10 @@ const TestScreen = (): ReactElement => {
     const handleTestPlay = (): void => {
         handlePlayAudio('Everything is Awesome.', PollyVoice.Kendra);
     };
+
+    useEffect(() => {
+        console.log('TestScreen');
+    }, []);
 
     return (
         <Screen style={s.start_screen}>

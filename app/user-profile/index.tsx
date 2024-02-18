@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ReactElement, useState } from 'react';
+import { ReactElement, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import s from './_styles';
 import { assets } from '@/assets';
@@ -61,6 +61,10 @@ const UserProfileScreen = (): ReactElement => {
 
         setTempUserProfile((prev) => ({ ...prev, languageToLearn: newLangToLearn }));
     };
+
+    useEffect(() => {
+        console.log('UserProfileScreen');
+    }, []);
 
     return (
         <Screen darkScreen>

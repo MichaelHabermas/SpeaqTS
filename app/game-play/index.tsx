@@ -51,7 +51,7 @@ const GamePlayScreen = (): ReactElement => {
     const preText: string = request?.pre ?? '';
     const postText: string = request?.post ?? '';
     const currCardText: string | undefined = currCardToChoose?.cardText;
-    const gameplayBubbleText: string = `${preText}${currCardText}${postText}`;
+    const gamePlayBubbleText: string = `${preText}${currCardText}${postText}`;
 
     const handleNavButtonTap = (screen: ScreenName): void => {
         streak > 0 && router.push(screen);
@@ -101,7 +101,7 @@ const GamePlayScreen = (): ReactElement => {
         }
     };
 
-    const endCurrentGameplay = (): void => {
+    const endCurrentGamePlay = (): void => {
         if (isClosersOpen) {
             const currentLevelStars: Stars = levelOptions.find(({ level }) => Number(level) === currentLevel)?.stars ?? 0;
             const newStars: Stars = gameStars > currentLevelStars ? gameStars : currentLevelStars;
@@ -130,11 +130,12 @@ const GamePlayScreen = (): ReactElement => {
     };
 
     useEffect(() => {
+        console.log('GamePlayScreen');
         initializeGame();
     }, []);
 
     useEffect(() => {
-        endCurrentGameplay();
+        endCurrentGamePlay();
     }, [isClosersOpen]);
 
     useEffect(() => {
@@ -165,7 +166,7 @@ const GamePlayScreen = (): ReactElement => {
                         speaker={speaker}
                         speechCount={speechCount}
                         setSpeechCount={setSpeechCount}
-                        speechBubbleText={gameplayBubbleText}
+                        speechBubbleText={gamePlayBubbleText}
                         isTappable
                     />
                 </View>

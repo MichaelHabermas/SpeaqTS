@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
-import { centered } from '@/styles/styles';
+import { border, centered } from '@/styles/styles';
 import { WINDOW_WIDTH } from '@/utils/constants';
 
-const imageWidth = WINDOW_WIDTH * 0.7; // Calculate 70% of the device width
+const imageWidth = WINDOW_WIDTH * 0.85; // Calculate 70% of the device width
 
 export default StyleSheet.create({
     container: {
@@ -16,6 +16,7 @@ export default StyleSheet.create({
         width: imageWidth,
     },
     start_screen: {
-        justifyContent: 'space-between',
+        ...border,
+        // justifyContent: 'space-between',
     },
 });

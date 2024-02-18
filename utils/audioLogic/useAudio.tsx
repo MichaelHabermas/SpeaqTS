@@ -22,11 +22,15 @@ export const useAudio = (): IUseAudio => {
     const [sound, setSound] = useState<Audio.Sound | undefined>();
 
     const constructAudioTableName = (): string => `${gameSettings.currentGame}_${userProfile.languageToLearn}`.toLowerCase();
+    const apiUrl = process.env.EXPO_PUBLIC_API_URL;
+    console.log('1 apiUrl', apiUrl);
 
     const testAudioConnection = async (): Promise<string> => {
-        const reqUri = 'http://192.168.1.207:3333/audio/hash/hi';
+        console.log('2 apiUrl', apiUrl);
+        const reqUri = `${apiUrl}/audio/hash/hi`;
         const resp: void | Response = await fetch(reqUri).catch((e) => console.warn('Error fetching test: ', e));
         const convertedRes = await resp?.json().catch((e) => console.warn('Error fetching test 2: ', e));
+
         return convertedRes.key;
     };
 
@@ -38,18 +42,16 @@ export const useAudio = (): IUseAudio => {
             throw new Error('Game not set up.' + gameSettings.currentGame + userProfile.languageToLearn);
         }
 
+        const reqUri: string = `${apiUrl}/audio/get_audio_data`;
+
+        const reqData: IRequestData = {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(fetchBody),
+            timeout: 5000,
+        };
+            
         try {
-            // TODO: make these uris Expo env vars
-            const reqUri = 'http://192.168.1.207:3333/audio/get_audio_data'; // local
-            // const reqUri: string = 'https://speaqbenest-628xvj9l.b4a.run/audio/get_audio_data'; // prod
-
-            const reqData: IRequestData = {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(fetchBody),
-                timeout: 30000,
-            };
-
             const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching audio: ', e));
             return resp?.json().catch((e) => console.warn('Error fetching audio: ', e));
         } catch (e) {
