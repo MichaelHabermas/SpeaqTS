@@ -1,0 +1,32 @@
+import { assets } from '@/assets';
+import { AppLoading } from '@/components/AppLoading';
+import { ScreenName } from '@/ts/enums/ScreenName';
+import { useFonts } from 'expo-font';
+import { Redirect, SplashScreen } from 'expo-router';
+import { ReactElement, useCallback } from 'react';
+
+// Prevent the splash screen from auto-hiding before asset loading is complete.
+SplashScreen.preventAutoHideAsync();
+
+const Index = (): ReactElement => {
+    const [fontsLoaded, fontError] = useFonts({
+        AlfaSlabOne_400Regular: require('@/assets/fonts/AlfaSlabOne-Regular.ttf'),
+        BowlbyOneSC_400Regular: require('@/assets/fonts/BowlbyOneSC-Regular.ttf'),
+    });
+
+    const onLayoutRootView = useCallback(async () => {
+        if (fontsLoaded || fontError) {
+            await SplashScreen.hideAsync();
+        }
+    }, [fontsLoaded, fontError]);
+
+    onLayoutRootView();
+
+    if ((!fontsLoaded && !fontError) || !assets?.menuAssets?.screenBGOverlay) {
+        return <AppLoading />;
+    }
+
+    return <Redirect href={ScreenName.Start} />;
+};
+
+export default Index;
