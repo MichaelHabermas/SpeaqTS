@@ -1,7 +1,7 @@
-import { TranslationCodes } from './locales';
+import { TranslationCode } from './locales';
 import { Language } from '@/ts/enums/Language';
 
-export const translationMap: Record<Language, TranslationCodes> = {
+export const translationMap: Record<Language, TranslationCode> = {
     [Language.English]: 'en',
     [Language.Spanish]: 'es',
     [Language.German]: 'de',

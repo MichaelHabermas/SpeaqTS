@@ -2,7 +2,6 @@ import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { Audio } from 'expo-av';
 import { InterruptionModeAndroid } from 'expo-av/src/Audio.types';
 import { useEffect, useState } from 'react';
-
 import { IAudioFetchBody } from './IAudioFetchBody';
 import { IAudioFileData } from './IAudioFileData';
 import { constructAudioFileKey } from '../appStorage/memoryStorageUtils';
@@ -10,23 +9,23 @@ import { IRequestData } from '../IRequestData';
 import { constructBase64AudioUri } from '../polly/pollyUtils';
 import { PollyVoice } from '../polly/PollyVoice';
 
+const apiUrl = 'https://colorful-lime-mackerel.cyclic.app';
+
 interface IUseAudio {
     playAudio: (fileName: string) => Promise<void>;
     handlePlayAudio: (text: string, voice: PollyVoice) => Promise<void>;
     testAudioConnection: () => Promise<string>;
 }
 
+// TODO: invoke this in a context, and have all use the same.
 export const useAudio = (): IUseAudio => {
     const { gameSettings, userProfile } = useAppContext();
 
     const [sound, setSound] = useState<Audio.Sound | undefined>();
 
     const constructAudioTableName = (): string => `${gameSettings.currentGame}_${userProfile.languageToLearn}`.toLowerCase();
-    const apiUrl = process.env.EXPO_PUBLIC_API_URL;
-    console.log('1 apiUrl', apiUrl);
 
     const testAudioConnection = async (): Promise<string> => {
-        console.log('2 apiUrl', apiUrl);
         const reqUri = `${apiUrl}/audio/hash/hi`;
         const resp: void | Response = await fetch(reqUri).catch((e) => console.warn('Error fetching test: ', e));
         const convertedRes = await resp?.json().catch((e) => console.warn('Error fetching test 2: ', e));

@@ -1,6 +1,5 @@
 import { isEqual } from 'lodash';
 import { useEffect } from 'react';
-
 import { retrieveAppDataFromStorage } from './retrieveStateFromStorage';
 import { saveAppDataToStorage } from './saveStateToStorage';
 import { IAppData } from '@/contexts/appContext/appDataReducer';

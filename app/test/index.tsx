@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ReactElement, useEffect, useState } from 'react';
+import { ReactElement, useState } from 'react';
 import { View } from 'react-native';
 import s from '@/app/start/_styles';
 import { assets } from '@/assets';
@@ -14,22 +14,26 @@ import { PollyVoice } from '@/utils/polly/PollyVoice';
 
 const TestScreen = (): ReactElement => {
     const router = useRouter();
-    const { unlockAllLevelOptions } = useAppContext();
+    const { unlockAllLevelOptions, gameSettings, userProfile } = useAppContext();
     const { handlePlayAudio, testAudioConnection } = useAudio();
 
-    const [test, setRes] = useState<string>('');
+    const [testConnectionResponse, setTestConnectionResponse] = useState<string>('');
+    const [audioErrorMessage, setAudioErrorMessage] = useState<string>('');
 
     const handleTestConnection = async (): Promise<void> => {
-        setRes(await testAudioConnection());
+        setTestConnectionResponse(await testAudioConnection());
     };
 
     const handleTestPlay = (): void => {
+        if (!gameSettings.currentGame || !userProfile.languageToLearn) {
+            setAudioErrorMessage('CurrentGame and/or LanguageToLearn not set.');
+            return;
+        } else if (audioErrorMessage) {
+            setAudioErrorMessage('');
+        }
+
         handlePlayAudio('Everything is Awesome.', PollyVoice.Kendra);
     };
-
-    useEffect(() => {
-        console.log('TestScreen');
-    }, []);
 
     return (
         <Screen style={s.start_screen}>
@@ -40,8 +44,9 @@ const TestScreen = (): ReactElement => {
             />
             <View style={{ marginTop: 100, gap: 10 }}>
                 <ButtonMain textKey={'test'} onPress={handleTestPlay} />
+                <AppText>{audioErrorMessage}</AppText>
                 <ButtonMain textKey={'test_connections'} onPress={handleTestConnection} />
-                <AppText>{test}</AppText>
+                <AppText>{testConnectionResponse}</AppText>
                 <ButtonMain textKey={'unlock_levels'} onPress={unlockAllLevelOptions} />
             </View>
         </Screen>

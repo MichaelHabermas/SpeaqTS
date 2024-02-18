@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ReactElement, useEffect } from 'react';
+import { ReactElement } from 'react';
 import { Image, View } from 'react-native';
 import s from './_styles';
 import { assets } from '@/assets';
@@ -19,10 +19,6 @@ const StartScreen = (): ReactElement => {
     const handleStartPress = (): void => router.push(isProfileCreated ? LevelSelect : UserProfile);
 
     const handleTestPress = (): void => router.push(Test);
-
-    useEffect(() => {
-        console.log('StartScreen');
-    }, []);
 
     return (
         <Screen style={s.start_screen}>

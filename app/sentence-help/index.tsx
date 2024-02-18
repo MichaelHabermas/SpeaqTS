@@ -1,6 +1,6 @@
 import AppText from '@/components/Text';
 import { useRouter } from 'expo-router';
-import { ReactElement, useEffect } from 'react';
+import { ReactElement } from 'react';
 import s from './_styles';
 import { assets } from '@/assets';
 import { ButtonMain } from '@/components/ButtonMain';
@@ -16,10 +16,6 @@ const SentenceHelpScreen = (): ReactElement => {
     const { gameSettings } = useAppContext();
 
     const screenTitle: string = `${t('level')} ${gameSettings.currentLevel}`;
-
-    useEffect(() => {
-        console.log('SentenceHelpScreen');
-    }, []);
 
     return (
         <Screen darkScreen style={s.options_screen}>

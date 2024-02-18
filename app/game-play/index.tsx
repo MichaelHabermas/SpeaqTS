@@ -130,7 +130,6 @@ const GamePlayScreen = (): ReactElement => {
     };
 
     useEffect(() => {
-        console.log('GamePlayScreen');
         initializeGame();
     }, []);
 

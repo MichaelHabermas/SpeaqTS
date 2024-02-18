@@ -13,7 +13,7 @@ import { AppLanguageNamesMap } from '@/utils/LanguageNamesMaps';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { useRouter } from 'expo-router';
 import { throttle } from 'lodash';
-import { ReactElement, useEffect } from 'react';
+import { ReactElement } from 'react';
 import s from './_styles';
 
 const OptionsResetScreen = (): ReactElement => {
@@ -40,10 +40,6 @@ const OptionsResetScreen = (): ReactElement => {
         }
         updateUserProfile({ userLanguage: newUserLang });
     }, 200);
-
-    useEffect(() => {
-        console.log('OptionsResetScreen');
-    }, []);
 
     return (
         <Screen darkScreen style={s.options_screen}>

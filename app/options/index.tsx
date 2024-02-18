@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ReactElement, useEffect } from 'react';
+import { ReactElement } from 'react';
 import s from './_styles';
 import { assets } from '@/assets';
 import { OptionsButton } from '@/components/OptionsButton';
@@ -12,10 +12,6 @@ import { useTranslations } from '@/utils/translations/useTranslations';
 const OptionsScreen = (): ReactElement => {
     const { t } = useTranslations();
     const router = useRouter();
-
-    useEffect(() => {
-        console.log('OptionsScreen');
-    }, []);
 
     return (
         <Screen darkScreen style={s.options_screen}>

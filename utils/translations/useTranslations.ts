@@ -1,11 +1,10 @@
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { Language } from '@/ts/enums/Language';
 import { translationMap } from '@/utils/translations/translationMap';
-import { locale as i18Locale } from 'expo-localization';
+import { getLocales } from 'expo-localization';
 import { useEffect, useState } from 'react';
-
 import { i18n } from './i18n';
-import { TranslationCodes } from './locales';
+import { TranslationCode } from './locales';
 import { en } from './locales/en';
 
 export type KeyType = string | number | bigint | boolean;
@@ -39,9 +38,9 @@ interface IUseTranslations {
 export const useTranslations = (): IUseTranslations => {
     const { userProfile } = useAppContext();
 
-    const loadedLocale = i18Locale as TranslationCodes;
-    const defaultLocale: TranslationCodes = Object.values(translationMap).includes(loadedLocale) ? loadedLocale : 'en';
-    const [locale, setLocale] = useState<TranslationCodes>(defaultLocale); // Default language
+    const loadedLocale = getLocales()[0].languageCode as TranslationCode;
+    const defaultLocale: TranslationCode = Object.values(translationMap).includes(loadedLocale) ? loadedLocale : 'en';
+    const [locale, setLocale] = useState<TranslationCode>(defaultLocale); // Default language
 
     i18n.defaultLocale = locale;
     i18n.locale = locale;

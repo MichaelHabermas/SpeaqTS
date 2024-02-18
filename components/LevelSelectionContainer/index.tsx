@@ -1,6 +1,5 @@
 import { ReactElement, useEffect } from 'react';
 import { FlatList, View } from 'react-native';
-
 import s from './styles';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { defaultTheme } from '@/styles/themes';

@@ -1,5 +1,5 @@
 import AppText from '@/components/Text';
-import { ReactElement, useEffect } from 'react';
+import { ReactElement } from 'react';
 import { Image, View } from 'react-native';
 import s from './_styles';
 import { assets } from '@/assets';
@@ -27,10 +27,6 @@ const GameOverScreen = (): ReactElement => {
     const currDeckText: string = `${t('deck')}: ${translatedDeckName}`;
     const nextLevelText: string = `${t('next_level')}: ${nextLevel}`;
     const currentGameLevel: IGameLevel | undefined = levelOptions.find(({ level }) => Number(level) === currLevel);
-
-    useEffect(() => {
-        console.log('GameOverScreen');
-    }, []);
 
     return (
         <Screen darkScreen>
