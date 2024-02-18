@@ -5,7 +5,6 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { Gender, genders } from '@/ts/enums/Gender';
 import { IGameCard } from '@/ts/interfaces/ICard';
-import { useAudio } from '@/utils/audioLogic/useAudio';
 import { deckShuffle, getRandomArrayElement } from '@/utils/gameLogic';
 import { getPollyVoice } from '@/utils/polly/pollyUtils';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
@@ -15,13 +14,14 @@ import { ReactElement, useRef } from 'react';
 import { FlatList, View } from 'react-native';
 import s from './_styles';
 import { useTranslations } from '@/utils/translations/useTranslations';
+import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 
 const HelpScreen = (): ReactElement => {
     const { t } = useTranslations();
     const router = useRouter();
 
     const { currentDeck, userProfile } = useAppContext();
-    const { handlePlayAudio } = useAudio();
+    const { handlePlayAudio } = useAudioContext();
     const { languageToLearn } = userProfile;
 
     // This is a ref to prevent shuffle on each card tap, but a shuffle for every time returned to screen.

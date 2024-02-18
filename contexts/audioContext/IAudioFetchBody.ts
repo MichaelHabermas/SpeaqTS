@@ -1,4 +1,4 @@
-import { PollyVoice } from '../polly/PollyVoice';
+import { PollyVoice } from '../../utils/polly/PollyVoice';
 
 export interface IAudioFetchBody {
     table_name: string;

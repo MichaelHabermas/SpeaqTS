@@ -1,24 +1,19 @@
-import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { Audio } from 'expo-av';
-import { InterruptionModeAndroid } from 'expo-av/src/Audio.types';
-import { useEffect, useState } from 'react';
+import { createContext, ReactElement, useContext, useEffect, useState } from 'react';
+import { Audio, InterruptionModeAndroid } from 'expo-av';
+import { useAppContext } from '../appContext/AppContextProvider';
+import { IAudioContext } from './IAudioContext';
+import { PollyVoice } from '@/utils/polly/PollyVoice';
 import { IAudioFetchBody } from './IAudioFetchBody';
+import { IRequestData } from '@/utils/IRequestData';
 import { IAudioFileData } from './IAudioFileData';
-import { constructAudioFileKey } from '../appStorage/memoryStorageUtils';
-import { IRequestData } from '../IRequestData';
-import { constructBase64AudioUri } from '../polly/pollyUtils';
-import { PollyVoice } from '../polly/PollyVoice';
+import { constructAudioFileKey } from '@/utils/appStorage/memoryStorageUtils';
+import { constructBase64AudioUri } from '@/utils/polly/pollyUtils';
 
 const apiUrl = 'https://colorful-lime-mackerel.cyclic.app';
 
-interface IUseAudio {
-    playAudio: (fileName: string) => Promise<void>;
-    handlePlayAudio: (text: string, voice: PollyVoice) => Promise<void>;
-    testAudioConnection: () => Promise<string>;
-}
+const AudioContext = createContext<IAudioContext>({} as IAudioContext);
 
-// TODO: invoke this in a context, and have all use the same.
-export const useAudio = (): IUseAudio => {
+const useProvideAudio = (): IAudioContext => {
     const { gameSettings, userProfile } = useAppContext();
 
     const [sound, setSound] = useState<Audio.Sound | undefined>();
@@ -127,3 +122,12 @@ export const useAudio = (): IUseAudio => {
         testAudioConnection,
     };
 };
+
+export function useAudioContext(): IAudioContext {
+    return useContext(AudioContext);
+}
+
+export function ProvideAudioContext({ children }): ReactElement {
+    const contextValue: IAudioContext = useProvideAudio();
+    return <AudioContext.Provider value={contextValue}>{children}</AudioContext.Provider>;
+}

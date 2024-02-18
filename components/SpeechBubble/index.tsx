@@ -7,9 +7,9 @@ import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { StyleSheetTypes } from '@/styles/styles';
 import { ICharacter } from '@/ts/interfaces/ICharacter';
 import { imageStyleProps } from '@/ts/types/imageStyleProps';
-import { useAudio } from '@/utils/audioLogic/useAudio';
 import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
+import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 
 const BUBBLE_TEXT_REPLACEMENT = '...'; // See about using an emoji?
 
@@ -33,7 +33,7 @@ export const SpeechBubble = ({
     isTappable = false,
 }: ISpeechBubbleProps): ReactElement => {
     const { currCardToChoose, gameSettings, userProfile, isGameInPlay } = useAppContext();
-    const { handlePlayAudio } = useAudio();
+    const { handlePlayAudio } = useAudioContext();
 
     const { languageToLearn } = userProfile;
     const { currentLevel } = gameSettings;

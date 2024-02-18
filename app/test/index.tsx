@@ -9,13 +9,13 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import AppText from '@/components/Text';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
-import { useAudio } from '@/utils/audioLogic/useAudio';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
+import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 
 const TestScreen = (): ReactElement => {
     const router = useRouter();
     const { unlockAllLevelOptions, gameSettings, userProfile } = useAppContext();
-    const { handlePlayAudio, testAudioConnection } = useAudio();
+    const { handlePlayAudio, testAudioConnection } = useAudioContext();
 
     const [testConnectionResponse, setTestConnectionResponse] = useState<string>('');
     const [audioErrorMessage, setAudioErrorMessage] = useState<string>('');
