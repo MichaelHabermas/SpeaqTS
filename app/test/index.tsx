@@ -14,7 +14,7 @@ import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 
 const TestScreen = (): ReactElement => {
     const router = useRouter();
-    const { unlockAllLevelOptions, gameSettings, userProfile } = useAppContext();
+    const { unlockAllLevelOptions, userProfile } = useAppContext();
     const { handlePlayAudio, testAudioConnection } = useAudioContext();
 
     const [testConnectionResponse, setTestConnectionResponse] = useState<string>('');
@@ -26,8 +26,8 @@ const TestScreen = (): ReactElement => {
     };
 
     const handleTestPlay = (): void => {
-        if (!gameSettings.currentGame || !userProfile.languageToLearn) {
-            setAudioErrorMessage('CurrentGame and/or LanguageToLearn not set.');
+        if (!userProfile.languageToLearn) {
+            setAudioErrorMessage('Language To Learn not set.');
             return;
         } else if (audioErrorMessage) {
             setAudioErrorMessage('');

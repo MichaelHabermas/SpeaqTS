@@ -22,7 +22,7 @@ interface IHashFetchBody {
 const AudioContext = createContext<IAudioContext>({} as IAudioContext);
 
 const useProvideAudio = (): IAudioContext => {
-    const { gameSettings, userProfile } = useAppContext();
+    const { userProfile } = useAppContext();
 
     const [sound, setSound] = useState<Audio.Sound | undefined>();
 
@@ -48,8 +48,8 @@ const useProvideAudio = (): IAudioContext => {
     };
 
     const fetchAudioJson = async (audioKey: string, sentence: string, voice: PollyVoice): Promise<IAudioFileData> => {
-        if (!gameSettings.currentGame || !userProfile.languageToLearn) {
-            throw new Error('Game not set up.' + gameSettings.currentGame + userProfile.languageToLearn);
+        if (!userProfile.languageToLearn) {
+            throw new Error('Game not set up. Set Language to learn.');
         }
 
         const audioTableName: string = constructAudioTableName();
