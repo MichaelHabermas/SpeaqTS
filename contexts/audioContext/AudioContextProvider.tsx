@@ -10,6 +10,14 @@ import { constructAudioFileKey } from '@/utils/appStorage/memoryStorageUtils';
 import { constructBase64AudioUri } from '@/utils/polly/pollyUtils';
 
 const apiUrl = 'https://colorful-lime-mackerel.cyclic.app';
+// const apiUri = 'http://192.168.1.207:3333/audio/get_audio_data'; // local
+
+interface IHashKey {
+    hash_key: string;
+}
+interface IHashFetchBody {
+    sentence: string;
+}
 
 const AudioContext = createContext<IAudioContext>({} as IAudioContext);
 
@@ -18,38 +26,47 @@ const useProvideAudio = (): IAudioContext => {
 
     const [sound, setSound] = useState<Audio.Sound | undefined>();
 
-    const constructAudioTableName = (): string => `${gameSettings.currentGame}_${userProfile.languageToLearn}`.toLowerCase();
+    const constructAudioTableName = (): string => `speaq_${userProfile.languageToLearn}`.toLowerCase();
 
-    const testAudioConnection = async (): Promise<string> => {
-        const reqUri = `${apiUrl}/audio/hash/hi`;
-        const resp: void | Response = await fetch(reqUri).catch((e) => console.warn('Error fetching test: ', e));
-        const convertedRes = await resp?.json().catch((e) => console.warn('Error fetching test 2: ', e));
-
-        return convertedRes.key;
-    };
-
-    const fetchAudioJson = async (audioKey: string, sentence: string, voice: PollyVoice): Promise<IAudioFileData> => {
-        const audioTableName: string = constructAudioTableName();
-        const fetchBody: IAudioFetchBody = { table_name: audioTableName, hashed_key: audioKey, voice, sentence };
-
-        if (!gameSettings.currentGame || !userProfile.languageToLearn) {
-            throw new Error('Game not set up.' + gameSettings.currentGame + userProfile.languageToLearn);
-        }
-
-        const reqUri: string = `${apiUrl}/audio/get_audio_data`;
-
+    const testAudioConnection = async (): Promise<string | undefined> => {
+        const reqUri = `${apiUrl}/audio/hash`;
+        const fetchBody: IHashFetchBody = { sentence: 'hi' };
         const reqData: IRequestData = {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(fetchBody),
             timeout: 5000,
         };
-            
+
+        try {
+            const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching hash: ', e));
+            const hashRes: IHashKey = await resp?.json().catch((e) => console.warn('Error parsing hash: ', e));
+            return hashRes?.hash_key;
+        } catch (e) {
+            throw new Error('No hash data found' + JSON.stringify(e));
+        }
+    };
+
+    const fetchAudioJson = async (audioKey: string, sentence: string, voice: PollyVoice): Promise<IAudioFileData> => {
+        if (!gameSettings.currentGame || !userProfile.languageToLearn) {
+            throw new Error('Game not set up.' + gameSettings.currentGame + userProfile.languageToLearn);
+        }
+
+        const audioTableName: string = constructAudioTableName();
+        const fetchBody: IAudioFetchBody = { table_name: audioTableName.trim(), hashed_key: audioKey.trim(), voice, sentence: sentence.trim() };
+        const reqUri: string = `${apiUrl}/audio/get_audio_data`;
+        const reqData: IRequestData = {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(fetchBody),
+            timeout: 5000,
+        };
+
         try {
             const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching audio: ', e));
             return resp?.json().catch((e) => console.warn('Error fetching audio: ', e));
         } catch (e) {
-            throw new Error('No audio data found' + e);
+            throw new Error('No audio data found' + JSON.stringify(e));
         }
     };
 
@@ -59,14 +76,14 @@ const useProvideAudio = (): IAudioContext => {
 
         // check local cache (also, TODO: make local cache)
         if (isAudioInLocalCache) {
-            // if in cache, return base64audiostring
-            //  return localCache.fileKey;
+            // if in cache, return audio
+            // return localCache.fileKey;
         }
 
         const audioDbRes: IAudioFileData = await fetchAudioJson(fileKey, text, voice);
         // TODO: store audioDbRes in local cache
         // addToLocalCache()
-        return audioDbRes.base64audiostring;
+        return audioDbRes.audio;
     };
 
     const enableAudio = async (): Promise<void> => {

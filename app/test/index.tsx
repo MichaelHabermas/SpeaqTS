@@ -21,7 +21,8 @@ const TestScreen = (): ReactElement => {
     const [audioErrorMessage, setAudioErrorMessage] = useState<string>('');
 
     const handleTestConnection = async (): Promise<void> => {
-        setTestConnectionResponse(await testAudioConnection());
+        const audioTestResponse = await testAudioConnection();
+        setTestConnectionResponse(audioTestResponse ?? '');
     };
 
     const handleTestPlay = (): void => {
@@ -32,7 +33,7 @@ const TestScreen = (): ReactElement => {
             setAudioErrorMessage('');
         }
 
-        handlePlayAudio('Everything is Awesome.', PollyVoice.Kendra);
+        handlePlayAudio("Everything is Awesome. Everything is cool when you're part of a team", PollyVoice.Kendra);
     };
 
     return (

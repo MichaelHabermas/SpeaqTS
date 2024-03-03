@@ -11,8 +11,8 @@ import { getRandomArrayElement } from '@/utils/gameLogic';
 import { getIncidental } from '@/utils/getIncidental';
 
 interface ICommencementChars {
-    firstChar: ICommencementChar;
-    secondChar: ICommencementChar;
+    first: ICommencementChar;
+    second: ICommencementChar;
 }
 
 interface IIncidentalModalProps {
@@ -23,12 +23,12 @@ interface IIncidentalModalProps {
 export const CommencementModal = ({ incidentals, isOpen }: IIncidentalModalProps): ReactElement => {
     const { gameSettings, userProfile } = useAppContext();
     const { languageToLearn, userGender } = userProfile;
+    
+    const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
+    
     const gameLevel: number | null = gameSettings.currentLevel;
 
-    const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
-    const [chars] = useState<ICommencementChars>(createBubbleChars());
-
-    function getBubbleText(speakerGender: Gender): string {
+    const getBubbleText = (speakerGender: Gender): string => {
         if (!languageToLearn || !gameLevel) {
             throw new Error('Missing languageToLearn || currentLevel');
         }
@@ -40,29 +40,31 @@ export const CommencementModal = ({ incidentals, isOpen }: IIncidentalModalProps
             userGender,
             gameLevel,
         });
-    }
+    };
 
-    function createBubbleChars(): ICommencementChars {
-        const firstChar: ICharacter = getRandomArrayElement(characters);
-        const secondChar: ICharacter = getRandomArrayElement(characters.filter(({ id }) => firstChar.id !== id));
-        const firstBubbleText: string = getBubbleText(firstChar.gender);
-        const secondBubbleText: string = getBubbleText(secondChar.gender);
+    const createBubbleChars = (): ICommencementChars => {
+        const first: ICharacter = getRandomArrayElement(characters);
+        const second: ICharacter = getRandomArrayElement(characters.filter(({ id }) => first.id !== id));
+        const firstBubbleText: string = getBubbleText(first.gender);
+        const secondBubbleText: string = getBubbleText(second.gender);
 
         return {
-            firstChar: { char: firstChar, text: firstBubbleText },
-            secondChar: { char: secondChar, text: secondBubbleText },
+            first: { char: first, text: firstBubbleText },
+            second: { char: second, text: secondBubbleText },
         };
-    }
+    };
 
     useEffect(() => {
         setTimeout(() => setShowSecondBubble(true), 2000);
     }, []);
 
+    const chars = createBubbleChars();
+
     return (
         <Modal animationType={'fade'} transparent={true} visible={isOpen}>
             <View style={s.modal}>
-                {CommencementBubble(chars.firstChar)}
-                {showSecondBubble && CommencementBubble(chars.secondChar, true)}
+                {CommencementBubble(chars.first)}
+                {showSecondBubble && CommencementBubble(chars.second, true)}
             </View>
         </Modal>
     );
