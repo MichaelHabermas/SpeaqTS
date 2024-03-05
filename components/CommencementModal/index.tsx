@@ -63,8 +63,8 @@ export const CommencementModal = ({ incidentals, isOpen }: IIncidentalModalProps
     return (
         <Modal animationType={'fade'} transparent={true} visible={isOpen}>
             <View style={s.bubblesContainer}>
-                <CommencementBubble speaker={chars.first} />
-                {showSecondBubble && <CommencementBubble speaker={chars.second} isReversed />}
+                <CommencementBubble bubbleChar={chars.first} />
+                {showSecondBubble && <CommencementBubble bubbleChar={chars.second} isReversed />}
             </View>
         </Modal>
     );

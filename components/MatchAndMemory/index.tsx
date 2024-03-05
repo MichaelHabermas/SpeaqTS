@@ -1,0 +1,76 @@
+import { useRouter } from 'expo-router';
+import { ReactElement } from 'react';
+import { View } from 'react-native';
+import s from './styles';
+import { assets } from '@/assets';
+import { CommencementModal } from '@/components/CommencementModal';
+import { GameCardsContainer } from '@/components/GameCardsContainer';
+import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
+import { SpeechBubble } from '@/components/SpeechBubble';
+import { StreakTracker } from '@/components/StreakTracker';
+import { closers } from '@/data/incidentals/closers';
+import { ScreenName } from '@/ts/enums/ScreenName';
+import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
+
+const MatchAndMemory = (): ReactElement => {
+    const router = useRouter();
+    const {
+        speaker,
+        streak,
+        updateStars,
+        setHelpClicks,
+        handleCardTap,
+        request,
+        currCardToChoose,
+        isClosersOpen,
+        speechCount,
+    } = useGameContext();
+
+    const preText: string = request?.pre ?? '';
+    const postText: string = request?.post ?? '';
+    const currCardText: string | undefined = currCardToChoose?.cardText;
+    const gamePlayBubbleText: string = `${preText}${currCardText}${postText}`;
+
+    const handleNavButtonTap = (screen: ScreenName): void => {
+        streak > 0 && router.push(screen);
+    };
+
+    const handleHelpBtn = (): void => {
+        updateStars(setHelpClicks);
+        handleNavButtonTap(ScreenName.Help);
+    };
+
+    const handleOptionsBtn = (): void => {
+        handleNavButtonTap(ScreenName.Options);
+    };
+
+    return (
+        <Screen style={s.screen}>
+            {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>}
+            <ScreenHeader
+                showLeftButton
+                showRightButton
+                navLeft={handleOptionsBtn}
+                navLeftIcon={assets.buttons.optionsIconLight}
+                navRight={handleHelpBtn}
+                navRightIcon={assets.buttons.helpIconLight}
+            />
+            <StreakTracker />
+            <View style={s.view}>
+                <GameCardsContainer handleCardTap={handleCardTap} />
+                {currCardText
+                    ? <SpeechBubble
+                        speaker={speaker}
+                        speechCount={speechCount}
+                        speechBubbleText={gamePlayBubbleText}
+                        isTappable
+                    />
+                    : <></>
+                }
+            </View>
+        </Screen>
+    );
+};
+
+export default MatchAndMemory;

@@ -55,7 +55,7 @@ const Greeting = (): ReactElement => {
     
     useEffect(() => {
         // TODO: do better
-        setTimeout(() => setShowSecondBubble(true), 2000);
+        setTimeout(() => setShowSecondBubble(true), 3000);
         setTimeout(() => router.replace(ScreenName.GamePlay), 7000);
     }, []);
 
