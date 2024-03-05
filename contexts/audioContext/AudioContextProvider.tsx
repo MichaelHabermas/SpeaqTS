@@ -1,5 +1,5 @@
 import { createContext, ReactElement, useContext, useEffect, useState } from 'react';
-import { Audio, InterruptionModeAndroid } from 'expo-av';
+import { Audio, AVPlaybackStatus, AVPlaybackStatusSuccess, InterruptionModeAndroid } from 'expo-av';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IAudioContext } from './IAudioContext';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
@@ -8,6 +8,8 @@ import { IRequestData } from '@/utils/IRequestData';
 import { IAudioFileData } from './IAudioFileData';
 import { constructAudioFileKey } from '@/utils/appStorage/memoryStorageUtils';
 import { constructBase64AudioUri } from '@/utils/polly/pollyUtils';
+import { removeConsecutiveDuplicates } from '@/utils/removeConsecutiveDuplicates';
+import { cloneDeep, isEqual } from 'lodash';
 
 const apiUrl = 'https://colorful-lime-mackerel.cyclic.app';
 // const apiUri = 'http://192.168.1.207:3333/audio/get_audio_data'; // local
@@ -15,9 +17,13 @@ const apiUrl = 'https://colorful-lime-mackerel.cyclic.app';
 interface IHashKey {
     hash_key: string;
 }
-interface IHashFetchBody {
+interface IHashFetch {
     sentence: string;
 }
+export interface IAudioRequest extends IHashFetch {
+    voice: PollyVoice
+}
+interface IAudioFetch extends IAudioRequest, IHashKey {}
 
 const AudioContext = createContext<IAudioContext>({} as IAudioContext);
 
@@ -25,12 +31,14 @@ const useProvideAudio = (): IAudioContext => {
     const { userProfile } = useAppContext();
 
     const [sound, setSound] = useState<Audio.Sound | undefined>();
+    const [audioQueue, setAudioQueue] = useState<IAudioRequest[]>([]);
+    const [shouldPlayNextAudio, setShouldPlayNextAudio] = useState<boolean>(true);
 
     const constructAudioTableName = (): string => `speaq_${userProfile.languageToLearn}`.toLowerCase();
 
     const testAudioConnection = async (): Promise<string | undefined> => {
         const reqUri = `${apiUrl}/audio/hash`;
-        const fetchBody: IHashFetchBody = { sentence: 'hi' };
+        const fetchBody: IHashFetch = { sentence: 'hi' };
         const reqData: IRequestData = {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -47,13 +55,13 @@ const useProvideAudio = (): IAudioContext => {
         }
     };
 
-    const fetchAudioJson = async (audioKey: string, sentence: string, voice: PollyVoice): Promise<IAudioFileData> => {
+    const fetchAudioJson = async (audioRequest: IAudioFetch): Promise<IAudioFileData> => {
         if (!userProfile.languageToLearn) {
             throw new Error('Game not set up. Set Language to learn.');
         }
-
+        const { hash_key, sentence, voice } = audioRequest;
         const audioTableName: string = constructAudioTableName();
-        const fetchBody: IAudioFetchBody = { table_name: audioTableName.trim(), hashed_key: audioKey.trim(), voice, sentence: sentence.trim() };
+        const fetchBody: IAudioFetchBody = { table_name: audioTableName.trim(), hashed_key: hash_key.trim(), voice, sentence: sentence.trim() };
         const reqUri: string = `${apiUrl}/audio/get_audio_data`;
         const reqData: IRequestData = {
             method: 'POST',
@@ -70,8 +78,8 @@ const useProvideAudio = (): IAudioContext => {
         }
     };
 
-    const checkForAudioFile = async (text: string, voice: PollyVoice): Promise<string | undefined> => {
-        const fileKey: string = constructAudioFileKey(text, voice);
+    const checkForAudioFile = async (audioRequest: IAudioRequest): Promise<string | undefined> => {
+        const hashedKey: string = constructAudioFileKey(audioRequest);
         const isAudioInLocalCache = false; // not yet created
 
         // check local cache (also, TODO: make local cache)
@@ -80,7 +88,7 @@ const useProvideAudio = (): IAudioContext => {
             // return localCache.fileKey;
         }
 
-        const audioDbRes: IAudioFileData = await fetchAudioJson(fileKey, text, voice);
+        const audioDbRes: IAudioFileData = await fetchAudioJson({ hash_key: hashedKey, ...audioRequest });
         // TODO: store audioDbRes in local cache
         // addToLocalCache()
         return audioDbRes.audio;
@@ -95,28 +103,43 @@ const useProvideAudio = (): IAudioContext => {
         });
     };
 
+    const isAVPlaybackStatusSuccess = (res: AVPlaybackStatus | void): res is AVPlaybackStatusSuccess => {
+        return (res as AVPlaybackStatusSuccess).didJustFinish !== undefined;
+    };
+
+    const onPlaybackStatusUpdate = async (playbackStatus: AVPlaybackStatus): Promise<void> => {
+        if (isAVPlaybackStatusSuccess(playbackStatus) && playbackStatus.didJustFinish) {
+            await unloadSound(sound);
+            setShouldPlayNextAudio(true);
+        }
+    };
+
     const playAudio = async (audioString: string): Promise<void> => {
-        const uriToPlay = constructBase64AudioUri(audioString);
-        const soundObj = new Audio.Sound();
+        const uri = constructBase64AudioUri(audioString);
+        const soundObj = new Audio.Sound(); 
         setSound(soundObj);
 
         try {
             await enableAudio();
             await soundObj
-                .loadAsync({ uri: uriToPlay }, { shouldPlay: true })
+                .loadAsync({ uri }, { shouldPlay: true })
                 .catch((error) => console.error('Error loading audio: ', error));
 
-            // if (soundObj._loaded) {
-            //     console.log('loaded');
-            // }
-            // await soundObj.playAsync().catch((error) => console.error('Error playing audio: ', error));
+            soundObj.setOnPlaybackStatusUpdate(onPlaybackStatusUpdate);
         } catch (error) {
             console.error('Error playing audio:', error);
         }
     };
 
-    const handlePlayAudio = async (text: string, voice: PollyVoice): Promise<void> => {
-        const audioFileData: string | undefined = await checkForAudioFile(text, voice);
+    const handlePlayAudio = (audioRequest: IAudioRequest): void => {
+        setAudioQueue((prev) => {
+            const newQueue = removeConsecutiveDuplicates([...prev, audioRequest]);
+            return !isEqual(newQueue, prev) ? newQueue : prev;
+        });
+    };
+
+    const handlePlayNextAudio = async (audioRequest: IAudioRequest): Promise<void> => {
+        const audioFileData: string | undefined = await checkForAudioFile(audioRequest);
 
         if (audioFileData) {
             await playAudio(audioFileData);
@@ -125,19 +148,34 @@ const useProvideAudio = (): IAudioContext => {
         }
     };
 
-    const unloadSound = (sound: Audio.Sound): void => {
-        sound.unloadAsync().catch((e) => console.error('Error unloading sound: ', e));
+    const unloadSound = async(sound: Audio.Sound | undefined): Promise<void | AVPlaybackStatus | undefined> => {
+        return await sound?.unloadAsync().catch((e) => console.error('Error unloading sound: ', e));
+        // console.log('unloadedRes', unloadedRes);
     };
 
     useEffect(() => {
-        return sound ? unloadSound(sound) : undefined;
-    }, [sound]);
+        if (audioQueue.length > 0 && shouldPlayNextAudio) {
+            const currentAudioQueue = cloneDeep(audioQueue);
+            const audioToPlay = currentAudioQueue.shift();
 
-    return {
-        playAudio,
-        handlePlayAudio,
-        testAudioConnection,
-    };
+            if (audioToPlay) {
+                // console.log('Playing next audio', audioToPlay);
+                setAudioQueue(currentAudioQueue);
+                setShouldPlayNextAudio(false);
+                handlePlayNextAudio(audioToPlay);
+            }
+        }
+    }, [sound, audioQueue, shouldPlayNextAudio]);
+
+    // useEffect(() => {
+    //     return sound ? unloadSound(sound) : undefined;
+    // }, [sound]);
+
+    useEffect(() => {
+        console.log('audioQueue', audioQueue);
+    }, [audioQueue]);
+
+    return { handlePlayAudio, testAudioConnection };
 };
 
 export function useAudioContext(): IAudioContext {

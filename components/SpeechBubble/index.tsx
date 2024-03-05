@@ -1,5 +1,4 @@
-import { throttle } from 'lodash';
-import { Dispatch, ReactElement, SetStateAction, useEffect } from 'react';
+import { ReactElement, useEffect } from 'react';
 import { Image, Pressable, View } from 'react-native';
 import AppText from '../Text';
 import s from './styles';
@@ -15,7 +14,6 @@ const BUBBLE_TEXT_REPLACEMENT = '...'; // See about using an emoji?
 
 interface ISpeechBubbleProps {
     speechCount: number;
-    setSpeechCount: Dispatch<SetStateAction<number>>;
     speechBubbleText: string;
     speaker: ICharacter;
     speakerStyle?: StyleSheetTypes;
@@ -23,35 +21,27 @@ interface ISpeechBubbleProps {
     isTappable?: boolean;
 }
 
-export const SpeechBubble = ({
-    speaker,
-    speakerStyle,
-    speechCount,
-    setSpeechCount,
-    speechBubbleText,
-    isReversed,
-    isTappable = false,
-}: ISpeechBubbleProps): ReactElement => {
-    const { currCardToChoose, gameSettings, userProfile, isGameInPlay } = useAppContext();
+export const SpeechBubble = (props: ISpeechBubbleProps): ReactElement => {
+    const { speaker, speakerStyle, speechCount, speechBubbleText, isReversed, isTappable = false } = props;
+
+    const { gameSettings, userProfile } = useAppContext();
     const { handlePlayAudio } = useAudioContext();
 
     const { languageToLearn } = userProfile;
     const { currentLevel } = gameSettings;
     const isChallengeLevel: boolean = getIsChallengeLevel(currentLevel);
     const viewText: string = speechCount < 3 && isChallengeLevel ? BUBBLE_TEXT_REPLACEMENT : speechBubbleText;
-    const currCardText: string | undefined = currCardToChoose?.cardText;
     const reverseStyle: imageStyleProps = isReversed ? { transform: [{ scaleX: -1 }] } : {};
 
     // These throttles are needed to prevent the speech bubble from playing the audio multiple times on incorrect card choice
-    const handleBubbleSpeech = throttle((incrementSpeechCount: boolean = false): void => {
+    const handleBubbleSpeech = (): void => {
         if (!languageToLearn) {
             throw new Error('Language to learn is not defined');
         }
         const voice: PollyVoice = speaker.charVoice[languageToLearn];
 
-        handlePlayAudio(speechBubbleText, voice);
-        incrementSpeechCount && setSpeechCount((prev) => prev + 1);
-    }, 500);
+        handlePlayAudio({ sentence: speechBubbleText, voice });
+    };
 
     const handleBubbleTap = (): void => {
         if (isTappable) {
@@ -59,23 +49,20 @@ export const SpeechBubble = ({
         }
     };
 
-    const bubbleContents = (
-        <View>
-            <Image style={[s.speaker_image, reverseStyle]} source={speaker.image} />
-            <View style={s.speaker_text_container}>
-                <AppText style={s.speaker_text}>{viewText ?? BUBBLE_TEXT_REPLACEMENT}</AppText>
-            </View>
-        </View>
-    );
-
-    const bubbleWrapper = (component: ReactElement): ReactElement =>
-        isTappable ? <Pressable onPress={handleBubbleTap}>{component}</Pressable> : component;
-
     useEffect(() => {
-        if (currCardText && isGameInPlay.current) {
-            handleBubbleSpeech();
-        }
+        handleBubbleSpeech();
     }, [speechBubbleText]);
 
-    return <View style={speakerStyle ?? s.speaker}>{bubbleWrapper(bubbleContents)}</View>;
+    return (
+        <View style={speakerStyle ?? s.speaker}>
+            <Pressable onPress={handleBubbleTap}>
+                <View>
+                    <Image style={[s.speaker_image, reverseStyle]} source={speaker.image} />
+                    <View style={s.speaker_text_container}>
+                        <AppText style={s.speaker_text}>{viewText}</AppText>
+                    </View>
+                </View>
+            </Pressable>
+        </View>
+    );
 };

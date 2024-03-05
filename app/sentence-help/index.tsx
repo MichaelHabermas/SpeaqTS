@@ -28,7 +28,7 @@ const SentenceHelpScreen = (): ReactElement => {
                 titleOffset={80}
             />
             <AppText style={s.options_screen_message}>{'Dame ____, per favore. = Give me _____, please.'}</AppText>
-            <ButtonMain onPress={(): void => router.push(ScreenName.Start)} textKey={'continue'} />
+            <ButtonMain onPress={(): void => router.replace(ScreenName.Start)} textKey={'continue'} />
         </Screen>
     );
 };

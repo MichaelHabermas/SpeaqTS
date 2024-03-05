@@ -5,6 +5,7 @@ export enum ScreenName {
     LevelSelect = 'level-select',
     Options = 'options',
     OptionsReset = 'options-reset',
+    Greeting = 'greeting',
     Start = 'start',
     UserProfile = 'user-profile',
     SentenceHelp = 'sentence-help',

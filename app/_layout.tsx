@@ -1,4 +1,3 @@
-import { ScreenName } from '@/ts/enums/ScreenName';
 import { Stack } from 'expo-router';
 import { ReactElement } from 'react';
 import { ProvideAppContext } from '@/contexts/appContext/AppContextProvider';
@@ -8,7 +7,7 @@ export default function Layout(): ReactElement {
     return (
         <ProvideAppContext>
             <ProvideAudioContext>
-                <Stack screenOptions={{ headerShown: false }} initialRouteName={ScreenName.Start} />
+                <Stack screenOptions={{ headerShown: false }} />
             </ProvideAudioContext>
         </ProvideAppContext>
     );

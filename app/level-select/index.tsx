@@ -22,12 +22,12 @@ const LevelSelectScreen = (): ReactElement => {
     const [menuChoice, setMenuChoice] = useState<boolean>(true);
 
     const handleGoBack = (): void => {
-        router.push(ScreenName.Start);
+        router.replace(ScreenName.Start);
     };
 
     const handleStartGame = (): void => {
         isGameInPlay.current = true;
-        router.push(ScreenName.GamePlay);
+        router.replace(ScreenName.Greeting);
         resetGame();
     };
 

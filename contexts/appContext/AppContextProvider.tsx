@@ -174,6 +174,7 @@ const useProvideApp = (): IAppContext => {
     };
 
     const handleCorrectCardChoice = (): void => {
+        console.log('handleCorrectCardChoice');
         const randomChar: ICharacter = getRandomArrayElement(characters);
 
         determineNextCard();
@@ -203,8 +204,8 @@ const useProvideApp = (): IAppContext => {
         updateLevel(stars);
         decrementStreak();
         resetGame();
-        // setTimeout(() => router.push(ScreenName.GameOver), 500);
-        setTimeout(() => router.push(ScreenName.GameOver), 100);
+        // setTimeout(() => router.replace(ScreenName.GameOver), 500);
+        setTimeout(() => router.replace(ScreenName.GameOver), 100);
     };
 
     const constructChallengeLevel = (): void => {

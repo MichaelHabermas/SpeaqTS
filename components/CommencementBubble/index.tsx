@@ -1,6 +1,4 @@
-import { noop } from 'lodash';
 import { ReactElement } from 'react';
-
 import { StyleSheetTypes } from '@/styles/styles';
 import { ICharacter } from '@/ts/interfaces/ICharacter';
 import { SpeechBubble } from '../SpeechBubble';
@@ -16,13 +14,17 @@ export interface ICommencementChar {
     text: string;
 }
 
-export const CommencementBubble = (speaker: ICommencementChar, isReversed: boolean = false): ReactElement => (
+interface ICommencementBubbleProps {
+    bubbleChar: ICommencementChar,
+    isReversed?: boolean
+}
+
+export const CommencementBubble = ({ bubbleChar, isReversed = false }: ICommencementBubbleProps): ReactElement => (
     <SpeechBubble
-        speaker={speaker.char}
+        speaker={bubbleChar.char}
         speakerStyle={speakerStyle}
         speechCount={0}
-        setSpeechCount={(): void => noop()}
-        speechBubbleText={speaker.text}
+        speechBubbleText={bubbleChar.text}
         isReversed={isReversed}
     />
 );

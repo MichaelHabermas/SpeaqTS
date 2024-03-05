@@ -31,7 +31,7 @@ const HelpScreen = (): ReactElement => {
         if (languageToLearn) {
             const randomGender: Gender = getRandomArrayElement(genders);
             const voice: PollyVoice = getPollyVoice(randomGender, languageToLearn);
-            handlePlayAudio(item.cardText, voice);
+            handlePlayAudio({ sentence: item.cardText, voice });
         }
     }, 1000);
 

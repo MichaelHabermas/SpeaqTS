@@ -25,7 +25,7 @@ const OptionsScreen = (): ReactElement => {
             />
             <AppText style={s.options_screen_message}>{t('options.exit_to_home')}</AppText>
             <AppText style={s.options_screen_sub_message}>{t('options.all_progress_lost')}</AppText>
-            <OptionsButton onPress={(): void => router.push(ScreenName.Start)} style={s.button_text} textKey={'options.exit'} />
+            <OptionsButton onPress={(): void => router.replace(ScreenName.Start)} style={s.button_text} textKey={'options.exit'} />
         </Screen>
     );
 };

@@ -45,11 +45,11 @@ const UserProfileScreen = (): ReactElement => {
         }
         resetLevelOptions();
         updateUserProfile(tempUserProfile);
-        router.push(ScreenName.LevelSelect);
+        router.replace(ScreenName.LevelSelect);
     };
 
     const resetToStartScreen = (): void => {
-        router.push(ScreenName.Start);
+        router.dismissAll();
     };
 
     const handleLanguageToLearnUpdate = (item: LanguageLearningOptionsType | string): void => {

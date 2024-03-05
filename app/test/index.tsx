@@ -33,7 +33,7 @@ const TestScreen = (): ReactElement => {
             setAudioErrorMessage('');
         }
 
-        handlePlayAudio("Everything is Awesome. Everything is cool when you're part of a team", PollyVoice.Kendra);
+        handlePlayAudio({ sentence: "Everything is Awesome. Everything is cool when you're part of a team", voice: PollyVoice.Kendra });
     };
 
     return (

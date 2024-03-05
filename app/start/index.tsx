@@ -16,18 +16,18 @@ const StartScreen = (): ReactElement => {
 
     const showTestButton = process.env.NODE_ENV === 'development';
 
-    const handleStartPress = (): void => router.push(isProfileCreated ? LevelSelect : UserProfile);
+    const handleStartPress = (): void => router.replace(isProfileCreated ? LevelSelect : UserProfile);
 
-    const handleTestPress = (): void => router.push(Test);
+    const handleTestPress = (): void => router.replace(Test);
 
     return (
         <Screen style={s.start_screen}>
             <ScreenHeader
                 showLeftButton
-                navLeft={(): void => router.push(OptionsReset)}
+                navLeft={(): void => router.replace(OptionsReset)}
                 navLeftIcon={assets.buttons.optionsIconLight}
                 showRightButton
-                // navRight={(): void => router.push("THE STORE")}
+                // navRight={(): void => router.replace("THE STORE")}
                 navRightIcon={assets.buttons.shopIconLight}
             />
 

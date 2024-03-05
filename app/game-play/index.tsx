@@ -11,7 +11,6 @@ import { SpeechBubble } from '@/components/SpeechBubble';
 import { StreakTracker } from '@/components/StreakTracker';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { closers } from '@/data/incidentals/closers';
-import { openers } from '@/data/incidentals/openers';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { isStar, Stars } from '@/ts/interfaces/IGameLevel';
 import { ISentenceParts } from '@/ts/interfaces/ISentenceParts';
@@ -37,7 +36,6 @@ const GamePlayScreen = (): ReactElement => {
         setCurrentGameDeck,
     } = useAppContext();
 
-    const [isOpenersOpen, setIsOpenersOpen] = useState<boolean>(true);
     const [isClosersOpen, setIsClosersOpen] = useState<boolean>(false);
     const [speechCount, setSpeechCount] = useState<number>(0);
     const [gameStars, setGameStars] = useState<Stars>(INITIAL_GAME_STARS);
@@ -122,15 +120,8 @@ const GamePlayScreen = (): ReactElement => {
         handleNavButtonTap(ScreenName.Options);
     };
 
-    const initializeGame = (): void => {
-        setTimeout(() => {
-            setIsOpenersOpen(false);
-            setCurrentGameDeck();
-        }, COMMENCEMENT_SPEECH_BUFFER);
-    };
-
     useEffect(() => {
-        initializeGame();
+        setCurrentGameDeck();
     }, []);
 
     useEffect(() => {
@@ -147,7 +138,6 @@ const GamePlayScreen = (): ReactElement => {
 
     return (
         <Screen style={s.screen}>
-            {isOpenersOpen ? <CommencementModal incidentals={openers} isOpen={isOpenersOpen} /> : <></>}
             {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>}
             <ScreenHeader
                 showLeftButton
@@ -158,20 +148,18 @@ const GamePlayScreen = (): ReactElement => {
                 navRightIcon={assets.buttons.helpIconLight}
             />
             <StreakTracker />
-            {!isOpenersOpen ? (
-                <View style={s.view}>
-                    <GameCardsContainer handleCardTap={handleCardTap} />
-                    <SpeechBubble
+            <View style={s.view}>
+                <GameCardsContainer handleCardTap={handleCardTap} />
+                {currCardText
+                    ? <SpeechBubble
                         speaker={speaker}
                         speechCount={speechCount}
-                        setSpeechCount={setSpeechCount}
                         speechBubbleText={gamePlayBubbleText}
                         isTappable
                     />
-                </View>
-            ) : (
-                <></>
-            )}
+                    : <></>
+                }
+            </View>
         </Screen>
     );
 };

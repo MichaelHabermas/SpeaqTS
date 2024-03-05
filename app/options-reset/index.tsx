@@ -29,7 +29,7 @@ const OptionsResetScreen = (): ReactElement => {
 
     const handleReset = (): void => {
         resetProfile();
-        router.push(ScreenName.Start);
+        router.replace(ScreenName.Start);
     };
 
     const handleUpdate = throttle((item: string): void => {
@@ -45,7 +45,7 @@ const OptionsResetScreen = (): ReactElement => {
         <Screen darkScreen style={s.options_screen}>
             <ScreenHeader
                 showLeftButton
-                navLeft={(): void => router.push(ScreenName.Start)}
+                navLeft={(): void => router.replace(ScreenName.Start)}
                 navLeftIcon={assets.buttons.backIconDark}
                 showTitle
                 title={t('options.options')}

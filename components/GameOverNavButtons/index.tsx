@@ -18,11 +18,11 @@ export const GameOverNavButtons = (): ReactElement => {
         if (shouldProgress) {
             incrementGameLevel();
         }
-        if (route === ScreenName.GamePlay) {
+        if (route === ScreenName.Greeting) {
             isGameInPlay.current = true;
         }
         resetGame();
-        router.push(route);
+        router.replace(route);
     };
 
     return (
@@ -35,13 +35,13 @@ export const GameOverNavButtons = (): ReactElement => {
             />
             <NavButton
                 icon={replay}
-                onPress={(): void => handleNavigation(ScreenName.GamePlay, false)}
+                onPress={(): void => handleNavigation(ScreenName.Greeting, false)}
                 positionAndSize={s.nav_button_section_nav_button_pos}
                 shape={s.nav_button_section_nav_button}
             />
             <NavButton
                 icon={next}
-                onPress={(): void => handleNavigation(ScreenName.GamePlay, true)}
+                onPress={(): void => handleNavigation(ScreenName.Greeting, true)}
                 positionAndSize={s.nav_button_section_nav_button_pos}
                 shape={s.nav_button_section_nav_button}
             />

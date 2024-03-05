@@ -1,7 +1,7 @@
+import { IAudioRequest } from '@/contexts/audioContext/AudioContextProvider';
 import { hashStringToKey } from '../hashStringToKey';
-import { PollyVoice } from '../polly/PollyVoice';
 
-export const constructAudioFileKey = (text: string, speaker: PollyVoice): string => {
-    const audioFile: string = hashStringToKey(text);
-    return `${speaker}_${audioFile}.mp3`;
+export const constructAudioFileKey = (audioRequest: IAudioRequest): string => {
+    const hashedSentence: string = hashStringToKey(audioRequest.sentence);
+    return `${audioRequest.voice}_${hashedSentence}.mp3`;
 };
