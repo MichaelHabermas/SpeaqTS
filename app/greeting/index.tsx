@@ -13,7 +13,6 @@ import { Gender } from '@/ts/enums/Gender';
 import { IUserProfile } from '@/ts/interfaces/IUserProfile';
 import { useRouter } from 'expo-router';
 import { ScreenName } from '@/ts/enums/ScreenName';
-import { ButtonMain } from '@/components/ButtonMain';
 
 interface ICommencementChars {
     first: ICommencementChar;
@@ -50,7 +49,6 @@ const createBubbleChars = (userProfile: IUserProfile, gameLevel: number | null):
 const Greeting = (): ReactElement => {
     const router = useRouter();
     const { gameSettings, userProfile } = useAppContext();
-    // const { handlePlayAudio } = useAudioContext();
 
     const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
     const [bubbleChars] = useState<ICommencementChars>(createBubbleChars(userProfile, gameSettings.currentLevel));
@@ -58,6 +56,7 @@ const Greeting = (): ReactElement => {
     useEffect(() => {
         // TODO: do better
         setTimeout(() => setShowSecondBubble(true), 2000);
+        setTimeout(() => router.replace(ScreenName.GamePlay), 7000);
     }, []);
 
     return (
@@ -66,7 +65,6 @@ const Greeting = (): ReactElement => {
                 <CommencementBubble bubbleChar={bubbleChars.first} />
                 {showSecondBubble && <CommencementBubble bubbleChar={bubbleChars.second} isReversed />}
             </View>
-            <ButtonMain onPress={(): void => router.replace(ScreenName.GamePlay)} textKey={'continue'} />
         </Screen>
     );
 };
