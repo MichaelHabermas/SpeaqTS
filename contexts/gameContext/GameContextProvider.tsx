@@ -6,29 +6,15 @@ import { IGameCard } from '@/ts/interfaces/ICard';
 import { createGameDeck, deckShuffle, getRandomArrayElement, getRandomIdx } from '@/utils/gameLogic';
 import { characters } from '@/data/characters';
 import { ICharacter } from '@/ts/interfaces/ICharacter';
-import { decks } from '@/data/decks';
 import { CHALLENGE_LEVEL_MULTIPLE, INIT_STREAK, LEVEL_MIN } from '@/utils/constants';
 import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { isStar, Stars } from '@/ts/interfaces/IGameLevel';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useRouter } from 'expo-router';
-import { Deck } from '@/ts/enums/Deck';
 
 const INITIAL_GAME_STARS = 3;
 const INITIAL_CLICKS = 0;
 const COMMENCEMENT_SPEECH_BUFFER = 7000;
-
-interface IClicks {
-    helpClicks: number;
-    challengeHelpClicks: number;
-    wrongChoiceClicks: number;
-}
-
-const initialClicks: IClicks = {
-    helpClicks: 0,
-    challengeHelpClicks: 0,
-    wrongChoiceClicks: 0
-};
 
 const GameContext = createContext<IGameContext>({} as IGameContext);
 
@@ -47,6 +33,7 @@ const useProvideGame = (): IGameContext => {
 
     const currSentenceParts: ISentenceParts[] = levels[currentLevel];
 
+    // TODO: make into a reducer?
     const [currCardToChoose, setCurrCardToChoose] = useState<IGameCard | undefined>();
     const [streak, setStreak] = useState<number>(INIT_STREAK);
     const [speaker, setSpeaker] = useState<ICharacter>(getRandomArrayElement(characters));
@@ -55,7 +42,6 @@ const useProvideGame = (): IGameContext => {
     const [currentDeck, setCurrentDeck] = useState<IGameCard[]>([]);
     const [speechCount, setSpeechCount] = useState<number>(0);
     const [gameStars, setGameStars] = useState<Stars>(INITIAL_GAME_STARS);
-    // const [clicks, setClicks] = useState<IClicks>(initialClicks);
     const [, setHelpClicks] = useState<number>(INITIAL_CLICKS);
     const [, setChallengeHelpClicks] = useState<number>(INITIAL_CLICKS);
     const [, setWrongChoiceClicks] = useState<number>(INITIAL_CLICKS);
@@ -79,13 +65,6 @@ const useProvideGame = (): IGameContext => {
             return prev < 1 ? prev + 1 : 0;
         });
     };
-
-    // const resetCurrGame = (): void => {
-    //     setGameStars(INITIAL_GAME_STARS);
-    //     setHelpClicks(INITIAL_CLICKS);
-    //     setChallengeHelpClicks(INITIAL_CLICKS);
-    //     setWrongChoiceClicks(INITIAL_CLICKS);
-    // };
 
     const handleCardTap = (cardText: string): void => {
         // prevents over-selecting cards
@@ -113,11 +92,8 @@ const useProvideGame = (): IGameContext => {
             const currentLevelStars: Stars = levelOptions.find(({ level }) => Number(level) === currentLevel)?.stars ?? 0;
             const newStars: Stars = gameStars > currentLevelStars ? gameStars : currentLevelStars;
 
-            // TODO: DO BETTER
-            setTimeout(() => {
-                handleGameOver(newStars);
-                // resetCurrGame();
-            }, COMMENCEMENT_SPEECH_BUFFER);
+            // TODO: DO BETTER (look at greetings screen)
+            setTimeout(() => handleGameOver(newStars), COMMENCEMENT_SPEECH_BUFFER);
         }
     };
 
@@ -158,7 +134,6 @@ const useProvideGame = (): IGameContext => {
     };
 
     const handleCorrectCardChoice = (): void => {
-        // console.log('handleCorrectCardChoice');
         const randomChar: ICharacter = getRandomArrayElement(characters);
 
         determineNextCard();
@@ -198,7 +173,7 @@ const useProvideGame = (): IGameContext => {
         setCurrentGameDeck();
     }, []);
 
-    // ??
+    // ?? TODO: Look  at me later
     useEffect(() => {
         updateLevelRequests();
     }, [currentLevel]);
