@@ -5,9 +5,9 @@ import { GenderedIncidentals, GenderTarget, GeneralIncidentals, IIncidentals, In
 import { Gender } from '../ts/enums/Gender';
 import { keysOf } from '../ts/types/utils';
 
-interface GetOpenerProps {
+interface IGetIncidentalsProps {
     incidentals: IIncidentals;
-    language: LanguageLearningOptionsType;
+    languageToLearn: LanguageLearningOptionsType;
     speakerGender: Gender;
     userGender: Gender;
     gameLevel: number;
@@ -68,13 +68,12 @@ const getTimeOfDayIncidentals = (incidentals: IIncidentals, language: LanguageLe
     return timeOfDayIncidentals[currTimeOfDay][language];
 };
 
-// commencement?
-export const getIncidental = ({ incidentals, language, speakerGender, userGender, gameLevel }: GetOpenerProps): string => {
-    let incidentalOptions: string[] = getGeneralIncidentals(incidentals, language, gameLevel);
+export const getIncidental = ({ incidentals, languageToLearn, speakerGender, userGender, gameLevel }: IGetIncidentalsProps): string => {
+    let incidentalOptions: string[] = getGeneralIncidentals(incidentals, languageToLearn, gameLevel);
 
     if (gameLevel > 10) {
-        const genderedIncidentals: string[] = getGenderedIncidentals(incidentals, language, speakerGender, userGender);
-        const timeOfDayIncidentals: string[] = getTimeOfDayIncidentals(incidentals, language);
+        const genderedIncidentals: string[] = getGenderedIncidentals(incidentals, languageToLearn, speakerGender, userGender);
+        const timeOfDayIncidentals: string[] = getTimeOfDayIncidentals(incidentals, languageToLearn);
         incidentalOptions = [...incidentalOptions, ...genderedIncidentals, ...timeOfDayIncidentals];
     }
 

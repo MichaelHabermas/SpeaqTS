@@ -1,4 +1,7 @@
+import { decks } from '@/data/decks';
+import { Deck } from '@/ts/enums/Deck';
 import { IGameCard } from '@/ts/interfaces/ICard';
+import { LanguageLearningOptionsType } from '../constants';
 
 export const getRandomIdx = (length: number): number => Math.floor(Math.random() * length);
 
@@ -22,6 +25,15 @@ const shuffler = <T>(arr: T[]): T[] => {
 export const deckShuffle = (deck: IGameCard[]): IGameCard[] => {
     const newDeck: IGameCard[] = deck.map((card) => ({ ...card, isFlipped: false }));
     return shuffler(newDeck);
+};
+
+export const createGameDeck = (deckName: Deck, languageToLearn: LanguageLearningOptionsType): IGameCard[] => {
+    return decks[deckName].map(({ id, image, languages }) => ({
+        id,
+        image,
+        cardText: languages[languageToLearn],
+        isFlipped: false,
+    }));
 };
 
 // TODO: this will be a function to create a deck of random cards from...(selected or random decks?)

@@ -17,7 +17,6 @@ export const GameOverNavButtons = (): ReactElement => {
         if (shouldProgress) {
             incrementGameLevel();
         }
-        // resetGame();
         router.replace(route);
     };
 

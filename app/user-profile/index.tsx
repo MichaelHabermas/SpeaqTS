@@ -16,7 +16,7 @@ import { ScreenName } from '@/ts/enums/ScreenName';
 import { IUserProfile } from '@/ts/interfaces/IUserProfile';
 import { getKeyByValue } from '@/ts/types/utils';
 import { CHOOSE_OPTION_TRANSLATION_KEY, LanguageLearningOptionsType, LanguageLearningScrollOptions } from '@/utils/constants';
-import { LanguageLearningNamesMap } from '@/utils/LanguageNamesMaps';
+import { languageLearningNamesMap } from '@/utils/LanguageNamesMaps';
 import { useTranslations } from '@/utils/translations/useTranslations';
 
 const UserProfileScreen = (): ReactElement => {
@@ -30,7 +30,7 @@ const UserProfileScreen = (): ReactElement => {
     const isUserFemale: boolean = tempUserProfile.userGender === Gender.Female;
     const scrollOptions: Array<LanguageLearningOptionsType | string> = LanguageLearningScrollOptions.map(
         (lang: LanguageLearningOptionsType | string) =>
-            lang !== CHOOSE_OPTION_TRANSLATION_KEY ? LanguageLearningNamesMap[lang] : t('choose'),
+            lang !== CHOOSE_OPTION_TRANSLATION_KEY ? languageLearningNamesMap[lang] : t('choose'),
     );
 
     const handleSelectGender = (gender: Gender): void => {
@@ -54,7 +54,7 @@ const UserProfileScreen = (): ReactElement => {
 
     const handleLanguageToLearnUpdate = (item: LanguageLearningOptionsType | string): void => {
         const langKey: LanguageLearningOptionsType | typeof CHOOSE_OPTION_TRANSLATION_KEY | undefined = getKeyByValue(
-            LanguageLearningNamesMap,
+            languageLearningNamesMap,
             item,
         );
         const newLangToLearn: LanguageLearningOptionsType | null = !langKey || langKey === CHOOSE_OPTION_TRANSLATION_KEY ? null : langKey;

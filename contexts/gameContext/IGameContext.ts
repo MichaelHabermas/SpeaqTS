@@ -10,7 +10,6 @@ export interface IGameContext {
     streak: number;
     speaker: ICharacter;
     currCardToChoose: IGameCard | undefined;
-    resetGame: () => void;
     requests: ISentenceParts[];
     requestIdx: number;
     handleGameOver: (stars: Stars) => void;

@@ -3,7 +3,7 @@ import { IGameContext } from './IGameContext';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { ISentenceParts } from '@/ts/interfaces/ISentenceParts';
 import { IGameCard } from '@/ts/interfaces/ICard';
-import { deckShuffle, getRandomArrayElement, getRandomIdx } from '@/utils/gameLogic';
+import { createGameDeck, deckShuffle, getRandomArrayElement, getRandomIdx } from '@/utils/gameLogic';
 import { characters } from '@/data/characters';
 import { ICharacter } from '@/ts/interfaces/ICharacter';
 import { decks } from '@/data/decks';
@@ -16,7 +16,19 @@ import { Deck } from '@/ts/enums/Deck';
 
 const INITIAL_GAME_STARS = 3;
 const INITIAL_CLICKS = 0;
-const COMMENCEMENT_SPEECH_BUFFER = 4000;
+const COMMENCEMENT_SPEECH_BUFFER = 7000;
+
+interface IClicks {
+    helpClicks: number;
+    challengeHelpClicks: number;
+    wrongChoiceClicks: number;
+}
+
+const initialClicks: IClicks = {
+    helpClicks: 0,
+    challengeHelpClicks: 0,
+    wrongChoiceClicks: 0
+};
 
 const GameContext = createContext<IGameContext>({} as IGameContext);
 
@@ -43,6 +55,7 @@ const useProvideGame = (): IGameContext => {
     const [currentDeck, setCurrentDeck] = useState<IGameCard[]>([]);
     const [speechCount, setSpeechCount] = useState<number>(0);
     const [gameStars, setGameStars] = useState<Stars>(INITIAL_GAME_STARS);
+    // const [clicks, setClicks] = useState<IClicks>(initialClicks);
     const [, setHelpClicks] = useState<number>(INITIAL_CLICKS);
     const [, setChallengeHelpClicks] = useState<number>(INITIAL_CLICKS);
     const [, setWrongChoiceClicks] = useState<number>(INITIAL_CLICKS);
@@ -50,7 +63,6 @@ const useProvideGame = (): IGameContext => {
 
     const isChallengeLevel: boolean = getIsChallengeLevel(currentLevel);
     const request: ISentenceParts | undefined = requests[requestIdx];
-    // const securedGameProps = { currentDeckName, currentLevel, languageToLearn, levels };
 
     const decrementGameStars = (): void => {
         setGameStars((prev) => {
@@ -68,12 +80,12 @@ const useProvideGame = (): IGameContext => {
         });
     };
 
-    const resetCurrGame = (): void => {
-        setGameStars(INITIAL_GAME_STARS);
-        setHelpClicks(INITIAL_CLICKS);
-        setChallengeHelpClicks(INITIAL_CLICKS);
-        setWrongChoiceClicks(INITIAL_CLICKS);
-    };
+    // const resetCurrGame = (): void => {
+    //     setGameStars(INITIAL_GAME_STARS);
+    //     setHelpClicks(INITIAL_CLICKS);
+    //     setChallengeHelpClicks(INITIAL_CLICKS);
+    //     setWrongChoiceClicks(INITIAL_CLICKS);
+    // };
 
     const handleCardTap = (cardText: string): void => {
         // prevents over-selecting cards
@@ -101,9 +113,10 @@ const useProvideGame = (): IGameContext => {
             const currentLevelStars: Stars = levelOptions.find(({ level }) => Number(level) === currentLevel)?.stars ?? 0;
             const newStars: Stars = gameStars > currentLevelStars ? gameStars : currentLevelStars;
 
+            // TODO: DO BETTER
             setTimeout(() => {
                 handleGameOver(newStars);
-                resetCurrGame();
+                // resetCurrGame();
             }, COMMENCEMENT_SPEECH_BUFFER);
         }
     };
@@ -114,17 +127,8 @@ const useProvideGame = (): IGameContext => {
 
     const shuffleDeck = (): void => setCurrentDeck(deckShuffle(currentDeck));
 
-    const createGameDeck = (chosenDeck: Deck): IGameCard[] => {
-        return decks[chosenDeck].map(({ id, image, languages }) => ({
-            id,
-            image,
-            cardText: languages[languageToLearn],
-            isFlipped: false,
-        }));
-    };
-
     const setCurrentGameDeck = (): void => {
-        const updatedDeck: IGameCard[] = createGameDeck(currentDeckName);
+        const updatedDeck: IGameCard[] = createGameDeck(currentDeckName, languageToLearn);
         setCurrentDeck(updatedDeck);
     };
 
@@ -165,7 +169,6 @@ const useProvideGame = (): IGameContext => {
     const handleGameOver = (stars: Stars): void => {
         updateLevel(stars);
         decrementStreak();
-        resetGame();
 
         setTimeout(() => router.replace(ScreenName.GameOver), 100);
     };
@@ -182,6 +185,7 @@ const useProvideGame = (): IGameContext => {
         setRequests(cumulativeRequests);
     };
     
+    // ??
     const updateLevelRequests = (): void => {
         if (isChallengeLevel) {
             constructChallengeLevel();
@@ -190,11 +194,11 @@ const useProvideGame = (): IGameContext => {
         }
     };
 
-    // ????
     useEffect(() => {
         setCurrentGameDeck();
     }, []);
 
+    // ??
     useEffect(() => {
         updateLevelRequests();
     }, [currentLevel]);
@@ -221,7 +225,6 @@ const useProvideGame = (): IGameContext => {
         streak,
         speaker,
         currCardToChoose,
-        resetGame,
         requests,
         requestIdx,
         handleGameOver,

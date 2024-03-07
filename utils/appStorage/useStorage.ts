@@ -6,7 +6,6 @@ import { IAppData } from '@/contexts/appContext/appDataReducer';
 
 interface IUseStorageProps {
     appData: IAppData;
-    // resetGame: () => void;
     setAppData: (newAppData: IAppData) => void;
 }
 
@@ -23,7 +22,6 @@ export const useStorage = ({ appData, setAppData }: IUseStorageProps): void => {
     const loadAppData = (): void => {
         retrieveAppDataFromStorage()
             .then((storedState: IAppData | null) => updateAppData(storedState))
-            // .then(() => resetGame())
             .catch((e) => console.error('Error loading app data: ', e));
     };
 

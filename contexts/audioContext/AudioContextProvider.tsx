@@ -4,7 +4,7 @@ import { useAppContext } from '../appContext/AppContextProvider';
 import { IAudioContext } from './IAudioContext';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
 import { IAudioFetchBody } from './IAudioFetchBody';
-import { IRequestData } from '@/utils/IRequestData';
+import { IRequestData } from '@/ts/interfaces/IRequestData';
 import { IAudioFileData } from './IAudioFileData';
 import { constructAudioFileKey } from '@/utils/appStorage/memoryStorageUtils';
 import { constructBase64AudioUri } from '@/utils/polly/pollyUtils';
@@ -35,6 +35,8 @@ const useProvideAudio = (): IAudioContext => {
     const [shouldPlayNextAudio, setShouldPlayNextAudio] = useState<boolean>(true);
 
     const constructAudioTableName = (): string => `speaq_${userProfile.languageToLearn}`.toLowerCase();
+    // Test Me
+    const isAudioCleared: boolean = !audioQueue.length && shouldPlayNextAudio;
 
     const testAudioConnection = async (): Promise<string | undefined> => {
         const reqUri = `${apiUrl}/audio/hash`;
@@ -107,6 +109,10 @@ const useProvideAudio = (): IAudioContext => {
         return (res as AVPlaybackStatusSuccess).didJustFinish !== undefined;
     };
 
+    const unloadSound = async(sound: Audio.Sound | undefined): Promise<void | AVPlaybackStatus | undefined> => {
+        return await sound?.unloadAsync().catch((e) => console.error('Error unloading sound: ', e));
+    };
+
     const onPlaybackStatusUpdate = async (playbackStatus: AVPlaybackStatus): Promise<void> => {
         if (isAVPlaybackStatusSuccess(playbackStatus) && playbackStatus.didJustFinish) {
             await unloadSound(sound);
@@ -117,6 +123,7 @@ const useProvideAudio = (): IAudioContext => {
     const playAudio = async (audioString: string): Promise<void> => {
         const uri = constructBase64AudioUri(audioString);
         const soundObj = new Audio.Sound(); 
+        soundObj.setOnPlaybackStatusUpdate(onPlaybackStatusUpdate);
         setSound(soundObj);
 
         try {
@@ -124,8 +131,6 @@ const useProvideAudio = (): IAudioContext => {
             await soundObj
                 .loadAsync({ uri }, { shouldPlay: true })
                 .catch((error) => console.error('Error loading audio: ', error));
-
-            soundObj.setOnPlaybackStatusUpdate(onPlaybackStatusUpdate);
         } catch (error) {
             console.error('Error playing audio:', error);
         }
@@ -148,18 +153,12 @@ const useProvideAudio = (): IAudioContext => {
         }
     };
 
-    const unloadSound = async(sound: Audio.Sound | undefined): Promise<void | AVPlaybackStatus | undefined> => {
-        return await sound?.unloadAsync().catch((e) => console.error('Error unloading sound: ', e));
-        // console.log('unloadedRes', unloadedRes);
-    };
-
     useEffect(() => {
         if (audioQueue.length > 0 && shouldPlayNextAudio) {
             const currentAudioQueue = cloneDeep(audioQueue);
             const audioToPlay = currentAudioQueue.shift();
 
             if (audioToPlay) {
-                // console.log('Playing next audio', audioToPlay);
                 setAudioQueue(currentAudioQueue);
                 setShouldPlayNextAudio(false);
                 handlePlayNextAudio(audioToPlay);
@@ -167,15 +166,20 @@ const useProvideAudio = (): IAudioContext => {
         }
     }, [sound, audioQueue, shouldPlayNextAudio]);
 
+    // Maybe delete
     // useEffect(() => {
     //     return sound ? unloadSound(sound) : undefined;
     // }, [sound]);
 
     useEffect(() => {
-        console.log('audioQueue', audioQueue);
+        console.log('audioQueue', audioQueue.map((audio) => audio.sentence));
     }, [audioQueue]);
 
-    return { handlePlayAudio, testAudioConnection };
+    useEffect(() => {
+        console.log('isAudioCleared', isAudioCleared);
+    }, [isAudioCleared]);
+
+    return { handlePlayAudio, isAudioCleared, testAudioConnection };
 };
 
 export function useAudioContext(): IAudioContext {

@@ -3,7 +3,7 @@ import { Language } from '../ts/enums/Language';
 
 type LanguageMap<T extends string> = Record<T | typeof CHOOSE_OPTION_TRANSLATION_KEY, string>;
 
-export const LanguageLearningNamesMap: LanguageMap<LanguageLearningOptionsType> = {
+export const languageLearningNamesMap: LanguageMap<LanguageLearningOptionsType> = {
     [CHOOSE_OPTION_TRANSLATION_KEY]: CHOOSE_OPTION_TRANSLATION_KEY,
     [Language.English]: 'English',
     [Language.Spanish]: 'Español',
@@ -13,8 +13,8 @@ export const LanguageLearningNamesMap: LanguageMap<LanguageLearningOptionsType> 
     [Language.Russian]: 'Русский',
 };
 
-export const AppLanguageNamesMap: LanguageMap<Language> = {
-    ...LanguageLearningNamesMap,
+export const appLanguageNamesMap: LanguageMap<Language> = {
+    ...languageLearningNamesMap,
     [Language.Korean]: '한국어',
     [Language.Mandarin]: '中文',
 };

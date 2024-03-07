@@ -27,7 +27,6 @@ const LevelSelectScreen = (): ReactElement => {
 
     const handleStartGame = (): void => {
         router.replace(ScreenName.Greeting);
-        // resetGame();
     };
 
     return (
