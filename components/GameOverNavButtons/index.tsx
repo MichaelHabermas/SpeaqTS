@@ -1,7 +1,6 @@
 import { useRouter } from 'expo-router';
 import { ReactElement } from 'react';
 import { View } from 'react-native';
-
 import s from './styles';
 import next from '@/assets/buttons/forward_icon_dark.png';
 import home from '@/assets/buttons/home_icon_dark.png';
@@ -12,16 +11,12 @@ import { NavButton } from '../NavButton';
 
 export const GameOverNavButtons = (): ReactElement => {
     const router = useRouter();
-    const { incrementGameLevel, resetGame, isGameInPlay } = useAppContext();
+    const { incrementGameLevel } = useAppContext();
 
     const handleNavigation = (route: ScreenName, shouldProgress: boolean): void => {
         if (shouldProgress) {
             incrementGameLevel();
         }
-        if (route === ScreenName.Greeting) {
-            isGameInPlay.current = true;
-        }
-        resetGame();
         router.replace(route);
     };
 

@@ -9,7 +9,7 @@ import { Language } from '@/ts/enums/Language';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { getKeyByValue } from '@/ts/types/utils';
 import { appLanguageOptions, CHOOSE_OPTION_TRANSLATION_KEY } from '@/utils/constants';
-import { AppLanguageNamesMap } from '@/utils/LanguageNamesMaps';
+import { appLanguageNamesMap } from '@/utils/LanguageNamesMaps';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { useRouter } from 'expo-router';
 import { throttle } from 'lodash';
@@ -22,9 +22,9 @@ const OptionsResetScreen = (): ReactElement => {
 
     const { resetProfile, userProfile, updateUserProfile } = useAppContext();
 
-    const scrollOptions: string[] = appLanguageOptions.map((lang: Language | string) => AppLanguageNamesMap[lang]);
+    const scrollOptions: string[] = appLanguageOptions.map((lang: Language | string) => appLanguageNamesMap[lang]);
     const initialItem: string | undefined = scrollOptions.find(
-        (scrollOption) => scrollOption === AppLanguageNamesMap[userProfile.userLanguage],
+        (scrollOption) => scrollOption === appLanguageNamesMap[userProfile.userLanguage],
     );
 
     const handleReset = (): void => {
@@ -33,7 +33,7 @@ const OptionsResetScreen = (): ReactElement => {
     };
 
     const handleUpdate = throttle((item: string): void => {
-        const newUserLang: Language | typeof CHOOSE_OPTION_TRANSLATION_KEY | undefined = getKeyByValue(AppLanguageNamesMap, item);
+        const newUserLang: Language | typeof CHOOSE_OPTION_TRANSLATION_KEY | undefined = getKeyByValue(appLanguageNamesMap, item);
 
         if (!newUserLang || newUserLang === CHOOSE_OPTION_TRANSLATION_KEY) {
             return;

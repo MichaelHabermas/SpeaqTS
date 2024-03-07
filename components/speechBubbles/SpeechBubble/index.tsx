@@ -1,6 +1,6 @@
 import { ReactElement, useEffect } from 'react';
 import { Image, Pressable, View } from 'react-native';
-import AppText from '../Text';
+import AppText from '../../Text';
 import s from './styles';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { StyleSheetTypes } from '@/styles/styles';
@@ -21,6 +21,7 @@ interface ISpeechBubbleProps {
     isTappable?: boolean;
 }
 
+// TODO: Maybe make simpler, and tappable above it. This would then just be a viewing component.
 export const SpeechBubble = (props: ISpeechBubbleProps): ReactElement => {
     const { speaker, speakerStyle, speechCount, speechBubbleText, isReversed, isTappable = false } = props;
 
@@ -30,10 +31,11 @@ export const SpeechBubble = (props: ISpeechBubbleProps): ReactElement => {
     const { languageToLearn } = userProfile;
     const { currentLevel } = gameSettings;
     const isChallengeLevel: boolean = getIsChallengeLevel(currentLevel);
+    // TODO: I don't like this. It should be handled outside the component
     const viewText: string = speechCount < 3 && isChallengeLevel ? BUBBLE_TEXT_REPLACEMENT : speechBubbleText;
     const reverseStyle: imageStyleProps = isReversed ? { transform: [{ scaleX: -1 }] } : {};
 
-    // These throttles are needed to prevent the speech bubble from playing the audio multiple times on incorrect card choice
+    // TODO: This should be declared in the context?
     const handleBubbleSpeech = (): void => {
         if (!languageToLearn) {
             throw new Error('Language to learn is not defined');

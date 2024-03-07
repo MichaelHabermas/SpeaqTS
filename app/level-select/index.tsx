@@ -16,7 +16,7 @@ const LevelSelectScreen = (): ReactElement => {
     const { t } = useTranslations();
     const router = useRouter();
 
-    const { gameSettings, resetGame, isGameInPlay } = useAppContext();
+    const { gameSettings } = useAppContext();
 
     // Level or Deck (TODO: coming soon game choice, will need to change)
     const [menuChoice, setMenuChoice] = useState<boolean>(true);
@@ -26,9 +26,7 @@ const LevelSelectScreen = (): ReactElement => {
     };
 
     const handleStartGame = (): void => {
-        isGameInPlay.current = true;
         router.replace(ScreenName.Greeting);
-        resetGame();
     };
 
     return (

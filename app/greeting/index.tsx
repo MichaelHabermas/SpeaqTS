@@ -3,61 +3,37 @@ import { View } from 'react-native';
 import s from './_styles';
 import { Screen } from '@/components/Screen';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { CommencementBubble, ICommencementChar } from '@/components/CommencementBubble';
-import { getRandomArrayElement } from '@/utils/gameLogic';
-import { characters } from '@/data/characters';
-import { ICharacter } from '@/ts/interfaces/ICharacter';
-import { getIncidental } from '@/utils/getIncidental';
-import { openers } from '@/data/incidentals/openers';
-import { Gender } from '@/ts/enums/Gender';
-import { IUserProfile } from '@/ts/interfaces/IUserProfile';
+import { CommencementBubble } from '@/components/speechBubbles/CommencementBubble';
 import { useRouter } from 'expo-router';
 import { ScreenName } from '@/ts/enums/ScreenName';
-
-interface ICommencementChars {
-    first: ICommencementChar;
-    second: ICommencementChar;
-}
-
-const getBubbleText = (userProfile: IUserProfile, gameLevel: number | null, speakerGender: Gender): string => {
-    const { languageToLearn, userGender } = userProfile;
-    if (!languageToLearn || !gameLevel) {
-        throw new Error('Missing languageToLearn || currentLevel');
-    }
-
-    return getIncidental({
-        incidentals: openers,
-        language: languageToLearn,
-        speakerGender,
-        userGender,
-        gameLevel,
-    });
-};
-
-const createBubbleChars = (userProfile: IUserProfile, gameLevel: number | null): ICommencementChars => {
-    const first: ICharacter = getRandomArrayElement(characters);
-    const second: ICharacter = getRandomArrayElement(characters.filter(({ id }) => first.id !== id));
-    const firstBubbleText: string = getBubbleText(userProfile, gameLevel, first.gender);
-    const secondBubbleText: string = getBubbleText(userProfile, gameLevel, second.gender);
-
-    return {
-        first: { char: first, text: firstBubbleText },
-        second: { char: second, text: secondBubbleText },
-    };
-};
+import { ICommencementChars } from '@/ts/interfaces/ICommencementChars';
+import { createIncidentalBubbleChars } from '@/components/speechBubbles/createIncidentalBubbleChars';
+import { openers } from '@/data/incidentals/openers';
+import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 
 const Greeting = (): ReactElement => {
     const router = useRouter();
     const { gameSettings, userProfile } = useAppContext();
+    const { isAudioCleared } = useAudioContext();
 
     const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
-    const [bubbleChars] = useState<ICommencementChars>(createBubbleChars(userProfile, gameSettings.currentLevel));
+    const [canProgress, setCanProgress] = useState<boolean>(false);
+    const [bubbleChars] = useState<ICommencementChars>(createIncidentalBubbleChars(userProfile, gameSettings.currentLevel, openers));
     
     useEffect(() => {
-        // TODO: do better
-        setTimeout(() => setShowSecondBubble(true), 2000);
-        setTimeout(() => router.replace(ScreenName.GamePlay), 7000);
+        // TODO: not bad, can do better. Maybe gather into a hook
+        setTimeout(() => setShowSecondBubble(true), 3000);
     }, []);
+
+    useEffect(() => {
+        setCanProgress(true);
+    }, [showSecondBubble]);
+
+    useEffect(() => {
+        if (isAudioCleared && canProgress) {
+            setTimeout(() => router.replace(ScreenName.GamePlay), 1000);
+        }
+    }, [canProgress, isAudioCleared]);
 
     return (
         <Screen style={s.start_screen}>
