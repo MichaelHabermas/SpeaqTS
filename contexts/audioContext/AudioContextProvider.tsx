@@ -171,13 +171,13 @@ const useProvideAudio = (): IAudioContext => {
     //     return sound ? unloadSound(sound) : undefined;
     // }, [sound]);
 
-    useEffect(() => {
-        console.log('audioQueue', audioQueue.map((audio) => audio.sentence));
-    }, [audioQueue]);
+    // useEffect(() => {
+    //     console.log('audioQueue', audioQueue.map((audio) => audio.sentence));
+    // }, [audioQueue]);
 
-    useEffect(() => {
-        console.log('isAudioCleared', isAudioCleared);
-    }, [isAudioCleared]);
+    // useEffect(() => {
+    //     console.log('isAudioCleared', isAudioCleared);
+    // }, [isAudioCleared]);
 
     return { handlePlayAudio, isAudioCleared, testAudioConnection };
 };
