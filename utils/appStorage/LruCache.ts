@@ -2,7 +2,6 @@ import { IDbEntry, localDb } from './localSql';
 
 interface ICacheValue {
     key: string;
-    // value: string;
     prev: string | null;
     next: string | null;
 }
@@ -21,7 +20,7 @@ abstract class LRUCache {
     protected tail: string | null;
   
     // make this 100, then later adjust
-    constructor(capacity: number = 7) {
+    constructor(capacity: number = 100) {
         this.capacity = capacity;
         this.cache = new Map<string, ICacheValue>();
         this.head = null;
@@ -126,7 +125,7 @@ abstract class LRUCache {
             const node = this.cache.get(current);
 
             if (node) {
-                console.log(`Key: ${node.key}`);
+                // console.log(`Key: ${node.key}`);
                 current = node.next;
             } else {
                 break;
@@ -136,12 +135,12 @@ abstract class LRUCache {
 }
   
 const remove = (key: string): void => {
-    console.log('Remove [', key, ']');
+    // console.log('Remove [', key, ']');
     localDb.removeEntry(key);
 };
 
 const add = (entry: IDbEntry): void => {
-    console.log('Add [', entry.key, '->', entry.value.substring(0, 10), ']');
+    // console.log('Add [', entry.key, '->', entry.value.substring(0, 10), ']');
     localDb.addEntry(entry);
 };
 
@@ -152,7 +151,7 @@ const add = (entry: IDbEntry): void => {
  * public get(key: string);
  */ 
 export class DLRUCache extends LRUCache {
-    constructor(capacity: number = 7) {
+    constructor(capacity: number = 100) {
         super(capacity);
         this.init();
     }   
@@ -166,19 +165,19 @@ export class DLRUCache extends LRUCache {
         }
 
         add(entry);
-        this.display(); // for testing, remove
+        // this.display(); // for testing, remove
         
         return true;
     }
 
     private init (): void {
         localDb.createAudioTable()
-            .then((res) => {
-                console.log('localDb entries: ', res);
+            .then(() => {
+                // console.log('localDb entries: ', res);
                 return localDb.getEntries();
             })
             .then((entries) => {
-                console.log('handle entries: ', entries);
+                // console.log('handle entries: ', entries);
                 entries.forEach((entry) => {
                     this.put(entry);
                 });

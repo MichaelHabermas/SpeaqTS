@@ -33,17 +33,17 @@ const createAudioTable = async (): Promise<number | null> => {
                     // (_, res): void => console.log('Success creating Audio Table.'),
                     (_, { rows }) => resolve(rows._array.length),
                     (_, error): boolean => {
-                        console.error('Error creating Audio Table:', error);
+                        // console.error('Error creating Audio Table:', error);
                         reject(error);
                         return false;
                     }
                 );
             },
             (error) => { console.log('createAudioTable error 2', error); },
-            () => { console.log('createAudioTable success 2'); }
+            // () => { console.log('createAudioTable success 2'); }
             );
         });
-        console.log('Success creating Audio Table.');
+
         return result ?? null;
     } catch (error) {
         console.error('Error executing SQL query', error);
@@ -60,18 +60,18 @@ const addEntry = async ({ key, value }: IDbEntry): Promise<boolean> => {
                     `INSERT OR REPLACE INTO ${AUDIO_DB_TABLE_NAME} (key, value) VALUES (?, ?)`,
                     [key, value],
                     (_, { rows }) => {
-                        console.log('Row inserted successfully', rows);
+                        // console.log('Row inserted successfully', rows);
                         return resolve(true);
                     },
                     (_, error): boolean => {
-                        console.error('Error inserting row:', error);
+                        // console.error('Error inserting row:', error);
                         reject(error);
                         return false;
                     }
                 );
             },
             (error) => { console.log('addEntry error 2', error); },
-            () => { console.log('addEntry success 2'); }
+            // () => { console.log('addEntry success 2'); }
             );
         });
 
@@ -87,7 +87,7 @@ const removeEntry = (key: string): void => {
         tx.executeSql(
             `DELETE FROM ${AUDIO_DB_TABLE_NAME} WHERE key = ?;`,
             [key],
-            (_, result): void => console.log('Row removed successfully', result),
+            (_, result): void => { /** console.log('Row removed successfully', result) */ },
             (_, error): boolean => {
                 console.error('Error removing row:', error);
                 return false;
@@ -95,7 +95,7 @@ const removeEntry = (key: string): void => {
         );
     },
     (error) => { console.log('removeEntry error 2', error); },
-    () => { console.log('removeEntry success 2'); }
+    // () => { console.log('removeEntry success 2'); }
     );
 };
 
@@ -114,7 +114,7 @@ const getAudioEntry = async (key: string): Promise<IDbEntry | null> => {
                 );
             },
             (error) => { console.log('getAudioEntry error 2', error); },
-            () => { console.log('getAudioEntry success 2'); }
+            // () => { console.log('getAudioEntry success 2'); }
             );
         });
 
@@ -147,7 +147,7 @@ const getEntries = async (): Promise<IDbEntry[]> => {
                 );
             },
             (error) => { console.log('getEntries error 2', error); },
-            () => { console.log('getEntries success 2'); }
+            // () => { console.log('getEntries success 2'); }
             );
         });
 

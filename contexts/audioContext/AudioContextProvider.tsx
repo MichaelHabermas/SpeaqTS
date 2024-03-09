@@ -73,6 +73,7 @@ const useProvideAudio = (): IAudioContext => {
         const localAudio: string | null = await audioCache.get(hashedKey);
 
         if (localAudio) {
+            console.log('got audio locally.');
             return localAudio;
         }
 
