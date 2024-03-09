@@ -1,5 +1,4 @@
 import { StyleSheet } from 'react-native';
-
 import { baseShadow, centered, transparentTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 

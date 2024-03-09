@@ -1,9 +1,8 @@
 import { useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
-import { View } from 'react-native';
-import s from '@/app/start/_styles';
+import { Text, TouchableHighlight, View } from 'react-native';
+import s from '@/app/test/_styles';
 import { assets } from '@/assets';
-import { ButtonMain } from '@/components/ButtonMain';
 import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import AppText from '@/components/Text';
@@ -11,11 +10,39 @@ import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
 import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
+import { IDbEntry, localDb } from '@/utils/appStorage/localSql';
+import { audioCache } from '@/contexts/audioContext/audioCache';
+
+export interface IButtonProps {
+    onPress: () => void;
+    text: string;
+}
+
+const TestBtn = (props: IButtonProps): ReactElement => {
+    const { onPress, text } = props;
+
+    return (
+        <TouchableHighlight style={s.main_button} onPress={onPress}>
+            <View style={s.button}>
+                <Text
+                    adjustsFontSizeToFit={true}
+                    allowFontScaling={true}
+                    numberOfLines={1}
+                    style={s.text}
+                >
+                    {text}
+                </Text>
+            </View>
+        </TouchableHighlight>
+    );
+};
 
 const TestScreen = (): ReactElement => {
     const router = useRouter();
     const { unlockAllLevelOptions, userProfile } = useAppContext();
     const { handlePlayAudio, testAudioConnection } = useAudioContext();
+
+    const testEntry: IDbEntry = { key: 'test_5', value: '909 09 09' };
 
     const [testConnectionResponse, setTestConnectionResponse] = useState<string>('');
     const [audioErrorMessage, setAudioErrorMessage] = useState<string>('');
@@ -36,19 +63,53 @@ const TestScreen = (): ReactElement => {
         handlePlayAudio({ sentence: "Everything is Awesome. Everything is cool when you're part of a team", voice: PollyVoice.Kendra });
     };
 
+    const addDbItem = async (): Promise<void> => {
+        await localDb.addEntry(testEntry);
+    };
+    const deleteItem = (): void => {
+        localDb.removeEntry(testEntry.key);
+    };
+    const getDbItem = async (): Promise<void> => {
+        const item = await localDb.getAudioEntry(testEntry.key);
+        console.log('Retrieved item: ', item);
+    };
+    const getDbEntries = async (): Promise<void> => {
+        console.log(await localDb.getEntries());
+    };
+
+    const addCacheItem = (): void => {
+        audioCache.put(testEntry);
+    };
+    const getCacheItem = async (): Promise<void> => {
+        const item = await audioCache.get(testEntry.key);
+        console.log('Retrieved item: ', item);
+    };
+    const getCacheEntries = (): void => {
+        console.log(audioCache.display());
+    };
+
     return (
-        <Screen style={s.start_screen}>
+        <Screen style={s.test_screen}>
             <ScreenHeader
                 showLeftButton
-                navLeft={(): void => router.push(ScreenName.Start)}
+                navLeft={(): void => router.replace(ScreenName.Start)}
                 navLeftIcon={assets.buttons.optionsIconLight}
             />
-            <View style={{ marginTop: 100, gap: 10 }}>
-                <ButtonMain textKey={'test'} onPress={handleTestPlay} />
+            <View style={s.test_container}>
+                <TestBtn text={'add to db'} onPress={addDbItem} />
+                <TestBtn text={'get db item'} onPress={getDbItem} />
+                <TestBtn text={'delete db item'} onPress={deleteItem} />
+                <TestBtn text={'get local db entries'} onPress={getDbEntries} />
+
+                <TestBtn text={'add to cache'} onPress={addCacheItem} />
+                <TestBtn text={'get cache item'} onPress={getCacheItem} />
+                <TestBtn text={'get cache entries'} onPress={getCacheEntries} />
+                
+                <TestBtn text={'audio test'} onPress={handleTestPlay} />
                 <AppText>{audioErrorMessage}</AppText>
-                <ButtonMain textKey={'test_connections'} onPress={handleTestConnection} />
+                <TestBtn text={'test connections'} onPress={handleTestConnection} />
                 <AppText>{testConnectionResponse}</AppText>
-                <ButtonMain textKey={'unlock_levels'} onPress={unlockAllLevelOptions} />
+                <TestBtn text={'unlock levels'} onPress={unlockAllLevelOptions} />
             </View>
         </Screen>
     );
