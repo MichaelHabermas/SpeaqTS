@@ -9,6 +9,7 @@ import { constructAudioFileKey } from '@/utils/appStorage/memoryStorageUtils';
 import { constructBase64AudioUri } from '@/utils/polly/pollyUtils';
 import { removeConsecutiveDuplicates } from '@/utils/removeConsecutiveDuplicates';
 import { cloneDeep, isEqual } from 'lodash';
+import { audioCache } from './audioCache';
 
 const apiUrl = 'https://colorful-lime-mackerel.cyclic.app';
 // const apiUri = 'http://192.168.1.207:3333/audio/get_audio_data'; // local
@@ -69,14 +70,14 @@ const useProvideAudio = (): IAudioContext => {
 
     const checkForAudioFile = async (audioRequest: IAudioRequest): Promise<string | undefined> => {
         const hashedKey: string = constructAudioFileKey(audioRequest);
-        // const localAudio: string | null = audioCache.get(hashedKey);
+        const localAudio: string | null = await audioCache.get(hashedKey);
 
-        // if (localAudio) {
-        //     return localAudio;
-        // }
+        if (localAudio) {
+            return localAudio;
+        }
 
         const audioDbRes: IAudioFileData = await fetchAudioJson({ hashed_key: hashedKey, ...audioRequest });
-        // audioCache.put({ key: audioDbRes.key, value: audioDbRes.audio });
+        audioCache.put({ key: audioDbRes.key, value: audioDbRes.audio });
 
         return audioDbRes.audio;
     };

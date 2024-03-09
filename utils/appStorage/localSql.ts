@@ -8,6 +8,7 @@ const AUDIO_DB_TABLE_NAME = 'audio';
  * 1. Haven't needed to close the database. Do it on close of app somehow?
  * 2. Adding must be done in a promise as it is, with the REPLACE option, or DB locks up
  * 3. Seems safe to remove as many times as you like, if it exists or not
+ * 4. Don't blame the magic malevolence in the machine
  */
 
 export interface IDbEntry {
@@ -98,14 +99,14 @@ const removeEntry = (key: string): void => {
     );
 };
 
-const getAudioEntry = async (key: string): Promise<string | null> => {
+const getAudioEntry = async (key: string): Promise<IDbEntry | null> => {
     try {
-        const result = await new Promise<string>((resolve, reject) => {
+        const result = await new Promise<IDbEntry>((resolve, reject) => {
             db.transaction((tx) => {
                 tx.executeSql(
                     `SELECT * FROM ${AUDIO_DB_TABLE_NAME} WHERE key = ?`,
                     [key],
-                    (_, { rows }) => resolve(rows.item(0)?.value),
+                    (_, { rows }) => resolve(rows.item(0)),
                     (_, error): boolean => {
                         reject(error);
                         return false;

@@ -2,7 +2,7 @@ import { IDbEntry, localDb } from './localSql';
 
 interface ICacheValue {
     key: string;
-    value: string;
+    // value: string;
     prev: string | null;
     next: string | null;
 }
@@ -56,11 +56,9 @@ abstract class LRUCache {
         this.cache.delete(key);
     }
   
-    private addToFront(entry: IDbEntry): void {
-        const { key, value } = entry;
+    private addToFront(key: string): void {
         const newNode = {
             key,
-            value,
             prev: null,
             next: this.head,
         };
@@ -82,13 +80,17 @@ abstract class LRUCache {
     /** 
      * Takes a hashed key and returns the audio file, if it exists.
      */
-    public get(key: string): string | null {
+    public async get(key: string): Promise<string | null> {
         const entry = this.cache.get(key);
 
         if (entry) {
-            this.removeNode(key);
-            this.addToFront(entry);
-            return entry.value;
+            const localEntry = await localDb.getAudioEntry(key);
+
+            if (localEntry) {
+                this.removeNode(key);
+                this.addToFront(key);
+                return localEntry.value;
+            }
         }
 
         return null;
@@ -110,7 +112,7 @@ abstract class LRUCache {
             }
         }
 
-        this.addToFront(entry);
+        this.addToFront(entry.key);
         return retVal;
     }
   
@@ -124,7 +126,7 @@ abstract class LRUCache {
             const node = this.cache.get(current);
 
             if (node) {
-                console.log(`Key: ${node.key}, Value: ${node.value.substring(0, 10)}`);
+                console.log(`Key: ${node.key}`);
                 current = node.next;
             } else {
                 break;
