@@ -2,30 +2,20 @@ import { createContext, ReactElement, useContext, useEffect, useState } from 're
 import { Audio, AVPlaybackStatus, AVPlaybackStatusSuccess, InterruptionModeAndroid } from 'expo-av';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IAudioContext } from './IAudioContext';
-import { PollyVoice } from '@/utils/polly/PollyVoice';
-import { IAudioFetchBody } from './IAudioFetchBody';
+import { IAudioFetch, IAudioFetchBody, IAudioRequest, IHashFetch, IHashKey } from './IAudioFetchBody';
 import { IRequestData } from '@/ts/interfaces/IRequestData';
 import { IAudioFileData } from './IAudioFileData';
 import { constructAudioFileKey } from '@/utils/appStorage/memoryStorageUtils';
 import { constructBase64AudioUri } from '@/utils/polly/pollyUtils';
 import { removeConsecutiveDuplicates } from '@/utils/removeConsecutiveDuplicates';
 import { cloneDeep, isEqual } from 'lodash';
+import { DLRUCache } from '@/utils/appStorage/LruCache';
 
 const apiUrl = 'https://colorful-lime-mackerel.cyclic.app';
 // const apiUri = 'http://192.168.1.207:3333/audio/get_audio_data'; // local
 
-interface IHashKey {
-    hash_key: string;
-}
-interface IHashFetch {
-    sentence: string;
-}
-export interface IAudioRequest extends IHashFetch {
-    voice: PollyVoice
-}
-interface IAudioFetch extends IAudioRequest, IHashKey {}
-
 const AudioContext = createContext<IAudioContext>({} as IAudioContext);
+// const audioCache = new DLRUCache();
 
 const useProvideAudio = (): IAudioContext => {
     const { userProfile } = useAppContext();
@@ -35,7 +25,6 @@ const useProvideAudio = (): IAudioContext => {
     const [shouldPlayNextAudio, setShouldPlayNextAudio] = useState<boolean>(true);
 
     const constructAudioTableName = (): string => `speaq_${userProfile.languageToLearn}`.toLowerCase();
-    // Test Me
     const isAudioCleared: boolean = !audioQueue.length && shouldPlayNextAudio;
 
     const testAudioConnection = async (): Promise<string | undefined> => {
@@ -51,7 +40,7 @@ const useProvideAudio = (): IAudioContext => {
         try {
             const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching hash: ', e));
             const hashRes: IHashKey = await resp?.json().catch((e) => console.warn('Error parsing hash: ', e));
-            return hashRes?.hash_key;
+            return hashRes?.hashed_key;
         } catch (e) {
             throw new Error('No hash data found' + JSON.stringify(e));
         }
@@ -61,9 +50,9 @@ const useProvideAudio = (): IAudioContext => {
         if (!userProfile.languageToLearn) {
             throw new Error('Game not set up. Set Language to learn.');
         }
-        const { hash_key, sentence, voice } = audioRequest;
+        const { hashed_key, sentence, voice } = audioRequest;
         const audioTableName: string = constructAudioTableName();
-        const fetchBody: IAudioFetchBody = { table_name: audioTableName.trim(), hashed_key: hash_key.trim(), voice, sentence: sentence.trim() };
+        const fetchBody: IAudioFetchBody = { table_name: audioTableName.trim(), hashed_key: hashed_key.trim(), voice, sentence: sentence.trim() };
         const reqUri: string = `${apiUrl}/audio/get_audio_data`;
         const reqData: IRequestData = {
             method: 'POST',
@@ -82,20 +71,19 @@ const useProvideAudio = (): IAudioContext => {
 
     const checkForAudioFile = async (audioRequest: IAudioRequest): Promise<string | undefined> => {
         const hashedKey: string = constructAudioFileKey(audioRequest);
-        const isAudioInLocalCache = false; // not yet created
+        // const localAudio: string | null = audioCache.get(hashedKey);
 
-        // check local cache (also, TODO: make local cache)
-        if (isAudioInLocalCache) {
-            // if in cache, return audio
-            // return localCache.fileKey;
-        }
+        // if (localAudio) {
+        //     return localAudio;
+        // }
 
-        const audioDbRes: IAudioFileData = await fetchAudioJson({ hash_key: hashedKey, ...audioRequest });
-        // TODO: store audioDbRes in local cache
-        // addToLocalCache()
+        const audioDbRes: IAudioFileData = await fetchAudioJson({ hashed_key: hashedKey, ...audioRequest });
+        // audioCache.put({ key: audioDbRes.key, value: audioDbRes.audio });
+
         return audioDbRes.audio;
     };
 
+    // ??
     const enableAudio = async (): Promise<void> => {
         await Audio.setAudioModeAsync({
             playsInSilentModeIOS: true,
@@ -166,18 +154,9 @@ const useProvideAudio = (): IAudioContext => {
         }
     }, [sound, audioQueue, shouldPlayNextAudio]);
 
-    // Maybe delete
-    // useEffect(() => {
-    //     return sound ? unloadSound(sound) : undefined;
-    // }, [sound]);
-
-    // useEffect(() => {
-    //     console.log('audioQueue', audioQueue.map((audio) => audio.sentence));
-    // }, [audioQueue]);
-
-    // useEffect(() => {
-    //     console.log('isAudioCleared', isAudioCleared);
-    // }, [isAudioCleared]);
+    useEffect(() => {
+        console.log('aq:', audioQueue);
+    }, [audioQueue]);
 
     return { handlePlayAudio, isAudioCleared, testAudioConnection };
 };

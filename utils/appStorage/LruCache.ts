@@ -1,3 +1,5 @@
+import { IDbEntry, localDb } from './localSql';
+
 interface ICacheValue {
     key: string;
     value: string;
@@ -15,11 +17,14 @@ export class LRUCache {
     private head: string | null;
     protected tail: string | null;
   
-    constructor(capacity: number = 100) {
+    // make this 100, then later adjust
+    constructor(capacity: number = 7) {
         this.capacity = capacity;
         this.cache = new Map<string, ICacheValue>();
         this.head = null;
         this.tail = null;
+        localDb.createAudioTable();
+        localDb.getEntries().then((entries) => entries.forEach((entry) => { this.put(entry); }));
     }
   
     private removeNode(key: string): void {
@@ -50,7 +55,8 @@ export class LRUCache {
         this.cache.delete(key);
     }
   
-    private addToFront(key: string, value: string): void {
+    private addToFront(entry: IDbEntry): void {
+        const { key, value } = entry;
         const newNode = {
             key,
             value,
@@ -72,24 +78,29 @@ export class LRUCache {
         this.head = key;
     }
   
-    public get(key: string): string | undefined {
+    /** 
+     * Takes a hashed key and returns the audio file, if it exists.
+     */
+    public get(key: string): string | null {
         const entry = this.cache.get(key);
 
         if (entry) {
-            const { value } = entry;
             this.removeNode(key);
-            this.addToFront(key, value);
-            return value;
+            this.addToFront(entry);
+            return entry.value;
         }
 
-        return undefined;
+        return null;
     }
   
-    protected put(key: string, value: string): boolean {
+    /** 
+     * Add an entry to the cache.
+     */
+    protected put(entry: IDbEntry): boolean {
         let retVal = false;
 
-        if (this.cache.has(key)) {
-            this.removeNode(key);
+        if (this.cache.has(entry.key)) {
+            this.removeNode(entry.key);
             retVal = true;
         } else if (this.cache.size >= this.capacity) {
             if (this.tail !== null) {
@@ -98,10 +109,13 @@ export class LRUCache {
             }
         }
 
-        this.addToFront(key, value);
+        this.addToFront(entry);
         return retVal;
     }
   
+    /**
+     * Log out all current entries.
+     */
     public display(): void {
         let current = this.head;
 
@@ -109,7 +123,7 @@ export class LRUCache {
             const node = this.cache.get(current);
 
             if (node) {
-                console.log(`Key: ${node.key}, Value: ${node.value}`);
+                console.log(`Key: ${node.key}, Value: ${node.value.substring(0, 10)}`);
                 current = node.next;
             } else {
                 break;
@@ -120,10 +134,12 @@ export class LRUCache {
   
 const remove = (key: string): void => {
     console.log('Remove [', key, ']');
+    localDb.removeEntry(key);
 };
 
-const add = (key: string, value: string): void => {
-    console.log('Add [', key, '->', value, ']');
+const add = (entry: IDbEntry): void => {
+    console.log('Add [', entry.key, '->', entry.value.substring(0, 10), ']');
+    localDb.addEntry(entry);
 };
 
 /**
@@ -131,16 +147,17 @@ const add = (key: string, value: string): void => {
  */
 export class DLRUCache extends LRUCache {
   
-    put(key: string, value: string): boolean {
+    put(entry: IDbEntry): boolean {
         const curTail = { key: this.tail };
-        const isPut = super.put(key, value);
+        const isPut = super.put(entry);
 
         if (isPut && curTail.key) {
             remove(curTail.key);
         }
 
-        add(key, value);
-
+        add(entry);
+        this.display(); // for testing, remove
+        
         return true;
     }
 }
