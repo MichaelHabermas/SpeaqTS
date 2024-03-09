@@ -10,8 +10,11 @@ interface ICacheValue {
 /** 
  * Least Recently Used Cache
  * 100 3-second base64 audio string should take up a bit over half a GB of Memory
+ * public display()
+ * public put(entry: IDbEntry)
+ * public get(key: string)
  */ 
-export class LRUCache {
+abstract class LRUCache {
     private capacity: number;
     private cache: Map<string, ICacheValue>;
     private head: string | null;
@@ -23,8 +26,6 @@ export class LRUCache {
         this.cache = new Map<string, ICacheValue>();
         this.head = null;
         this.tail = null;
-        localDb.createAudioTable();
-        localDb.getEntries().then((entries) => entries.forEach((entry) => { this.put(entry); }));
     }
   
     private removeNode(key: string): void {
@@ -143,9 +144,16 @@ const add = (entry: IDbEntry): void => {
 };
 
 /**
- * Dynamic Least Recently Used Cache
- */
+ * Dynamic Least Recently Used Cache: 
+ * public display(); 
+ * public put(entry: IDbEntry); 
+ * public get(key: string);
+ */ 
 export class DLRUCache extends LRUCache {
+    constructor(capacity: number = 7) {
+        super(capacity);
+        this.init();
+    }   
   
     put(entry: IDbEntry): boolean {
         const curTail = { key: this.tail };
@@ -159,5 +167,19 @@ export class DLRUCache extends LRUCache {
         this.display(); // for testing, remove
         
         return true;
+    }
+
+    private init (): void {
+        localDb.createAudioTable()
+            .then((res) => {
+                console.log('localDb entries: ', res);
+                return localDb.getEntries();
+            })
+            .then((entries) => {
+                console.log('handle entries: ', entries);
+                entries.forEach((entry) => {
+                    this.put(entry);
+                });
+            });
     }
 }

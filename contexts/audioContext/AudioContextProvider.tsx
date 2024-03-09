@@ -9,13 +9,11 @@ import { constructAudioFileKey } from '@/utils/appStorage/memoryStorageUtils';
 import { constructBase64AudioUri } from '@/utils/polly/pollyUtils';
 import { removeConsecutiveDuplicates } from '@/utils/removeConsecutiveDuplicates';
 import { cloneDeep, isEqual } from 'lodash';
-import { DLRUCache } from '@/utils/appStorage/LruCache';
 
 const apiUrl = 'https://colorful-lime-mackerel.cyclic.app';
 // const apiUri = 'http://192.168.1.207:3333/audio/get_audio_data'; // local
 
 const AudioContext = createContext<IAudioContext>({} as IAudioContext);
-// const audioCache = new DLRUCache();
 
 const useProvideAudio = (): IAudioContext => {
     const { userProfile } = useAppContext();

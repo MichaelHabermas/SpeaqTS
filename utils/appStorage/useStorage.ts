@@ -3,7 +3,6 @@ import { useEffect } from 'react';
 import { retrieveAppDataFromStorage } from './retrieveStateFromStorage';
 import { saveAppDataToStorage } from './saveStateToStorage';
 import { IAppData } from '@/contexts/appContext/appDataReducer';
-import { localDb } from './localSql';
 
 interface IUseStorageProps {
     appData: IAppData;
@@ -11,7 +10,7 @@ interface IUseStorageProps {
 }
 
 /**
- * Handles local storage logic
+ * Handles local game data storage logic
  */
 export const useStorage = ({ appData, setAppData }: IUseStorageProps): void => {
 
@@ -30,13 +29,7 @@ export const useStorage = ({ appData, setAppData }: IUseStorageProps): void => {
     };
     
     useEffect(() => {
-        // localDb.createAudioTable();
         loadAppData();
-
-        return () => {
-            console.log('Closing localDb');
-            localDb.close();
-        };
     }, []);
 
     useEffect(() => {
