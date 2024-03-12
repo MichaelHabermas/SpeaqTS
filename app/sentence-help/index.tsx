@@ -25,7 +25,6 @@ const SentenceHelpScreen = (): ReactElement => {
                 navLeftIcon={assets.buttons.backIconDark}
                 showTitle
                 title={screenTitle}
-                titleOffset={80}
             />
             <AppText style={s.options_screen_message}>{'Dame ____, per favore. = Give me _____, please.'}</AppText>
             <ButtonMain onPress={(): void => router.replace(ScreenName.Start)} textKey={'continue'} />

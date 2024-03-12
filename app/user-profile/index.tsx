@@ -71,7 +71,6 @@ const UserProfileScreen = (): ReactElement => {
                 navLeftIcon={assets.buttons.backIconDark}
                 showTitle
                 title={t('user_profile')}
-                titleOffset={20}
             />
 
             <View style={s.options_container}>

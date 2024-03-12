@@ -1,4 +1,4 @@
-import { IAudioRequest } from '@/contexts/audioContext/AudioContextProvider';
+import { IAudioRequest } from '@/contexts/audioContext/IAudioFetchBody';
 import { hashStringToKey } from '../hashStringToKey';
 
 export const constructAudioFileKey = (audioRequest: IAudioRequest): string => {

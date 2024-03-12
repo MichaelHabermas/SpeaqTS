@@ -1,9 +1,8 @@
+import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
 import { ReactElement, useEffect, useLayoutEffect, useRef } from 'react';
 import { Animated, Pressable } from 'react-native';
-
 import s from './styles';
 import { assets } from '@/assets';
-import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { AnimatedStyle } from '@/ts/types/AnimatedStyle';
 
@@ -15,7 +14,7 @@ interface IGameCardProps {
 export const GameCard = (props: IGameCardProps): ReactElement => {
     const { card, handleCardTap } = props;
 
-    const { currentDeck } = useAppContext();
+    const { currentDeck } = useGameContext();
 
     const flipAnimation = useRef(new Animated.Value(0)).current;
 

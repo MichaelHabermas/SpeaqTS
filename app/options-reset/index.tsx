@@ -49,10 +49,8 @@ const OptionsResetScreen = (): ReactElement => {
                 navLeftIcon={assets.buttons.backIconDark}
                 showTitle
                 title={t('options.options')}
-                titleOffset={80}
             />
-            <VerticalSelector labelKey={'user_language'} scrollOptions={scrollOptions} update={handleUpdate}
-                initialItem={initialItem} />
+            <VerticalSelector labelKey={'user_language'} scrollOptions={scrollOptions} update={handleUpdate} initialItem={initialItem} />
             <AppText style={s.message}>{t('options.reset_profile')}</AppText>
             <AppText style={s.sub_message}>{t('options.reset_profile_warning')}</AppText>
             <OptionsButton onPress={handleReset} style={s.button_text} textKey={'reset'} />

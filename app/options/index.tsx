@@ -21,7 +21,6 @@ const OptionsScreen = (): ReactElement => {
                 navLeftIcon={assets.buttons.backIconDark}
                 showTitle
                 title={t('options.options')}
-                titleOffset={80}
             />
             <AppText style={s.options_screen_message}>{t('options.exit_to_home')}</AppText>
             <AppText style={s.options_screen_sub_message}>{t('options.all_progress_lost')}</AppText>

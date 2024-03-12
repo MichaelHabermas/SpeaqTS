@@ -1,31 +1,35 @@
+import { maxNavBtnSize } from '@/components/NavButton/styles';
+import { border } from '@/styles/styles';
+import { getResponsiveWidth } from '@/utils/responsive';
 import { StyleSheet } from 'react-native';
-
 import { defaultTheme } from '@/styles/themes';
 
 const { color } = defaultTheme;
 
+const headerWidth = getResponsiveWidth(100) - 40;
+const labelContainerWidth = headerWidth - maxNavBtnSize * 2;
+
 export default StyleSheet.create({
-    button_pos: {
-        position: 'absolute',
-    },
+    button_pos: {},
     header_text: {
+        ...border,
         color: color.gold,
-        fontSize: 60,
-        lineHeight: 55,
-        paddingTop: 40,
-        textAlign: 'center',
-        width: '80%',
+        fontSize: 45,
+        lineHeight: 40,
+        minHeight: maxNavBtnSize,
+        paddingTop: 15,
+        width: labelContainerWidth,
     },
-    left_button: {
-        left: 20,
-        top: 0,
-    },
-    right_button: {
-        right: 20,
-        top: 0,
+    nav_btn_container: {
+        ...border,
+        height: '100%',
+        width: maxNavBtnSize,
     },
     screen_header_container: {
-        alignItems: 'center',
-        width: '100%',
+        ...border,
+        alignSelf: 'center',
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        width: headerWidth,
     },
 });
