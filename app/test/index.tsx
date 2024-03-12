@@ -24,12 +24,7 @@ const TestBtn = (props: IButtonProps): ReactElement => {
     return (
         <TouchableHighlight style={s.main_button} onPress={onPress}>
             <View style={s.button}>
-                <Text
-                    adjustsFontSizeToFit={true}
-                    allowFontScaling={true}
-                    numberOfLines={1}
-                    style={s.text}
-                >
+                <Text adjustsFontSizeToFit={true} allowFontScaling={true} numberOfLines={1} style={s.text}>
                     {text}
                 </Text>
             </View>
@@ -90,11 +85,7 @@ const TestScreen = (): ReactElement => {
 
     return (
         <Screen style={s.test_screen}>
-            <ScreenHeader
-                showLeftButton
-                navLeft={(): void => router.replace(ScreenName.Start)}
-                navLeftIcon={assets.buttons.optionsIconLight}
-            />
+            <ScreenHeader navLeft={(): void => router.replace(ScreenName.Start)} navLeftIcon={assets.buttons.optionsIconLight} />
             <View style={s.test_container}>
                 <TestBtn text={'add to db'} onPress={addDbItem} />
                 <TestBtn text={'get db item'} onPress={getDbItem} />
@@ -104,7 +95,7 @@ const TestScreen = (): ReactElement => {
                 <TestBtn text={'add to cache'} onPress={addCacheItem} />
                 <TestBtn text={'get cache item'} onPress={getCacheItem} />
                 <TestBtn text={'get cache entries'} onPress={getCacheEntries} />
-                
+
                 <TestBtn text={'audio test'} onPress={handleTestPlay} />
                 <AppText>{audioErrorMessage}</AppText>
                 <TestBtn text={'test connections'} onPress={handleTestConnection} />

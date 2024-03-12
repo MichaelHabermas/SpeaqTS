@@ -15,17 +15,8 @@ import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
 
 const MatchAndMemory = (): ReactElement => {
     const router = useRouter();
-    const {
-        speaker,
-        streak,
-        updateStars,
-        setHelpClicks,
-        handleCardTap,
-        request,
-        currCardToChoose,
-        isClosersOpen,
-        speechCount,
-    } = useGameContext();
+    const { speaker, streak, updateStars, setHelpClicks, handleCardTap, request, currCardToChoose, isClosersOpen, speechCount } =
+        useGameContext();
 
     const preText: string = request?.pre ?? '';
     const postText: string = request?.post ?? '';
@@ -49,8 +40,6 @@ const MatchAndMemory = (): ReactElement => {
         <Screen style={s.screen}>
             {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>}
             <ScreenHeader
-                showLeftButton
-                showRightButton
                 navLeft={handleOptionsBtn}
                 navLeftIcon={assets.buttons.optionsIconLight}
                 navRight={handleHelpBtn}
@@ -59,15 +48,11 @@ const MatchAndMemory = (): ReactElement => {
             <StreakTracker />
             <View style={s.view}>
                 <GameCardsContainer handleCardTap={handleCardTap} />
-                {currCardText
-                    ? <SpeechBubble
-                        speaker={speaker}
-                        speechCount={speechCount}
-                        speechBubbleText={gamePlayBubbleText}
-                        isTappable
-                    />
-                    : <></>
-                }
+                {currCardText ? (
+                    <SpeechBubble speaker={speaker} speechCount={speechCount} speechBubbleText={gamePlayBubbleText} isTappable />
+                ) : (
+                    <></>
+                )}
             </View>
         </Screen>
     );

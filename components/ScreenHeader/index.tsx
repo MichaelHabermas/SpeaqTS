@@ -9,36 +9,24 @@ interface IScreenHeader {
     navRightIcon?: ImageSourcePropType;
     navLeft?: () => void;
     navRight?: () => void;
-    showLeftButton?: boolean;
-    showRightButton?: boolean;
-    showTitle?: boolean;
     title?: string;
 }
 
 export const ScreenHeader = (props: IScreenHeader): ReactElement => {
-    const {
-        navLeftIcon,
-        navRightIcon,
-        navLeft,
-        navRight,
-        showLeftButton = false,
-        showRightButton = false,
-        showTitle = false,
-        title,
-    } = props;
+    const { navLeftIcon, navRightIcon, navLeft, navRight, title } = props;
 
     return (
         <View style={s.screen_header_container}>
             <View style={s.nav_btn_container}>
-                {showLeftButton && <NavButton icon={navLeftIcon} onPress={navLeft} positionAndSize={s.button_pos} />}
+                {navLeftIcon && <NavButton icon={navLeftIcon} onPress={navLeft} positionAndSize={s.button_pos} />}
             </View>
-            {showTitle && (
+            {title && (
                 <AppText style={s.header_text} fontFam={FontEnum.bowlby}>
                     {title}
                 </AppText>
             )}
             <View style={s.nav_btn_container}>
-                {showRightButton && <NavButton icon={navRightIcon} onPress={navRight} positionAndSize={s.button_pos} />}
+                {navRightIcon && <NavButton icon={navRightIcon} onPress={navRight} positionAndSize={s.button_pos} />}
             </View>
         </View>
     );

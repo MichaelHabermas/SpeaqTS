@@ -23,10 +23,8 @@ const StartScreen = (): ReactElement => {
     return (
         <Screen style={s.start_screen}>
             <ScreenHeader
-                showLeftButton
                 navLeft={(): void => router.replace(OptionsReset)}
                 navLeftIcon={assets.buttons.optionsIconLight}
-                showRightButton
                 // navRight={(): void => router.replace("THE STORE")}
                 navRightIcon={assets.buttons.shopIconLight}
             />
@@ -34,7 +32,7 @@ const StartScreen = (): ReactElement => {
             <View style={s.container}>
                 <Image source={assets.menuAssets.betaTitle} style={s.logo} />
                 <ButtonMain textKey={'start'} onPress={handleStartPress} />
-                {showTestButton && <ButtonMain textKey={'test'} onPress={handleTestPress} />}
+                {/* {showTestButton && <ButtonMain textKey={'test'} onPress={handleTestPress} />} */}
             </View>
         </Screen>
     );

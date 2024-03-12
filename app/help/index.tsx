@@ -42,13 +42,10 @@ const HelpScreen = (): ReactElement => {
     return (
         <Screen darkScreen style={s.help_screen_screen}>
             <ScreenHeader
-                showRightButton
                 navRight={(): void => router.back()}
                 navRightIcon={assets.buttons.cancelIconDark}
-                showLeftButton
                 // navLeft={(): boolean => {}} // To sentence Help screen
                 navLeftIcon={assets.buttons.helpIconDark}
-                showTitle
                 title={t('help')}
             />
             <View style={s.help_screen_container}>

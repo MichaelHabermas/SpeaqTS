@@ -65,13 +65,7 @@ const UserProfileScreen = (): ReactElement => {
     return (
         <Screen darkScreen>
             <GenderModal isModalVisible={isModalVisible} setIsModalVisible={setIsModalVisible} />
-            <ScreenHeader
-                showLeftButton
-                navLeft={resetToStartScreen}
-                navLeftIcon={assets.buttons.backIconDark}
-                showTitle
-                title={t('user_profile')}
-            />
+            <ScreenHeader navLeft={resetToStartScreen} navLeftIcon={assets.buttons.backIconDark} title={t('user_profile')} />
 
             <View style={s.options_container}>
                 <GenderOptions

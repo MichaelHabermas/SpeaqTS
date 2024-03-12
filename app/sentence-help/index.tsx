@@ -19,13 +19,7 @@ const SentenceHelpScreen = (): ReactElement => {
 
     return (
         <Screen darkScreen style={s.options_screen}>
-            <ScreenHeader
-                showLeftButton
-                navLeft={(): void => router.back()}
-                navLeftIcon={assets.buttons.backIconDark}
-                showTitle
-                title={screenTitle}
-            />
+            <ScreenHeader navLeft={(): void => router.back()} navLeftIcon={assets.buttons.backIconDark} title={screenTitle} />
             <AppText style={s.options_screen_message}>{'Dame ____, per favore. = Give me _____, please.'}</AppText>
             <ButtonMain onPress={(): void => router.replace(ScreenName.Start)} textKey={'continue'} />
         </Screen>

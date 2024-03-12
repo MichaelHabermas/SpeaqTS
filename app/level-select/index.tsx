@@ -21,6 +21,9 @@ const LevelSelectScreen = (): ReactElement => {
     // Level or Deck (TODO: coming soon game choice, will need to change)
     const [menuChoice, setMenuChoice] = useState<boolean>(true);
 
+    const showRightButton = !!gameSettings.currentLevel && !!gameSettings.currentDeckName;
+    const navRightIcon = showRightButton ? assets.buttons.forwardIconDark : undefined;
+
     const handleGoBack = (): void => {
         router.replace(ScreenName.Start);
     };
@@ -32,14 +35,11 @@ const LevelSelectScreen = (): ReactElement => {
     return (
         <Screen darkScreen>
             <ScreenHeader
-                showTitle
                 title={t('level_select')}
-                showLeftButton
                 navLeft={handleGoBack}
                 navLeftIcon={assets.buttons.backIconDark}
-                showRightButton={!!gameSettings.currentLevel && !!gameSettings.currentDeckName}
                 navRight={handleStartGame}
-                navRightIcon={assets.buttons.forwardIconDark}
+                navRightIcon={navRightIcon}
             />
             <View style={s.selections}>
                 <MenuButton chosen={menuChoice} onPress={(): void => setMenuChoice(true)} titleKey={'level'} />

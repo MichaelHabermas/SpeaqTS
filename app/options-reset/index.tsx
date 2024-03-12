@@ -44,10 +44,8 @@ const OptionsResetScreen = (): ReactElement => {
     return (
         <Screen darkScreen style={s.options_screen}>
             <ScreenHeader
-                showLeftButton
                 navLeft={(): void => router.replace(ScreenName.Start)}
                 navLeftIcon={assets.buttons.backIconDark}
-                showTitle
                 title={t('options.options')}
             />
             <VerticalSelector labelKey={'user_language'} scrollOptions={scrollOptions} update={handleUpdate} initialItem={initialItem} />
