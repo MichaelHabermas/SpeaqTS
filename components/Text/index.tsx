@@ -18,15 +18,10 @@ interface IAppText {
 const AppText = (props: IAppText): ReactElement => {
     const { children, fontFam = FontEnum.alfa, style, maxLines } = props;
 
-    const numberOfLines = maxLines ?? 4;
+    const numberOfLines = maxLines ?? 3;
 
     return (
-        <Text
-            adjustsFontSizeToFit={true}
-            allowFontScaling={true}
-            numberOfLines={numberOfLines}
-            style={[s.base_text, style, { fontFamily: fontFam }]}
-        >
+        <Text numberOfLines={numberOfLines} style={[s.base_text, style, { fontFamily: fontFam }]}>
             {children}
         </Text>
     );

@@ -38,7 +38,6 @@ export const LevelSelectionContainer = (): ReactElement => {
                 data={levelOptions}
                 numColumns={numOfColumns()}
                 showsVerticalScrollIndicator={false}
-                columnWrapperStyle={s.column_wrapper}
                 renderItem={({ item }): ReactElement => <LevelOption levelOption={item} />}
             />
         </View>

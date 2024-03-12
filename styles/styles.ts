@@ -1,4 +1,5 @@
-import { ImageStyle, Platform, TextStyle, ViewStyle } from 'react-native';
+import { getResponsiveWidth } from '@/utils/responsive';
+import { ColorValue, ImageStyle, Platform, TextStyle, ViewStyle } from 'react-native';
 
 import { defaultTheme } from './themes';
 
@@ -12,11 +13,11 @@ export enum OS {
     Windows = 'Windows',
 }
 
-export const border: StyleSheetTypes = {
+export const border = (bColor: ColorValue = color.red): StyleSheetTypes => ({
     borderStyle: 'solid',
-    borderColor: color.red,
+    borderColor: bColor,
     borderWidth: 1,
-};
+});
 
 export const centered: StyleSheetTypes = {
     alignItems: 'center',
@@ -27,6 +28,8 @@ export const flexCentered: StyleSheetTypes = {
     ...centered,
     flex: 1,
 };
+
+export const usableScreenWidth = getResponsiveWidth(100) - 40;
 
 export const fullSize: StyleSheetTypes = {
     height: '100%',
@@ -89,3 +92,10 @@ export const baseContainer: StyleSheetTypes = {
 
 // TODO: fix all these with Constants?
 export const platformBottom: number = Platform.OS === OS.iOS ? -35 : 0;
+
+export const selectionContainer: StyleSheetTypes = {
+    alignItems: 'center',
+    height: '70%',
+    marginBottom: platformBottom,
+    width: '100%',
+};

@@ -34,18 +34,22 @@ const LevelSelectScreen = (): ReactElement => {
 
     return (
         <Screen darkScreen>
-            <ScreenHeader
-                title={t('level_select')}
-                navLeft={handleGoBack}
-                navLeftIcon={assets.buttons.backIconDark}
-                navRight={handleStartGame}
-                navRightIcon={navRightIcon}
-            />
-            <View style={s.selections}>
-                <MenuButton chosen={menuChoice} onPress={(): void => setMenuChoice(true)} titleKey={'level'} />
-                <MenuButton chosen={!menuChoice} onPress={(): void => setMenuChoice(false)} titleKey={'deck'} />
+            <View style={s.select_screen_container}>
+                <View style={s.select_header}>
+                    <ScreenHeader
+                        title={t('level_select')}
+                        navLeft={handleGoBack}
+                        navLeftIcon={assets.buttons.backIconDark}
+                        navRight={handleStartGame}
+                        navRightIcon={navRightIcon}
+                    />
+                    <View style={s.selections}>
+                        <MenuButton chosen={menuChoice} onPress={(): void => setMenuChoice(true)} titleKey={'level'} />
+                        <MenuButton chosen={!menuChoice} onPress={(): void => setMenuChoice(false)} titleKey={'deck'} />
+                    </View>
+                </View>
+                {menuChoice ? <LevelSelectionContainer /> : <DeckSelectionContainer />}
             </View>
-            {menuChoice ? <LevelSelectionContainer /> : <DeckSelectionContainer />}
         </Screen>
     );
 };

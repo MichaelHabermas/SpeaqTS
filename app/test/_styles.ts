@@ -18,10 +18,10 @@ export default StyleSheet.create({
     },
     test_container: {
         gap: 10,
-        marginTop: 100
+        marginTop: 100,
     },
     test_screen: {
-        ...border,
+        // ...border(),
     },
     text: {
         fontSize: baseUnit * 3,

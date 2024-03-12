@@ -14,10 +14,9 @@ const StartScreen = (): ReactElement => {
     const { isProfileCreated } = useAppContext();
     const { OptionsReset, UserProfile, LevelSelect, Test } = ScreenName;
 
-    const showTestButton = process.env.NODE_ENV === 'development';
-
     const handleStartPress = (): void => router.replace(isProfileCreated ? LevelSelect : UserProfile);
 
+    const showTestButton = process.env.NODE_ENV === 'development';
     const handleTestPress = (): void => router.replace(Test);
 
     return (
