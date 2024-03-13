@@ -13,10 +13,10 @@ export enum OS {
     Windows = 'Windows',
 }
 
-export const border = (bColor: ColorValue = color.red): StyleSheetTypes => ({
+export const border = (bColor: ColorValue = color.red, width: number = 1): StyleSheetTypes => ({
     borderStyle: 'solid',
     borderColor: bColor,
-    borderWidth: 1,
+    borderWidth: width,
 });
 
 export const centered: StyleSheetTypes = {

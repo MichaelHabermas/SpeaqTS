@@ -22,10 +22,6 @@ export default StyleSheet.create({
         textAlign: 'center',
         width: '90%',
     },
-    options_screen: {
-        alignItems: 'center',
-        width: '100%',
-    },
     sub_message: {
         color: color.gold,
         fontSize: 19,

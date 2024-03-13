@@ -19,7 +19,7 @@ const Greeting = (): ReactElement => {
     const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
     const [canProgress, setCanProgress] = useState<boolean>(false);
     const [bubbleChars] = useState<ICommencementChars>(createIncidentalBubbleChars(userProfile, gameSettings.currentLevel, openers));
-    
+
     useEffect(() => {
         // TODO: not bad, can do better. Maybe gather into a hook
         setTimeout(() => setShowSecondBubble(true), 3000);
@@ -36,7 +36,7 @@ const Greeting = (): ReactElement => {
     }, [canProgress, isAudioCleared]);
 
     return (
-        <Screen style={s.start_screen}>
+        <Screen navButtonProps={{}}>
             <View style={s.bubblesContainer}>
                 <CommencementBubble bubbleChar={bubbleChars.first} />
                 {showSecondBubble && <CommencementBubble bubbleChar={bubbleChars.second} isReversed />}

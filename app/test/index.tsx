@@ -4,7 +4,6 @@ import { Text, TouchableHighlight, View } from 'react-native';
 import s from '@/app/test/_styles';
 import { assets } from '@/assets';
 import { Screen } from '@/components/Screen';
-import { ScreenHeader } from '@/components/ScreenHeader';
 import AppText from '@/components/Text';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
@@ -83,9 +82,13 @@ const TestScreen = (): ReactElement => {
         console.log(audioCache.display());
     };
 
+    const navButtonProps = {
+        navLeft: (): void => router.replace(ScreenName.Start),
+        navLeftIcon: assets.buttons.optionsIconLight,
+    };
+
     return (
-        <Screen style={s.test_screen}>
-            <ScreenHeader navLeft={(): void => router.replace(ScreenName.Start)} navLeftIcon={assets.buttons.optionsIconLight} />
+        <Screen navButtonProps={navButtonProps}>
             <View style={s.test_container}>
                 <TestBtn text={'add to db'} onPress={addDbItem} />
                 <TestBtn text={'get db item'} onPress={getDbItem} />

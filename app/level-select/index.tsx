@@ -1,3 +1,4 @@
+import { ScreenTitle } from '@/components/ScreenTitle';
 import { useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
 import { View } from 'react-native';
@@ -7,7 +8,6 @@ import { DeckSelectionContainer } from '@/components/DeckSelectionContainer';
 import { LevelSelectionContainer } from '@/components/LevelSelectionContainer';
 import { MenuButton } from '@/components/MenuButton';
 import { Screen } from '@/components/Screen';
-import { ScreenHeader } from '@/components/ScreenHeader';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useTranslations } from '@/utils/translations/useTranslations';
@@ -32,17 +32,18 @@ const LevelSelectScreen = (): ReactElement => {
         router.replace(ScreenName.Greeting);
     };
 
+    const navButtonProps = {
+        navLeft: handleGoBack,
+        navLeftIcon: assets.buttons.backIconDark,
+        navRight: handleStartGame,
+        navRightIcon,
+    };
+
     return (
-        <Screen darkScreen>
+        <Screen darkScreen navButtonProps={navButtonProps}>
             <View style={s.select_screen_container}>
                 <View style={s.select_header}>
-                    <ScreenHeader
-                        title={t('level_select')}
-                        navLeft={handleGoBack}
-                        navLeftIcon={assets.buttons.backIconDark}
-                        navRight={handleStartGame}
-                        navRightIcon={navRightIcon}
-                    />
+                    <ScreenTitle title={t('level_select')} />
                     <View style={s.selections}>
                         <MenuButton chosen={menuChoice} onPress={(): void => setMenuChoice(true)} titleKey={'level'} />
                         <MenuButton chosen={!menuChoice} onPress={(): void => setMenuChoice(false)} titleKey={'deck'} />

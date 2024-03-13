@@ -7,5 +7,4 @@ export default StyleSheet.create({
         height: getResponsiveHeight(60),
         justifyContent: 'space-evenly',
     },
-    start_screen: {},
 });

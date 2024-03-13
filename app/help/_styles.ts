@@ -13,7 +13,4 @@ export default StyleSheet.create({
         position: 'absolute',
         width: '100%',
     },
-    help_screen_screen: {
-        width: '100%',
-    },
 });

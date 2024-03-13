@@ -12,10 +12,6 @@ export default StyleSheet.create({
         color: color.light_blue,
         fontSize: 30,
     },
-    options_screen: {
-        alignItems: 'center',
-        width: '100%',
-    },
     options_screen_message: {
         color: color.white,
         fontSize: 60,

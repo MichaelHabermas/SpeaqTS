@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { border, centered } from '@/styles/styles';
+import { centered } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
 const { color, baseUnit } = defaultTheme;
@@ -19,9 +19,6 @@ export default StyleSheet.create({
     test_container: {
         gap: 10,
         marginTop: 100,
-    },
-    test_screen: {
-        // ...border(),
     },
     text: {
         fontSize: baseUnit * 3,

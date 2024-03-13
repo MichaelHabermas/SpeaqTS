@@ -5,7 +5,6 @@ import s from './_styles';
 import { assets } from '@/assets';
 import { ButtonMain } from '@/components/ButtonMain';
 import { Screen } from '@/components/Screen';
-import { ScreenHeader } from '@/components/ScreenHeader';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
 
@@ -19,15 +18,15 @@ const StartScreen = (): ReactElement => {
     const showTestButton = process.env.NODE_ENV === 'development';
     const handleTestPress = (): void => router.replace(Test);
 
-    return (
-        <Screen style={s.start_screen}>
-            <ScreenHeader
-                navLeft={(): void => router.replace(OptionsReset)}
-                navLeftIcon={assets.buttons.optionsIconLight}
-                // navRight={(): void => router.replace("THE STORE")}
-                navRightIcon={assets.buttons.shopIconLight}
-            />
+    const navButtonProps = {
+        navLeft: (): void => router.replace(OptionsReset),
+        navLeftIcon: assets.buttons.optionsIconLight,
+        // navRight: (): void => router.replace("THE STORE"),
+        navRightIcon: assets.buttons.shopIconLight,
+    };
 
+    return (
+        <Screen navButtonProps={navButtonProps}>
             <View style={s.container}>
                 <Image source={assets.menuAssets.betaTitle} style={s.logo} />
                 <ButtonMain textKey={'start'} onPress={handleStartPress} />

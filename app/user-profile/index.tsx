@@ -7,7 +7,6 @@ import { ButtonMain } from '@/components/ButtonMain';
 import { GenderModal } from '@/components/GenderModal';
 import { GenderOptions } from '@/components/GenderOptions';
 import { Screen } from '@/components/Screen';
-import { ScreenHeader } from '@/components/ScreenHeader';
 import { VerticalSelector } from '@/components/VerticalSelector';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { defaultUserProfile } from '@/contexts/appContext/defaultAppData';
@@ -62,11 +61,14 @@ const UserProfileScreen = (): ReactElement => {
         setTempUserProfile((prev) => ({ ...prev, languageToLearn: newLangToLearn }));
     };
 
-    return (
-        <Screen darkScreen>
-            <GenderModal isModalVisible={isModalVisible} setIsModalVisible={setIsModalVisible} />
-            <ScreenHeader navLeft={resetToStartScreen} navLeftIcon={assets.buttons.backIconDark} title={t('user_profile')} />
+    const navButtonProps = {
+        navLeft: resetToStartScreen,
+        navLeftIcon: assets.buttons.backIconDark,
+    };
 
+    return (
+        <Screen darkScreen navButtonProps={navButtonProps}>
+            <GenderModal isModalVisible={isModalVisible} setIsModalVisible={setIsModalVisible} />
             <View style={s.options_container}>
                 <GenderOptions
                     isUserFemale={isUserFemale}

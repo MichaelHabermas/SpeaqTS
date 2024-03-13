@@ -29,7 +29,7 @@ const GameOverScreen = (): ReactElement => {
     const currentGameLevel: IGameLevel | undefined = levelOptions.find(({ level }) => Number(level) === currLevel);
 
     return (
-        <Screen darkScreen>
+        <Screen darkScreen navButtonProps={{}}>
             <View style={s.game_over_info_container}>
                 <View style={s.banner_container}>
                     <Image source={assets.menuAssets.blueBanner} style={s.blue_banner} />

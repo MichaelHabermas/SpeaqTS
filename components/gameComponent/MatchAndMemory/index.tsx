@@ -6,7 +6,6 @@ import { assets } from '@/assets';
 import { CommencementModal } from '@/components/speechBubbles/CommencementModal';
 import { GameCardsContainer } from '@/components/GameCardsContainer';
 import { Screen } from '@/components/Screen';
-import { ScreenHeader } from '@/components/ScreenHeader';
 import { SpeechBubble } from '@/components/speechBubbles/SpeechBubble';
 import { StreakTracker } from '@/components/StreakTracker';
 import { closers } from '@/data/incidentals/closers';
@@ -36,15 +35,16 @@ const MatchAndMemory = (): ReactElement => {
         handleNavButtonTap(ScreenName.Options);
     };
 
+    const navButtonProps = {
+        navLeft: handleOptionsBtn,
+        navLeftIcon: assets.buttons.optionsIconLight,
+        navRight: handleHelpBtn,
+        navRightIcon: assets.buttons.helpIconLight,
+    };
+
     return (
-        <Screen style={s.screen}>
+        <Screen navButtonProps={navButtonProps}>
             {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>}
-            <ScreenHeader
-                navLeft={handleOptionsBtn}
-                navLeftIcon={assets.buttons.optionsIconLight}
-                navRight={handleHelpBtn}
-                navRightIcon={assets.buttons.helpIconLight}
-            />
             <StreakTracker />
             <View style={s.view}>
                 <GameCardsContainer handleCardTap={handleCardTap} />

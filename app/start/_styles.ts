@@ -15,5 +15,4 @@ export default StyleSheet.create({
         resizeMode: 'contain',
         width: imageWidth,
     },
-    start_screen: {},
 });

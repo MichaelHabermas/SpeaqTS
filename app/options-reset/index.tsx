@@ -1,7 +1,7 @@
 import { assets } from '@/assets';
 import { OptionsButton } from '@/components/OptionsButton';
 import { Screen } from '@/components/Screen';
-import { ScreenHeader } from '@/components/ScreenHeader';
+import { ScreenTitle } from '@/components/ScreenTitle';
 import AppText from '@/components/Text';
 import { VerticalSelector } from '@/components/VerticalSelector';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
@@ -41,13 +41,14 @@ const OptionsResetScreen = (): ReactElement => {
         updateUserProfile({ userLanguage: newUserLang });
     }, 200);
 
+    const navButtonProps = {
+        navLeft: (): void => router.replace(ScreenName.Start),
+        navLeftIcon: assets.buttons.backIconDark,
+    };
+
     return (
-        <Screen darkScreen style={s.options_screen}>
-            <ScreenHeader
-                navLeft={(): void => router.replace(ScreenName.Start)}
-                navLeftIcon={assets.buttons.backIconDark}
-                title={t('options.options')}
-            />
+        <Screen darkScreen navButtonProps={navButtonProps}>
+            <ScreenTitle title={t('options.options')} />
             <VerticalSelector labelKey={'user_language'} scrollOptions={scrollOptions} update={handleUpdate} initialItem={initialItem} />
             <AppText style={s.message}>{t('options.reset_profile')}</AppText>
             <AppText style={s.sub_message}>{t('options.reset_profile_warning')}</AppText>
