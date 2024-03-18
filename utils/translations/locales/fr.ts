@@ -24,9 +24,9 @@ export const fr: TranslationType = {
     help: 'Aide',
     learning: 'Apprentissage',
     level: 'Niveau',
-    level_select: 'Sélection de niveau',
+    level_select: 'Sélection De Niveau',
     male: 'Homme',
-    next_level: 'Niveau suivant',
+    next_level: 'Niveau Suivant',
     options: {
         all_progress_lost: 'tous les progrès de cette session seront perdus',
         exit: 'SORTIE',
@@ -45,5 +45,5 @@ export const fr: TranslationType = {
     test_connections: 'TEST Cons',
     unlock_levels: 'Débloquer les niveaux',
     user_language: "Langue de l'utilisateur",
-    user_profile: "Profil de l'utilisateur",
+    user_profile: "Profil De L'utilisateur",
 };

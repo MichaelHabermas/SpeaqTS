@@ -5,21 +5,32 @@ import { palette } from './palette';
 type Color = Record<string, ColorValue>;
 
 interface ISize {
+    XS: number;
     S: number;
     M: number;
     L: number;
     XL: number;
+    XXL: number;
 }
 
 export interface ITheme {
     color: Color;
     gradients: Record<string, string[]>;
-    baseUnit: 10;
+    baseUnit: number;
     spacing: ISize;
     font: ISize;
 }
 
-const baseUnit = 10;
+const baseUnit = 12;
+
+const baseSizes: ISize = {
+    XS: baseUnit,
+    S: baseUnit * 1.5,
+    M: baseUnit * 2,
+    L: baseUnit * 3,
+    XL: baseUnit * 3.5,
+    XXL: baseUnit * 4.5,
+};
 
 export const defaultTheme: ITheme = {
     color: {
@@ -40,18 +51,8 @@ export const defaultTheme: ITheme = {
         main_button_gradient: [palette.paris_daisy_yellow, palette.elphaba_green] as string[],
     },
     baseUnit,
-    spacing: {
-        S: baseUnit * 1.5, // currently unused, need?
-        M: baseUnit * 2,
-        L: baseUnit * 3, // currently unused, need?
-        XL: baseUnit * 5,
-    },
-    font: {
-        S: baseUnit * 1.5, // currently unused, need?
-        M: baseUnit * 2, // currently unused, need?
-        L: baseUnit * 3,
-        XL: baseUnit * 5,
-    },
+    spacing: { ...baseSizes },
+    font: { ...baseSizes },
 } as const;
 
 // this can be modified to include more themes in the future

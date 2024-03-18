@@ -8,13 +8,18 @@ import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { Language } from '@/ts/enums/Language';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { getKeyByValue } from '@/ts/types/utils';
-import { appLanguageOptions, CHOOSE_OPTION_TRANSLATION_KEY } from '@/utils/constants';
+import { appLanguageOptions, CHOOSE_OPTION_TRANSLATION_KEY, WINDOW_WIDTH } from '@/utils/constants';
 import { appLanguageNamesMap } from '@/utils/LanguageNamesMaps';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { useRouter } from 'expo-router';
 import { throttle } from 'lodash';
 import { ReactElement } from 'react';
-import s from './_styles';
+import { StyleSheet, View } from 'react-native';
+
+import { border, centered, transparentTextShadow } from '@/styles/styles';
+import { defaultTheme } from '@/styles/themes';
+
+const { color, font } = defaultTheme;
 
 const OptionsResetScreen = (): ReactElement => {
     const { t } = useTranslations();
@@ -46,15 +51,61 @@ const OptionsResetScreen = (): ReactElement => {
         navLeftIcon: assets.buttons.backIconDark,
     };
 
+    console.log('ww', WINDOW_WIDTH);
+
     return (
         <Screen darkScreen navButtonProps={navButtonProps}>
             <ScreenTitle title={t('options.options')} />
-            <VerticalSelector labelKey={'user_language'} scrollOptions={scrollOptions} update={handleUpdate} initialItem={initialItem} />
-            <AppText style={s.message}>{t('options.reset_profile')}</AppText>
-            <AppText style={s.sub_message}>{t('options.reset_profile_warning')}</AppText>
-            <OptionsButton onPress={handleReset} style={s.button_text} textKey={'reset'} />
+            <View style={s.screen_container}>
+                <VerticalSelector
+                    labelKey={'user_language'}
+                    scrollOptions={scrollOptions}
+                    update={handleUpdate}
+                    initialItem={initialItem}
+                />
+                <View style={[s.center, s.messages]}>
+                    <AppText style={s.message}>{t('options.reset_profile')}</AppText>
+                    <AppText style={s.sub_message}>{t('options.reset_profile_warning')}</AppText>
+                </View>
+                <View style={s.center}>
+                    <OptionsButton onPress={handleReset} style={s.button_text} textKey={'reset'} />
+                </View>
+            </View>
         </Screen>
     );
 };
 
 export default OptionsResetScreen;
+
+const s = StyleSheet.create({
+    button_text: {
+        ...centered,
+        ...transparentTextShadow,
+        color: color.light_blue,
+    },
+    center: {
+        alignItems: 'center',
+    },
+    message: {
+        ...border(color.gold, 1),
+        color: color.white,
+        fontSize: font.S,
+        lineHeight: 30,
+        overflow: 'visible',
+        textAlign: 'center',
+        textAlignVertical: 'center',
+    },
+    messages: {
+        gap: 10,
+    },
+    screen_container: {
+        flex: 1,
+        justifyContent: 'space-evenly',
+    },
+    sub_message: {
+        color: color.gold,
+        textAlign: 'center',
+        textAlignVertical: 'center',
+        width: '90%',
+    },
+});

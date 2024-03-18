@@ -1,3 +1,4 @@
+import { ScreenTitle } from '@/components/ScreenTitle';
 import { useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
 import { View } from 'react-native';
@@ -18,13 +19,18 @@ import { CHOOSE_OPTION_TRANSLATION_KEY, LanguageLearningOptionsType, LanguageLea
 import { languageLearningNamesMap } from '@/utils/LanguageNamesMaps';
 import { useTranslations } from '@/utils/translations/useTranslations';
 
+const defaultTempUserProfile: Partial<IUserProfile> = {
+    userGender: defaultUserProfile.userGender,
+    languageToLearn: defaultUserProfile.languageToLearn,
+};
+
 const UserProfileScreen = (): ReactElement => {
     const { t } = useTranslations();
     const router = useRouter();
     const { updateUserProfile, resetLevelOptions } = useAppContext();
 
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
-    const [tempUserProfile, setTempUserProfile] = useState<IUserProfile>(defaultUserProfile);
+    const [tempUserProfile, setTempUserProfile] = useState<Partial<IUserProfile>>(defaultTempUserProfile);
 
     const isUserFemale: boolean = tempUserProfile.userGender === Gender.Female;
     const scrollOptions: Array<LanguageLearningOptionsType | string> = LanguageLearningScrollOptions.map(
@@ -48,7 +54,7 @@ const UserProfileScreen = (): ReactElement => {
     };
 
     const resetToStartScreen = (): void => {
-        router.dismissAll();
+        router.replace(ScreenName.Start);
     };
 
     const handleLanguageToLearnUpdate = (item: LanguageLearningOptionsType | string): void => {
@@ -68,6 +74,7 @@ const UserProfileScreen = (): ReactElement => {
 
     return (
         <Screen darkScreen navButtonProps={navButtonProps}>
+            <ScreenTitle title={t('user_profile')} />
             <GenderModal isModalVisible={isModalVisible} setIsModalVisible={setIsModalVisible} />
             <View style={s.options_container}>
                 <GenderOptions

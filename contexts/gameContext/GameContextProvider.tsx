@@ -1,3 +1,4 @@
+import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 import { createContext, Dispatch, ReactElement, SetStateAction, useContext, useEffect, useState } from 'react';
 import { IGameContext } from './IGameContext';
 import { useAppContext } from '../appContext/AppContextProvider';
@@ -22,6 +23,7 @@ const useProvideGame = (): IGameContext => {
     const router = useRouter();
 
     const { appData, updateLevel, levelOptions } = useAppContext();
+    const { isAudioCleared } = useAudioContext();
 
     const { userProfile, gameSettings, levels } = appData;
     const { currentDeckName, currentLevel } = gameSettings;
@@ -67,8 +69,9 @@ const useProvideGame = (): IGameContext => {
     };
 
     const handleCardTap = (cardText: string): void => {
-        // prevents over-selecting cards
-        if (streak <= 0) {
+        // prevents over-selecting cards, or from rushing ahead of the audio
+        // TODO: consider stopping the audio prematurely on tap
+        if (streak <= 0 || !isAudioCleared) {
             return;
         }
 
@@ -159,7 +162,7 @@ const useProvideGame = (): IGameContext => {
 
         setRequests(cumulativeRequests);
     };
-    
+
     // ??
     const updateLevelRequests = (): void => {
         if (isChallengeLevel) {
@@ -194,7 +197,7 @@ const useProvideGame = (): IGameContext => {
         endCurrentGamePlay();
     }, [isClosersOpen]);
 
-    return { 
+    return {
         currentDeck,
         setCurrentGameDeck,
         streak,

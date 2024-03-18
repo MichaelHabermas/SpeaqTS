@@ -1,9 +1,10 @@
+import { WINDOW_WIDTH } from '@/utils/constants';
 import { getResponsiveWidth } from '@/utils/responsive';
 import { ColorValue, ImageStyle, Platform, TextStyle, ViewStyle } from 'react-native';
 
 import { defaultTheme } from './themes';
 
-const { baseUnit, color } = defaultTheme;
+const { baseUnit, color, font } = defaultTheme;
 
 export type StyleSheetTypes = ViewStyle | TextStyle | ImageStyle;
 
@@ -29,7 +30,7 @@ export const flexCentered: StyleSheetTypes = {
     flex: 1,
 };
 
-export const usableScreenWidth = getResponsiveWidth(100) - 40;
+export const usableScreenWidth = WINDOW_WIDTH - (WINDOW_WIDTH > 420 ? 40 : 20);
 
 export const fullSize: StyleSheetTypes = {
     height: '100%',
@@ -89,6 +90,9 @@ export const baseContainer: StyleSheetTypes = {
     marginBottom: baseUnit, // TODO: remove all margins
     width: '100%',
 };
+
+export const biggerThan = (breakPoint: number, smallerSize: number = font.M, biggerSize: number = font.L): number =>
+    WINDOW_WIDTH > breakPoint ? biggerSize : smallerSize;
 
 // TODO: fix all these with Constants?
 export const platformBottom: number = Platform.OS === OS.iOS ? -35 : 0;

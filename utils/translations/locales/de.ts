@@ -24,7 +24,7 @@ export const de: TranslationType = {
     help: 'Hilfe',
     learning: 'Lernen',
     level: 'Niveau',
-    level_select: 'Niveau auswählen',
+    level_select: 'Niveau Auswählen',
     male: 'Männlich',
     next_level: 'Nächstes Niveau',
     options: {

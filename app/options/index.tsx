@@ -8,6 +8,7 @@ import { Screen } from '@/components/Screen';
 import AppText from '@/components/Text';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useTranslations } from '@/utils/translations/useTranslations';
+import { View } from 'react-native';
 
 const OptionsScreen = (): ReactElement => {
     const { t } = useTranslations();
@@ -20,10 +21,14 @@ const OptionsScreen = (): ReactElement => {
 
     return (
         <Screen darkScreen navButtonProps={navButtonProps}>
-            <ScreenTitle title={t('options.options')} />
-            <AppText style={s.options_screen_message}>{t('options.exit_to_home')}</AppText>
-            <AppText style={s.options_screen_sub_message}>{t('options.all_progress_lost')}</AppText>
-            <OptionsButton onPress={(): void => router.replace(ScreenName.Start)} style={s.button_text} textKey={'options.exit'} />
+            <View>
+                <ScreenTitle title={t('options.options')} />
+                <View>
+                    <AppText style={s.options_screen_message}>{t('options.exit_to_home')}</AppText>
+                    <AppText style={s.options_screen_sub_message}>{t('options.all_progress_lost')}</AppText>
+                </View>
+                <OptionsButton onPress={(): void => router.replace(ScreenName.Start)} style={s.button_text} textKey={'options.exit'} />
+            </View>
         </Screen>
     );
 };

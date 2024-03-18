@@ -6,9 +6,9 @@ export const INIT_STREAK = 12;
 export const CHALLENGE_LEVEL_MULTIPLE = 5;
 export const LEVEL_MIN = 1;
 export const CHOOSE_OPTION_TRANSLATION_KEY = 'choose';
-export const WINDOW = Dimensions.get('window');
-export const WINDOW_WIDTH = WINDOW.width;
-export const WINDOW_HEIGHT = WINDOW.height;
+export const { width, height } = Dimensions.get('window');
+export const WINDOW_WIDTH = width;
+export const WINDOW_HEIGHT = height;
 
 export type LanguageLearningOptionsType =
     | Language.English

@@ -16,12 +16,10 @@ interface IAppText {
 }
 
 const AppText = (props: IAppText): ReactElement => {
-    const { children, fontFam = FontEnum.alfa, style, maxLines } = props;
-
-    const numberOfLines = maxLines ?? 3;
+    const { children, style, fontFam = FontEnum.alfa, maxLines = 0 } = props;
 
     return (
-        <Text numberOfLines={numberOfLines} style={[s.base_text, style, { fontFamily: fontFam }]}>
+        <Text numberOfLines={maxLines} style={[s.base_text, style, { fontFamily: fontFam }]}>
             {children}
         </Text>
     );
