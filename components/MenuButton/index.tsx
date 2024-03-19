@@ -1,6 +1,6 @@
 import { ReactElement } from 'react';
 import { Image, Pressable, View } from 'react-native';
-import AppText, { FontEnum } from '../Text';
+import { AppText, FontEnum } from '../AppText';
 
 import s from './styles';
 import { assets } from '@/assets';

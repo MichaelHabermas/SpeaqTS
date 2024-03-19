@@ -2,7 +2,7 @@ import { assets } from '@/assets';
 import { OptionsButton } from '@/components/OptionsButton';
 import { Screen } from '@/components/Screen';
 import { ScreenTitle } from '@/components/ScreenTitle';
-import AppText from '@/components/Text';
+import { AppText } from 'components/AppText';
 import { VerticalSelector } from '@/components/VerticalSelector';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { Language } from '@/ts/enums/Language';
@@ -15,11 +15,10 @@ import { useRouter } from 'expo-router';
 import { throttle } from 'lodash';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
-
 import { border, centered, transparentTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
-const { color, font } = defaultTheme;
+const { color, font, baseUnit } = defaultTheme;
 
 const OptionsResetScreen = (): ReactElement => {
     const { t } = useTranslations();
@@ -55,7 +54,7 @@ const OptionsResetScreen = (): ReactElement => {
 
     return (
         <Screen darkScreen navButtonProps={navButtonProps}>
-            <ScreenTitle title={t('options.options')} />
+            <ScreenTitle title={t('options.options')} fontSize={baseUnit * 3} />
             <View style={s.screen_container}>
                 <VerticalSelector
                     labelKey={'user_language'}
@@ -87,7 +86,6 @@ const s = StyleSheet.create({
         alignItems: 'center',
     },
     message: {
-        ...border(color.gold, 1),
         color: color.white,
         fontSize: font.S,
         lineHeight: 30,

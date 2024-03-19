@@ -5,7 +5,7 @@ import s from './_styles';
 import { assets } from '@/assets';
 import { OptionsButton } from '@/components/OptionsButton';
 import { Screen } from '@/components/Screen';
-import AppText from '@/components/Text';
+import { AppText } from 'components/AppText';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { View } from 'react-native';

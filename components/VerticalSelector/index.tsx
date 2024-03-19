@@ -1,7 +1,7 @@
 import { ReactElement } from 'react';
 import { View } from 'react-native';
 import s from './styles';
-import AppText, { FontEnum } from '@/components/Text';
+import { AppText, FontEnum } from 'components/AppText';
 import { StyleSheetTypes } from '@/styles/styles';
 import { TranslationKey, useTranslations } from '@/utils/translations/useTranslations';
 import { VertScrollSelector } from '../VertScrollSelector';

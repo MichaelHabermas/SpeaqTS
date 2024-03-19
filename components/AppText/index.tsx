@@ -15,14 +15,12 @@ interface IAppText {
     style?: StyleSheetTypes | StyleSheetTypes[];
 }
 
-const AppText = (props: IAppText): ReactElement => {
+export const AppText = (props: IAppText): ReactElement => {
     const { children, style, fontFam = FontEnum.alfa, maxLines = 0 } = props;
 
     return (
-        <Text className='text-red-500 text-3xl' numberOfLines={maxLines} style={[s.base_text, style, { fontFamily: fontFam }]}>
+        <Text numberOfLines={maxLines} style={[s.base_text, style, { fontFamily: fontFam }]}>
             {children}
         </Text>
     );
 };
-
-export default AppText;

@@ -1,7 +1,7 @@
 import { ReactElement } from 'react';
 import { Modal, Pressable, View } from 'react-native';
 import s from './styles';
-import AppText from '@/components/Text';
+import { AppText } from 'components/AppText';
 import { useTranslations } from '@/utils/translations/useTranslations';
 
 interface IGenderModal {

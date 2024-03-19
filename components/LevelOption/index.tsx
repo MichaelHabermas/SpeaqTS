@@ -1,4 +1,4 @@
-import AppText from '@/components/Text';
+import { AppText } from 'components/AppText';
 import { ReactElement } from 'react';
 import { Pressable, View } from 'react-native';
 import s from './styles';

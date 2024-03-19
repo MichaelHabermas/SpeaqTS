@@ -1,9 +1,7 @@
-import { getTitleFontSize } from '@/styles/getTitleFontSize';
 import { StyleSheet } from 'react-native';
-
 import { defaultTheme } from '@/styles/themes';
 
-const { color } = defaultTheme;
+const { color, font } = defaultTheme;
 
 export default StyleSheet.create({
     language_field: {
@@ -14,6 +12,6 @@ export default StyleSheet.create({
     },
     option_text: {
         color: color.white,
-        fontSize: getTitleFontSize(),
+        fontSize: font.L,
     },
 });

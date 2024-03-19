@@ -1,5 +1,5 @@
 import { ScreenTitle } from '@/components/ScreenTitle';
-import AppText from '@/components/Text';
+import { AppText } from 'components/AppText';
 import { useRouter } from 'expo-router';
 import { ReactElement } from 'react';
 import s from './_styles';

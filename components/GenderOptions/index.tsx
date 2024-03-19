@@ -3,7 +3,7 @@ import { ReactElement } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import s from './styles';
 import { assets } from '@/assets';
-import AppText, { FontEnum } from '@/components/Text';
+import { AppText, FontEnum } from 'components/AppText';
 import { Gender } from '@/ts/enums/Gender';
 import { useTranslations } from '@/utils/translations/useTranslations';
 

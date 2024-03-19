@@ -1,6 +1,6 @@
 import { ReactElement, useEffect } from 'react';
 import { Image, Pressable, View } from 'react-native';
-import AppText from '../../Text';
+import { AppText } from '../../AppText';
 import s from './styles';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { StyleSheetTypes } from '@/styles/styles';

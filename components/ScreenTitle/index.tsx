@@ -3,9 +3,9 @@ import { getTitleFontSize } from '@/styles/getTitleFontSize';
 import { WINDOW_WIDTH } from '@/utils/constants';
 import { ReactElement } from 'react';
 import { Platform, StyleSheet } from 'react-native';
-import AppText, { FontEnum } from '../Text';
+import { AppText, FontEnum } from '../AppText';
 import { maxNavBtnSize } from '@/components/NavButton/styles';
-import { OS, usableScreenWidth } from '@/styles/styles';
+import { border, OS, usableScreenWidth } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
 const { baseUnit, color } = defaultTheme;
@@ -15,7 +15,7 @@ const labelContainerWidth = usableScreenWidth - doubleNavBtnWidth - (WINDOW_WIDT
 const s = StyleSheet.create({
     header_text: {
         alignSelf: 'center',
-        // color: color.gold,
+        color: color.gold,
         minHeight: maxNavBtnSize,
         width: labelContainerWidth,
     },
@@ -23,10 +23,11 @@ const s = StyleSheet.create({
 
 interface IScreenTitle {
     title: string;
+    fontSize?: number;
 }
 
 export const ScreenTitle = (props: IScreenTitle): ReactElement => {
-    const { title } = props;
+    const { title, fontSize } = props;
     const { userProfile } = useAppContext();
 
     const titleWords = title.split(' ');
@@ -42,10 +43,10 @@ export const ScreenTitle = (props: IScreenTitle): ReactElement => {
 
     const textStyle = {
         ...s.header_text,
-        // fontSize: getTitleFontSize(userProfile.userLanguage),
-        lineHeight: multiLine ? baseUnit * 2 : undefined,
+        fontSize: fontSize ?? getTitleFontSize(userProfile.userLanguage),
+        lineHeight: multiLine ? 45 : undefined,
         paddingTop: topPadding(),
-        marginTop: isIOS ? -15 : undefined,
+        marginTop: isIOS && multiLine ? 0 : undefined,
     };
 
     return (

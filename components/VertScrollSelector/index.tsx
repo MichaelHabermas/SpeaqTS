@@ -1,4 +1,4 @@
-import AppText from '@/components/Text';
+import { AppText } from 'components/AppText';
 import { ITEM_WIDTH } from '@/components/VertScrollSelector/constants';
 import { ReactElement } from 'react';
 import { FlatList, Image, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native';

@@ -1,6 +1,6 @@
 import { ReactElement } from 'react';
 import { Pressable, View } from 'react-native';
-import AppText from '../Text';
+import { AppText } from '../AppText';
 import s from './styles';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { Deck } from '@/ts/enums/Deck';

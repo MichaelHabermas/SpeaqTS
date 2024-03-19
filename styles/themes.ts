@@ -13,15 +13,15 @@ interface ISize {
     XXL: number;
 }
 
+const baseUnit = 12;
+
 export interface ITheme {
     color: Color;
     gradients: Record<string, string[]>;
-    baseUnit: number;
+    baseUnit: typeof baseUnit;
     spacing: ISize;
     font: ISize;
 }
-
-const baseUnit = 12;
 
 const baseSizes: ISize = {
     XS: baseUnit,
