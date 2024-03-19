@@ -15,7 +15,7 @@ const labelContainerWidth = usableScreenWidth - doubleNavBtnWidth - (WINDOW_WIDT
 const s = StyleSheet.create({
     header_text: {
         alignSelf: 'center',
-        color: color.gold,
+        // color: color.gold,
         minHeight: maxNavBtnSize,
         width: labelContainerWidth,
     },
@@ -42,7 +42,7 @@ export const ScreenTitle = (props: IScreenTitle): ReactElement => {
 
     const textStyle = {
         ...s.header_text,
-        fontSize: getTitleFontSize(userProfile.userLanguage),
+        // fontSize: getTitleFontSize(userProfile.userLanguage),
         lineHeight: multiLine ? baseUnit * 2 : undefined,
         paddingTop: topPadding(),
         marginTop: isIOS ? -15 : undefined,

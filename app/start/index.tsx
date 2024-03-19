@@ -30,7 +30,7 @@ const StartScreen = (): ReactElement => {
             <View style={s.container}>
                 <Image source={assets.menuAssets.betaTitle} style={s.logo} />
                 <ButtonMain textKey={'start'} onPress={handleStartPress} />
-                {/* {showTestButton && <ButtonMain textKey={'test'} onPress={handleTestPress} />} */}
+                {showTestButton && <ButtonMain textKey={'test'} onPress={handleTestPress} />}
             </View>
         </Screen>
     );

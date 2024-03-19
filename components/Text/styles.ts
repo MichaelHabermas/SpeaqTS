@@ -5,7 +5,7 @@ const { color } = defaultTheme;
 
 export default StyleSheet.create({
     base_text: {
-        color: color.white,
+        // color: color.white,
         textAlign: 'center',
         textAlignVertical: 'center',
         textShadowColor: 'rgba(0, 0, 0, 0.25)',

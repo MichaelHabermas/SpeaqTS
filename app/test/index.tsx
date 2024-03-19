@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
-import { Text, TouchableHighlight, View } from 'react-native';
+import { Button, Text, TouchableHighlight, View } from 'react-native';
 import s from '@/app/test/_styles';
 import { assets } from '@/assets';
 import { Screen } from '@/components/Screen';
@@ -87,26 +87,28 @@ const TestScreen = (): ReactElement => {
         navLeftIcon: assets.buttons.optionsIconLight,
     };
 
-    return (
-        <Screen navButtonProps={navButtonProps}>
-            <View style={s.test_container}>
-                <TestBtn text={'add to db'} onPress={addDbItem} />
-                <TestBtn text={'get db item'} onPress={getDbItem} />
-                <TestBtn text={'delete db item'} onPress={deleteItem} />
-                <TestBtn text={'get local db entries'} onPress={getDbEntries} />
-
-                <TestBtn text={'add to cache'} onPress={addCacheItem} />
-                <TestBtn text={'get cache item'} onPress={getCacheItem} />
-                <TestBtn text={'get cache entries'} onPress={getCacheEntries} />
-
-                <TestBtn text={'audio test'} onPress={handleTestPlay} />
-                <AppText>{audioErrorMessage}</AppText>
-                <TestBtn text={'test connections'} onPress={handleTestConnection} />
-                <AppText>{testConnectionResponse}</AppText>
-                <TestBtn text={'unlock levels'} onPress={unlockAllLevelOptions} />
-            </View>
-        </Screen>
-    );
+    return <Text className='bg-red-700'>'Helloooo'</Text>;
+    // return (
+    //     // <Screen navButtonProps={navButtonProps}>
+    //         {/*<View style={s.test_container}>*/}
+    //         <Text className='bg-red-700'>'Helloooo'</Text>
+    //         {/*<TestBtn text={'add to db'} onPress={addDbItem} />*/}
+    //         {/*<TestBtn text={'get db item'} onPress={getDbItem} />*/}
+    //         {/*<TestBtn text={'delete db item'} onPress={deleteItem} />*/}
+    //         {/*<TestBtn text={'get local db entries'} onPress={getDbEntries} />*/}
+    //
+    //         {/*<TestBtn text={'add to cache'} onPress={addCacheItem} />*/}
+    //         {/*<TestBtn text={'get cache item'} onPress={getCacheItem} />*/}
+    //         {/*<TestBtn text={'get cache entries'} onPress={getCacheEntries} />*/}
+    //
+    //         {/*<TestBtn text={'audio test'} onPress={handleTestPlay} />*/}
+    //         {/*<AppText>{audioErrorMessage}</AppText>*/}
+    //         {/*<TestBtn text={'test connections'} onPress={handleTestConnection} />*/}
+    //         {/*<AppText>{testConnectionResponse}</AppText>*/}
+    //         {/*<TestBtn text={'unlock levels'} onPress={unlockAllLevelOptions} />*/}
+    //         {/*</View>*/}
+    //     // </Screen>
+    // );
 };
 
 export default TestScreen;

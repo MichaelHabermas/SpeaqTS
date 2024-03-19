@@ -19,7 +19,7 @@ const AppText = (props: IAppText): ReactElement => {
     const { children, style, fontFam = FontEnum.alfa, maxLines = 0 } = props;
 
     return (
-        <Text numberOfLines={maxLines} style={[s.base_text, style, { fontFamily: fontFam }]}>
+        <Text className='text-red-500 text-3xl' numberOfLines={maxLines} style={[s.base_text, style, { fontFamily: fontFam }]}>
             {children}
         </Text>
     );
