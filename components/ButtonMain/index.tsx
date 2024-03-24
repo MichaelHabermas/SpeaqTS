@@ -37,7 +37,6 @@ const s = StyleSheet.create({
         width: WINDOW_WIDTH < 500 ? '70%' : '50%',
     },
     main_button: {
-        // ...baseShadow(), // iOS
         ...centered,
         borderRadius: baseUnit / 2,
         width: '100%',
@@ -45,7 +44,6 @@ const s = StyleSheet.create({
     text: {
         ...transparentTextShadow,
         color: color.light_blue,
-        // fontSize: baseUnit * 2,
         fontSize: getResponsiveFontSize(3, 0.1),
         paddingBottom: 4,
         paddingHorizontal: baseUnit,

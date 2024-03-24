@@ -7,7 +7,6 @@ import { ScreenName } from '@/ts/enums/ScreenName';
 import { useFonts } from 'expo-font';
 import { Redirect, SplashScreen } from 'expo-router';
 import { ReactElement, useCallback } from 'react';
-import { WINDOW_WIDTH } from '@/utils/constants';
 
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
@@ -31,8 +30,6 @@ const App = (): ReactElement => {
     if ((!fontsLoaded && !fontError) || !assets?.menuAssets?.screenBGOverlay) {
         return <AppLoading />;
     }
-
-    console.log('WINDOW_WIDTH', WINDOW_WIDTH);
 
     return <Redirect href={ScreenName.Start} />;
 };

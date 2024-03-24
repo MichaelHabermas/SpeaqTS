@@ -1,4 +1,7 @@
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from '@/utils/constants';
+import { defaultTheme } from '@/styles/themes';
+
+const { baseUnit } = defaultTheme;
 
 export const deviceSize = {
     isSmallPhone: WINDOW_WIDTH < 350,
@@ -23,3 +26,18 @@ export const getResponsiveWidth = (percentOfScreenWidth: number): number => {
     }
     throw new Error('Invalid Percentage input.');
 };
+
+export const fontSize = (): number => {
+    if (deviceSize.isTablet) {
+        return baseUnit * 3;
+    } else if (deviceSize.isMedPhone) {
+        return baseUnit * 1.8;
+    } else if (deviceSize.isSmallPhone) {
+        return baseUnit * 1.6;
+    } else {
+        return baseUnit * 1.6;
+    }
+};
+
+const multiplier: number = 0.2;
+export const lineHeight: number = fontSize() + (fontSize() * multiplier);
