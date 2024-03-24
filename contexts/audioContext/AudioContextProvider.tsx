@@ -73,7 +73,6 @@ const useProvideAudio = (): IAudioContext => {
         const localAudio: string | null = await audioCache.get(hashedKey);
 
         if (localAudio) {
-            console.log('got audio locally.');
             return localAudio;
         }
 
@@ -153,10 +152,6 @@ const useProvideAudio = (): IAudioContext => {
             }
         }
     }, [sound, audioQueue, shouldPlayNextAudio]);
-
-    useEffect(() => {
-        console.log('aq:', audioQueue);
-    }, [audioQueue]);
 
     return { handlePlayAudio, isAudioCleared, testAudioConnection };
 };

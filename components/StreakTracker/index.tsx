@@ -1,9 +1,14 @@
 import { ReactElement } from 'react';
-import { View } from 'react-native';
 import { AppText } from '../AppText';
-import s from './styles';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
+import { StyleSheet, View } from 'react-native';
+import { border , centered } from '@/styles/styles';
+import { defaultTheme } from '@/styles/themes';
+import { maxNavBtnSize } from '../NavButton/styles';
+import { WINDOW_WIDTH } from '@/utils/constants';
+
+const { color } = defaultTheme;
 
 export const StreakTracker = (): ReactElement => {
     const { t } = useTranslations();
@@ -19,3 +24,22 @@ export const StreakTracker = (): ReactElement => {
         </View>
     );
 };
+
+const s = StyleSheet.create({
+    streak_bubble: {
+        backgroundColor: color.red,
+        borderRadius: 100,
+        paddingHorizontal: 30,
+        paddingVertical: 5,
+    },
+    streak_container: {
+        // ...border(),
+        ...centered,
+        height: maxNavBtnSize,
+    },
+    streak_text: {
+        fontSize: WINDOW_WIDTH > 450 ? 35 : 25,
+        textAlign: 'center',
+        textAlignVertical: 'center',
+    },
+});

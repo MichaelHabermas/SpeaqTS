@@ -1,7 +1,7 @@
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
 import { ReactElement, useEffect, useLayoutEffect, useRef } from 'react';
-import { Animated, Pressable } from 'react-native';
-import s from './styles';
+import { Animated, Pressable , StyleSheet } from 'react-native';
+import { fullSize } from '@/styles/styles';
 import { assets } from '@/assets';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { AnimatedStyle } from '@/ts/types/AnimatedStyle';
@@ -78,3 +78,25 @@ export const GameCard = (props: IGameCardProps): ReactElement => {
         </Pressable>
     );
 };
+
+const s = StyleSheet.create({
+    game_card: {
+        // ...border(color.gold, 3),
+        ...fullSize,
+        backfaceVisibility: 'hidden',
+        // height: 200,
+        position: 'absolute',
+        // width: '100%',
+    },
+    hidden_card: {
+        opacity: 0,
+    },
+    pressable_container: {
+        // aspectRatio: .7,
+        // ...baseShadow(), // Why doesn't the Android shadow work here?
+        // height: '100%',
+        // height: 200,
+        // width: '30%',
+        // width: 100,
+    },
+});

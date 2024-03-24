@@ -18,7 +18,6 @@ export const getResponsiveFontSize = (fontSizeMultiplier: number = 2, scaleFacto
     // Adjust the baseFontSize and scaleFactor as needed
     const scaled = (WINDOW_WIDTH - 320) * scaleFactor;
     const adjustedFontSize = baseUnit * fontSizeMultiplier;
-    console.log(WINDOW_WIDTH, scaleFactor, scaled, adjustedFontSize);
     return adjustedFontSize + scaled;
 };
 /**

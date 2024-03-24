@@ -15,7 +15,7 @@ import { useRouter } from 'expo-router';
 import { throttle } from 'lodash';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { border, centered, transparentTextShadow } from '@/styles/styles';
+import { centered, transparentTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
 const { color, font, baseUnit } = defaultTheme;
@@ -49,8 +49,6 @@ const OptionsResetScreen = (): ReactElement => {
         navLeft: (): void => router.replace(ScreenName.Start),
         navLeftIcon: assets.buttons.backIconDark,
     };
-
-    console.log('ww', WINDOW_WIDTH);
 
     return (
         <Screen darkScreen navButtonProps={navButtonProps}>

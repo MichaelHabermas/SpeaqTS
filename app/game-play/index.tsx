@@ -1,6 +1,6 @@
 import { ReactElement } from 'react';
 import { ProvideGameContext } from '@/contexts/gameContext/GameContextProvider';
-import MatchAndMemory from '@/components/gameComponent/MatchAndMemory';
+import { MatchAndMemory } from '@/components/gameComponent/MatchAndMemory';
 import { Game } from '@/ts/enums/Game';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 

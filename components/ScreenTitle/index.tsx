@@ -5,10 +5,10 @@ import { ReactElement } from 'react';
 import { Platform, StyleSheet } from 'react-native';
 import { AppText, FontEnum } from '../AppText';
 import { maxNavBtnSize } from '@/components/NavButton/styles';
-import { border, OS, usableScreenWidth } from '@/styles/styles';
+import { OS, usableScreenWidth } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
-const { baseUnit, color } = defaultTheme;
+const { color } = defaultTheme;
 const doubleNavBtnWidth = maxNavBtnSize * 2;
 const labelContainerWidth = usableScreenWidth - doubleNavBtnWidth - (WINDOW_WIDTH > 400 ? 15 : 15);
 

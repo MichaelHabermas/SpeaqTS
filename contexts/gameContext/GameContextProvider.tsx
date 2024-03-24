@@ -29,6 +29,7 @@ const useProvideGame = (): IGameContext => {
     const { currentDeckName, currentLevel } = gameSettings;
     const { languageToLearn } = userProfile;
 
+    // TODO: we have a problem with navigation
     if (!currentDeckName || !currentLevel || !languageToLearn || !levels) {
         throw new Error('Game improperly set up');
     }

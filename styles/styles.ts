@@ -1,5 +1,4 @@
 import { WINDOW_WIDTH } from '@/utils/constants';
-import { getResponsiveWidth } from '@/utils/responsive';
 import { ColorValue, ImageStyle, Platform, TextStyle, ViewStyle } from 'react-native';
 
 import { defaultTheme } from './themes';
