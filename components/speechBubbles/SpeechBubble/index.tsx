@@ -36,7 +36,7 @@ export const SpeechBubble = (props: ISpeechBubbleProps): ReactElement => {
     const textStyle = (): StyleSheetTypes => {
         let style: StyleSheetTypes = {};
 
-        // do better
+        // TODO: do better
         if (viewText.length > 24) {
             style = { ...style, lineHeight };
         }

@@ -7,6 +7,8 @@ import { ScreenName } from '@/ts/enums/ScreenName';
 import { useFonts } from 'expo-font';
 import { Redirect, SplashScreen } from 'expo-router';
 import { ReactElement, useCallback } from 'react';
+import { useAssets } from 'expo-asset';
+import { imageAssetCacheList } from '@/assets/imageAssetCacheList';
 
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
@@ -17,7 +19,8 @@ const App = (): ReactElement => {
         BowlbyOneSC_400Regular: require('@/assets/fonts/BowlbyOneSC-Regular.ttf'),
     });
 
-    // TODO: preload assets with Assets.useAssets() ? 
+    // Preloads the image assets, does not need to be used directly
+    const [imageAssets, error] = useAssets(imageAssetCacheList);
 
     const onLayoutRootView = useCallback(async () => {
         if (fontsLoaded || fontError) {
