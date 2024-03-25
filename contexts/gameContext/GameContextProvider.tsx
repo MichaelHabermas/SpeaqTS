@@ -70,9 +70,12 @@ const useProvideGame = (): IGameContext => {
     };
 
     const handleCardTap = (cardText: string): void => {
-        // prevents over-selecting cards, or from rushing ahead of the audio
-        // TODO: consider stopping the audio prematurely on tap
-        if (streak <= 0 || !isAudioCleared) {
+        /**
+         * Prevents over-selecting cards, or from rushing ahead of the audio.
+         * TODO: consider stopping the audio prematurely on tap, or preventing progress until audio is done
+         * if (streak <= 0 || !isAudioCleared) {
+         */
+        if (streak <= 0) {
             return;
         }
 

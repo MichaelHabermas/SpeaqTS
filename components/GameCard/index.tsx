@@ -1,26 +1,24 @@
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
 import { ReactElement, useEffect, useLayoutEffect, useRef } from 'react';
 import { Animated, Pressable , StyleSheet } from 'react-native';
-import { border , fullSize } from '@/styles/styles';
+import { fullSize } from '@/styles/styles';
 import { assets } from '@/assets';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { AnimatedStyle } from '@/ts/types/AnimatedStyle';
-import { defaultTheme } from '@/styles/themes';
-import { get, max } from 'lodash';
 import { getResponsiveHeight } from '@/utils/responsive';
 import { maxNavBtnSize } from '../NavButton/styles';
 
-const { color } = defaultTheme;
+const cardHeight: number = (getResponsiveHeight(80) - maxNavBtnSize) * .22;
+const cardAspectRatio: number = 3 / 4;
 
 interface IGameCardProps {
     card: IGameCard;
-    handleCardTap: (cardText: string) => void;
 }
 
 export const GameCard = (props: IGameCardProps): ReactElement => {
-    const { card, handleCardTap } = props;
+    const { card } = props;
 
-    const { currentDeck } = useGameContext();
+    const { currentDeck, handleCardTap } = useGameContext();
 
     const flipAnimation = useRef(new Animated.Value(0)).current;
 
@@ -78,16 +76,18 @@ export const GameCard = (props: IGameCardProps): ReactElement => {
 
     return (
         <Pressable style={s.pressable_container} onPress={handleValidCardFlip}>
-            <Animated.Image style={flipToBackStyle} source={assets.cards.otherCards.cBack} />
+            <Animated.Image style={[flipToBackStyle, s.card_back]} source={assets.cards.otherCards.cBack} />
             <Animated.Image style={frontStyle} source={assets.cards.otherCards.cFront} />
             <Animated.Image style={frontStyle} source={card.image} />
         </Pressable>
     );
 };
 
-const cardHeight: number = (getResponsiveHeight(80) - maxNavBtnSize) * .22;
-
 const s = StyleSheet.create({
+    card_back: {
+        aspectRatio: cardAspectRatio,
+        height: cardHeight,
+    },
     game_card: {
         ...fullSize,
         backfaceVisibility: 'hidden',
@@ -98,7 +98,7 @@ const s = StyleSheet.create({
         opacity: 0,
     },
     pressable_container: {
-        aspectRatio: .75,
+        aspectRatio: cardAspectRatio,
         height: cardHeight,
         // ...baseShadow(), // Why doesn't the Android shadow work here?
     },

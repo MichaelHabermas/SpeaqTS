@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export const MatchAndMemory = (): ReactElement => {
     const router = useRouter();
-    const { speaker, streak, updateStars, setHelpClicks, handleCardTap, request, currCardToChoose, isClosersOpen, speechCount } =
+    const { speaker, streak, updateStars, setHelpClicks, request, currCardToChoose, isClosersOpen, speechCount } =
         useGameContext();
     const insets = useSafeAreaInsets();
 
@@ -49,7 +49,7 @@ export const MatchAndMemory = (): ReactElement => {
             {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>}
             <View style={[s.view, { height: WINDOW_HEIGHT - insets.bottom }]}>
                 <StreakTracker />
-                <GameCardsContainer handleCardTap={handleCardTap} />
+                <GameCardsContainer />
                 {currCardText ? (
                     <SpeechBubble speaker={speaker} speechCount={speechCount} speechBubbleText={gamePlayBubbleText}
                         isTappable />
@@ -63,7 +63,6 @@ export const MatchAndMemory = (): ReactElement => {
 
 const s = StyleSheet.create({
     view: {
-        // ...border(),
         alignItems: 'center',
         justifyContent: 'space-between',
     },
