@@ -27,7 +27,7 @@ export const getResponsiveWidth = (percentOfScreenWidth: number): number => {
     throw new Error('Invalid Percentage input.');
 };
 
-export const fontSize = (): number => {
+export const bubbleTextFontSize = (): number => {
     if (deviceSize.isTablet) {
         return baseUnit * 3;
     } else if (deviceSize.isMedPhone) {
@@ -40,4 +40,4 @@ export const fontSize = (): number => {
 };
 
 const multiplier: number = 0.2;
-export const lineHeight: number = fontSize() + (fontSize() * multiplier);
+export const lineHeight: number = bubbleTextFontSize() * multiplier + bubbleTextFontSize();

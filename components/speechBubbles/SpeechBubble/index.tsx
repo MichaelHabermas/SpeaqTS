@@ -8,7 +8,7 @@ import { ICharacter } from '@/ts/interfaces/ICharacter';
 import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
 import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
-import { fontSize, getResponsiveHeight, lineHeight } from '@/utils/responsive';
+import { bubbleTextFontSize, getResponsiveHeight, lineHeight } from '@/utils/responsive';
 
 const BUBBLE_TEXT_REPLACEMENT = '...'; // See about using an emoji?
 
@@ -66,11 +66,7 @@ export const SpeechBubble = (props: ISpeechBubbleProps): ReactElement => {
 
     return (
         <Pressable style={s.c} onPress={handleBubbleTap}>
-            <ImageBackground
-                imageStyle={[s.c_background_image, reverseStyle]}
-                style={s.c_background_view}
-                source={speaker.image}
-            >
+            <ImageBackground imageStyle={[s.c_background_image, reverseStyle]} style={s.c_background_view} source={speaker.image}>
                 <View style={s.c_text}>
                     <AppText style={[s.text, textStyle()]}>{viewText}</AppText>
                 </View>
@@ -84,7 +80,7 @@ const s = StyleSheet.create({
         height: getResponsiveHeight(20),
     },
     c_background_image: {
-        resizeMode: 'contain'
+        resizeMode: 'contain',
     },
     c_background_view: {
         aspectRatio: 2.41,
@@ -97,7 +93,7 @@ const s = StyleSheet.create({
         width: '95%',
     },
     text: {
-        fontSize: fontSize(),
+        fontSize: bubbleTextFontSize(),
         textAlign: 'center',
         textAlignVertical: 'center',
     },

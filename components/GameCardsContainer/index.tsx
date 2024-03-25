@@ -1,15 +1,10 @@
+import { cardGap, fullSize } from '@/styles/styles';
 import { ReactElement } from 'react';
 import { FlatList, StyleSheet } from 'react-native';
 import { GameCard } from '../GameCard';
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
-import { getResponsiveWidth } from '@/utils/responsive';
 
-interface IGameCardsContainer {
-    handleCardTap: (cardText: string) => void;
-}
-
-export const GameCardsContainer = (props: IGameCardsContainer): ReactElement => {
-    const { handleCardTap } = props;
+export const GameCardsContainer = (): ReactElement => {
     const { currentDeck } = useGameContext();
 
     return (
@@ -20,21 +15,18 @@ export const GameCardsContainer = (props: IGameCardsContainer): ReactElement => 
             contentContainerStyle={s.contentContainerStyle}
             columnWrapperStyle={s.columnWrapperStyle}
             scrollEnabled={false}
-            renderItem={({ item }): ReactElement => <GameCard card={item} handleCardTap={handleCardTap} />}
+            renderItem={({ item }): ReactElement => <GameCard card={item} />}
         />
     );
 };
-
-const cardGap = getResponsiveWidth(1);
 
 const s = StyleSheet.create({
     columnWrapperStyle: {
         gap: cardGap,
     },
     contentContainerStyle: {
+        ...fullSize,
         gap: cardGap,
-        height: '100%',
         justifyContent: 'center',
-        width: '100%',
     },
 });

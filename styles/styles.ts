@@ -1,4 +1,5 @@
 import { WINDOW_WIDTH } from '@/utils/constants';
+import { deviceSize, getResponsiveHeight, getResponsiveWidth } from '@/utils/responsive';
 import { ColorValue, ImageStyle, Platform, TextStyle, ViewStyle } from 'react-native';
 
 import { defaultTheme } from './themes';
@@ -98,7 +99,11 @@ export const platformBottom: number = Platform.OS === OS.iOS ? -35 : 0;
 
 export const selectionContainer: StyleSheetTypes = {
     alignItems: 'center',
-    height: '70%',
+    height: getResponsiveHeight(deviceSize.isTablet ? 70 : 65),
     marginBottom: platformBottom,
     width: '100%',
 };
+
+export const cardGap: number = getResponsiveWidth(1);
+
+export const optionsGap = getResponsiveWidth(2);

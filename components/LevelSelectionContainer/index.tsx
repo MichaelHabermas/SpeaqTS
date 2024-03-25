@@ -1,12 +1,13 @@
+import { getResponsiveHeight } from '@/utils/responsive';
 import { ReactElement, useEffect } from 'react';
-import { FlatList, View } from 'react-native';
-import s from './styles';
+import { FlatList, StyleSheet, View } from 'react-native';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { defaultTheme } from '@/styles/themes';
 import { WINDOW_WIDTH } from '@/utils/constants';
 import { LevelOption } from '../LevelOption';
-const { baseUnit } = defaultTheme;
+import { optionsGap, selectionContainer } from '@/styles/styles';
 
+const { baseUnit } = defaultTheme;
 const CARD_PADDING = 7;
 const CARD_WIDTH = baseUnit * 10.5;
 const ITEM_WIDTH = CARD_WIDTH + CARD_PADDING;
@@ -37,9 +38,24 @@ export const LevelSelectionContainer = (): ReactElement => {
                 keyExtractor={(item): string => String(item.level)}
                 data={levelOptions}
                 numColumns={numOfColumns()}
+                contentContainerStyle={s.contentContainerStyle}
+                columnWrapperStyle={s.columnWrapperStyle}
                 showsVerticalScrollIndicator={false}
                 renderItem={({ item }): ReactElement => <LevelOption levelOption={item} />}
             />
         </View>
     );
 };
+
+const s = StyleSheet.create({
+    columnWrapperStyle: {
+        gap: optionsGap,
+    },
+    contentContainerStyle: {
+        gap: optionsGap,
+        width: '100%',
+    },
+    level_selection_container: {
+        ...selectionContainer,
+    },
+});

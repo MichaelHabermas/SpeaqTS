@@ -1,12 +1,15 @@
+import { deviceSize, getResponsiveWidth } from '@/utils/responsive';
 import { AppText } from 'components/AppText';
 import { ReactElement } from 'react';
-import { Pressable, View } from 'react-native';
-import s from './styles';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { StyleSheetTypes } from '@/styles/styles';
+import { baseShadow, border, lockedOption, StyleSheetTypes, transparentTextShadow } from '@/styles/styles';
 import { IGameLevel } from '@/ts/interfaces/IGameLevel';
 import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { TriStarContainer } from '../TriStarContainer';
+import { defaultTheme } from '@/styles/themes';
+
+const { color, baseUnit } = defaultTheme;
 
 interface ILevelOptionProps {
     levelOption: IGameLevel;
@@ -21,23 +24,46 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement =>
     const isChallengeLevel: boolean = getIsChallengeLevel(levelNumber);
     const textStyle: StyleSheetTypes[] = [s.level_option_text, isChallengeLevel ? s.red_text : {}];
 
-    const textContents: ReactElement = (
-        <>
-            <AppText style={textStyle}>{level}</AppText>
-            <TriStarContainer stars={stars} scale={0.38} />
-        </>
-    );
-
     const handleCardPress = (): void => {
         unlocked && handleLevelSelection(levelNumber);
     };
 
     return (
-        <View style={s.container}>
-            <Pressable onPress={handleCardPress}>
-                <View style={[s.level_option_card, isSelected ? s.level_option_selected_container : null]}>{textContents}</View>
-                {!unlocked ? <View style={[s.level_option_card, s.locked]} /> : null}
-            </Pressable>
-        </View>
+        <Pressable onPress={handleCardPress}>
+            <View style={[s.level_option_card, isSelected ? s.level_option_selected_container : null]}>
+                <AppText style={textStyle}>{level}</AppText>
+                <TriStarContainer stars={stars} scale={0.38} />
+            </View>
+            {!unlocked ? <View style={[s.level_option_card, s.locked]} /> : null}
+        </Pressable>
     );
 };
+
+const s = StyleSheet.create({
+    level_option_card: {
+        aspectRatio: 3 / 4,
+        backgroundColor: color.white,
+        borderRadius: baseUnit * 1.5,
+        justifyContent: 'flex-start',
+        width: Math.min(getResponsiveWidth(28), baseUnit * 10.5),
+    },
+    level_option_selected_container: {
+        ...baseShadow(), // issue with initial Android
+        borderColor: color.gold,
+        borderStyle: 'solid',
+        borderWidth: 5,
+    },
+    level_option_text: {
+        ...transparentTextShadow,
+        color: color.light_blue,
+        fontSize: baseUnit * (deviceSize.isTablet ? 6 : 5),
+        textAlign: 'center',
+        width: '100%',
+    },
+    locked: {
+        ...lockedOption,
+    },
+    red_text: {
+        color: color.red,
+    },
+});

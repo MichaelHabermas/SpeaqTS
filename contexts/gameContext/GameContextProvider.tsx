@@ -1,4 +1,3 @@
-import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 import { createContext, Dispatch, ReactElement, SetStateAction, useContext, useEffect, useState } from 'react';
 import { IGameContext } from './IGameContext';
 import { useAppContext } from '../appContext/AppContextProvider';
@@ -23,7 +22,6 @@ const useProvideGame = (): IGameContext => {
     const router = useRouter();
 
     const { appData, updateLevel, levelOptions } = useAppContext();
-    const { isAudioCleared } = useAudioContext();
 
     const { userProfile, gameSettings, levels } = appData;
     const { currentDeckName, currentLevel } = gameSettings;

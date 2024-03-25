@@ -1,22 +1,19 @@
+import { deviceSize } from '@/utils/responsive';
 import { StyleSheet } from 'react-native';
-
 import { centered } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
-import { imageStyleProps } from '@/ts/types/imageStyleProps';
 
-const { color } = defaultTheme;
-
-const clubStyle: imageStyleProps = {
-    position: 'absolute',
-};
+const { color, baseUnit } = defaultTheme;
 
 export default StyleSheet.create({
-    club: clubStyle,
+    club: {
+        position: 'absolute',
+    },
     menu_button_container: {
         ...centered,
     },
     selection_item: {
         color: color.white,
-        fontSize: 40,
+        fontSize: baseUnit * (deviceSize.isTablet ? 4.5 : 2.5),
     },
 });

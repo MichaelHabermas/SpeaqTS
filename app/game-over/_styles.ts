@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { centered, flexCentered } from '@/styles/styles';
+import { centered, flexCentered, fullSize } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 import { imageStyleProps } from '@/ts/types/imageStyleProps';
 
@@ -17,7 +17,7 @@ const blueBannerStyle: imageStyleProps = {
 export default StyleSheet.create({
     banner_container: {
         height: '35%',
-        marginTop: '5%', // TODO: remove all margins
+        // marginTop: '5%', // TODO: remove all margins
         width: '100%',
     },
     banner_text: {
@@ -27,9 +27,8 @@ export default StyleSheet.create({
     },
     banner_text_container: {
         ...centered,
-        height: '100%',
-        marginTop: '5%', // TODO: remove all margins
-        width: '100%',
+        ...fullSize,
+        // marginTop: '5%', // TODO: remove all margins
     },
     blue_banner: blueBannerStyle,
     game_over_info_container: {
