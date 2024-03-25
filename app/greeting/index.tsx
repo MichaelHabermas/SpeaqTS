@@ -23,6 +23,7 @@ const Greeting = (): ReactElement => {
     const [bubbleChars] = useState<ICommencementChars>(createIncidentalBubbleChars(userProfile, gameSettings.currentLevel, openers));
 
     const progressToGamePlay = (): void => {
+        // <Button onPress={progressToGamePlay} title='go' />
         setTimeout(() => router.replace(ScreenName.GamePlay), 1000);
     };
 
@@ -37,7 +38,7 @@ const Greeting = (): ReactElement => {
 
     useEffect(() => {
         if (isAudioCleared && canProgress) {
-            // progressToGamePlay();
+            progressToGamePlay();
         }
     }, [canProgress, isAudioCleared]);
 
@@ -47,7 +48,6 @@ const Greeting = (): ReactElement => {
                 <CommencementBubble bubbleChar={bubbleChars.first} />
                 {showSecondBubble && <CommencementBubble bubbleChar={bubbleChars.second} isReversed />}
             </View>
-            <Button onPress={progressToGamePlay} title='go' />
         </Screen>
     );
 };

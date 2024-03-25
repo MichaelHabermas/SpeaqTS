@@ -10,7 +10,6 @@ import { StreakTracker } from '@/components/StreakTracker';
 import { closers } from '@/data/incidentals/closers';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
-import { border } from '@/styles/styles';
 import { WINDOW_HEIGHT } from '@/utils/constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 

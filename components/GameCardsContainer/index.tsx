@@ -4,6 +4,7 @@ import { GameCard } from '../GameCard';
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
 import { border } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
+import { getResponsiveWidth } from '@/utils/responsive';
 
 const { color } = defaultTheme;
 
@@ -17,42 +18,34 @@ export const GameCardsContainer = (props: IGameCardsContainer): ReactElement => 
 
     return (
         <FlatList
-            style={s.container}
+            style={s.c_list}
             keyExtractor={({ id }): string => id}
             data={currentDeck}
-            // horizontal
             numColumns={3}
             contentContainerStyle={s.contentContainerStyle}
-            // columnWrapperStyle={s.columnWrapperStyle}
+            columnWrapperStyle={s.columnWrapperStyle}
             scrollEnabled={false}
             renderItem={({ item }): ReactElement => <GameCard card={item} handleCardTap={handleCardTap} />}
         />
     );
 };
 
-const cardGap = 10;
-
-// const h = (100 - 10) / 4;
-// console.log('h', h);
+const cardGap = getResponsiveWidth(1);
 
 const s = StyleSheet.create({
-    // columnWrapperStyle: {
-    //     ...border(color.red, 3),
-    //     // gap: cardGap,
-    //     // height: `${h}%`
-    //     // height: '30%',
-    //     width: 500,
-    // },
-    container: {
-        // ...border(color.gold, 3),
-        width: '100%', //
+    c_list: {
+        // ...border(color.gold, 2),
+        // width: '100%',
+    },
+    columnWrapperStyle: {
+        // ...border(color.dodger_blue, 1),
+        gap: cardGap,
     },
     contentContainerStyle: {
-        // ...border(color.dodger_blue, 3),
-        alignItems: 'center',
-        // gap: cardGap,
+        // ...border(color.dodger_blue, 2),
+        gap: cardGap,
         height: '100%',
-        // padding: '5%'
-        // justifyContent: 'center',
+        justifyContent: 'center',
+        width: '100%',
     },
 });

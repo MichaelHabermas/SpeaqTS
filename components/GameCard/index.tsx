@@ -1,10 +1,16 @@
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
 import { ReactElement, useEffect, useLayoutEffect, useRef } from 'react';
 import { Animated, Pressable , StyleSheet } from 'react-native';
-import { fullSize } from '@/styles/styles';
+import { border , fullSize } from '@/styles/styles';
 import { assets } from '@/assets';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { AnimatedStyle } from '@/ts/types/AnimatedStyle';
+import { defaultTheme } from '@/styles/themes';
+import { get, max } from 'lodash';
+import { getResponsiveHeight } from '@/utils/responsive';
+import { maxNavBtnSize } from '../NavButton/styles';
+
+const { color } = defaultTheme;
 
 interface IGameCardProps {
     card: IGameCard;
@@ -79,24 +85,21 @@ export const GameCard = (props: IGameCardProps): ReactElement => {
     );
 };
 
+const cardHeight: number = (getResponsiveHeight(80) - maxNavBtnSize) * .22;
+
 const s = StyleSheet.create({
     game_card: {
-        // ...border(color.gold, 3),
         ...fullSize,
         backfaceVisibility: 'hidden',
-        // height: 200,
+        height: cardHeight,
         position: 'absolute',
-        // width: '100%',
     },
     hidden_card: {
         opacity: 0,
     },
     pressable_container: {
-        // aspectRatio: .7,
+        aspectRatio: .75,
+        height: cardHeight,
         // ...baseShadow(), // Why doesn't the Android shadow work here?
-        // height: '100%',
-        // height: 200,
-        // width: '30%',
-        // width: 100,
     },
 });
