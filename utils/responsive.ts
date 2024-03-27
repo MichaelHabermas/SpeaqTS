@@ -40,4 +40,5 @@ export const bubbleTextFontSize = (): number => {
 };
 
 const multiplier: number = 0.2;
-export const lineHeight: number = bubbleTextFontSize() * multiplier + bubbleTextFontSize();
+export const getLineHeight = (fontSize: number): number => fontSize * multiplier + fontSize;
+export const lineHeight: number = getLineHeight(bubbleTextFontSize());

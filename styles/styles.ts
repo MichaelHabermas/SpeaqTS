@@ -1,7 +1,6 @@
 import { WINDOW_WIDTH } from '@/utils/constants';
 import { deviceSize, getResponsiveHeight, getResponsiveWidth } from '@/utils/responsive';
 import { ColorValue, ImageStyle, Platform, TextStyle, ViewStyle } from 'react-native';
-
 import { defaultTheme } from './themes';
 
 const { baseUnit, color, font } = defaultTheme;
@@ -9,8 +8,8 @@ const { baseUnit, color, font } = defaultTheme;
 export type StyleSheetTypes = ViewStyle | TextStyle | ImageStyle;
 
 export enum OS {
-    Android = 'android', // 'Android',
-    iOS = 'ios', // 'iOS',
+    Android = 'android',
+    iOS = 'ios',
     Windows = 'Windows',
 }
 
