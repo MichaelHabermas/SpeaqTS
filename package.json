@@ -1,6 +1,6 @@
 {
   "name": "speaqts",
-  "version": "2.0.0",
+  "version": "0.1.0",
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
@@ -24,6 +24,7 @@
     "@react-navigation/native-stack": "^6.8.0",
     "core-js": "^3.30.2",
     "expo": "~50.0.8",
+    "expo-asset": "~9.0.2",
     "expo-av": "~13.10.5",
     "expo-constants": "~15.4.5",
     "expo-dev-client": "~3.3.9",
@@ -31,17 +32,16 @@
     "expo-localization": "~14.8.3",
     "expo-router": "~3.4.8",
     "expo-splash-screen": "~0.26.4",
+    "expo-sqlite": "~13.3.0",
     "i18n-js": "^4.3.0",
     "lodash": "^4.17.21",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-native": "0.73.4",
+    "react-native-reanimated": "~3.6.2",
     "react-native-screens": "~3.29.0",
     "react-native-web": "~0.19.6",
-    "uuid": "^9.0.0",
-    "expo-sqlite": "~13.3.0",
-    "expo-file-system": "~16.0.8",
-    "expo-asset": "~9.0.2"
+    "uuid": "^9.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",

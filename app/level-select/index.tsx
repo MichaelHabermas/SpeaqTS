@@ -1,13 +1,13 @@
+import { ScreenTitle } from '@/components/ScreenTitle';
+import { getResponsiveHeight, getResponsiveWidth } from '@/utils/responsive';
 import { useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
-import { View } from 'react-native';
-import s from './_styles';
+import { StyleSheet, View } from 'react-native';
 import { assets } from '@/assets';
 import { DeckSelectionContainer } from '@/components/DeckSelectionContainer';
 import { LevelSelectionContainer } from '@/components/LevelSelectionContainer';
 import { MenuButton } from '@/components/MenuButton';
 import { Screen } from '@/components/Screen';
-import { ScreenHeader } from '@/components/ScreenHeader';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useTranslations } from '@/utils/translations/useTranslations';
@@ -21,6 +21,9 @@ const LevelSelectScreen = (): ReactElement => {
     // Level or Deck (TODO: coming soon game choice, will need to change)
     const [menuChoice, setMenuChoice] = useState<boolean>(true);
 
+    const showRightButton = !!gameSettings.currentLevel && !!gameSettings.currentDeckName;
+    const navRightIcon = showRightButton ? assets.buttons.forwardIconDark : undefined;
+
     const handleGoBack = (): void => {
         router.replace(ScreenName.Start);
     };
@@ -29,25 +32,44 @@ const LevelSelectScreen = (): ReactElement => {
         router.replace(ScreenName.Greeting);
     };
 
+    const navButtonProps = {
+        navLeft: handleGoBack,
+        navLeftIcon: assets.buttons.backIconDark,
+        navRight: handleStartGame,
+        navRightIcon,
+    };
+
     return (
-        <Screen darkScreen>
-            <ScreenHeader
-                showTitle
-                title={t('level_select')}
-                showLeftButton
-                navLeft={handleGoBack}
-                navLeftIcon={assets.buttons.backIconDark}
-                showRightButton={!!gameSettings.currentLevel && !!gameSettings.currentDeckName}
-                navRight={handleStartGame}
-                navRightIcon={assets.buttons.forwardIconDark}
-            />
-            <View style={s.selections}>
-                <MenuButton chosen={menuChoice} onPress={(): void => setMenuChoice(true)} titleKey={'level'} />
-                <MenuButton chosen={!menuChoice} onPress={(): void => setMenuChoice(false)} titleKey={'deck'} />
+        <Screen darkScreen navButtonProps={navButtonProps}>
+            <View style={s.select_screen_container}>
+                <View style={s.select_header}>
+                    <ScreenTitle title={t('level_select')} />
+                    <View style={s.selections}>
+                        <MenuButton chosen={menuChoice} onPress={(): void => setMenuChoice(true)} titleKey={'level'} />
+                        <MenuButton chosen={!menuChoice} onPress={(): void => setMenuChoice(false)} titleKey={'deck'} />
+                    </View>
+                </View>
+                {menuChoice ? <LevelSelectionContainer /> : <DeckSelectionContainer />}
             </View>
-            {menuChoice ? <LevelSelectionContainer /> : <DeckSelectionContainer />}
         </Screen>
     );
 };
 
 export default LevelSelectScreen;
+
+const s = StyleSheet.create({
+    select_header: {
+        gap: getResponsiveWidth(2),
+        height: getResponsiveHeight(25),
+        justifyContent: 'space-evenly',
+    },
+    select_screen_container: {
+        flex: 1,
+        justifyContent: 'space-between',
+    },
+    selections: {
+        alignItems: 'center',
+        flexDirection: 'row',
+        justifyContent: 'space-evenly',
+    },
+});

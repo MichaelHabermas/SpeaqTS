@@ -1,8 +1,8 @@
-import { assets } from '../assets';
-import { Gender } from '../ts/enums/Gender';
-import { Language } from '../ts/enums/Language';
-import { ICharacter } from '../ts/interfaces/ICharacter';
-import { PollyVoice } from '../utils/polly/PollyVoice';
+import { assets } from '@/assets';
+import { Gender } from '@/ts/enums/Gender';
+import { Language } from '@/ts/enums/Language';
+import { ICharacter } from '@/ts/interfaces/ICharacter';
+import { PollyVoice } from '@/utils/polly/PollyVoice';
 
 export const characters: ICharacter[] = [
     {

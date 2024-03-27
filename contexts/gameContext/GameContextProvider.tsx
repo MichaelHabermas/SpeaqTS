@@ -21,9 +21,8 @@ const GameContext = createContext<IGameContext>({} as IGameContext);
 const useProvideGame = (): IGameContext => {
     const router = useRouter();
 
-    const { appData, updateLevel, levelOptions } = useAppContext();
+    const { userProfile, gameSettings, levels, updateLevel, levelOptions } = useAppContext();
 
-    const { userProfile, gameSettings, levels } = appData;
     const { currentDeckName, currentLevel } = gameSettings;
     const { languageToLearn } = userProfile;
 
@@ -67,7 +66,11 @@ const useProvideGame = (): IGameContext => {
     };
 
     const handleCardTap = (cardText: string): void => {
-        // prevents over-selecting cards
+        /**
+         * Prevents over-selecting cards, or from rushing ahead of the audio.
+         * TODO: consider stopping the audio prematurely on tap, or preventing progress until audio is done
+         * if (streak <= 0 || !isAudioCleared) {
+         */
         if (streak <= 0) {
             return;
         }
@@ -159,7 +162,7 @@ const useProvideGame = (): IGameContext => {
 
         setRequests(cumulativeRequests);
     };
-    
+
     // ??
     const updateLevelRequests = (): void => {
         if (isChallengeLevel) {
@@ -194,7 +197,7 @@ const useProvideGame = (): IGameContext => {
         endCurrentGamePlay();
     }, [isClosersOpen]);
 
-    return { 
+    return {
         currentDeck,
         setCurrentGameDeck,
         streak,

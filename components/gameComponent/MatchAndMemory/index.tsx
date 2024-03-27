@@ -1,31 +1,23 @@
 import { useRouter } from 'expo-router';
 import { ReactElement } from 'react';
-import { View } from 'react-native';
-import s from './styles';
+import { StyleSheet , View } from 'react-native';
 import { assets } from '@/assets';
 import { CommencementModal } from '@/components/speechBubbles/CommencementModal';
 import { GameCardsContainer } from '@/components/GameCardsContainer';
 import { Screen } from '@/components/Screen';
-import { ScreenHeader } from '@/components/ScreenHeader';
 import { SpeechBubble } from '@/components/speechBubbles/SpeechBubble';
 import { StreakTracker } from '@/components/StreakTracker';
 import { closers } from '@/data/incidentals/closers';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
+import { WINDOW_HEIGHT } from '@/utils/constants';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const MatchAndMemory = (): ReactElement => {
+export const MatchAndMemory = (): ReactElement => {
     const router = useRouter();
-    const {
-        speaker,
-        streak,
-        updateStars,
-        setHelpClicks,
-        handleCardTap,
-        request,
-        currCardToChoose,
-        isClosersOpen,
-        speechCount,
-    } = useGameContext();
+    const { speaker, streak, updateStars, setHelpClicks, request, currCardToChoose, isClosersOpen, speechCount } =
+        useGameContext();
+    const insets = useSafeAreaInsets();
 
     const preText: string = request?.pre ?? '';
     const postText: string = request?.post ?? '';
@@ -45,32 +37,33 @@ const MatchAndMemory = (): ReactElement => {
         handleNavButtonTap(ScreenName.Options);
     };
 
+    const navButtonProps = {
+        navLeft: handleOptionsBtn,
+        navLeftIcon: assets.buttons.optionsIconLight,
+        navRight: handleHelpBtn,
+        navRightIcon: assets.buttons.helpIconLight,
+    };
+
     return (
-        <Screen style={s.screen}>
+        <Screen navButtonProps={navButtonProps}>
             {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>}
-            <ScreenHeader
-                showLeftButton
-                showRightButton
-                navLeft={handleOptionsBtn}
-                navLeftIcon={assets.buttons.optionsIconLight}
-                navRight={handleHelpBtn}
-                navRightIcon={assets.buttons.helpIconLight}
-            />
-            <StreakTracker />
-            <View style={s.view}>
-                <GameCardsContainer handleCardTap={handleCardTap} />
-                {currCardText
-                    ? <SpeechBubble
-                        speaker={speaker}
-                        speechCount={speechCount}
-                        speechBubbleText={gamePlayBubbleText}
-                        isTappable
-                    />
-                    : <></>
-                }
+            <View style={[s.view, { height: WINDOW_HEIGHT - insets.bottom }]}>
+                <StreakTracker />
+                <GameCardsContainer />
+                {currCardText ? (
+                    <SpeechBubble speaker={speaker} speechCount={speechCount} speechBubbleText={gamePlayBubbleText}
+                        isTappable />
+                ) : (
+                    <></>
+                )}
             </View>
         </Screen>
     );
 };
 
-export default MatchAndMemory;
+const s = StyleSheet.create({
+    view: {
+        alignItems: 'center',
+        justifyContent: 'space-between',
+    },
+});

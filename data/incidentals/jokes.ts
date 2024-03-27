@@ -4,7 +4,7 @@ import { Gender } from '@/ts/enums/Gender';
 import { Language } from '@/ts/enums/Language';
 import { TimeOfDay } from '@/utils/getTimeOfDay';
 
-const a = [];
+// const a = [];
 //  'Je vais en profiter pour faire une mise à jour si il est pas là.',
 
 // [,{ setup: '', punchline: '' }],

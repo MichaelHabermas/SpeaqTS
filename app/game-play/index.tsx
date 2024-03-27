@@ -1,6 +1,7 @@
+import { AppLoading } from '@/components/AppLoading';
 import { ReactElement } from 'react';
 import { ProvideGameContext } from '@/contexts/gameContext/GameContextProvider';
-import MatchAndMemory from '@/components/gameComponent/MatchAndMemory';
+import { MatchAndMemory } from '@/components/gameComponent/MatchAndMemory';
 import { Game } from '@/ts/enums/Game';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 
@@ -15,15 +16,17 @@ const getCurrentGameComponent = (currentGame: Game): ReactElement => {
 };
 
 const GamePlayScreen = (): ReactElement => {
-    const { gameSettings } = useAppContext();
+    const { userProfile, gameSettings, levels } = useAppContext();
 
     const currentGameComponent = getCurrentGameComponent(gameSettings.currentGame);
+    const { currentDeckName, currentLevel } = gameSettings;
+    const { languageToLearn } = userProfile;
 
-    return (
-        <ProvideGameContext>
-            {currentGameComponent}
-        </ProvideGameContext>
-    );
+    if (!currentDeckName || !currentLevel || !languageToLearn || !levels) {
+        return <AppLoading />;
+    }
+
+    return <ProvideGameContext>{currentGameComponent}</ProvideGameContext>;
 };
 
 export default GamePlayScreen;

@@ -1,3 +1,4 @@
+import { testAudio } from '@/assets/audio/testAudio/testAudio';
 import { createContext, ReactElement, useContext, useEffect, useState } from 'react';
 import { Audio, AVPlaybackStatus, AVPlaybackStatusSuccess, InterruptionModeAndroid } from 'expo-av';
 import { useAppContext } from '../appContext/AppContextProvider';
@@ -51,7 +52,12 @@ const useProvideAudio = (): IAudioContext => {
         }
         const { hashed_key, sentence, voice } = audioRequest;
         const audioTableName: string = constructAudioTableName();
-        const fetchBody: IAudioFetchBody = { table_name: audioTableName.trim(), hashed_key: hashed_key.trim(), voice, sentence: sentence.trim() };
+        const fetchBody: IAudioFetchBody = {
+            table_name: audioTableName.trim(),
+            hashed_key: hashed_key.trim(),
+            voice,
+            sentence: sentence.trim(),
+        };
         const reqUri: string = `${apiUrl}/audio/get_audio_data`;
         const reqData: IRequestData = {
             method: 'POST',
@@ -61,8 +67,15 @@ const useProvideAudio = (): IAudioContext => {
         };
 
         try {
-            const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching audio: ', e));
-            return resp?.json().catch((e) => console.warn('Error fetching audio: ', e));
+            // Actual
+            // const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching audio: ', e));
+            // return resp?.json().catch((e) => console.warn('Error fetching audio: ', e));
+
+            // Testing purposes
+            return {
+                key: hashed_key.trim(),
+                audio: testAudio,
+            };
         } catch (e) {
             throw new Error('No audio data found' + JSON.stringify(e));
         }
@@ -73,7 +86,6 @@ const useProvideAudio = (): IAudioContext => {
         const localAudio: string | null = await audioCache.get(hashedKey);
 
         if (localAudio) {
-            console.log('got audio locally.');
             return localAudio;
         }
 
@@ -97,8 +109,8 @@ const useProvideAudio = (): IAudioContext => {
         return (res as AVPlaybackStatusSuccess).didJustFinish !== undefined;
     };
 
-    const unloadSound = async(sound: Audio.Sound | undefined): Promise<void | AVPlaybackStatus | undefined> => {
-        return await sound?.unloadAsync().catch((e) => console.error('Error unloading sound: ', e));
+    const unloadSound = (sound: Audio.Sound | undefined): Promise<AVPlaybackStatus | void> | undefined => {
+        return sound?.unloadAsync().catch((e) => console.error('Error unloading sound: ', e));
     };
 
     const onPlaybackStatusUpdate = async (playbackStatus: AVPlaybackStatus): Promise<void> => {
@@ -110,15 +122,13 @@ const useProvideAudio = (): IAudioContext => {
 
     const playAudio = async (audioString: string): Promise<void> => {
         const uri = constructBase64AudioUri(audioString);
-        const soundObj = new Audio.Sound(); 
+        const soundObj = new Audio.Sound();
         soundObj.setOnPlaybackStatusUpdate(onPlaybackStatusUpdate);
         setSound(soundObj);
 
         try {
             await enableAudio();
-            await soundObj
-                .loadAsync({ uri }, { shouldPlay: true })
-                .catch((error) => console.error('Error loading audio: ', error));
+            await soundObj.loadAsync({ uri }, { shouldPlay: true }).catch((error) => console.error('Error loading audio: ', error));
         } catch (error) {
             console.error('Error playing audio:', error);
         }
@@ -153,10 +163,6 @@ const useProvideAudio = (): IAudioContext => {
             }
         }
     }, [sound, audioQueue, shouldPlayNextAudio]);
-
-    useEffect(() => {
-        console.log('aq:', audioQueue);
-    }, [audioQueue]);
 
     return { handlePlayAudio, isAudioCleared, testAudioConnection };
 };

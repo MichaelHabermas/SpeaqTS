@@ -1,27 +1,32 @@
+import { cardGap, fullSize } from '@/styles/styles';
 import { ReactElement } from 'react';
-import { FlatList } from 'react-native';
-import s from './styles';
+import { FlatList, StyleSheet } from 'react-native';
 import { GameCard } from '../GameCard';
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
 
-interface IGameCardsContainer {
-    handleCardTap: (cardText: string) => void;
-}
-
-export const GameCardsContainer = (props: IGameCardsContainer): ReactElement => {
-    const { handleCardTap } = props;
+export const GameCardsContainer = (): ReactElement => {
     const { currentDeck } = useGameContext();
 
     return (
         <FlatList
-            style={s.container}
             keyExtractor={({ id }): string => id}
             data={currentDeck}
             numColumns={3}
             contentContainerStyle={s.contentContainerStyle}
-            columnWrapperStyle={s.columnWrapper}
+            columnWrapperStyle={s.columnWrapperStyle}
             scrollEnabled={false}
-            renderItem={({ item }): ReactElement => <GameCard card={item} handleCardTap={handleCardTap} />}
+            renderItem={({ item }): ReactElement => <GameCard card={item} />}
         />
     );
 };
+
+const s = StyleSheet.create({
+    columnWrapperStyle: {
+        gap: cardGap,
+    },
+    contentContainerStyle: {
+        ...fullSize,
+        gap: cardGap,
+        justifyContent: 'center',
+    },
+});

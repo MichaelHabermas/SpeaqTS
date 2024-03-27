@@ -1,7 +1,7 @@
 import { assets } from '@/assets';
 import { HelpMenuItem } from '@/components/HelpMenuItem';
 import { Screen } from '@/components/Screen';
-import { ScreenHeader } from '@/components/ScreenHeader';
+import { ScreenTitle } from '@/components/ScreenTitle';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { Gender, genders } from '@/ts/enums/Gender';
 import { IGameCard } from '@/ts/interfaces/ICard';
@@ -39,18 +39,16 @@ const HelpScreen = (): ReactElement => {
         handlePlayAudio({ sentence: item.cardText, voice });
     }, 1000);
 
+    const navButtonProps = {
+        navRight: (): void => router.back(),
+        navRightIcon: assets.buttons.cancelIconDark,
+        // navLeft: (): boolean => {} // To sentence Help screen
+        navLeftIcon: assets.buttons.helpIconDark,
+    };
+
     return (
-        <Screen darkScreen style={s.help_screen_screen}>
-            <ScreenHeader
-                showRightButton
-                navRight={(): void => router.back()}
-                navRightIcon={assets.buttons.cancelIconDark}
-                showLeftButton
-                // navLeft={(): boolean => {}} // To sentence Help screen
-                navLeftIcon={assets.buttons.helpIconDark}
-                showTitle
-                title={t('help')}
-            />
+        <Screen darkScreen navButtonProps={navButtonProps}>
+            <ScreenTitle title={t('help')} />
             <View style={s.help_screen_container}>
                 <FlatList
                     data={listData.current}

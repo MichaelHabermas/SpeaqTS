@@ -1,4 +1,4 @@
-import { Deck } from '../../../ts/enums/Deck';
+import { Deck } from '@/ts/enums/Deck';
 import { TranslationType } from '../useTranslations';
 
 export const es: TranslationType = {
@@ -24,7 +24,7 @@ export const es: TranslationType = {
     help: 'Ayuda',
     learning: 'Aprendiendo',
     level: 'Nivel',
-    level_select: 'Seleccionar Nivel',
+    level_select: 'Seleccionar Nivel asffsdf afd',
     male: 'Masculino',
     next_level: 'Siguiente Nivel',
     options: {
@@ -44,6 +44,6 @@ export const es: TranslationType = {
     test: 'PRUEBA',
     test_connections: 'TEST Cons',
     unlock_levels: 'Desbloquear Niveles',
-    user_language: 'Idioma del Usuario',
-    user_profile: 'Perfil del Usuario',
+    user_language: 'Idioma Del Usuario',
+    user_profile: 'Perfil Del Usuario',
 };

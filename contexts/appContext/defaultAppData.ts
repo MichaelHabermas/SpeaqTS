@@ -1,7 +1,4 @@
-import { cloneDeep } from 'lodash';
-
 import { IAppData } from './appDataReducer';
-import { decks } from '../../data/decks';
 import { Game } from '@/ts/enums/Game';
 import { Gender } from '@/ts/enums/Gender';
 import { Language } from '@/ts/enums/Language';
@@ -27,5 +24,4 @@ export const defaultAppData: IAppData = {
     levels: null,
     deckOptions: createDeckOptions(),
     levelOptions: [],
-    decks: cloneDeep(decks), // TODO: need to deal with this, don't really use this
 };

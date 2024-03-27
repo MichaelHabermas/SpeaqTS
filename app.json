@@ -21,12 +21,14 @@
         "android.permission.MODIFY_AUDIO_SETTINGS"
       ]
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
     "extra": {
       "eas": {
         "projectId": "8d4b59d1-0377-4f8c-9b5a-82289414a3f5"
+      },
+      "updates": {
+        "assetPatternsToBeBundled": [
+          "**/*"
+        ]
       }
     },
     "icon": "./assets/icon.png",

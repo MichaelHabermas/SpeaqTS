@@ -7,8 +7,10 @@ import { ScreenName } from '@/ts/enums/ScreenName';
 import { useFonts } from 'expo-font';
 import { Redirect, SplashScreen } from 'expo-router';
 import { ReactElement, useCallback } from 'react';
+import { useAssets } from 'expo-asset';
+import { imageAssetCacheList } from '@/assets/imageAssetCacheList';
 
-// Prevent the splash screen from auto-hiding before asset loading is complete.
+// Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
 
 const App = (): ReactElement => {
@@ -16,6 +18,9 @@ const App = (): ReactElement => {
         AlfaSlabOne_400Regular: require('@/assets/fonts/AlfaSlabOne-Regular.ttf'),
         BowlbyOneSC_400Regular: require('@/assets/fonts/BowlbyOneSC-Regular.ttf'),
     });
+
+    // Preloads the image assets, does not need to be used directly
+    const [imageAssets, error] = useAssets(imageAssetCacheList);
 
     const onLayoutRootView = useCallback(async () => {
         if (fontsLoaded || fontError) {

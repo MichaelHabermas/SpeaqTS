@@ -1,21 +1,22 @@
+import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
 import { ReactElement, useEffect, useLayoutEffect, useRef } from 'react';
-import { Animated, Pressable } from 'react-native';
-
-import s from './styles';
+import { Animated, Pressable, StyleSheet } from 'react-native';
+import { cardAspectRatio, fullSize, maxNavBtnSize } from '@/styles/styles';
 import { assets } from '@/assets';
-import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { AnimatedStyle } from '@/ts/types/AnimatedStyle';
+import { getResponsiveHeight } from '@/utils/responsive';
+
+const cardHeight: number = (getResponsiveHeight(80) - maxNavBtnSize) * 0.22;
 
 interface IGameCardProps {
     card: IGameCard;
-    handleCardTap: (cardText: string) => void;
 }
 
 export const GameCard = (props: IGameCardProps): ReactElement => {
-    const { card, handleCardTap } = props;
+    const { card } = props;
 
-    const { currentDeck } = useAppContext();
+    const { currentDeck, handleCardTap } = useGameContext();
 
     const flipAnimation = useRef(new Animated.Value(0)).current;
 
@@ -73,9 +74,30 @@ export const GameCard = (props: IGameCardProps): ReactElement => {
 
     return (
         <Pressable style={s.pressable_container} onPress={handleValidCardFlip}>
-            <Animated.Image style={flipToBackStyle} source={assets.cards.otherCards.cBack} />
+            <Animated.Image style={[flipToBackStyle, s.card_back]} source={assets.cards.otherCards.cBack} />
             <Animated.Image style={frontStyle} source={assets.cards.otherCards.cFront} />
             <Animated.Image style={frontStyle} source={card.image} />
         </Pressable>
     );
 };
+
+const s = StyleSheet.create({
+    card_back: {
+        aspectRatio: cardAspectRatio,
+        height: cardHeight,
+    },
+    game_card: {
+        ...fullSize,
+        backfaceVisibility: 'hidden',
+        height: cardHeight,
+        position: 'absolute',
+    },
+    hidden_card: {
+        opacity: 0,
+    },
+    pressable_container: {
+        // ...baseShadow(), // Why doesn't the Android shadow work here?
+        aspectRatio: cardAspectRatio,
+        height: cardHeight,
+    },
+});

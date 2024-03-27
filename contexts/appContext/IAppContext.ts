@@ -4,10 +4,10 @@ import { IGameDeck } from '@/ts/interfaces/IGameDeck';
 import { IGameLevel, Stars } from '@/ts/interfaces/IGameLevel';
 import { IGameSettings } from '@/ts/interfaces/IGameSettings';
 import { IUserProfile } from '@/ts/interfaces/IUserProfile';
-import { IAppData } from './appDataReducer';
+import { Levels } from '@/ts/types';
 
 export interface IAppContext {
-    appData: IAppData,
+    levels: Levels | null;
     isProfileCreated: boolean;
     userProfile: IUserProfile;
     resetProfile: () => void;

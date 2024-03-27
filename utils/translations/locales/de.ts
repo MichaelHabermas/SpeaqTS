@@ -1,4 +1,4 @@
-import { Deck } from '../../../ts/enums/Deck';
+import { Deck } from '@/ts/enums/Deck';
 import { TranslationType } from '../useTranslations';
 
 export const de: TranslationType = {
@@ -24,7 +24,7 @@ export const de: TranslationType = {
     help: 'Hilfe',
     learning: 'Lernen',
     level: 'Niveau',
-    level_select: 'Niveau auswählen',
+    level_select: 'Niveau Auswählen',
     male: 'Männlich',
     next_level: 'Nächstes Niveau',
     options: {

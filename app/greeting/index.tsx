@@ -1,6 +1,5 @@
 import { ReactElement, useEffect, useState } from 'react';
-import { View } from 'react-native';
-import s from './_styles';
+import { StyleSheet, View } from 'react-native';
 import { Screen } from '@/components/Screen';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { CommencementBubble } from '@/components/speechBubbles/CommencementBubble';
@@ -10,6 +9,7 @@ import { ICommencementChars } from '@/ts/interfaces/ICommencementChars';
 import { createIncidentalBubbleChars } from '@/components/speechBubbles/createIncidentalBubbleChars';
 import { openers } from '@/data/incidentals/openers';
 import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
+import { getResponsiveHeight } from '@/utils/responsive';
 
 const Greeting = (): ReactElement => {
     const router = useRouter();
@@ -19,7 +19,12 @@ const Greeting = (): ReactElement => {
     const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
     const [canProgress, setCanProgress] = useState<boolean>(false);
     const [bubbleChars] = useState<ICommencementChars>(createIncidentalBubbleChars(userProfile, gameSettings.currentLevel, openers));
-    
+
+    const progressToGamePlay = (): void => {
+        // <Button onPress={progressToGamePlay} title='go' />
+        setTimeout(() => router.replace(ScreenName.GamePlay), 1000);
+    };
+
     useEffect(() => {
         // TODO: not bad, can do better. Maybe gather into a hook
         setTimeout(() => setShowSecondBubble(true), 3000);
@@ -31,13 +36,13 @@ const Greeting = (): ReactElement => {
 
     useEffect(() => {
         if (isAudioCleared && canProgress) {
-            setTimeout(() => router.replace(ScreenName.GamePlay), 1000);
+            progressToGamePlay();
         }
     }, [canProgress, isAudioCleared]);
 
     return (
-        <Screen style={s.start_screen}>
-            <View style={s.bubblesContainer}>
+        <Screen navButtonProps={{}}>
+            <View style={s.bubbles_container}>
                 <CommencementBubble bubbleChar={bubbleChars.first} />
                 {showSecondBubble && <CommencementBubble bubbleChar={bubbleChars.second} isReversed />}
             </View>
@@ -46,3 +51,11 @@ const Greeting = (): ReactElement => {
 };
 
 export default Greeting;
+
+const s = StyleSheet.create({
+    bubbles_container: {
+        alignItems: 'center',
+        height: getResponsiveHeight(80),
+        justifyContent: 'space-evenly',
+    },
+});

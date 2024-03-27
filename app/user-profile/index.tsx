@@ -1,3 +1,4 @@
+import { ScreenTitle } from '@/components/ScreenTitle';
 import { useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
 import { View } from 'react-native';
@@ -7,7 +8,6 @@ import { ButtonMain } from '@/components/ButtonMain';
 import { GenderModal } from '@/components/GenderModal';
 import { GenderOptions } from '@/components/GenderOptions';
 import { Screen } from '@/components/Screen';
-import { ScreenHeader } from '@/components/ScreenHeader';
 import { VerticalSelector } from '@/components/VerticalSelector';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { defaultUserProfile } from '@/contexts/appContext/defaultAppData';
@@ -19,13 +19,18 @@ import { CHOOSE_OPTION_TRANSLATION_KEY, LanguageLearningOptionsType, LanguageLea
 import { languageLearningNamesMap } from '@/utils/LanguageNamesMaps';
 import { useTranslations } from '@/utils/translations/useTranslations';
 
+const defaultTempUserProfile: Partial<IUserProfile> = {
+    userGender: defaultUserProfile.userGender,
+    languageToLearn: defaultUserProfile.languageToLearn,
+};
+
 const UserProfileScreen = (): ReactElement => {
     const { t } = useTranslations();
     const router = useRouter();
     const { updateUserProfile, resetLevelOptions } = useAppContext();
 
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
-    const [tempUserProfile, setTempUserProfile] = useState<IUserProfile>(defaultUserProfile);
+    const [tempUserProfile, setTempUserProfile] = useState<Partial<IUserProfile>>(defaultTempUserProfile);
 
     const isUserFemale: boolean = tempUserProfile.userGender === Gender.Female;
     const scrollOptions: Array<LanguageLearningOptionsType | string> = LanguageLearningScrollOptions.map(
@@ -49,7 +54,7 @@ const UserProfileScreen = (): ReactElement => {
     };
 
     const resetToStartScreen = (): void => {
-        router.dismissAll();
+        router.replace(ScreenName.Start);
     };
 
     const handleLanguageToLearnUpdate = (item: LanguageLearningOptionsType | string): void => {
@@ -62,18 +67,15 @@ const UserProfileScreen = (): ReactElement => {
         setTempUserProfile((prev) => ({ ...prev, languageToLearn: newLangToLearn }));
     };
 
-    return (
-        <Screen darkScreen>
-            <GenderModal isModalVisible={isModalVisible} setIsModalVisible={setIsModalVisible} />
-            <ScreenHeader
-                showLeftButton
-                navLeft={resetToStartScreen}
-                navLeftIcon={assets.buttons.backIconDark}
-                showTitle
-                title={t('user_profile')}
-                titleOffset={20}
-            />
+    const navButtonProps = {
+        navLeft: resetToStartScreen,
+        navLeftIcon: assets.buttons.backIconDark,
+    };
 
+    return (
+        <Screen darkScreen navButtonProps={navButtonProps}>
+            <ScreenTitle title={t('user_profile')} />
+            <GenderModal isModalVisible={isModalVisible} setIsModalVisible={setIsModalVisible} />
             <View style={s.options_container}>
                 <GenderOptions
                     isUserFemale={isUserFemale}

@@ -1,22 +1,23 @@
-import { ImageStyle, Platform, TextStyle, ViewStyle } from 'react-native';
-
+import { WINDOW_WIDTH } from '@/utils/constants';
+import { deviceSize, getResponsiveHeight, getResponsiveWidth } from '@/utils/responsive';
+import { ColorValue, ImageStyle, Platform, TextStyle, ViewStyle } from 'react-native';
 import { defaultTheme } from './themes';
 
-const { baseUnit, color } = defaultTheme;
+const { color, font } = defaultTheme;
 
 export type StyleSheetTypes = ViewStyle | TextStyle | ImageStyle;
 
 export enum OS {
-    Android = 'android', // 'Android',
-    iOS = 'ios', // 'iOS',
+    Android = 'android',
+    iOS = 'ios',
     Windows = 'Windows',
 }
 
-export const border: StyleSheetTypes = {
+export const border = (bColor: ColorValue = color.red, width: number = 1): StyleSheetTypes => ({
     borderStyle: 'solid',
-    borderColor: color.red,
-    borderWidth: 1,
-};
+    borderColor: bColor,
+    borderWidth: width,
+});
 
 export const centered: StyleSheetTypes = {
     alignItems: 'center',
@@ -27,6 +28,8 @@ export const flexCentered: StyleSheetTypes = {
     ...centered,
     flex: 1,
 };
+
+export const usableScreenWidth = WINDOW_WIDTH - (deviceSize.isTablet ? 40 : 20);
 
 export const fullSize: StyleSheetTypes = {
     height: '100%',
@@ -79,13 +82,37 @@ export const transparentTextShadow: StyleSheetTypes = {
     textShadowRadius: 0,
 };
 
-export const baseContainer: StyleSheetTypes = {
-    borderRadius: 15,
-    height: 70,
-    justifyContent: 'center',
-    marginBottom: baseUnit, // TODO: remove all margins
+export const biggerThan = (breakPoint: number, smallerSize: number = font.M, biggerSize: number = font.L): number =>
+    WINDOW_WIDTH > breakPoint ? biggerSize : smallerSize;
+
+// TODO: fix all these with: const insets = useSafeAreaInsets()
+export const platformBottom: number = Platform.OS === OS.iOS ? -35 : 0;
+
+export const selectionContainer: StyleSheetTypes = {
+    alignItems: 'center',
+    height: getResponsiveHeight(deviceSize.isTablet ? 70 : 65),
+    marginBottom: platformBottom,
     width: '100%',
 };
 
-// TODO: fix all these with Constants?
-export const platformBottom: number = Platform.OS === OS.iOS ? -35 : 0;
+export const cardGap: number = getResponsiveWidth(1);
+
+export const optionsGap: number = getResponsiveWidth(2);
+
+export const cardAspectRatio: number = 3 / 4;
+
+const MIN_NAV_BTN_SIZE = 50;
+const MAX_NAV_BTN_SIZE = deviceSize.isTablet ? 100 : 80;
+
+const getMaxNavBtnSize = (): number => {
+    const fifthWidth = getResponsiveWidth(16);
+    if (fifthWidth < MIN_NAV_BTN_SIZE) {
+        return MIN_NAV_BTN_SIZE;
+    }
+    if (fifthWidth > MAX_NAV_BTN_SIZE) {
+        return MAX_NAV_BTN_SIZE;
+    }
+    return fifthWidth;
+};
+
+export const maxNavBtnSize = getMaxNavBtnSize();

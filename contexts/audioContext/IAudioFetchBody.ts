@@ -1,4 +1,4 @@
-import { PollyVoice } from '../../utils/polly/PollyVoice';
+import { PollyVoice } from '@/utils/polly/PollyVoice';
 
 export interface IHashKey {
     hashed_key: string;
@@ -9,7 +9,7 @@ export interface IHashFetch {
 }
 
 export interface IAudioRequest extends IHashFetch {
-    voice: PollyVoice
+    voice: PollyVoice;
 }
 
 export interface IAudioFetch extends IAudioRequest, IHashKey {}

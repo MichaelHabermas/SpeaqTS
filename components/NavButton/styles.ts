@@ -1,6 +1,5 @@
 import { StyleSheet } from 'react-native';
-
-import { baseShadow } from '@/styles/styles';
+import { baseShadow, maxNavBtnSize } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 import { imageStyleProps } from '@/ts/types/imageStyleProps';
 
@@ -16,11 +15,12 @@ export default StyleSheet.create({
     nav_button_container: {
         ...baseShadow(), // Android
         backgroundColor: color.yellow,
-        borderRadius: 35,
+        borderRadius: 100,
     },
     nav_button_over_container: {
         ...baseShadow(), // iOS
-        height: 69,
-        width: 69,
+        borderRadius: 100,
+        height: maxNavBtnSize,
+        width: maxNavBtnSize,
     },
 });

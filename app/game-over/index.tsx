@@ -1,7 +1,6 @@
-import AppText from '@/components/Text';
+import { AppText } from 'components/AppText';
 import { ReactElement } from 'react';
-import { Image, View } from 'react-native';
-import s from './_styles';
+import { Image, StyleSheet, View } from 'react-native';
 import { assets } from '@/assets';
 import { GameOverNavButtons } from '@/components/GameOverNavButtons';
 import { Screen } from '@/components/Screen';
@@ -9,6 +8,11 @@ import { TriStarContainer } from '@/components/TriStarContainer';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { IGameLevel } from '@/ts/interfaces/IGameLevel';
 import { useTranslations } from '@/utils/translations/useTranslations';
+import { centered, flexCentered, fullSize } from '@/styles/styles';
+import { defaultTheme } from '@/styles/themes';
+import { imageStyleProps } from '@/ts/types/imageStyleProps';
+
+const { spacing, font } = defaultTheme;
 
 const GameOverScreen = (): ReactElement => {
     const { t } = useTranslations();
@@ -29,21 +33,29 @@ const GameOverScreen = (): ReactElement => {
     const currentGameLevel: IGameLevel | undefined = levelOptions.find(({ level }) => Number(level) === currLevel);
 
     return (
-        <Screen darkScreen>
+        <Screen darkScreen navButtonProps={{}}>
             <View style={s.game_over_info_container}>
                 <View style={s.banner_container}>
                     <Image source={assets.menuAssets.blueBanner} style={s.blue_banner} />
                     <View style={s.banner_text_container}>
-                        <AppText style={s.banner_text}>{currLevelText}</AppText>
-                        <AppText style={s.banner_text}>{completeText}</AppText>
+                        <AppText style={s.banner_text} fontSize={font.XL}>
+                            {currLevelText}
+                        </AppText>
+                        <AppText style={s.banner_text} fontSize={font.XL}>
+                            {completeText}
+                        </AppText>
                     </View>
                 </View>
 
                 <TriStarContainer stars={currentGameLevel?.stars ?? 0} />
 
                 <View style={s.game_over_text_container}>
-                    <AppText style={s.game_over_text}>{currDeckText}</AppText>
-                    <AppText style={s.game_over_text}>{nextLevelText}</AppText>
+                    <AppText style={s.game_over_text} fontSize={font.L}>
+                        {currDeckText}
+                    </AppText>
+                    <AppText style={s.game_over_text} fontSize={font.L}>
+                        {nextLevelText}
+                    </AppText>
                 </View>
             </View>
             <GameOverNavButtons />
@@ -52,3 +64,39 @@ const GameOverScreen = (): ReactElement => {
 };
 
 export default GameOverScreen;
+
+const blueBannerStyle: imageStyleProps = {
+    // ...baseShadow(),
+    bottom: 0,
+    height: '80%',
+    position: 'absolute',
+    width: '100%',
+};
+
+const s = StyleSheet.create({
+    banner_container: {
+        height: '35%',
+        width: '100%',
+    },
+    banner_text: {
+        position: 'relative',
+        textAlign: 'center',
+    },
+    banner_text_container: {
+        ...centered,
+        ...fullSize,
+    },
+    blue_banner: blueBannerStyle,
+    game_over_info_container: {
+        ...flexCentered,
+        height: '80%',
+    },
+    game_over_text: {
+        marginVertical: spacing.M, // TODO: remove all margins
+    },
+    game_over_text_container: {
+        ...flexCentered,
+        height: '45%',
+        width: '100%',
+    },
+});

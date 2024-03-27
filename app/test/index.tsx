@@ -4,8 +4,7 @@ import { Text, TouchableHighlight, View } from 'react-native';
 import s from '@/app/test/_styles';
 import { assets } from '@/assets';
 import { Screen } from '@/components/Screen';
-import { ScreenHeader } from '@/components/ScreenHeader';
-import AppText from '@/components/Text';
+import { AppText } from 'components/AppText';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
@@ -24,12 +23,7 @@ const TestBtn = (props: IButtonProps): ReactElement => {
     return (
         <TouchableHighlight style={s.main_button} onPress={onPress}>
             <View style={s.button}>
-                <Text
-                    adjustsFontSizeToFit={true}
-                    allowFontScaling={true}
-                    numberOfLines={1}
-                    style={s.text}
-                >
+                <Text adjustsFontSizeToFit={true} allowFontScaling={true} numberOfLines={1} style={s.text}>
                     {text}
                 </Text>
             </View>
@@ -85,16 +79,16 @@ const TestScreen = (): ReactElement => {
         console.log('Retrieved item: ', item);
     };
     const getCacheEntries = (): void => {
-        console.log(audioCache.display());
+        audioCache.display();
+    };
+
+    const navButtonProps = {
+        navLeft: (): void => router.replace(ScreenName.Start),
+        navLeftIcon: assets.buttons.optionsIconLight,
     };
 
     return (
-        <Screen style={s.test_screen}>
-            <ScreenHeader
-                showLeftButton
-                navLeft={(): void => router.replace(ScreenName.Start)}
-                navLeftIcon={assets.buttons.optionsIconLight}
-            />
+        <Screen navButtonProps={navButtonProps}>
             <View style={s.test_container}>
                 <TestBtn text={'add to db'} onPress={addDbItem} />
                 <TestBtn text={'get db item'} onPress={getDbItem} />
@@ -104,11 +98,11 @@ const TestScreen = (): ReactElement => {
                 <TestBtn text={'add to cache'} onPress={addCacheItem} />
                 <TestBtn text={'get cache item'} onPress={getCacheItem} />
                 <TestBtn text={'get cache entries'} onPress={getCacheEntries} />
-                
+
                 <TestBtn text={'audio test'} onPress={handleTestPlay} />
-                <AppText>{audioErrorMessage}</AppText>
+                <AppText fontSize={null}>{audioErrorMessage}</AppText>
                 <TestBtn text={'test connections'} onPress={handleTestConnection} />
-                <AppText>{testConnectionResponse}</AppText>
+                <AppText fontSize={null}>{testConnectionResponse}</AppText>
                 <TestBtn text={'unlock levels'} onPress={unlockAllLevelOptions} />
             </View>
         </Screen>

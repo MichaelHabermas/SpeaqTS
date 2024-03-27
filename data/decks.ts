@@ -1,8 +1,8 @@
-import { assets } from '../assets';
-import { Deck } from '../ts/enums/Deck';
-import { Language } from '../ts/enums/Language';
-import { ICard } from '../ts/interfaces/ICard';
-import { Decks } from '../ts/types';
+import { assets } from '@/assets';
+import { Deck } from '@/ts/enums/Deck';
+import { Language } from '@/ts/enums/Language';
+import { ICard } from '@/ts/interfaces/ICard';
+import { Decks } from '@/ts/types';
 
 const food1Deck: ICard[] = [
     {

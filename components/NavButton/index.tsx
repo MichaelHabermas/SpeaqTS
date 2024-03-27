@@ -8,15 +8,14 @@ interface INavButton {
     icon: ImageSourcePropType | undefined;
     onPress: (() => void) | undefined;
     positionAndSize: StyleSheetTypes | StyleSheetTypes[];
-    shape?: StyleSheetTypes | StyleSheetTypes[];
 }
 
 export const NavButton = (props: INavButton): ReactElement => {
-    const { icon, onPress, positionAndSize, shape } = props;
+    const { icon, onPress, positionAndSize } = props;
 
     return (
         <Pressable onPress={onPress} style={[s.nav_button_over_container, positionAndSize]}>
-            <View style={[s.nav_button_container, shape]}>{icon && <Image source={icon} style={s.icon} />}</View>
+            <View style={s.nav_button_container}>{icon && <Image source={icon} style={s.icon} />}</View>
         </Pressable>
     );
 };

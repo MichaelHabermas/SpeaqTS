@@ -19,12 +19,11 @@ const AppContext = createContext<IAppContext>({} as IAppContext);
 const useProvideApp = (): IAppContext => {
     const [appData, appDataDispatch] = useReducer(appDataReducer, defaultAppData);
 
-    const { userProfile, gameSettings, deckOptions, levelOptions } = appData;
+    const { userProfile, gameSettings, deckOptions, levelOptions, levels } = appData;
     const { currentGame, currentLevel } = gameSettings;
     const { languageToLearn } = userProfile;
 
     const currLearningLanguage: Language = languageToLearn ?? Language.English;
-
     const isProfileCreated: boolean = !!languageToLearn;
     const currLvl: number = currentLevel ?? LEVEL_MIN;
 
@@ -64,7 +63,7 @@ const useProvideApp = (): IAppContext => {
         const levelOptionsUpdate: IGameLevel[] = levelOptions.map((lvl) => {
             if (currLvl === Number(lvl.level)) {
                 // same level
-                return { ...lvl, stars, completed: stars === 3 }; // TODO: create and handle star system
+                return { ...lvl, stars, completed: stars === 3 };
             } else if (currLvl + 1 === Number(lvl.level)) {
                 // level after
                 return { ...lvl, unlocked: true };
@@ -110,9 +109,9 @@ const useProvideApp = (): IAppContext => {
     };
 
     const resetLevelOptions = (): void => {
+        resetLevels();
         const newLevelOptions: IGameLevel[] = createDefaultLevelOptions();
         updateLevelOptions(newLevelOptions);
-        resetLevels();
     };
 
     // For testing purposes
@@ -124,7 +123,7 @@ const useProvideApp = (): IAppContext => {
     useStorage({ appData, setAppData });
 
     return {
-        appData,
+        levels,
         userProfile,
         isProfileCreated,
         resetProfile,

@@ -26,19 +26,16 @@ export const GameOverNavButtons = (): ReactElement => {
                 icon={home}
                 onPress={(): void => handleNavigation(ScreenName.Start, true)}
                 positionAndSize={s.nav_button_section_nav_button_pos}
-                shape={s.nav_button_section_nav_button}
             />
             <NavButton
                 icon={replay}
                 onPress={(): void => handleNavigation(ScreenName.Greeting, false)}
                 positionAndSize={s.nav_button_section_nav_button_pos}
-                shape={s.nav_button_section_nav_button}
             />
             <NavButton
                 icon={next}
                 onPress={(): void => handleNavigation(ScreenName.Greeting, true)}
                 positionAndSize={s.nav_button_section_nav_button_pos}
-                shape={s.nav_button_section_nav_button}
             />
         </View>
     );

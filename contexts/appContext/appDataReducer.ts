@@ -1,11 +1,11 @@
 import { AppDataAction, AppDataActionType } from './AppDataAction';
 import { defaultAppData } from './defaultAppData';
-import { language_levels } from '../../data/language_levels';
+import { language_levels } from '@/data/language_levels';
 import { IGameDeck } from '@/ts/interfaces/IGameDeck';
 import { IGameLevel } from '@/ts/interfaces/IGameLevel';
 import { IGameSettings } from '@/ts/interfaces/IGameSettings';
 import { IUserProfile } from '@/ts/interfaces/IUserProfile';
-import { Decks, Levels } from '@/ts/types';
+import { Levels } from '@/ts/types';
 
 export interface IAppData {
     userProfile: IUserProfile;
@@ -13,10 +13,12 @@ export interface IAppData {
     levels: Levels | null;
     deckOptions: IGameDeck[];
     levelOptions: IGameLevel[];
-    decks: Decks; // TODO: look at this, maybe only curr lang?
 }
 
 export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData => {
+    const { currentGame } = state.gameSettings;
+    const { languageToLearn } = state.userProfile;
+
     switch (action.type) {
         case AppDataActionType.FullDataReset: {
             return { ...state, ...defaultAppData };
@@ -39,9 +41,7 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
         case AppDataActionType.ResetLevels: {
             return {
                 ...state,
-                levels: state.userProfile.languageToLearn
-                    ? language_levels[state.gameSettings.currentGame][state.userProfile.languageToLearn] // TODO: get language_levels from a call?
-                    : null,
+                levels: languageToLearn ? language_levels[currentGame][languageToLearn] : null,
             };
         }
         case AppDataActionType.UpdateLevelOptions: {

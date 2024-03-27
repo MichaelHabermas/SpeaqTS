@@ -1,9 +1,8 @@
 import { ReactElement } from 'react';
-import { FlatList, View } from 'react-native';
-
-import s from './styles';
+import { FlatList, StyleSheet, View } from 'react-native';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { DeckOption } from '../DeckOption';
+import { selectionContainer } from '@/styles/styles';
 
 export const DeckSelectionContainer = (): ReactElement => {
     const { deckOptions } = useAppContext();
@@ -19,3 +18,9 @@ export const DeckSelectionContainer = (): ReactElement => {
         </View>
     );
 };
+
+const s = StyleSheet.create({
+    deck_selection_container: {
+        ...selectionContainer,
+    },
+});
