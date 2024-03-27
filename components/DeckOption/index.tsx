@@ -4,7 +4,7 @@ import { AppText } from '../AppText';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { IGameDeck } from '@/ts/interfaces/IGameDeck';
 import { useTranslations } from '@/utils/translations/useTranslations';
-import { baseContainer, baseShadow, lockedOption, transparentTextShadow } from '@/styles/styles';
+import { baseShadow, lockedOption, transparentTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
 const { color, font, baseUnit } = defaultTheme;
@@ -41,16 +41,18 @@ export const DeckOption = ({ deckOption }: DeckOptionProps): ReactElement => {
 
 const s = StyleSheet.create({
     container: {
-        paddingHorizontal: 20,
+        // paddingHorizontal: 20,
     },
     deck_container: {
-        ...baseContainer,
-        paddingHorizontal: 10,
+        borderRadius: 15,
+        height: 70, // what is this
+        justifyContent: 'center',
+        width: '100%',
     },
     deck_option_text: {
         ...transparentTextShadow,
         color: color.light_blue,
-        paddingHorizontal: baseUnit,
+        // paddingHorizontal: baseUnit,
         textAlign: 'center',
         textAlignVertical: 'center',
     },

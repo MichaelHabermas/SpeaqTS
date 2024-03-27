@@ -3,7 +3,7 @@ import { deviceSize, getResponsiveHeight, getResponsiveWidth } from '@/utils/res
 import { ColorValue, ImageStyle, Platform, TextStyle, ViewStyle } from 'react-native';
 import { defaultTheme } from './themes';
 
-const { baseUnit, color, font } = defaultTheme;
+const { color, font } = defaultTheme;
 
 export type StyleSheetTypes = ViewStyle | TextStyle | ImageStyle;
 
@@ -82,18 +82,10 @@ export const transparentTextShadow: StyleSheetTypes = {
     textShadowRadius: 0,
 };
 
-export const baseContainer: StyleSheetTypes = {
-    borderRadius: 15,
-    height: 70,
-    justifyContent: 'center',
-    marginBottom: baseUnit, // TODO: remove all margins
-    width: '100%',
-};
-
 export const biggerThan = (breakPoint: number, smallerSize: number = font.M, biggerSize: number = font.L): number =>
     WINDOW_WIDTH > breakPoint ? biggerSize : smallerSize;
 
-// TODO: fix all these with Constants?
+// TODO: fix all these with: const insets = useSafeAreaInsets()
 export const platformBottom: number = Platform.OS === OS.iOS ? -35 : 0;
 
 export const selectionContainer: StyleSheetTypes = {
