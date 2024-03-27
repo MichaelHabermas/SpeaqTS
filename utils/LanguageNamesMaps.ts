@@ -1,5 +1,5 @@
 import { CHOOSE_OPTION_TRANSLATION_KEY, LanguageLearningOptionsType } from './constants';
-import { Language } from '../ts/enums/Language';
+import { Language } from '@/ts/enums/Language';
 
 type LanguageMap<T extends string> = Record<T | typeof CHOOSE_OPTION_TRANSLATION_KEY, string>;
 

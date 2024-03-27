@@ -7,7 +7,7 @@ import { useTranslations } from '@/utils/translations/useTranslations';
 import { baseShadow, lockedOption, transparentTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
-const { color, font, baseUnit } = defaultTheme;
+const { color, font } = defaultTheme;
 
 interface DeckOptionProps {
     deckOption: IGameDeck;

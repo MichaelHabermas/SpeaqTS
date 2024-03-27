@@ -79,7 +79,7 @@ const TestScreen = (): ReactElement => {
         console.log('Retrieved item: ', item);
     };
     const getCacheEntries = (): void => {
-        console.log(audioCache.display());
+        audioCache.display();
     };
 
     const navButtonProps = {

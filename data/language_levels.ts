@@ -1,9 +1,9 @@
-import { Game } from '../ts/enums/Game';
-import { Language } from '../ts/enums/Language';
-import { GameLevels } from '../ts/types';
+import { Game } from '@/ts/enums/Game';
+import { Language } from '@/ts/enums/Language';
+import { GameLevels } from '@/ts/types';
 
 // TODO: move to outside database?
-// TODO: add "pleases" once the backed is set up properly to generate audio
+// TODO: add "pleases" once: the backed is set up properly to generate audio (DONE, add back)
 // Level number keys must be a string
 export const language_levels: GameLevels = {
     [Game.MatchAndMemory]: {
@@ -16,7 +16,10 @@ export const language_levels: GameLevels = {
             '6': [{ pre: 'This is ', post: '.' }],
             '7': [{ pre: 'Do you have ', post: '?' }],
             '8': [{ pre: 'I would like ', post: '.' }],
-            '9': [{ pre: 'Do you see ', post: '?' }, { pre: 'Can you see ', post: '?' }],
+            '9': [
+                { pre: 'Do you see ', post: '?' },
+                { pre: 'Can you see ', post: '?' },
+            ],
             '10': [],
             '11': [{ pre: 'Is there ', post: '?' }],
             '12': [{ pre: 'Give me ', post: '.' }],

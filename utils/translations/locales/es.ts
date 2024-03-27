@@ -1,4 +1,4 @@
-import { Deck } from '../../../ts/enums/Deck';
+import { Deck } from '@/ts/enums/Deck';
 import { TranslationType } from '../useTranslations';
 
 export const es: TranslationType = {

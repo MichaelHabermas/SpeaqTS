@@ -1,5 +1,5 @@
 import { ReactElement, useEffect, useState } from 'react';
-import { Button, StyleSheet , View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Screen } from '@/components/Screen';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { CommencementBubble } from '@/components/speechBubbles/CommencementBubble';
@@ -10,8 +10,6 @@ import { createIncidentalBubbleChars } from '@/components/speechBubbles/createIn
 import { openers } from '@/data/incidentals/openers';
 import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 import { getResponsiveHeight } from '@/utils/responsive';
-import { ButtonMain } from '@/components/ButtonMain';
-
 
 const Greeting = (): ReactElement => {
     const router = useRouter();
