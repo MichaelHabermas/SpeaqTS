@@ -3,7 +3,7 @@ import { AppText } from 'components/AppText';
 import { ReactElement } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { baseShadow, border, lockedOption, StyleSheetTypes, transparentTextShadow } from '@/styles/styles';
+import { baseShadow, cardAspectRatio, lockedOption, StyleSheetTypes, transparentTextShadow } from '@/styles/styles';
 import { IGameLevel } from '@/ts/interfaces/IGameLevel';
 import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { TriStarContainer } from '../TriStarContainer';
@@ -22,6 +22,7 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement =>
     const levelNumber: number = Number(level);
     const isSelected: boolean = levelNumber === gameSettings.currentLevel;
     const isChallengeLevel: boolean = getIsChallengeLevel(levelNumber);
+    const fontSize: number = baseUnit * (deviceSize.isTablet ? 6 : 5);
     const textStyle: StyleSheetTypes[] = [s.level_option_text, isChallengeLevel ? s.red_text : {}];
 
     const handleCardPress = (): void => {
@@ -31,7 +32,9 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement =>
     return (
         <Pressable onPress={handleCardPress}>
             <View style={[s.level_option_card, isSelected ? s.level_option_selected_container : null]}>
-                <AppText style={textStyle}>{level}</AppText>
+                <AppText style={textStyle} fontSize={fontSize}>
+                    {level}
+                </AppText>
                 <TriStarContainer stars={stars} scale={0.38} />
             </View>
             {!unlocked ? <View style={[s.level_option_card, s.locked]} /> : null}
@@ -41,7 +44,7 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement =>
 
 const s = StyleSheet.create({
     level_option_card: {
-        aspectRatio: 3 / 4,
+        aspectRatio: cardAspectRatio,
         backgroundColor: color.white,
         borderRadius: baseUnit * 1.5,
         justifyContent: 'flex-start',
@@ -56,7 +59,6 @@ const s = StyleSheet.create({
     level_option_text: {
         ...transparentTextShadow,
         color: color.light_blue,
-        fontSize: baseUnit * (deviceSize.isTablet ? 6 : 5),
         textAlign: 'center',
         width: '100%',
     },

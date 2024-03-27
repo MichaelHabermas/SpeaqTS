@@ -1,9 +1,8 @@
 import { StyleSheet } from 'react-native';
-
 import { defaultTheme } from '@/styles/themes';
 import { imageStyleProps } from '@/ts/types/imageStyleProps';
 
-const { color, font } = defaultTheme;
+const { color } = defaultTheme;
 
 export const genderHelp: imageStyleProps = {
     height: '100%',
@@ -27,6 +26,5 @@ export default StyleSheet.create({
     },
     option_text: {
         color: color.white,
-        fontSize: font.L,
     },
 });

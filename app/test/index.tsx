@@ -100,9 +100,9 @@ const TestScreen = (): ReactElement => {
                 <TestBtn text={'get cache entries'} onPress={getCacheEntries} />
 
                 <TestBtn text={'audio test'} onPress={handleTestPlay} />
-                <AppText>{audioErrorMessage}</AppText>
+                <AppText fontSize={null}>{audioErrorMessage}</AppText>
                 <TestBtn text={'test connections'} onPress={handleTestConnection} />
-                <AppText>{testConnectionResponse}</AppText>
+                <AppText fontSize={null}>{testConnectionResponse}</AppText>
                 <TestBtn text={'unlock levels'} onPress={unlockAllLevelOptions} />
             </View>
         </Screen>

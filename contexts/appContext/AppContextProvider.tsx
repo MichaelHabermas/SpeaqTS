@@ -19,7 +19,7 @@ const AppContext = createContext<IAppContext>({} as IAppContext);
 const useProvideApp = (): IAppContext => {
     const [appData, appDataDispatch] = useReducer(appDataReducer, defaultAppData);
 
-    const { userProfile, gameSettings, deckOptions, levelOptions } = appData;
+    const { userProfile, gameSettings, deckOptions, levelOptions, levels } = appData;
     const { currentGame, currentLevel } = gameSettings;
     const { languageToLearn } = userProfile;
 
@@ -123,7 +123,7 @@ const useProvideApp = (): IAppContext => {
     useStorage({ appData, setAppData });
 
     return {
-        appData,
+        levels,
         userProfile,
         isProfileCreated,
         resetProfile,

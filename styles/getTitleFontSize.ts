@@ -1,5 +1,6 @@
 import { Language } from '@/ts/enums/Language';
 import { WINDOW_WIDTH } from '@/utils/constants';
+import { deviceSize } from '@/utils/responsive';
 import { defaultTheme } from './themes';
 
 const { baseUnit } = defaultTheme;
@@ -8,7 +9,7 @@ export const getResponsiveFontSize = (fontSizeMultiplier: number = 2, scaleFacto
     // Adjust the baseFontSize and scaleFactor as needed
     const scaled = (WINDOW_WIDTH - 320) * scaleFactor;
     const adjustedFontSize = baseUnit * fontSizeMultiplier;
-    
+
     return adjustedFontSize + scaled;
 };
 
@@ -25,7 +26,7 @@ export const getTitleFontSize = (userLanguage: Language): number => {
         baseline -= baseUnit * 1.25;
     }
 
-    if (WINDOW_WIDTH > 400) {
+    if (deviceSize.isTablet) {
         baseline += 16;
 
         if ([Language.German, Language.French].includes(userLanguage)) {

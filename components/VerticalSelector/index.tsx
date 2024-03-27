@@ -1,10 +1,12 @@
 import { ReactElement } from 'react';
-import { View } from 'react-native';
-import s from './styles';
+import { StyleSheet, View } from 'react-native';
 import { AppText, FontEnum } from 'components/AppText';
 import { StyleSheetTypes } from '@/styles/styles';
 import { TranslationKey, useTranslations } from '@/utils/translations/useTranslations';
 import { VertScrollSelector } from '../VertScrollSelector';
+import { defaultTheme } from '@/styles/themes';
+
+const { color, font } = defaultTheme;
 
 interface IVerticalSelector<TItem extends string> {
     labelKey: TranslationKey;
@@ -26,7 +28,7 @@ export const VerticalSelector = <TItem extends string>({
     return (
         <View style={s.option_container}>
             <View>
-                <AppText style={s.option_text} fontFam={FontEnum.bowlby}>
+                <AppText style={s.option_text} fontFam={FontEnum.bowlby} fontSize={font.L}>
                     {t(labelKey)}
                 </AppText>
             </View>
@@ -36,3 +38,15 @@ export const VerticalSelector = <TItem extends string>({
         </View>
     );
 };
+
+const s = StyleSheet.create({
+    language_field: {
+        width: '80%',
+    },
+    option_container: {
+        alignItems: 'center',
+    },
+    option_text: {
+        color: color.white,
+    },
+});

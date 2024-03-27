@@ -23,7 +23,9 @@ export const ButtonMain = (props: IButtonProps): ReactElement => {
     return (
         <Pressable style={[s.main_button, style]} onPress={onPress}>
             <View style={s.button}>
-                <AppText style={s.text}>{t(textKey)}</AppText>
+                <AppText style={s.text} fontSize={getResponsiveFontSize(3, 0.1)}>
+                    {t(textKey)}
+                </AppText>
             </View>
         </Pressable>
     );
@@ -44,7 +46,6 @@ const s = StyleSheet.create({
     text: {
         ...transparentTextShadow,
         color: color.light_blue,
-        fontSize: getResponsiveFontSize(3, 0.1),
         paddingBottom: 4,
         paddingHorizontal: baseUnit,
         textAlign: 'center',

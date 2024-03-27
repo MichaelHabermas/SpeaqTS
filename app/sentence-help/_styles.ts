@@ -1,5 +1,4 @@
 import { StyleSheet } from 'react-native';
-
 import { centered, transparentTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
@@ -15,9 +14,6 @@ export default StyleSheet.create({
     options_screen_message: {
         color: color.white,
         fontSize: 60,
-        lineHeight: 60,
-        marginTop: 80, // TODO: remove all margins
-        paddingTop: 20,
         textAlign: 'center',
     },
 });

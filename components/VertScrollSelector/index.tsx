@@ -1,10 +1,14 @@
 import { AppText } from 'components/AppText';
-import { ITEM_WIDTH } from '@/components/VertScrollSelector/constants';
 import { ReactElement } from 'react';
-import { FlatList, Image, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native';
-import s from './styles';
+import { FlatList, Image, NativeScrollEvent, NativeSyntheticEvent, StyleSheet, View } from 'react-native';
 import { assets } from '@/assets';
-import { StyleSheetTypes } from '@/styles/styles';
+import { centered, StyleSheetTypes } from '@/styles/styles';
+import { defaultTheme } from '@/styles/themes';
+import { WINDOW_WIDTH } from '@/utils/constants';
+
+const { color } = defaultTheme;
+const CONTAINER_WIDTH_AS_PERCENT = 0.785;
+export const ITEM_WIDTH = WINDOW_WIDTH * CONTAINER_WIDTH_AS_PERCENT;
 
 interface IVertScrollSelectorProps<TItem extends string> {
     scrollOptions: TItem[];
@@ -27,7 +31,9 @@ export const VertScrollSelector = <TItem extends string>(props: IVertScrollSelec
     const renderItem = ({ item }: { item: string }): ReactElement => {
         return (
             <View style={s.option}>
-                <AppText style={s.optionText}>{item}</AppText>
+                <AppText style={s.optionText} fontSize={35}>
+                    {item}
+                </AppText>
             </View>
         );
     };
@@ -48,10 +54,42 @@ export const VertScrollSelector = <TItem extends string>(props: IVertScrollSelec
                 snapToInterval={ITEM_WIDTH}
                 scrollEventThrottle={100}
                 initialScrollIndex={initialItem ? scrollOptions.indexOf(initialItem) : 0}
-                onScrollToIndexFailed={(info): void => {
-                    console.warn('ScrollToIndexFailed: ', info);
-                }}
+                // onScrollToIndexFailed={(info): void => {
+                //     console.warn('ScrollToIndexFailed: ', info);
+                // }}
             />
         </View>
     );
 };
+
+const s = StyleSheet.create({
+    container: {
+        backgroundColor: color.white,
+        borderRadius: 50,
+        height: 60,
+        justifyContent: 'center',
+        width: '100%',
+    },
+    contentContainer: {
+        alignItems: 'center',
+    },
+    indicator: {
+        alignSelf: 'center',
+        position: 'absolute',
+    },
+    option: {
+        ...centered,
+        width: ITEM_WIDTH,
+    },
+    optionText: {
+        alignContent: 'center',
+        color: color.light_blue,
+        textAlign: 'center',
+        textShadowColor: color.black,
+        textShadowOffset: {
+            height: 0,
+            width: 0,
+        },
+        textShadowRadius: 1,
+    },
+});

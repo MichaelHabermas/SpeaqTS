@@ -1,15 +1,13 @@
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
 import { ReactElement, useEffect, useLayoutEffect, useRef } from 'react';
-import { Animated, Pressable , StyleSheet } from 'react-native';
-import { fullSize } from '@/styles/styles';
+import { Animated, Pressable, StyleSheet } from 'react-native';
+import { cardAspectRatio, fullSize, maxNavBtnSize } from '@/styles/styles';
 import { assets } from '@/assets';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { AnimatedStyle } from '@/ts/types/AnimatedStyle';
 import { getResponsiveHeight } from '@/utils/responsive';
-import { maxNavBtnSize } from '../NavButton/styles';
 
-const cardHeight: number = (getResponsiveHeight(80) - maxNavBtnSize) * .22;
-const cardAspectRatio: number = 3 / 4;
+const cardHeight: number = (getResponsiveHeight(80) - maxNavBtnSize) * 0.22;
 
 interface IGameCardProps {
     card: IGameCard;
@@ -98,8 +96,8 @@ const s = StyleSheet.create({
         opacity: 0,
     },
     pressable_container: {
+        // ...baseShadow(), // Why doesn't the Android shadow work here?
         aspectRatio: cardAspectRatio,
         height: cardHeight,
-        // ...baseShadow(), // Why doesn't the Android shadow work here?
     },
 });

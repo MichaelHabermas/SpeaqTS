@@ -2,8 +2,7 @@ import { INavButtonProps } from '@/components/Screen';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { NavButton } from '../NavButton';
-import { maxNavBtnSize } from '@/components/NavButton/styles';
-import { usableScreenWidth } from '@/styles/styles';
+import { maxNavBtnSize, usableScreenWidth } from '@/styles/styles';
 
 interface IScreenHeader {
     navButtonProps: INavButtonProps;

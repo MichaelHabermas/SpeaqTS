@@ -1,11 +1,13 @@
 import { ReactElement } from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '../AppText';
-import s from './styles';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { Deck } from '@/ts/enums/Deck';
 import { IGameDeck } from '@/ts/interfaces/IGameDeck';
 import { useTranslations } from '@/utils/translations/useTranslations';
+import { baseContainer, baseShadow, lockedOption, transparentTextShadow } from '@/styles/styles';
+import { defaultTheme } from '@/styles/themes';
+
+const { color, font, baseUnit } = defaultTheme;
 
 interface DeckOptionProps {
     deckOption: IGameDeck;
@@ -17,7 +19,6 @@ export const DeckOption = ({ deckOption }: DeckOptionProps): ReactElement => {
     const { handleDeckSelection, gameSettings } = useAppContext();
 
     const deckName: string = t(`deck_names.${name}`);
-    const textStyle = name === Deck.ShapesAndColors1 ? { ...s.deck_option_text, ...s.small_text } : s.deck_option_text; // TODO: I hate this
     const isSelected: boolean = name === gameSettings.currentDeckName;
 
     const handleCardPress = (): void => {
@@ -28,10 +29,39 @@ export const DeckOption = ({ deckOption }: DeckOptionProps): ReactElement => {
         <View style={s.container}>
             <Pressable style={s.container} onPress={handleCardPress}>
                 <View style={[s.deck_container, isSelected ? s.selected_container : s.not_selected_container]}>
-                    <AppText style={textStyle}>{deckName}</AppText>
+                    <AppText style={s.deck_option_text} fontSize={font.L}>
+                        {deckName}
+                    </AppText>
                 </View>
                 {!unlocked ? <View style={[s.deck_container, s.locked]} /> : null}
             </Pressable>
         </View>
     );
 };
+
+const s = StyleSheet.create({
+    container: {
+        paddingHorizontal: 20,
+    },
+    deck_container: {
+        ...baseContainer,
+        paddingHorizontal: 10,
+    },
+    deck_option_text: {
+        ...transparentTextShadow,
+        color: color.light_blue,
+        paddingHorizontal: baseUnit,
+        textAlign: 'center',
+        textAlignVertical: 'center',
+    },
+    locked: {
+        ...lockedOption,
+    },
+    not_selected_container: {
+        backgroundColor: color.white,
+    },
+    selected_container: {
+        ...baseShadow(),
+        backgroundColor: color.gold,
+    },
+});

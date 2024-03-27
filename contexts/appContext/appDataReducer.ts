@@ -5,7 +5,7 @@ import { IGameDeck } from '@/ts/interfaces/IGameDeck';
 import { IGameLevel } from '@/ts/interfaces/IGameLevel';
 import { IGameSettings } from '@/ts/interfaces/IGameSettings';
 import { IUserProfile } from '@/ts/interfaces/IUserProfile';
-import { Decks, Levels } from '@/ts/types';
+import { Levels } from '@/ts/types';
 
 export interface IAppData {
     userProfile: IUserProfile;
@@ -13,7 +13,6 @@ export interface IAppData {
     levels: Levels | null;
     deckOptions: IGameDeck[];
     levelOptions: IGameLevel[];
-    decks: Decks; // TODO: look at this, maybe only curr lang?
 }
 
 export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData => {

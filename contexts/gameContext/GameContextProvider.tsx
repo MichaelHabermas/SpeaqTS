@@ -21,13 +21,11 @@ const GameContext = createContext<IGameContext>({} as IGameContext);
 const useProvideGame = (): IGameContext => {
     const router = useRouter();
 
-    const { appData, updateLevel, levelOptions } = useAppContext();
+    const { userProfile, gameSettings, levels, updateLevel, levelOptions } = useAppContext();
 
-    const { userProfile, gameSettings, levels } = appData;
     const { currentDeckName, currentLevel } = gameSettings;
     const { languageToLearn } = userProfile;
 
-    // TODO: we have a problem with navigation
     if (!currentDeckName || !currentLevel || !languageToLearn || !levels) {
         throw new Error('Game improperly set up');
     }

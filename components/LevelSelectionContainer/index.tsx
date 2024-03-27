@@ -1,4 +1,3 @@
-import { getResponsiveHeight } from '@/utils/responsive';
 import { ReactElement, useEffect } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';

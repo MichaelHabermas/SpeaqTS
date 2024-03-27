@@ -8,7 +8,7 @@ import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { Language } from '@/ts/enums/Language';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { getKeyByValue } from '@/ts/types/utils';
-import { appLanguageOptions, CHOOSE_OPTION_TRANSLATION_KEY, WINDOW_WIDTH } from '@/utils/constants';
+import { appLanguageOptions, CHOOSE_OPTION_TRANSLATION_KEY } from '@/utils/constants';
 import { appLanguageNamesMap } from '@/utils/LanguageNamesMaps';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { useRouter } from 'expo-router';
@@ -53,6 +53,7 @@ const OptionsResetScreen = (): ReactElement => {
     return (
         <Screen darkScreen navButtonProps={navButtonProps}>
             <ScreenTitle title={t('options.options')} fontSize={baseUnit * 3} />
+
             <View style={s.screen_container}>
                 <VerticalSelector
                     labelKey={'user_language'}
@@ -61,8 +62,12 @@ const OptionsResetScreen = (): ReactElement => {
                     initialItem={initialItem}
                 />
                 <View style={[s.center, s.messages]}>
-                    <AppText style={s.message}>{t('options.reset_profile')}</AppText>
-                    <AppText style={s.sub_message}>{t('options.reset_profile_warning')}</AppText>
+                    <AppText style={s.message} fontSize={font.S}>
+                        {t('options.reset_profile')}
+                    </AppText>
+                    <AppText style={s.sub_message} fontSize={null}>
+                        {t('options.reset_profile_warning')}
+                    </AppText>
                 </View>
                 <View style={s.center}>
                     <OptionsButton onPress={handleReset} style={s.button_text} textKey={'reset'} />
@@ -85,8 +90,6 @@ const s = StyleSheet.create({
     },
     message: {
         color: color.white,
-        fontSize: font.S,
-        lineHeight: 30,
         overflow: 'visible',
         textAlign: 'center',
         textAlignVertical: 'center',

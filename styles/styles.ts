@@ -29,7 +29,7 @@ export const flexCentered: StyleSheetTypes = {
     flex: 1,
 };
 
-export const usableScreenWidth = WINDOW_WIDTH - (WINDOW_WIDTH > 420 ? 40 : 20);
+export const usableScreenWidth = WINDOW_WIDTH - (deviceSize.isTablet ? 40 : 20);
 
 export const fullSize: StyleSheetTypes = {
     height: '100%',
@@ -105,4 +105,22 @@ export const selectionContainer: StyleSheetTypes = {
 
 export const cardGap: number = getResponsiveWidth(1);
 
-export const optionsGap = getResponsiveWidth(2);
+export const optionsGap: number = getResponsiveWidth(2);
+
+export const cardAspectRatio: number = 3 / 4;
+
+const MIN_NAV_BTN_SIZE = 50;
+const MAX_NAV_BTN_SIZE = deviceSize.isTablet ? 100 : 80;
+
+const getMaxNavBtnSize = (): number => {
+    const fifthWidth = getResponsiveWidth(16);
+    if (fifthWidth < MIN_NAV_BTN_SIZE) {
+        return MIN_NAV_BTN_SIZE;
+    }
+    if (fifthWidth > MAX_NAV_BTN_SIZE) {
+        return MAX_NAV_BTN_SIZE;
+    }
+    return fifthWidth;
+};
+
+export const maxNavBtnSize = getMaxNavBtnSize();

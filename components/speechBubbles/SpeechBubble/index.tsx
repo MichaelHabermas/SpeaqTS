@@ -1,14 +1,13 @@
 import { ReactElement, useEffect } from 'react';
 import { ImageBackground, Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '../../AppText';
-import { StyleSheetTypes } from '@/styles/styles';
 import { imageStyleProps } from '@/ts/types/imageStyleProps';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ICharacter } from '@/ts/interfaces/ICharacter';
 import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
 import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
-import { bubbleTextFontSize, getResponsiveHeight, lineHeight } from '@/utils/responsive';
+import { bubbleTextFontSize, getResponsiveHeight } from '@/utils/responsive';
 
 const BUBBLE_TEXT_REPLACEMENT = '...'; // See about using an emoji?
 
@@ -32,17 +31,6 @@ export const SpeechBubble = (props: ISpeechBubbleProps): ReactElement => {
     const isChallengeLevel: boolean = getIsChallengeLevel(currentLevel);
     const viewText: string = speechCount < 3 && isChallengeLevel ? BUBBLE_TEXT_REPLACEMENT : speechBubbleText;
     const reverseStyle: imageStyleProps = isReversed ? { transform: [{ scaleX: -1 }] } : {};
-
-    const textStyle = (): StyleSheetTypes => {
-        let style: StyleSheetTypes = {};
-
-        // TODO: do better
-        if (viewText.length > 24) {
-            style = { ...style, lineHeight };
-        }
-
-        return style;
-    };
 
     // TODO: This should be declared in the context?
     const handleBubbleSpeech = (): void => {
@@ -68,7 +56,9 @@ export const SpeechBubble = (props: ISpeechBubbleProps): ReactElement => {
         <Pressable style={s.c} onPress={handleBubbleTap}>
             <ImageBackground imageStyle={[s.c_background_image, reverseStyle]} style={s.c_background_view} source={speaker.image}>
                 <View style={s.c_text}>
-                    <AppText style={[s.text, textStyle()]}>{viewText}</AppText>
+                    <AppText style={s.text} fontSize={bubbleTextFontSize()}>
+                        {viewText}
+                    </AppText>
                 </View>
             </ImageBackground>
         </Pressable>
@@ -93,7 +83,6 @@ const s = StyleSheet.create({
         width: '95%',
     },
     text: {
-        fontSize: bubbleTextFontSize(),
         textAlign: 'center',
         textAlignVertical: 'center',
     },

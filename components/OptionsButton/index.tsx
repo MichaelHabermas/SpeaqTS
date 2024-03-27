@@ -1,6 +1,7 @@
+import { deviceSize } from '@/utils/responsive';
 import { AppText } from 'components/AppText';
 import { ReactElement } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import { TranslationKey, useTranslations } from '@/utils/translations/useTranslations';
 import { baseShadow, centered, StyleSheetTypes, transparentTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
@@ -20,10 +21,10 @@ export const OptionsButton = (props: IOptionsButton): ReactElement => {
     const { t } = useTranslations();
 
     return (
-        <Pressable onPress={onPress}>
-            <View style={[s.options_button_container, isSelected ? s.options_button_selected_container : {}, style]}>
-                <AppText style={s.options_button_text}>{t(textKey)}</AppText>
-            </View>
+        <Pressable onPress={onPress} style={[s.options_button_container, isSelected ? s.options_button_selected_container : {}, style]}>
+            <AppText style={s.options_button_text} fontSize={deviceSize.isTablet ? 50 : 30}>
+                {t(textKey)}
+            </AppText>
         </Pressable>
     );
 };
@@ -32,9 +33,7 @@ const s = StyleSheet.create({
     options_button_container: {
         ...centered,
         backgroundColor: color.white,
-        borderRadius: 50,
-        height: 60,
-        width: 160,
+        borderRadius: 100,
     },
     options_button_selected_container: {
         ...baseShadow(),
@@ -43,6 +42,7 @@ const s = StyleSheet.create({
     options_button_text: {
         ...transparentTextShadow,
         color: color.light_blue,
-        fontSize: 30,
+        paddingHorizontal: 30,
+        paddingVertical: deviceSize.isTablet ? 5 : 10,
     },
 });
