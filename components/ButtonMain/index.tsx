@@ -36,7 +36,7 @@ const s = StyleSheet.create({
     button: {
         ...baseShadow(), // Android
         backgroundColor: color.yellow,
-        borderRadius: baseUnit * (deviceSize.isTablet ? 2 : 1),
+        borderRadius: baseUnit * (deviceSize.isTablet ? 2 : 2),
         minWidth: !deviceSize.isTablet ? '70%' : '50%',
     },
     main_button: {

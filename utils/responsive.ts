@@ -1,7 +1,7 @@
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from '@/utils/constants';
 import { defaultTheme } from '@/styles/themes';
 
-const { baseUnit } = defaultTheme;
+const { baseUnit, font } = defaultTheme;
 
 export const deviceSize = {
     isSmallPhone: WINDOW_WIDTH < 350,
@@ -45,3 +45,5 @@ export const getTabletResize = (tabletSize: number, otherSize: number): number =
 
 const multiplier: number = getTabletResize(0.05, 0.2);
 export const getLineHeight = (fontSize: number): number => fontSize * multiplier + fontSize;
+
+export const menuOptionsLabelFontSize = getTabletResize(font.XXL, font.L);

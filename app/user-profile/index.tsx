@@ -1,8 +1,8 @@
 import { ScreenTitle } from '@/components/ScreenTitle';
+import { getResponsiveHeight } from '@/utils/responsive';
 import { useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
-import { View } from 'react-native';
-import s from './_styles';
+import { StyleSheet, View } from 'react-native';
 import { assets } from '@/assets';
 import { ButtonMain } from '@/components/ButtonMain';
 import { GenderModal } from '@/components/GenderModal';
@@ -18,6 +18,7 @@ import { getKeyByValue } from '@/ts/types/utils';
 import { CHOOSE_OPTION_TRANSLATION_KEY, LanguageLearningOptionsType, LanguageLearningScrollOptions } from '@/utils/constants';
 import { languageLearningNamesMap } from '@/utils/LanguageNamesMaps';
 import { useTranslations } from '@/utils/translations/useTranslations';
+import { centered } from '@/styles/styles';
 
 const defaultTempUserProfile: Partial<IUserProfile> = {
     userGender: defaultUserProfile.userGender,
@@ -75,8 +76,8 @@ const UserProfileScreen = (): ReactElement => {
     return (
         <Screen darkScreen navButtonProps={navButtonProps}>
             <ScreenTitle title={t('user_profile')} />
-            <GenderModal isModalVisible={isModalVisible} setIsModalVisible={setIsModalVisible} />
-            <View style={s.options_container}>
+            <View style={s.c}>
+                <GenderModal isModalVisible={isModalVisible} setIsModalVisible={setIsModalVisible} />
                 <GenderOptions
                     isUserFemale={isUserFemale}
                     handleSelectGender={handleSelectGender}
@@ -93,3 +94,15 @@ const UserProfileScreen = (): ReactElement => {
 };
 
 export default UserProfileScreen;
+
+const s = StyleSheet.create({
+    c: {
+        alignItems: 'center',
+        flex: 1,
+        justifyContent: 'space-evenly',
+    },
+    save_container: {
+        ...centered,
+        height: getResponsiveHeight(25),
+    },
+});

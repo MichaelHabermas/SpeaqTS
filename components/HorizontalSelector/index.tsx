@@ -1,3 +1,4 @@
+import { menuOptionsLabelFontSize } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AppText, FontEnum } from 'components/AppText';
@@ -5,7 +6,7 @@ import { TranslationKey, useTranslations } from '@/utils/translations/useTransla
 import { HorizontalScrollSelector, IHorizontalSelectorProps } from '../HorizontalScrollSelector';
 import { defaultTheme } from '@/styles/themes';
 
-const { color, font } = defaultTheme;
+const { color } = defaultTheme;
 
 interface IHorizontalSelector extends IHorizontalSelectorProps {
     labelKey: TranslationKey;
@@ -17,7 +18,7 @@ export const HorizontalSelector = ({ labelKey, scrollOptions, update, style, ini
     return (
         <View style={s.option_container}>
             <View>
-                <AppText style={s.option_text} fontFam={FontEnum.bowlby} fontSize={font.L}>
+                <AppText style={s.option_text} fontFam={FontEnum.bowlby} fontSize={menuOptionsLabelFontSize}>
                     {t(labelKey)}
                 </AppText>
             </View>

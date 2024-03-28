@@ -1,14 +1,15 @@
 import { GenderButtons } from '@/components/GenderButtons';
+import { getResponsiveWidth, getTabletResize, menuOptionsLabelFontSize } from '@/utils/responsive';
 import { ReactElement } from 'react';
-import { Image, TouchableOpacity, View } from 'react-native';
-import s from './styles';
+import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { assets } from '@/assets';
 import { AppText, FontEnum } from 'components/AppText';
 import { Gender } from '@/ts/enums/Gender';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { defaultTheme } from '@/styles/themes';
+import { imageStyleProps } from '@/ts/types/imageStyleProps';
 
-const { font } = defaultTheme;
+const { color, baseUnit } = defaultTheme;
 
 interface IGenderOptions {
     isUserFemale: boolean;
@@ -22,9 +23,9 @@ export const GenderOptions = (props: IGenderOptions): ReactElement => {
     const { t } = useTranslations();
 
     return (
-        <View style={s.option_container}>
-            <View>
-                <AppText style={s.option_text} fontFam={FontEnum.bowlby} fontSize={font.L}>
+        <View style={s.c}>
+            <View style={s.text_c}>
+                <AppText style={s.option_text} fontFam={FontEnum.bowlby} fontSize={menuOptionsLabelFontSize}>
                     {t('gender')}
                 </AppText>
                 <TouchableOpacity onPress={(): void => setIsModalVisible(!isModalVisible)} style={s.gender_info_button}>
@@ -36,3 +37,34 @@ export const GenderOptions = (props: IGenderOptions): ReactElement => {
         </View>
     );
 };
+
+export const genderHelp: imageStyleProps = {
+    height: '100%',
+    width: '100%',
+    resizeMode: 'contain',
+};
+
+const infoButtonSize = getResponsiveWidth(getTabletResize(6, 8));
+
+const s = StyleSheet.create({
+    c: {
+        alignItems: 'center',
+        width: '100%',
+    },
+    gender_help: genderHelp,
+    gender_info_button: {
+        backgroundColor: color.gold,
+        borderRadius: 100,
+        height: infoButtonSize,
+        position: 'absolute',
+        right: -baseUnit * getTabletResize(3, 2),
+        top: -baseUnit,
+        width: infoButtonSize,
+    },
+    option_text: {
+        color: color.white,
+    },
+    text_c: {
+        alignItems: 'center',
+    },
+});

@@ -13,21 +13,26 @@ interface IOptionsButton {
     onPress: () => void;
     textKey: TranslationKey;
     style?: StyleSheetTypes;
+    fontSize?: number;
 }
 
 export const OptionsButton = (props: IOptionsButton): ReactElement => {
-    const { isSelected = false, onPress, style, textKey = 'test' } = props;
+    const { isSelected = false, onPress, style, fontSize, textKey = 'test' } = props;
 
     const { t } = useTranslations();
 
+    const textFontSize = fontSize ?? getTabletResize(50, 30);
+
     return (
-        <Pressable onPress={onPress} style={[s.options_button_container, isSelected ? s.options_button_selected_container : {}, style]}>
-            <AppText style={s.options_button_text} fontSize={getTabletResize(50, 30)}>
+        <Pressable onPress={onPress} style={[s.options_button_container, isSelected ? s.options_button_selected : {}, style]}>
+            <AppText style={s.options_button_text} fontSize={textFontSize}>
                 {t(textKey)}
             </AppText>
         </Pressable>
     );
 };
+
+const verticalPadding = 5;
 
 const s = StyleSheet.create({
     options_button_container: {
@@ -35,14 +40,15 @@ const s = StyleSheet.create({
         backgroundColor: color.white,
         borderRadius: 100,
     },
-    options_button_selected_container: {
+    options_button_selected: {
         ...baseShadow(),
         backgroundColor: color.gold,
     },
     options_button_text: {
         ...transparentTextShadow,
         color: color.light_blue,
-        paddingHorizontal: 30,
-        paddingVertical: getTabletResize(5, 10),
+        paddingBottom: verticalPadding,
+        paddingHorizontal: getTabletResize(40, 20),
+        paddingTop: verticalPadding,
     },
 });

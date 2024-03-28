@@ -43,6 +43,7 @@ export const AppText = (props: IAppText): ReactElement => {
             setNumberOfLines(lines.length);
         }
     };
+
     const textStyles = {
         fontFamily: fontFam,
         fontSize: textFontSize,
