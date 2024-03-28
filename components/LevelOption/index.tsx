@@ -3,7 +3,7 @@ import { AppText } from 'components/AppText';
 import { ReactElement } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { baseShadow, cardAspectRatio, lockedOption, StyleSheetTypes, transparentTextShadow } from '@/styles/styles';
+import { baseShadow, cardAspectRatio, lockedOption, optionsGap, StyleSheetTypes, transparentTextShadow } from '@/styles/styles';
 import { IGameLevel } from '@/ts/interfaces/IGameLevel';
 import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { TriStarContainer } from '../TriStarContainer';
@@ -30,7 +30,7 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement =>
     };
 
     return (
-        <Pressable onPress={handleCardPress}>
+        <Pressable style={s.c} onPress={handleCardPress}>
             <View style={[s.level_option_card, isSelected ? s.level_option_selected_container : null]}>
                 <AppText style={textStyle} fontSize={fontSize}>
                     {level}
@@ -43,6 +43,10 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement =>
 };
 
 const s = StyleSheet.create({
+    c: {
+        // TODO: how to allow shadow without padding?
+        paddingHorizontal: optionsGap / 2,
+    },
     level_option_card: {
         aspectRatio: cardAspectRatio,
         backgroundColor: color.white,

@@ -1,18 +1,21 @@
+import { getResponsiveWidth } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { DeckOption } from '../DeckOption';
-import { selectionContainer } from '@/styles/styles';
+import { border, optionsGap, selectionContainer } from '@/styles/styles';
 
 export const DeckSelectionContainer = (): ReactElement => {
     const { deckOptions } = useAppContext();
 
     return (
-        <View style={s.deck_selection_container}>
+        <View style={s.c}>
             <FlatList
+                style={s.c_list}
                 keyExtractor={({ name }): string => name}
                 data={deckOptions}
                 showsVerticalScrollIndicator={false}
+                contentContainerStyle={s.contentContainerStyle}
                 renderItem={({ item }): ReactElement => <DeckOption deckOption={item} />}
             />
         </View>
@@ -20,7 +23,16 @@ export const DeckSelectionContainer = (): ReactElement => {
 };
 
 const s = StyleSheet.create({
-    deck_selection_container: {
+    c: {
         ...selectionContainer,
+        alignContent: 'center',
+        alignSelf: 'center',
+    },
+    c_list: {
+        maxWidth: getResponsiveWidth(90),
+    },
+    contentContainerStyle: {
+        gap: optionsGap,
+        width: '100%',
     },
 });

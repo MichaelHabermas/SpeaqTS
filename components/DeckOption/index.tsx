@@ -4,7 +4,7 @@ import { AppText } from '../AppText';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { IGameDeck } from '@/ts/interfaces/IGameDeck';
 import { useTranslations } from '@/utils/translations/useTranslations';
-import { baseShadow, lockedOption, transparentTextShadow } from '@/styles/styles';
+import { baseShadow, lockedOption, optionsGap, transparentTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
 const { color, font } = defaultTheme;
@@ -26,35 +26,33 @@ export const DeckOption = ({ deckOption }: DeckOptionProps): ReactElement => {
     };
 
     return (
-        <View style={s.container}>
-            <Pressable style={s.container} onPress={handleCardPress}>
-                <View style={[s.deck_container, isSelected ? s.selected_container : s.not_selected_container]}>
-                    <AppText style={s.deck_option_text} fontSize={font.L}>
-                        {deckName}
-                    </AppText>
-                </View>
-                {!unlocked ? <View style={[s.deck_container, s.locked]} /> : null}
-            </Pressable>
-        </View>
+        <Pressable style={s.c} onPress={handleCardPress}>
+            <View style={[s.deck_container, isSelected ? s.selected_container : s.not_selected_container]}>
+                <AppText style={s.deck_option_text} fontSize={font.L}>
+                    {deckName}
+                </AppText>
+            </View>
+            {!unlocked ? <View style={[s.deck_container, s.locked]} /> : null}
+        </Pressable>
     );
 };
 
 const s = StyleSheet.create({
-    container: {
-        // paddingHorizontal: 20,
+    c: {
+        // TODO: how to allow shadow without padding?
+        paddingHorizontal: optionsGap / 2,
     },
     deck_container: {
         borderRadius: 15,
-        height: 70, // what is this
         justifyContent: 'center',
+        paddingHorizontal: 10,
+        paddingVertical: 10,
         width: '100%',
     },
     deck_option_text: {
         ...transparentTextShadow,
         color: color.light_blue,
-        // paddingHorizontal: baseUnit,
         textAlign: 'center',
-        textAlignVertical: 'center',
     },
     locked: {
         ...lockedOption,

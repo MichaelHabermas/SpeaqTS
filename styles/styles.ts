@@ -39,6 +39,8 @@ export const lockedOption: StyleSheetTypes = {
     backgroundColor: color.black,
     opacity: 0.3,
     alignSelf: 'center',
+    top: 0,
+    bottom: 0,
 };
 
 export const baseShadowStyleIOS: StyleSheetTypes = {

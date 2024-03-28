@@ -32,7 +32,7 @@ export const LevelSelectionContainer = (): ReactElement => {
     }, []);
 
     return (
-        <View style={s.level_selection_container}>
+        <View style={s.c}>
             <FlatList
                 keyExtractor={(item): string => String(item.level)}
                 data={levelOptions}
@@ -48,13 +48,13 @@ export const LevelSelectionContainer = (): ReactElement => {
 
 const s = StyleSheet.create({
     columnWrapperStyle: {
-        gap: optionsGap,
+        // gap: optionsGap,
     },
     contentContainerStyle: {
         gap: optionsGap,
         width: '100%',
     },
-    level_selection_container: {
+    c: {
         ...selectionContainer,
     },
 });
