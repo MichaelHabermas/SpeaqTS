@@ -1,9 +1,9 @@
+import { getTabletResize } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { AppText, FontEnum } from '../AppText';
 import { assets } from '@/assets';
 import { TranslationKey, useTranslations } from '@/utils/translations/useTranslations';
-import { deviceSize } from '@/utils/responsive';
 import { centered } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
@@ -19,7 +19,7 @@ export const MenuButton = (props: IMenuButton): ReactElement => {
     const { chosen, onPress, titleKey } = props;
     const { t } = useTranslations();
 
-    const fontSize = baseUnit * (deviceSize.isTablet ? 4.5 : 2.5);
+    const fontSize = baseUnit * getTabletResize(4.5, 2.5);
 
     return (
         <Pressable onPress={onPress}>

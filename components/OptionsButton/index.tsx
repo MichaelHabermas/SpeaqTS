@@ -1,4 +1,4 @@
-import { deviceSize } from '@/utils/responsive';
+import { getTabletResize } from '@/utils/responsive';
 import { AppText } from 'components/AppText';
 import { ReactElement } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
@@ -22,7 +22,7 @@ export const OptionsButton = (props: IOptionsButton): ReactElement => {
 
     return (
         <Pressable onPress={onPress} style={[s.options_button_container, isSelected ? s.options_button_selected_container : {}, style]}>
-            <AppText style={s.options_button_text} fontSize={deviceSize.isTablet ? 50 : 30}>
+            <AppText style={s.options_button_text} fontSize={getTabletResize(50, 30)}>
                 {t(textKey)}
             </AppText>
         </Pressable>
@@ -43,6 +43,6 @@ const s = StyleSheet.create({
         ...transparentTextShadow,
         color: color.light_blue,
         paddingHorizontal: 30,
-        paddingVertical: deviceSize.isTablet ? 5 : 10,
+        paddingVertical: getTabletResize(5, 10),
     },
 });

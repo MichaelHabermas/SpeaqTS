@@ -1,4 +1,4 @@
-import { deviceSize, getResponsiveWidth } from '@/utils/responsive';
+import { getResponsiveWidth, getTabletResize } from '@/utils/responsive';
 import { AppText } from 'components/AppText';
 import { ReactElement } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -22,8 +22,8 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement =>
     const levelNumber: number = Number(level);
     const isSelected: boolean = levelNumber === gameSettings.currentLevel;
     const isChallengeLevel: boolean = getIsChallengeLevel(levelNumber);
-    const fontSize: number = baseUnit * (deviceSize.isTablet ? 6 : 5);
-    const textStyle: StyleSheetTypes[] = [s.level_option_text, isChallengeLevel ? s.red_text : {}];
+    const fontSize: number = baseUnit * getTabletResize(6, 5);
+    const textStyle: StyleSheetTypes = { ...s.level_option_text, ...(isChallengeLevel ? s.red_text : {}) };
 
     const handleCardPress = (): void => {
         unlocked && handleLevelSelection(levelNumber);

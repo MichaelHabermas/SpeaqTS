@@ -1,5 +1,5 @@
 import { ScreenTitle } from '@/components/ScreenTitle';
-import { deviceSize, getResponsiveWidth } from '@/utils/responsive';
+import { getResponsiveWidth, getTabletResize } from '@/utils/responsive';
 import { useRouter } from 'expo-router';
 import { ReactElement } from 'react';
 import { assets } from '@/assets';
@@ -12,8 +12,8 @@ import { StyleSheet, View } from 'react-native';
 import { defaultTheme } from '@/styles/themes';
 
 const { color } = defaultTheme;
-const mainFontSize = deviceSize.isTablet ? 70 : 50;
-const subFontSize = deviceSize.isTablet ? 30 : 19;
+const mainFontSize = getTabletResize(70, 50);
+const subFontSize = getTabletResize(30, 19);
 
 const OptionsScreen = (): ReactElement => {
     const { t } = useTranslations();

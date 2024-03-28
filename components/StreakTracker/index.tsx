@@ -1,4 +1,4 @@
-import { deviceSize } from '@/utils/responsive';
+import { getTabletResize } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { AppText } from '../AppText';
 import { useTranslations } from '@/utils/translations/useTranslations';
@@ -14,7 +14,7 @@ export const StreakTracker = (): ReactElement => {
     const { streak } = useGameContext();
 
     const trackerText: string = `${t('streak')}: ${streak}`;
-    const fontSize = deviceSize.isTablet ? 35 : 25;
+    const fontSize = getTabletResize(35, 25);
 
     return (
         <View style={s.streak_container}>

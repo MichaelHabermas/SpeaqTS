@@ -1,9 +1,9 @@
+import { deviceSize } from '@/utils/responsive';
 import { AppText } from 'components/AppText';
 import { ReactElement } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
-import { baseShadow, centered, StyleSheetTypes, transparentTextShadow } from '@/styles/styles';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { baseShadow, centered, OS, StyleSheetTypes, transparentTextShadow } from '@/styles/styles';
 import { TranslationKey, useTranslations } from '@/utils/translations/useTranslations';
-import { WINDOW_WIDTH } from '@/utils/constants';
 import { defaultTheme } from '@/styles/themes';
 import { getResponsiveFontSize } from '@/styles/getTitleFontSize';
 
@@ -12,18 +12,19 @@ const { color, baseUnit } = defaultTheme;
 export interface IButtonProps {
     onPress: () => void;
     textKey: TranslationKey;
+    fontSizeMultiplier?: number;
     style?: StyleSheetTypes;
 }
 
 export const ButtonMain = (props: IButtonProps): ReactElement => {
-    const { onPress, style, textKey = 'press' } = props;
+    const { onPress, style, fontSizeMultiplier = 3, textKey = 'press' } = props;
 
     const { t } = useTranslations();
 
     return (
         <Pressable style={[s.main_button, style]} onPress={onPress}>
             <View style={s.button}>
-                <AppText style={s.text} fontSize={getResponsiveFontSize(3, 0.1)}>
+                <AppText style={s.text} fontSize={getResponsiveFontSize(fontSizeMultiplier, 0.1)}>
                     {t(textKey)}
                 </AppText>
             </View>
@@ -35,8 +36,8 @@ const s = StyleSheet.create({
     button: {
         ...baseShadow(), // Android
         backgroundColor: color.yellow,
-        borderRadius: baseUnit,
-        width: WINDOW_WIDTH < 500 ? '70%' : '50%',
+        borderRadius: baseUnit * (deviceSize.isTablet ? 2 : 1),
+        minWidth: !deviceSize.isTablet ? '70%' : '50%',
     },
     main_button: {
         ...centered,
@@ -46,9 +47,8 @@ const s = StyleSheet.create({
     text: {
         ...transparentTextShadow,
         color: color.light_blue,
-        paddingBottom: 4,
-        paddingHorizontal: baseUnit,
-        textAlign: 'center',
-        textAlignVertical: 'center',
+        paddingBottom: baseUnit,
+        paddingHorizontal: baseUnit * 2,
+        paddingTop: baseUnit * (Platform.OS === OS.iOS ? 0.75 : 0.25),
     },
 });
