@@ -1,3 +1,4 @@
+import { deviceSize, getTabletResize } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { assets } from '@/assets';
@@ -7,7 +8,7 @@ import { baseShadow, cardAspectRatio } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 import { imageStyleProps } from '@/ts/types/imageStyleProps';
 
-const { color, baseUnit } = defaultTheme;
+const { color, baseUnit, font } = defaultTheme;
 
 interface IHelpMenuItemProps {
     card: IGameCard;
@@ -19,10 +20,10 @@ export const HelpMenuItem = (props: IHelpMenuItemProps): ReactElement => {
     const { card, onPress, fontFam = FontEnum.bowlby } = props;
 
     return (
-        <TouchableOpacity style={s.list_item} onPress={(): void => onPress(card)}>
-            <View style={s.help_menu_item_container}>
+        <TouchableOpacity style={s.c} onPress={(): void => onPress(card)}>
+            <View style={s.c_c}>
                 <View style={s.text_container}>
-                    <AppText fontFam={fontFam} style={s.help_menu_item_text} fontSize={25}>
+                    <AppText fontFam={fontFam} style={s.text} fontSize={getTabletResize(font.XL, font.M)}>
                         {card.cardText}
                     </AppText>
                 </View>
@@ -43,29 +44,29 @@ const helpCardStyle: imageStyleProps = {
 };
 
 const s = StyleSheet.create({
-    card: {
-        // TODO: FIX THIS STYLING (aspect ratio)
-        ...baseShadow(), // Why doesn't the Android shadow work here?
-        aspectRatio: cardAspectRatio,
-        height: baseUnit * 13,
-        transform: [{ rotate: '10deg' }],
-        width: baseUnit * 9,
+    c: {
+        alignSelf: 'center',
+        width: '96%',
     },
-    card_image: helpCardStyle,
-    help_menu_item_container: {
+    c_c: {
         alignItems: 'center',
         flexDirection: 'row',
-        justifyContent: 'space-evenly',
+        justifyContent: 'space-between',
         width: '100%',
     },
-    help_menu_item_text: {
+    card: {
+        ...baseShadow(), // Why doesn't the Android shadow work here?
+        aspectRatio: cardAspectRatio,
+        height: baseUnit * getTabletResize(13, 10),
+        transform: [{ rotate: '10deg' }],
+    },
+    card_image: helpCardStyle,
+    text: {
+        alignSelf: 'flex-start',
         color: color.white,
-    },
-    list_item: {
-        width: '100%',
     },
     text_container: {
         justifyContent: 'center',
-        width: '80%',
+        width: deviceSize.isTablet ? '80%' : '75%',
     },
 });

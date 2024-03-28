@@ -8,17 +8,23 @@ import { IGameCard } from '@/ts/interfaces/ICard';
 import { createGameDeck, deckShuffle, getRandomArrayElement } from '@/utils/gameLogic';
 import { getPollyVoice } from '@/utils/polly/pollyUtils';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
+import { getResponsiveHeight } from '@/utils/responsive';
 import { useRouter } from 'expo-router';
 import { throttle } from 'lodash';
 import { ReactElement, useRef } from 'react';
-import { FlatList, View } from 'react-native';
-import s from './_styles';
+import { FlatList, StyleSheet, View } from 'react-native';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
+import { optionsGap, platformBottom } from '@/styles/styles';
+import { defaultTheme } from '@/styles/themes';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+const { baseUnit } = defaultTheme;
 
 const HelpScreen = (): ReactElement => {
     const { t } = useTranslations();
     const router = useRouter();
+    const { top } = useSafeAreaInsets();
 
     const { gameSettings, userProfile } = useAppContext();
     const { handlePlayAudio } = useAudioContext();
@@ -28,6 +34,7 @@ const HelpScreen = (): ReactElement => {
         throw new Error('Game improperly set up');
     }
 
+    const containerHeight = getResponsiveHeight(90) - top;
     const currentDeck: IGameCard[] = createGameDeck(gameSettings.currentDeckName, languageToLearn);
     // This is a ref to prevent shuffle on each card tap, but a shuffle for every time returned to screen.
     const listData = useRef<IGameCard[]>(deckShuffle(currentDeck));
@@ -49,11 +56,12 @@ const HelpScreen = (): ReactElement => {
     return (
         <Screen darkScreen navButtonProps={navButtonProps}>
             <ScreenTitle title={t('help')} />
-            <View style={s.help_screen_container}>
+            <View style={[s.c, { height: containerHeight }]}>
                 <FlatList
                     data={listData.current}
                     keyExtractor={({ id }): string => id}
                     showsVerticalScrollIndicator={false}
+                    contentContainerStyle={s.contentContainerStyle}
                     renderItem={({ item }): ReactElement => <HelpMenuItem card={item} onPress={handlePress} />}
                 />
             </View>
@@ -62,3 +70,18 @@ const HelpScreen = (): ReactElement => {
 };
 
 export default HelpScreen;
+
+const s = StyleSheet.create({
+    c: {
+        alignSelf: 'center',
+        bottom: 0,
+        marginBottom: platformBottom,
+        position: 'absolute',
+        width: '100%',
+    },
+    contentContainerStyle: {
+        gap: optionsGap,
+        paddingVertical: baseUnit * 2,
+        width: '100%',
+    },
+});

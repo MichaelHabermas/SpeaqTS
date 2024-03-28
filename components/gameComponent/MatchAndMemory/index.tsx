@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { ReactElement } from 'react';
-import { StyleSheet , View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { assets } from '@/assets';
 import { CommencementModal } from '@/components/speechBubbles/CommencementModal';
 import { GameCardsContainer } from '@/components/GameCardsContainer';
@@ -15,9 +15,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export const MatchAndMemory = (): ReactElement => {
     const router = useRouter();
-    const { speaker, streak, updateStars, setHelpClicks, request, currCardToChoose, isClosersOpen, speechCount } =
-        useGameContext();
-    const insets = useSafeAreaInsets();
+    const { speaker, streak, updateStars, setHelpClicks, request, currCardToChoose, isClosersOpen, speechCount } = useGameContext();
+    const { bottom } = useSafeAreaInsets();
 
     const preText: string = request?.pre ?? '';
     const postText: string = request?.post ?? '';
@@ -47,12 +46,11 @@ export const MatchAndMemory = (): ReactElement => {
     return (
         <Screen navButtonProps={navButtonProps}>
             {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>}
-            <View style={[s.view, { height: WINDOW_HEIGHT - insets.bottom }]}>
+            <View style={[s.view, { height: WINDOW_HEIGHT - bottom }]}>
                 <StreakTracker />
                 <GameCardsContainer />
                 {currCardText ? (
-                    <SpeechBubble speaker={speaker} speechCount={speechCount} speechBubbleText={gamePlayBubbleText}
-                        isTappable />
+                    <SpeechBubble speaker={speaker} speechCount={speechCount} speechBubbleText={gamePlayBubbleText} isTappable />
                 ) : (
                     <></>
                 )}
