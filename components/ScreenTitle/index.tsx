@@ -3,7 +3,7 @@ import { getTitleFontSize } from '@/styles/getTitleFontSize';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AppText, FontEnum } from '../AppText';
-import { border, maxNavBtnSize, usableScreenWidth } from '@/styles/styles';
+import { maxNavBtnSize, usableScreenWidth } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
 const { color } = defaultTheme;
@@ -32,7 +32,6 @@ export const ScreenTitle = (props: IScreenTitle): ReactElement => {
 
 const s = StyleSheet.create({
     c: {
-        ...border(),
         alignSelf: 'center',
         flexDirection: 'row',
         justifyContent: 'center',
@@ -40,7 +39,6 @@ const s = StyleSheet.create({
         width: labelContainerWidth,
     },
     header_text: {
-        ...border(),
         alignSelf: 'center',
         color: color.gold,
         width: labelContainerWidth,
