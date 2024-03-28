@@ -1,11 +1,12 @@
+import { getResponsiveWidth, getTabletResize } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from 'components/AppText';
 import { useTranslations } from '@/utils/translations/useTranslations';
-import { baseShadow, flexCentered } from '@/styles/styles';
+import { baseShadow, border, flexCentered } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
-const { color, baseUnit } = defaultTheme;
+const { color, baseUnit, font } = defaultTheme;
 
 interface IGenderModal {
     isModalVisible: boolean;
@@ -24,11 +25,13 @@ export const GenderModal = (props: IGenderModal): ReactElement => {
             visible={isModalVisible}
             onRequestClose={(): void => setIsModalVisible(!isModalVisible)}
         >
-            <View style={s.centered_view}>
+            <View style={s.c}>
                 <View style={s.modal_view}>
-                    <AppText fontSize={baseUnit * 2.5}>{t('gender_modal_text')}</AppText>
-                    <Pressable style={[s.button, s.button_close]} onPress={(): void => setIsModalVisible(!isModalVisible)}>
-                        <AppText style={s.text_style} fontSize={baseUnit * 2}>
+                    <View style={s.modal_text}>
+                        <AppText fontSize={getTabletResize(font.L, font.M)}>{t('gender_modal_text')}</AppText>
+                    </View>
+                    <Pressable style={s.button} onPress={(): void => setIsModalVisible(!isModalVisible)}>
+                        <AppText style={s.text_style} fontSize={getTabletResize(font.L, font.M)}>
                             {t('close')}
                         </AppText>
                     </Pressable>
@@ -40,19 +43,28 @@ export const GenderModal = (props: IGenderModal): ReactElement => {
 
 const s = StyleSheet.create({
     button: {
-        borderRadius: baseUnit * 2,
-    },
-    button_close: {
         backgroundColor: color.dodger_blue,
+        borderRadius: 100,
+        paddingBottom: baseUnit,
+        paddingHorizontal: baseUnit * 2,
+        paddingTop: baseUnit * getTabletResize(0.5, 1),
     },
-    centered_view: {
+    c: {
         ...flexCentered,
+        alignSelf: 'center',
+        width: getResponsiveWidth(90),
+    },
+    modal_text: {
+        width: '90%',
     },
     modal_view: {
         ...baseShadow(),
         alignItems: 'center',
         backgroundColor: color.gorse,
         borderRadius: baseUnit * 2,
+        gap: getResponsiveWidth(getTabletResize(5, 10)),
+        paddingVertical: baseUnit * 3,
+        width: getResponsiveWidth(getTabletResize(80, 90)),
     },
     text_style: {
         color: color.white,

@@ -1,12 +1,13 @@
+import { getTabletResize } from '@/utils/responsive';
 import { AppText } from 'components/AppText';
 import { ReactElement } from 'react';
 import { FlatList, Image, NativeScrollEvent, NativeSyntheticEvent, StyleSheet, View } from 'react-native';
 import { assets } from '@/assets';
-import { centered, StyleSheetTypes } from '@/styles/styles';
+import { StyleSheetTypes } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 import { WINDOW_WIDTH } from '@/utils/constants';
 
-const { color } = defaultTheme;
+const { color, font } = defaultTheme;
 const CONTAINER_WIDTH_AS_PERCENT = 0.785;
 export const ITEM_WIDTH = WINDOW_WIDTH * CONTAINER_WIDTH_AS_PERCENT;
 
@@ -31,7 +32,7 @@ export const HorizontalScrollSelector = (props: IHorizontalSelectorProps): React
     const renderItem = ({ item }: { item: string }): ReactElement => {
         return (
             <View style={s.option}>
-                <AppText style={s.optionText} fontSize={35}>
+                <AppText style={s.optionText} fontSize={getTabletResize(font.XXL, font.L)}>
                     {item}
                 </AppText>
             </View>
@@ -39,7 +40,7 @@ export const HorizontalScrollSelector = (props: IHorizontalSelectorProps): React
     };
 
     return (
-        <View style={[s.container, style]}>
+        <View style={[s.c, style]}>
             <Image source={assets.menuAssets.menuItemMarker} style={s.indicator} />
             <FlatList
                 keyExtractor={(item): string => item}
@@ -63,10 +64,9 @@ export const HorizontalScrollSelector = (props: IHorizontalSelectorProps): React
 };
 
 const s = StyleSheet.create({
-    container: {
+    c: {
         backgroundColor: color.white,
-        borderRadius: 50,
-        height: 60,
+        borderRadius: 100,
         justifyContent: 'center',
         width: '100%',
     },
@@ -75,16 +75,18 @@ const s = StyleSheet.create({
     },
     indicator: {
         alignSelf: 'center',
+        aspectRatio: 6.5 / 3,
+        height: '100%',
         position: 'absolute',
+        width: 'auto',
     },
     option: {
-        ...centered,
         width: ITEM_WIDTH,
     },
     optionText: {
-        alignContent: 'center',
         color: color.light_blue,
         textAlign: 'center',
+        textAlignVertical: 'center',
         textShadowColor: color.black,
         textShadowOffset: {
             height: 0,

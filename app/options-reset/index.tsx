@@ -2,6 +2,7 @@ import { assets } from '@/assets';
 import { OptionsButton } from '@/components/OptionsButton';
 import { Screen } from '@/components/Screen';
 import { ScreenTitle } from '@/components/ScreenTitle';
+import { getResponsiveWidth, getTabletResize } from '@/utils/responsive';
 import { AppText } from 'components/AppText';
 import { HorizontalSelector } from 'components/HorizontalSelector';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
@@ -18,7 +19,7 @@ import { StyleSheet, View } from 'react-native';
 import { centered, transparentTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
-const { color, font, baseUnit } = defaultTheme;
+const { color, font } = defaultTheme;
 
 const OptionsResetScreen = (): ReactElement => {
     const { t } = useTranslations();
@@ -50,6 +51,7 @@ const OptionsResetScreen = (): ReactElement => {
         navLeftIcon: assets.buttons.backIconDark,
     };
 
+    // TODO: Add a confirmation modal for the reset button
     return (
         <Screen darkScreen navButtonProps={navButtonProps}>
             <ScreenTitle title={t('options.options')} />
@@ -61,15 +63,15 @@ const OptionsResetScreen = (): ReactElement => {
                     update={handleUpdate}
                     initialItem={initialItem}
                 />
-                <View style={[s.center, s.messages]}>
-                    <AppText style={s.message} fontSize={font.S}>
+                <View style={s.reset}>
+                    <AppText style={s.message} fontSize={getTabletResize(font.XL, font.M)}>
                         {t('options.reset_profile')}
                     </AppText>
+
                     <AppText style={s.sub_message} fontSize={null}>
                         {t('options.reset_profile_warning')}
                     </AppText>
-                </View>
-                <View style={s.center}>
+
                     <OptionsButton onPress={handleReset} style={s.button_text} textKey={'reset'} />
                 </View>
             </View>
@@ -85,26 +87,19 @@ const s = StyleSheet.create({
         ...transparentTextShadow,
         color: color.light_blue,
     },
-    center: {
-        alignItems: 'center',
-    },
     message: {
         color: color.white,
-        overflow: 'visible',
-        textAlign: 'center',
-        textAlignVertical: 'center',
     },
-    messages: {
-        gap: 10,
+    reset: {
+        alignItems: 'center',
+        gap: getResponsiveWidth(5),
     },
     screen_container: {
-        flex: 1,
+        height: '80%',
         justifyContent: 'space-evenly',
     },
     sub_message: {
         color: color.gold,
-        textAlign: 'center',
-        textAlignVertical: 'center',
         width: '90%',
     },
 });
