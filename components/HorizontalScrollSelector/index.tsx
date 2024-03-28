@@ -10,14 +10,14 @@ const { color } = defaultTheme;
 const CONTAINER_WIDTH_AS_PERCENT = 0.785;
 export const ITEM_WIDTH = WINDOW_WIDTH * CONTAINER_WIDTH_AS_PERCENT;
 
-interface IVertScrollSelectorProps<TItem extends string> {
-    scrollOptions: TItem[];
-    update: (item: TItem) => void;
-    initialItem?: TItem;
+export interface IHorizontalSelectorProps {
+    scrollOptions: string[];
+    update: (item: string) => void;
+    initialItem?: string;
     style?: StyleSheetTypes;
 }
 
-export const VertScrollSelector = <TItem extends string>(props: IVertScrollSelectorProps<TItem>): ReactElement => {
+export const HorizontalScrollSelector = (props: IHorizontalSelectorProps): ReactElement => {
     const { scrollOptions, style, update, initialItem } = props;
 
     const contentWidth: number = scrollOptions.length * ITEM_WIDTH;
@@ -54,9 +54,9 @@ export const VertScrollSelector = <TItem extends string>(props: IVertScrollSelec
                 snapToInterval={ITEM_WIDTH}
                 scrollEventThrottle={100}
                 initialScrollIndex={initialItem ? scrollOptions.indexOf(initialItem) : 0}
-                // onScrollToIndexFailed={(info): void => {
-                //     console.warn('ScrollToIndexFailed: ', info);
-                // }}
+                onScrollToIndexFailed={(info): void => {
+                    // console.warn('ScrollToIndexFailed: ', info);
+                }}
             />
         </View>
     );

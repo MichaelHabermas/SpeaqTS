@@ -24,7 +24,7 @@ export const es: TranslationType = {
     help: 'Ayuda',
     learning: 'Aprendiendo',
     level: 'Nivel',
-    level_select: 'Seleccionar Nivel asffsdf afd',
+    level_select: 'Seleccionar Nivel',
     male: 'Masculino',
     next_level: 'Siguiente Nivel',
     options: {

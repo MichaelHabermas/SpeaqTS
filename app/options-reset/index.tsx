@@ -3,7 +3,7 @@ import { OptionsButton } from '@/components/OptionsButton';
 import { Screen } from '@/components/Screen';
 import { ScreenTitle } from '@/components/ScreenTitle';
 import { AppText } from 'components/AppText';
-import { VerticalSelector } from '@/components/VerticalSelector';
+import { HorizontalSelector } from 'components/HorizontalSelector';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { Language } from '@/ts/enums/Language';
 import { ScreenName } from '@/ts/enums/ScreenName';
@@ -52,10 +52,10 @@ const OptionsResetScreen = (): ReactElement => {
 
     return (
         <Screen darkScreen navButtonProps={navButtonProps}>
-            <ScreenTitle title={t('options.options')} fontSize={baseUnit * 3} />
+            <ScreenTitle title={t('options.options')} />
 
             <View style={s.screen_container}>
-                <VerticalSelector
+                <HorizontalSelector
                     labelKey={'user_language'}
                     scrollOptions={scrollOptions}
                     update={handleUpdate}

@@ -8,7 +8,7 @@ import { ButtonMain } from '@/components/ButtonMain';
 import { GenderModal } from '@/components/GenderModal';
 import { GenderOptions } from '@/components/GenderOptions';
 import { Screen } from '@/components/Screen';
-import { VerticalSelector } from '@/components/VerticalSelector';
+import { HorizontalSelector } from 'components/HorizontalSelector';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { defaultUserProfile } from '@/contexts/appContext/defaultAppData';
 import { Gender } from '@/ts/enums/Gender';
@@ -83,7 +83,7 @@ const UserProfileScreen = (): ReactElement => {
                     isModalVisible={isModalVisible}
                     setIsModalVisible={setIsModalVisible}
                 />
-                <VerticalSelector labelKey={'learning'} scrollOptions={scrollOptions} update={handleLanguageToLearnUpdate} />
+                <HorizontalSelector labelKey={'learning'} scrollOptions={scrollOptions} update={handleLanguageToLearnUpdate} />
                 <View style={s.save_container}>
                     {tempUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} textKey={'save'} />}
                 </View>

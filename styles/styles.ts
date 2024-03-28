@@ -85,12 +85,12 @@ export const transparentTextShadow: StyleSheetTypes = {
 export const biggerThan = (breakPoint: number, smallerSize: number = font.M, biggerSize: number = font.L): number =>
     WINDOW_WIDTH > breakPoint ? biggerSize : smallerSize;
 
-// TODO: fix all these with: const insets = useSafeAreaInsets()
+// TODO: fix all these with: const insets = useSafeAreaInsets(), pass as a param
 export const platformBottom: number = Platform.OS === OS.iOS ? -35 : 0;
 
 export const selectionContainer: StyleSheetTypes = {
     alignItems: 'center',
-    height: getResponsiveHeight(deviceSize.isTablet ? 70 : 65),
+    height: getResponsiveHeight(deviceSize.isTablet ? 70 : 70),
     marginBottom: platformBottom,
     width: '100%',
 };

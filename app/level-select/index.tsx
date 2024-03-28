@@ -1,5 +1,5 @@
 import { ScreenTitle } from '@/components/ScreenTitle';
-import { getResponsiveHeight, getResponsiveWidth } from '@/utils/responsive';
+import { deviceSize, getResponsiveHeight, getResponsiveWidth } from '@/utils/responsive';
 import { useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -60,8 +60,8 @@ export default LevelSelectScreen;
 const s = StyleSheet.create({
     select_header: {
         gap: getResponsiveWidth(2),
-        height: getResponsiveHeight(25),
-        justifyContent: 'space-evenly',
+        height: getResponsiveHeight(deviceSize.isTablet ? 22 : 20),
+        justifyContent: 'space-between',
     },
     select_screen_container: {
         flex: 1,

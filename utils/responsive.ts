@@ -39,6 +39,6 @@ export const bubbleTextFontSize = (): number => {
     }
 };
 
-const multiplier: number = 0.2;
+const multiplier: number = deviceSize.isTablet ? 0.05 : 0.2;
 export const getLineHeight = (fontSize: number): number => fontSize * multiplier + fontSize;
 export const lineHeight: number = getLineHeight(bubbleTextFontSize());

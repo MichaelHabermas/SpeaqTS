@@ -1,28 +1,17 @@
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AppText, FontEnum } from 'components/AppText';
-import { StyleSheetTypes } from '@/styles/styles';
 import { TranslationKey, useTranslations } from '@/utils/translations/useTranslations';
-import { VertScrollSelector } from '../VertScrollSelector';
+import { HorizontalScrollSelector, IHorizontalSelectorProps } from '../HorizontalScrollSelector';
 import { defaultTheme } from '@/styles/themes';
 
 const { color, font } = defaultTheme;
 
-interface IVerticalSelector<TItem extends string> {
+interface IHorizontalSelector extends IHorizontalSelectorProps {
     labelKey: TranslationKey;
-    scrollOptions: TItem[];
-    update: (item: TItem) => void;
-    initialItem?: TItem;
-    style?: StyleSheetTypes;
 }
 
-export const VerticalSelector = <TItem extends string>({
-    labelKey,
-    scrollOptions,
-    update,
-    style,
-    initialItem,
-}: IVerticalSelector<TItem>): ReactElement => {
+export const HorizontalSelector = ({ labelKey, scrollOptions, update, style, initialItem }: IHorizontalSelector): ReactElement => {
     const { t } = useTranslations();
 
     return (
@@ -33,7 +22,7 @@ export const VerticalSelector = <TItem extends string>({
                 </AppText>
             </View>
             <View style={s.language_field}>
-                <VertScrollSelector scrollOptions={scrollOptions} initialItem={initialItem} update={update} style={style} />
+                <HorizontalScrollSelector scrollOptions={scrollOptions} initialItem={initialItem} update={update} style={style} />
             </View>
         </View>
     );
