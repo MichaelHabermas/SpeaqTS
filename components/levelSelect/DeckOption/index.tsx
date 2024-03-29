@@ -1,6 +1,6 @@
 import { ReactElement } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { AppText } from '../AppText';
+import { AppText } from '../../AppText';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { IGameDeck } from '@/ts/interfaces/IGameDeck';
 import { useTranslations } from '@/utils/translations/useTranslations';

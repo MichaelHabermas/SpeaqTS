@@ -1,9 +1,9 @@
-import { GenderButtons } from '@/components/GenderButtons';
+import { GenderButtons } from '@/components/userProfile/GenderButtons';
 import { getResponsiveWidth, getTabletResize, menuOptionsLabelFontSize } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { assets } from '@/assets';
-import { AppText, FontEnum } from 'components/AppText';
+import { AppText, FontEnum } from '@/components/AppText';
 import { Gender } from '@/ts/enums/Gender';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { defaultTheme } from '@/styles/themes';

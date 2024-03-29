@@ -1,5 +1,5 @@
 import { getTabletResize } from '@/utils/responsive';
-import { AppText } from 'components/AppText';
+import { AppText } from '@/components/AppText';
 import { ReactElement } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import { TranslationKey, useTranslations } from '@/utils/translations/useTranslations';

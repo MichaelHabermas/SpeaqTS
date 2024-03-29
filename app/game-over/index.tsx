@@ -2,7 +2,7 @@ import { AppText } from 'components/AppText';
 import { ReactElement } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { assets } from '@/assets';
-import { GameOverNavButtons } from '@/components/GameOverNavButtons';
+import { GameOverNavButtons } from 'components/gameOver/GameOverNavButtons';
 import { Screen } from '@/components/Screen';
 import { TriStarContainer } from '@/components/TriStarContainer';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
@@ -13,6 +13,35 @@ import { defaultTheme } from '@/styles/themes';
 import { imageStyleProps } from '@/ts/types/imageStyleProps';
 
 const { spacing, font } = defaultTheme;
+
+const GameOverBanner = (props: { currLevelText: string; completeText: string }): ReactElement => {
+    return (
+        <View style={s.banner_container}>
+            <Image source={assets.menuAssets.blueBanner} style={s.blue_banner} />
+            <View style={s.banner_text_container}>
+                <AppText style={s.banner_text} fontSize={font.XL}>
+                    {props.currLevelText}
+                </AppText>
+                <AppText style={s.banner_text} fontSize={font.XL}>
+                    {props.completeText}
+                </AppText>
+            </View>
+        </View>
+    );
+};
+
+const GameOverDetails = (props: { currDeckText: string; nextLevelText: string }): ReactElement => {
+    return (
+        <View style={s.game_over_text_container}>
+            <AppText style={s.game_over_text} fontSize={font.L}>
+                {props.currDeckText}
+            </AppText>
+            <AppText style={s.game_over_text} fontSize={font.L}>
+                {props.nextLevelText}
+            </AppText>
+        </View>
+    );
+};
 
 const GameOverScreen = (): ReactElement => {
     const { t } = useTranslations();
@@ -34,29 +63,12 @@ const GameOverScreen = (): ReactElement => {
 
     return (
         <Screen darkScreen navButtonProps={{}}>
-            <View style={s.game_over_info_container}>
-                <View style={s.banner_container}>
-                    <Image source={assets.menuAssets.blueBanner} style={s.blue_banner} />
-                    <View style={s.banner_text_container}>
-                        <AppText style={s.banner_text} fontSize={font.XL}>
-                            {currLevelText}
-                        </AppText>
-                        <AppText style={s.banner_text} fontSize={font.XL}>
-                            {completeText}
-                        </AppText>
-                    </View>
-                </View>
+            <View style={s.c}>
+                <GameOverBanner currLevelText={currLevelText} completeText={completeText} />
 
                 <TriStarContainer stars={currentGameLevel?.stars ?? 0} />
 
-                <View style={s.game_over_text_container}>
-                    <AppText style={s.game_over_text} fontSize={font.L}>
-                        {currDeckText}
-                    </AppText>
-                    <AppText style={s.game_over_text} fontSize={font.L}>
-                        {nextLevelText}
-                    </AppText>
-                </View>
+                <GameOverDetails currDeckText={currDeckText} nextLevelText={nextLevelText} />
             </View>
             <GameOverNavButtons />
         </Screen>
@@ -87,7 +99,7 @@ const s = StyleSheet.create({
         ...fullSize,
     },
     blue_banner: blueBannerStyle,
-    game_over_info_container: {
+    c: {
         ...flexCentered,
         height: '80%',
     },

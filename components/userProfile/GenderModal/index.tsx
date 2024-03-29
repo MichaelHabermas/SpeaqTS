@@ -1,7 +1,7 @@
 import { getResponsiveWidth, getTabletResize } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
-import { AppText } from 'components/AppText';
+import { AppText } from '@/components/AppText';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { baseShadow, border, flexCentered } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';

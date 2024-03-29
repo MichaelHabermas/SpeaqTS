@@ -19,7 +19,7 @@ export const CommencementModal = ({ incidentals, isOpen }: IIncidentalModalProps
     const [bubbleChars] = useState<ICommencementChars>(createIncidentalBubbleChars(userProfile, gameSettings.currentLevel, incidentals));
 
     useEffect(() => {
-        // TODO: do better ( look at greetings screen)
+        // TODO: do better (look at greetings screen)
         setTimeout(() => setShowSecondBubble(true), 3000);
     }, []);
 

@@ -1,7 +1,7 @@
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Gender } from '@/ts/enums/Gender';
-import { OptionsButton } from '../OptionsButton';
+import { OptionsButton } from '../../buttons/OptionsButton';
 
 interface IGenderButtons {
     isUserFemale: boolean;

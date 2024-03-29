@@ -3,7 +3,7 @@ import { getResponsiveWidth, getTabletResize } from '@/utils/responsive';
 import { useRouter } from 'expo-router';
 import { ReactElement } from 'react';
 import { assets } from '@/assets';
-import { OptionsButton } from '@/components/OptionsButton';
+import { OptionsButton } from 'components/buttons/OptionsButton';
 import { Screen } from '@/components/Screen';
 import { AppText } from 'components/AppText';
 import { ScreenName } from '@/ts/enums/ScreenName';

@@ -1,7 +1,7 @@
 import { getTabletResize } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
-import { AppText, FontEnum } from '../AppText';
+import { AppText, FontEnum } from '../../AppText';
 import { assets } from '@/assets';
 import { TranslationKey, useTranslations } from '@/utils/translations/useTranslations';
 import { centered } from '@/styles/styles';

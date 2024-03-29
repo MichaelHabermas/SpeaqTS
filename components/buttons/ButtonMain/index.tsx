@@ -1,5 +1,5 @@
 import { deviceSize } from '@/utils/responsive';
-import { AppText } from 'components/AppText';
+import { AppText } from '@/components/AppText';
 import { ReactElement } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { baseShadow, centered, OS, StyleSheetTypes, transparentTextShadow } from '@/styles/styles';

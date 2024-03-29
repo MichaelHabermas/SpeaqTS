@@ -1,5 +1,5 @@
 import { assets } from '@/assets';
-import { OptionsButton } from '@/components/OptionsButton';
+import { OptionsButton } from 'components/buttons/OptionsButton';
 import { Screen } from '@/components/Screen';
 import { ScreenTitle } from '@/components/ScreenTitle';
 import { getResponsiveWidth, getTabletResize } from '@/utils/responsive';

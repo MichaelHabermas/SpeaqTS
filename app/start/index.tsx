@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { ReactElement } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { assets } from '@/assets';
-import { ButtonMain } from '@/components/ButtonMain';
+import { ButtonMain } from 'components/buttons/ButtonMain';
 import { Screen } from '@/components/Screen';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';

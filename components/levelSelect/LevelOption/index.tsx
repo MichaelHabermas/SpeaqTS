@@ -1,12 +1,12 @@
 import { getResponsiveWidth, getTabletResize } from '@/utils/responsive';
-import { AppText } from 'components/AppText';
+import { AppText } from '@/components/AppText';
 import { ReactElement } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { baseShadow, cardAspectRatio, lockedOption, optionsGap, StyleSheetTypes, transparentTextShadow } from '@/styles/styles';
 import { IGameLevel } from '@/ts/interfaces/IGameLevel';
 import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
-import { TriStarContainer } from '../TriStarContainer';
+import { TriStarContainer } from '../../TriStarContainer';
 import { defaultTheme } from '@/styles/themes';
 
 const { color, baseUnit } = defaultTheme;

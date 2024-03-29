@@ -7,7 +7,7 @@ import home from '@/assets/buttons/home_icon_dark.png';
 import replay from '@/assets/buttons/replay_icon_dark.png';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
-import { NavButton } from '../NavButton';
+import { NavButton } from '../../buttons/NavButton';
 
 export const GameOverNavButtons = (): ReactElement => {
     const router = useRouter();
