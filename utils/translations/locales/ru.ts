@@ -6,6 +6,7 @@ export const ru: TranslationType = {
     close: 'Закрыть',
     complete: 'Завершить',
     continue: 'Продолжить',
+    current_stars: 'RU Current Stars',
     deck: 'Колода',
     deck_names: {
         [Deck.Numbers1]: 'Числа 1',

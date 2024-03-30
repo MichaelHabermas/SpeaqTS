@@ -6,6 +6,7 @@ export const ko: TranslationType = {
     close: '닫기',
     complete: '완료',
     continue: '계속',
+    current_stars: 'KO Current Stars',
     deck: '덱',
     deck_names: {
         [Deck.Numbers1]: '숫자 1',
@@ -45,4 +46,4 @@ export const ko: TranslationType = {
     unlock_levels: '레벨 잠금 해제',
     user_language: '사용자 언어',
     user_profile: '사용자 프로필',
-};
+} as const;

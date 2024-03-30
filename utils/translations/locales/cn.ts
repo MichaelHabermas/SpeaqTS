@@ -6,6 +6,7 @@ export const cn: TranslationType = {
     close: '关闭',
     complete: '完成',
     continue: '继续',
+    current_stars: 'CN Current Stars',
     deck: '套牌',
     deck_names: {
         [Deck.Numbers1]: '数字 1',
