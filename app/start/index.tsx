@@ -1,3 +1,4 @@
+import { AppText } from '@/components/AppText';
 import { Language } from '@/ts/enums/Language';
 import { isDevMode } from '@/utils/devMode';
 import { useRouter } from 'expo-router';
@@ -10,6 +11,10 @@ import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { centered } from '@/styles/styles';
 import { WINDOW_WIDTH } from '@/utils/constants';
+import { defaultTheme } from '@/styles/themes';
+import * as myPkg from '@/package.json';
+
+const { baseUnit } = defaultTheme;
 
 const StartScreen = (): ReactElement => {
     const router = useRouter();
@@ -18,6 +23,8 @@ const StartScreen = (): ReactElement => {
 
     const isLongTitle = [Language.French].includes(userProfile.userLanguage);
     const fontSizeMultiplier = isLongTitle ? 2.5 : 3;
+    const appVersion = myPkg.version as string;
+    const versionText = `Version ${appVersion}`;
 
     const handleStartPress = (): void => router.replace(isProfileCreated ? LevelSelect : UserProfile);
 
@@ -38,6 +45,7 @@ const StartScreen = (): ReactElement => {
                 <ButtonMain textKey={'start'} onPress={handleStartPress} fontSizeMultiplier={fontSizeMultiplier} />
                 {showTestButton && <ButtonMain textKey={'test'} onPress={handleTestPress} />}
             </View>
+            <AppText fontSize={baseUnit}>{versionText}</AppText>
         </Screen>
     );
 };

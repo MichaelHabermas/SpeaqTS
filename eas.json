@@ -25,7 +25,7 @@
   "submit": {
     "production": {
       "android": {
-        "serviceAccountKeyPath": "TODO: FILL ME IN",
+        "serviceAccountKeyPath": "C:\\Users\\haber\\.gpc\\serviceAccountKey.json",
         "track": "internal"
       },
       "ios": {

@@ -14,6 +14,10 @@ npx expo-doctor@latest
 npx expo install --check
 npx expo install --fix
 
+## Pushing to EAS
+
+
+
 ## Debugging
 
 Open the developer menu:
