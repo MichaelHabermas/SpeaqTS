@@ -104,11 +104,11 @@ const useProvideGame = (): IGameContext => {
 
     const resetStreak = (): void => setStreak(INIT_STREAK);
 
-    const shuffleDeck = (): void => setCurrentDeck(deckShuffle(currentDeck));
+    const shuffleDeck = (deck?: IGameCard[]): void => setCurrentDeck(deckShuffle(deck ?? currentDeck));
 
     const setCurrentGameDeck = (): void => {
         const updatedDeck: IGameCard[] = createGameDeck(currentDeckName, languageToLearn);
-        setCurrentDeck(updatedDeck);
+        shuffleDeck(updatedDeck);
     };
 
     const shuffleDeckAndReset = (): void => {

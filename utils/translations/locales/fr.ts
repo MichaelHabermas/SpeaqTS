@@ -6,7 +6,7 @@ export const fr: TranslationType = {
     close: 'Fermer',
     complete: 'Compléter',
     continue: 'Continuer',
-    current_stars: 'FR Current Stars',
+    current_stars: 'Étoiles actuelles',
     deck: 'Paquet',
     deck_names: {
         [Deck.Numbers1]: 'Nombres 1',

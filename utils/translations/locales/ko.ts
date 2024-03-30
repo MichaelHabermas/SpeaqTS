@@ -6,7 +6,7 @@ export const ko: TranslationType = {
     close: '닫기',
     complete: '완료',
     continue: '계속',
-    current_stars: 'KO Current Stars',
+    current_stars: '현재 별',
     deck: '덱',
     deck_names: {
         [Deck.Numbers1]: '숫자 1',
