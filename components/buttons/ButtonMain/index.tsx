@@ -2,7 +2,7 @@ import { deviceSize } from '@/utils/responsive';
 import { AppText } from '@/components/AppText';
 import { ReactElement } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
-import { baseShadow, centered, OS, StyleSheetTypes, removedTextShadow } from '@/styles/styles';
+import { baseShadow, centered, OS, removedTextShadow, StyleSheetTypes } from '@/styles/styles';
 import { TranslationKey, useTranslations } from '@/utils/translations/useTranslations';
 import { defaultTheme } from '@/styles/themes';
 import { getResponsiveFontSize } from '@/styles/getTitleFontSize';

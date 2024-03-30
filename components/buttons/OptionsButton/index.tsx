@@ -3,7 +3,7 @@ import { AppText } from '@/components/AppText';
 import { ReactElement } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import { TranslationKey, useTranslations } from '@/utils/translations/useTranslations';
-import { baseShadow, centered, StyleSheetTypes, removedTextShadow } from '@/styles/styles';
+import { baseShadow, centered, removedTextShadow, StyleSheetTypes } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
 const { color } = defaultTheme;

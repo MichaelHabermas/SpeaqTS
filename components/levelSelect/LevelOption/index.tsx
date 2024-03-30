@@ -3,7 +3,7 @@ import { AppText } from '@/components/AppText';
 import { ReactElement } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { baseShadow, border, cardAspectRatio, lockedOption, optionsGap, removedTextShadow, StyleSheetTypes } from '@/styles/styles';
+import { baseShadow, cardAspectRatio, lockedOption, optionsGap, removedTextShadow, StyleSheetTypes } from '@/styles/styles';
 import { IGameLevel } from '@/ts/interfaces/IGameLevel';
 import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { TriStarContainer } from '../../TriStarContainer';
