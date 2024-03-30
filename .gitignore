@@ -157,6 +157,8 @@ android/keystores/debug.keystore
 # expo
 .expo
 
+%ProgramData%
+
 # App JSON Files
 audio_pkg.json
 ENGLISH.json
