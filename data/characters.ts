@@ -1,8 +1,29 @@
 import { assets } from '@/assets';
 import { Gender } from '@/ts/enums/Gender';
 import { Language } from '@/ts/enums/Language';
-import { ICharacter } from '@/ts/interfaces/ICharacter';
+import { CharacterVoice, ICharacter } from '@/ts/interfaces/ICharacter';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
+
+const maleVoices: CharacterVoice = {
+    [Language.English]: PollyVoice.Matthew,
+    [Language.French]: PollyVoice.Remi,
+    [Language.German]: PollyVoice.Hans,
+    [Language.Italian]: PollyVoice.Giorgio,
+    [Language.Russian]: PollyVoice.Maxim,
+    [Language.Spanish]: PollyVoice.Pedro,
+    // [Language.Korean]: 'Seoyeon',
+    // [Language.Mandarin]: 'Zhiyu',
+};
+const femaleVoices: CharacterVoice = {
+    [Language.English]: PollyVoice.Kendra,
+    [Language.French]: PollyVoice.Lea,
+    [Language.German]: PollyVoice.Vicki,
+    [Language.Italian]: PollyVoice.Carla,
+    [Language.Russian]: PollyVoice.Tatyana,
+    [Language.Spanish]: PollyVoice.Mia,
+    // [Language.Korean]: 'Seoyeon',
+    // [Language.Mandarin]: 'Zhiyu',
+};
 
 export const characters: ICharacter[] = [
     {
@@ -19,16 +40,7 @@ export const characters: ICharacter[] = [
         },
         image: assets.charBubbles.toby,
         gender: Gender.Male,
-        charVoice: {
-            [Language.English]: PollyVoice.Matthew,
-            [Language.French]: PollyVoice.Remi,
-            [Language.German]: PollyVoice.Hans,
-            [Language.Italian]: PollyVoice.Giorgio,
-            [Language.Russian]: PollyVoice.Maxim,
-            [Language.Spanish]: PollyVoice.Pedro,
-            // [Language.Korean]: 'Seoyeon',
-            // [Language.Mandarin]: 'Zhiyu',
-        },
+        charVoice: maleVoices,
     },
     {
         id: 'Sasha',
@@ -44,16 +56,7 @@ export const characters: ICharacter[] = [
         },
         image: assets.charBubbles.sasha,
         gender: Gender.Female,
-        charVoice: {
-            [Language.English]: PollyVoice.Kendra,
-            [Language.French]: PollyVoice.Lea,
-            [Language.German]: PollyVoice.Vicki,
-            [Language.Italian]: PollyVoice.Carla,
-            [Language.Russian]: PollyVoice.Tatyana,
-            [Language.Spanish]: PollyVoice.Mia,
-            // [Language.Korean]: 'Seoyeon',
-            // [Language.Mandarin]: 'Zhiyu',
-        },
+        charVoice: femaleVoices,
     },
     {
         id: 'Steven',
@@ -69,16 +72,7 @@ export const characters: ICharacter[] = [
         },
         image: assets.charBubbles.steven,
         gender: Gender.Male,
-        charVoice: {
-            [Language.English]: PollyVoice.Stephen,
-            [Language.French]: PollyVoice.Mathieu,
-            [Language.German]: PollyVoice.Daniel,
-            [Language.Italian]: PollyVoice.Adriano,
-            [Language.Russian]: PollyVoice.Maxim,
-            [Language.Spanish]: PollyVoice.Andres,
-            // [Language.Korean]: 'Seoyeon',
-            // [Language.Mandarin]: 'Zhiyu',
-        },
+        charVoice: maleVoices,
     },
     {
         id: 'Andrea',
@@ -94,16 +88,7 @@ export const characters: ICharacter[] = [
         },
         image: assets.charBubbles.andrea,
         gender: Gender.Female,
-        charVoice: {
-            [Language.English]: PollyVoice.Kimberly,
-            [Language.French]: PollyVoice.Celine,
-            [Language.German]: PollyVoice.Marlene,
-            [Language.Italian]: PollyVoice.Bianca,
-            [Language.Russian]: PollyVoice.Tatyana,
-            [Language.Spanish]: PollyVoice.Lupe,
-            // [Language.Korean]: 'Seoyeon',
-            // [Language.Mandarin]: 'Zhiyu',
-        },
+        charVoice: femaleVoices,
     },
     {
         id: 'Jessica',
@@ -119,15 +104,6 @@ export const characters: ICharacter[] = [
         },
         image: assets.charBubbles.jessica,
         gender: Gender.Female,
-        charVoice: {
-            [Language.English]: PollyVoice.Joanna,
-            [Language.French]: PollyVoice.Lea,
-            [Language.German]: PollyVoice.Hannah,
-            [Language.Italian]: PollyVoice.Bianca,
-            [Language.Russian]: PollyVoice.Tatyana,
-            [Language.Spanish]: PollyVoice.Penelope,
-            // [Language.Korean]: 'Seoyeon',
-            // [Language.Mandarin]: 'Zhiyu',
-        },
+        charVoice: femaleVoices,
     },
 ] as const;

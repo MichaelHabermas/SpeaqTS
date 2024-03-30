@@ -49,7 +49,7 @@ export const baseShadowStyleIOS: StyleSheetTypes = {
         width: 4,
         height: 4,
     },
-    shadowOpacity: 0.2,
+    shadowOpacity: 0.3,
     shadowRadius: 3,
 };
 
@@ -73,8 +73,8 @@ export const baseShadow = (): ViewStyle | ImageStyle => {
     return {};
 };
 
-export const transparentTextShadow: StyleSheetTypes = {
-    textShadowColor: color.black_transparent,
+export const removedTextShadow: StyleSheetTypes = {
+    textShadowColor: undefined,
     textShadowOffset: {
         height: 0,
         width: 0,

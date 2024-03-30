@@ -1,9 +1,9 @@
-import { getResponsiveWidth, getTabletResize } from '@/utils/responsive';
+import { getResponsiveWidth, getTabletResize, getTabletResizeUnit } from '@/utils/responsive';
 import { AppText } from '@/components/AppText';
 import { ReactElement } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { baseShadow, cardAspectRatio, lockedOption, optionsGap, StyleSheetTypes, transparentTextShadow } from '@/styles/styles';
+import { baseShadow, border, cardAspectRatio, lockedOption, optionsGap, removedTextShadow, StyleSheetTypes } from '@/styles/styles';
 import { IGameLevel } from '@/ts/interfaces/IGameLevel';
 import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { TriStarContainer } from '../../TriStarContainer';
@@ -22,8 +22,9 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement =>
     const levelNumber: number = Number(level);
     const isSelected: boolean = levelNumber === gameSettings.currentLevel;
     const isChallengeLevel: boolean = getIsChallengeLevel(levelNumber);
-    const fontSize: number = baseUnit * getTabletResize(6, 5);
-    const textStyle: StyleSheetTypes = { ...s.level_option_text, ...(isChallengeLevel ? s.red_text : {}) };
+    const fontSize: number = getTabletResizeUnit(6, 5);
+    const textStyle: StyleSheetTypes = { ...s.text, ...(isChallengeLevel ? s.red_text : {}) };
+    const scalePercent = getTabletResize(0.32, 0.28);
 
     const handleCardPress = (): void => {
         unlocked && handleLevelSelection(levelNumber);
@@ -31,13 +32,13 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement =>
 
     return (
         <Pressable style={s.c} onPress={handleCardPress}>
-            <View style={[s.level_option_card, isSelected ? s.level_option_selected_container : null]}>
+            <View style={[s.card, isSelected ? s.selected : null]}>
                 <AppText style={textStyle} fontSize={fontSize}>
                     {level}
                 </AppText>
-                <TriStarContainer stars={stars} scale={0.38} />
+                <TriStarContainer stars={stars} scalePercent={scalePercent} />
             </View>
-            {!unlocked ? <View style={[s.level_option_card, s.locked]} /> : null}
+            {!unlocked ? <View style={[s.card, s.locked]} /> : null}
         </Pressable>
     );
 };
@@ -47,29 +48,29 @@ const s = StyleSheet.create({
         // TODO: how to allow shadow without padding?
         paddingHorizontal: optionsGap / 2,
     },
-    level_option_card: {
+    card: {
         aspectRatio: cardAspectRatio,
         backgroundColor: color.white,
         borderRadius: baseUnit * 1.5,
-        justifyContent: 'flex-start',
         width: Math.min(getResponsiveWidth(28), baseUnit * 10.5),
-    },
-    level_option_selected_container: {
-        ...baseShadow(), // issue with initial Android
-        borderColor: color.gold,
-        borderStyle: 'solid',
-        borderWidth: 5,
-    },
-    level_option_text: {
-        ...transparentTextShadow,
-        color: color.light_blue,
-        textAlign: 'center',
-        width: '100%',
     },
     locked: {
         ...lockedOption,
     },
     red_text: {
         color: color.red,
+    },
+    selected: {
+        ...baseShadow(),
+        aspectRatio: 3.7 / 5,
+        borderColor: color.gold,
+        borderStyle: 'solid',
+        borderWidth: 4,
+    },
+    text: {
+        ...removedTextShadow,
+        color: color.light_blue,
+        textAlign: 'center',
+        width: '100%',
     },
 });

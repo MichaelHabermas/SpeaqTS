@@ -43,6 +43,10 @@ export const getTabletResize = (tabletSize: number, otherSize: number): number =
     return deviceSize.isTablet ? tabletSize : otherSize;
 };
 
+export const getTabletResizeUnit = (tabletSize: number, otherSize: number): number => {
+    return baseUnit * (deviceSize.isTablet ? tabletSize : otherSize);
+};
+
 const multiplier: number = getTabletResize(0.05, 0.2);
 export const getLineHeight = (fontSize: number): number => fontSize * multiplier + fontSize;
 

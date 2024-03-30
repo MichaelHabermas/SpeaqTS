@@ -1,5 +1,5 @@
 import { GenderButtons } from '@/components/userProfile/GenderButtons';
-import { getResponsiveWidth, getTabletResize, menuOptionsLabelFontSize } from '@/utils/responsive';
+import { getResponsiveWidth, getTabletResize, getTabletResizeUnit, menuOptionsLabelFontSize } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { assets } from '@/assets';
@@ -57,7 +57,7 @@ const s = StyleSheet.create({
         borderRadius: 100,
         height: infoButtonSize,
         position: 'absolute',
-        right: -baseUnit * getTabletResize(3, 2),
+        right: -getTabletResizeUnit(3, 2),
         top: -baseUnit,
         width: infoButtonSize,
     },

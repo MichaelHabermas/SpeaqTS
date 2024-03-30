@@ -1,4 +1,4 @@
-import { deviceSize, getTabletResize } from '@/utils/responsive';
+import { deviceSize, getTabletResize, getTabletResizeUnit } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { assets } from '@/assets';
@@ -8,7 +8,7 @@ import { baseShadow, cardAspectRatio } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 import { imageStyleProps } from '@/ts/types/imageStyleProps';
 
-const { color, baseUnit, font } = defaultTheme;
+const { color, font } = defaultTheme;
 
 interface IHelpMenuItemProps {
     card: IGameCard;
@@ -57,7 +57,7 @@ const s = StyleSheet.create({
     card: {
         ...baseShadow(), // Why doesn't the Android shadow work here?
         aspectRatio: cardAspectRatio,
-        height: baseUnit * getTabletResize(13, 10),
+        height: getTabletResizeUnit(13, 10),
         transform: [{ rotate: '10deg' }],
     },
     card_image: helpCardStyle,

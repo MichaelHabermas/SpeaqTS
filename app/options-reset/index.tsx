@@ -16,7 +16,7 @@ import { useRouter } from 'expo-router';
 import { throttle } from 'lodash';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { centered, transparentTextShadow } from '@/styles/styles';
+import { centered, removedTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
 const { color, font } = defaultTheme;
@@ -84,7 +84,7 @@ export default OptionsResetScreen;
 const s = StyleSheet.create({
     button_text: {
         ...centered,
-        ...transparentTextShadow,
+        ...removedTextShadow,
         color: color.light_blue,
     },
     message: {

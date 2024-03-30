@@ -34,11 +34,11 @@ export const LevelSelectionContainer = (): ReactElement => {
     return (
         <View style={s.c}>
             <FlatList
+                style={s.c_list}
                 keyExtractor={(item): string => String(item.level)}
                 data={levelOptions}
                 numColumns={numOfColumns()}
                 contentContainerStyle={s.contentContainerStyle}
-                columnWrapperStyle={s.columnWrapperStyle}
                 showsVerticalScrollIndicator={false}
                 renderItem={({ item }): ReactElement => <LevelOption levelOption={item} />}
             />
@@ -47,14 +47,14 @@ export const LevelSelectionContainer = (): ReactElement => {
 };
 
 const s = StyleSheet.create({
-    columnWrapperStyle: {
-        // gap: optionsGap,
+    c: {
+        ...selectionContainer,
+    },
+    c_list: {
+        // paddingTop: baseUnit * 12,
     },
     contentContainerStyle: {
         gap: optionsGap,
         width: '100%',
-    },
-    c: {
-        ...selectionContainer,
     },
 });

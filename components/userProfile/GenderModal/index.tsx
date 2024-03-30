@@ -1,9 +1,9 @@
-import { getResponsiveWidth, getTabletResize } from '@/utils/responsive';
+import { getResponsiveWidth, getTabletResize, getTabletResizeUnit } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { useTranslations } from '@/utils/translations/useTranslations';
-import { baseShadow, border, flexCentered } from '@/styles/styles';
+import { baseShadow, flexCentered } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
 const { color, baseUnit, font } = defaultTheme;
@@ -47,7 +47,7 @@ const s = StyleSheet.create({
         borderRadius: 100,
         paddingBottom: baseUnit,
         paddingHorizontal: baseUnit * 2,
-        paddingTop: baseUnit * getTabletResize(0.5, 1),
+        paddingTop: getTabletResizeUnit(0.5, 1),
     },
     c: {
         ...flexCentered,

@@ -4,7 +4,7 @@ import { AppText } from '../../AppText';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { IGameDeck } from '@/ts/interfaces/IGameDeck';
 import { useTranslations } from '@/utils/translations/useTranslations';
-import { baseShadow, lockedOption, optionsGap, transparentTextShadow } from '@/styles/styles';
+import { baseShadow, lockedOption, optionsGap, removedTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
 const { color, font } = defaultTheme;
@@ -40,7 +40,7 @@ export const DeckOption = ({ deckOption }: DeckOptionProps): ReactElement => {
 const s = StyleSheet.create({
     c: {
         // TODO: how to allow shadow without padding?
-        paddingHorizontal: optionsGap / 2,
+        paddingHorizontal: optionsGap,
     },
     deck_container: {
         borderRadius: 15,
@@ -50,7 +50,7 @@ const s = StyleSheet.create({
         width: '100%',
     },
     deck_option_text: {
-        ...transparentTextShadow,
+        ...removedTextShadow,
         color: color.light_blue,
         textAlign: 'center',
     },

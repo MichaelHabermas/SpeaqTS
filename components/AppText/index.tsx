@@ -1,10 +1,10 @@
-import { getLineHeight, getTabletResize } from '@/utils/responsive';
+import { getLineHeight, getTabletResize, getTabletResizeUnit } from '@/utils/responsive';
 import { ReactElement, ReactNode, useState } from 'react';
 import { LayoutChangeEvent, StyleSheet, Text, TextLayoutLine } from 'react-native';
 import { StyleSheetTypes } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
-const { color, baseUnit } = defaultTheme;
+const { color } = defaultTheme;
 
 export enum FontEnum {
     alfa = 'AlfaSlabOne_400Regular',
@@ -27,7 +27,7 @@ export const AppText = (props: IAppText): ReactElement => {
 
     const [numberOfLines, setNumberOfLines] = useState<number>(1);
 
-    const textFontSize: number = fontSize ?? baseUnit * getTabletResize(3, 2);
+    const textFontSize: number = fontSize ?? getTabletResizeUnit(3, 2);
     const isMultiLine: boolean = numberOfLines > 1;
 
     const getTextLineHeight = (): number | undefined => {

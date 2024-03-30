@@ -22,4 +22,5 @@ export interface IAppContext {
     currLearningLanguage: Language;
     unlockAllLevelOptions: () => void;
     updateLevel: (stars: Stars) => void;
+    getCurrentTotalStars: () => number;
 }

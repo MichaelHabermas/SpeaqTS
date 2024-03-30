@@ -3,7 +3,7 @@ import { AppText } from '@/components/AppText';
 import { ReactElement } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import { TranslationKey, useTranslations } from '@/utils/translations/useTranslations';
-import { baseShadow, centered, StyleSheetTypes, transparentTextShadow } from '@/styles/styles';
+import { baseShadow, centered, StyleSheetTypes, removedTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
 const { color } = defaultTheme;
@@ -45,7 +45,7 @@ const s = StyleSheet.create({
         backgroundColor: color.gold,
     },
     options_button_text: {
-        ...transparentTextShadow,
+        ...removedTextShadow,
         color: color.light_blue,
         paddingBottom: verticalPadding,
         paddingHorizontal: getTabletResize(40, 20),
