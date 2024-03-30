@@ -29,7 +29,7 @@ const baseSizes: ISize = {
     M: baseUnit * 2,
     L: baseUnit * 3,
     XL: baseUnit * 3.5,
-    XXL: baseUnit * 4.5,
+    XXL: baseUnit * 5,
 };
 
 export const defaultTheme: ITheme = {

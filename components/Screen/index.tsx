@@ -1,4 +1,4 @@
-import { ScreenHeaderButtons } from '@/components/ScreenHeaderButtons';
+import { ScreenHeaderButtons } from 'components/buttons/ScreenHeaderButtons';
 import { ReactElement, ReactNode } from 'react';
 import { ImageBackground, ImageSourcePropType, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';

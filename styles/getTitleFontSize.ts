@@ -14,28 +14,17 @@ export const getResponsiveFontSize = (fontSizeMultiplier: number = 2, scaleFacto
 };
 
 export const getTitleFontSize = (userLanguage: Language): number => {
-    let baseline = baseUnit * 3.25;
+    let baseline = baseUnit * 4;
+    const { German, Spanish, French, Italian, Russian } = Language;
 
-    if ([Language.German].includes(userLanguage)) {
-        baseline -= baseUnit * 1.25;
-    }
-    if ([Language.French, Language.Italian, Language.Russian].includes(userLanguage)) {
+    if ([German, Spanish, French, Italian, Russian].includes(userLanguage)) {
         baseline -= baseUnit;
-    }
-    if ([Language.Spanish].includes(userLanguage)) {
-        baseline -= baseUnit * 1.25;
     }
 
     if (deviceSize.isTablet) {
-        baseline += 16;
-
-        if ([Language.German, Language.French].includes(userLanguage)) {
-            baseline -= 2;
-        }
-
-        if ([Language.Spanish].includes(userLanguage)) {
-            baseline -= 10;
-        }
+        baseline += baseUnit * 3;
+    } else if (deviceSize.isSmallPhone) {
+        baseline -= baseUnit;
     }
 
     return baseline;

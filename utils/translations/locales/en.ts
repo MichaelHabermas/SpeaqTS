@@ -5,6 +5,7 @@ export const en = {
     close: 'Close',
     complete: 'Complete',
     continue: 'Continue',
+    current_stars: 'Current Stars',
     deck: 'Deck',
     deck_names: {
         [Deck.Numbers1]: 'Numbers 1',

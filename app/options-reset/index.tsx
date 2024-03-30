@@ -1,9 +1,10 @@
 import { assets } from '@/assets';
-import { OptionsButton } from '@/components/OptionsButton';
+import { OptionsButton } from 'components/buttons/OptionsButton';
 import { Screen } from '@/components/Screen';
 import { ScreenTitle } from '@/components/ScreenTitle';
+import { getResponsiveWidth, getTabletResize } from '@/utils/responsive';
 import { AppText } from 'components/AppText';
-import { VerticalSelector } from '@/components/VerticalSelector';
+import { HorizontalSelector } from 'components/HorizontalSelector';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { Language } from '@/ts/enums/Language';
 import { ScreenName } from '@/ts/enums/ScreenName';
@@ -15,10 +16,10 @@ import { useRouter } from 'expo-router';
 import { throttle } from 'lodash';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { centered, transparentTextShadow } from '@/styles/styles';
+import { centered, removedTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
-const { color, font, baseUnit } = defaultTheme;
+const { color, font } = defaultTheme;
 
 const OptionsResetScreen = (): ReactElement => {
     const { t } = useTranslations();
@@ -50,26 +51,27 @@ const OptionsResetScreen = (): ReactElement => {
         navLeftIcon: assets.buttons.backIconDark,
     };
 
+    // TODO: Add a confirmation modal for the reset button
     return (
         <Screen darkScreen navButtonProps={navButtonProps}>
-            <ScreenTitle title={t('options.options')} fontSize={baseUnit * 3} />
+            <ScreenTitle title={t('options.options')} />
 
             <View style={s.screen_container}>
-                <VerticalSelector
+                <HorizontalSelector
                     labelKey={'user_language'}
                     scrollOptions={scrollOptions}
                     update={handleUpdate}
                     initialItem={initialItem}
                 />
-                <View style={[s.center, s.messages]}>
-                    <AppText style={s.message} fontSize={font.S}>
+                <View style={s.reset}>
+                    <AppText style={s.message} fontSize={getTabletResize(font.XL, font.M)}>
                         {t('options.reset_profile')}
                     </AppText>
+
                     <AppText style={s.sub_message} fontSize={null}>
                         {t('options.reset_profile_warning')}
                     </AppText>
-                </View>
-                <View style={s.center}>
+
                     <OptionsButton onPress={handleReset} style={s.button_text} textKey={'reset'} />
                 </View>
             </View>
@@ -82,29 +84,22 @@ export default OptionsResetScreen;
 const s = StyleSheet.create({
     button_text: {
         ...centered,
-        ...transparentTextShadow,
+        ...removedTextShadow,
         color: color.light_blue,
-    },
-    center: {
-        alignItems: 'center',
     },
     message: {
         color: color.white,
-        overflow: 'visible',
-        textAlign: 'center',
-        textAlignVertical: 'center',
     },
-    messages: {
-        gap: 10,
+    reset: {
+        alignItems: 'center',
+        gap: getResponsiveWidth(5),
     },
     screen_container: {
-        flex: 1,
+        height: '80%',
         justifyContent: 'space-evenly',
     },
     sub_message: {
         color: color.gold,
-        textAlign: 'center',
-        textAlignVertical: 'center',
         width: '90%',
     },
 });

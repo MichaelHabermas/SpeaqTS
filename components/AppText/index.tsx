@@ -1,10 +1,10 @@
-import { deviceSize, getLineHeight } from '@/utils/responsive';
+import { getLineHeight, getTabletResize, getTabletResizeUnit } from '@/utils/responsive';
 import { ReactElement, ReactNode, useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { LayoutChangeEvent, StyleSheet, Text, TextLayoutLine } from 'react-native';
 import { StyleSheetTypes } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
-const { color, baseUnit } = defaultTheme;
+const { color } = defaultTheme;
 
 export enum FontEnum {
     alfa = 'AlfaSlabOne_400Regular',
@@ -14,17 +14,20 @@ export enum FontEnum {
 interface IAppText {
     children: ReactNode;
     fontFam?: FontEnum;
-    style?: StyleSheetTypes | StyleSheetTypes[];
+    style?: StyleSheetTypes;
     // "null" means use default font size
     fontSize: number | null;
+    onLayout?: (event: LayoutChangeEvent) => void;
 }
 
+export const multilineTextTopPadding = getTabletResize(20, 5);
+
 export const AppText = (props: IAppText): ReactElement => {
-    const { children, style, fontSize, fontFam = FontEnum.alfa } = props;
+    const { children, style, onLayout, fontSize, fontFam = FontEnum.alfa } = props;
 
     const [numberOfLines, setNumberOfLines] = useState<number>(1);
 
-    const textFontSize: number = fontSize ?? baseUnit * (deviceSize.isTablet ? 3 : 2);
+    const textFontSize: number = fontSize ?? getTabletResizeUnit(3, 2);
     const isMultiLine: boolean = numberOfLines > 1;
 
     const getTextLineHeight = (): number | undefined => {
@@ -35,9 +38,9 @@ export const AppText = (props: IAppText): ReactElement => {
         return getLineHeight(textFontSize);
     };
 
-    const handleLinesChange = (lines: number): void => {
-        if (lines !== numberOfLines) {
-            setNumberOfLines(lines);
+    const handleLinesChange = (lines: TextLayoutLine[]): void => {
+        if (lines.length !== numberOfLines) {
+            setNumberOfLines(lines.length);
         }
     };
 
@@ -45,13 +48,14 @@ export const AppText = (props: IAppText): ReactElement => {
         fontFamily: fontFam,
         fontSize: textFontSize,
         lineHeight: getTextLineHeight(),
+        paddingTop: (isMultiLine ? multilineTextTopPadding : 0) + (typeof style?.paddingTop === 'number' ? style.paddingTop : 0),
     };
 
     return (
         <Text
-            numberOfLines={numberOfLines}
             style={[s.base_text, style, textStyles]}
-            onTextLayout={(b): void => handleLinesChange(b.nativeEvent.lines.length)}
+            onLayout={onLayout}
+            onTextLayout={(b): void => handleLinesChange(b.nativeEvent.lines)}
         >
             {children}
         </Text>

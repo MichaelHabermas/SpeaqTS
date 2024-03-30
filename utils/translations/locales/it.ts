@@ -6,6 +6,7 @@ export const it: TranslationType = {
     close: 'Chiudi',
     complete: 'Completa',
     continue: 'Continua',
+    current_stars: 'IT Current Stars',
     deck: 'Mazzo',
     deck_names: {
         [Deck.Numbers1]: 'Numeri 1',

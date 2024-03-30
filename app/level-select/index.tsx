@@ -1,12 +1,12 @@
 import { ScreenTitle } from '@/components/ScreenTitle';
-import { getResponsiveHeight, getResponsiveWidth } from '@/utils/responsive';
+import { getResponsiveHeight, getResponsiveWidth, getTabletResize } from '@/utils/responsive';
 import { useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { assets } from '@/assets';
-import { DeckSelectionContainer } from '@/components/DeckSelectionContainer';
-import { LevelSelectionContainer } from '@/components/LevelSelectionContainer';
-import { MenuButton } from '@/components/MenuButton';
+import { DeckSelectionContainer } from 'components/levelSelect/DeckSelectionContainer';
+import { LevelSelectionContainer } from 'components/levelSelect/LevelSelectionContainer';
+import { MenuButton } from 'components/buttons/MenuButton';
 import { Screen } from '@/components/Screen';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
@@ -60,8 +60,8 @@ export default LevelSelectScreen;
 const s = StyleSheet.create({
     select_header: {
         gap: getResponsiveWidth(2),
-        height: getResponsiveHeight(25),
-        justifyContent: 'space-evenly',
+        height: getResponsiveHeight(getTabletResize(22, 20)),
+        justifyContent: 'space-between',
     },
     select_screen_container: {
         flex: 1,

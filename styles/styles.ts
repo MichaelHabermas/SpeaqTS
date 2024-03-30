@@ -1,9 +1,9 @@
 import { WINDOW_WIDTH } from '@/utils/constants';
-import { deviceSize, getResponsiveHeight, getResponsiveWidth } from '@/utils/responsive';
+import { getResponsiveHeight, getResponsiveWidth, getTabletResize } from '@/utils/responsive';
 import { ColorValue, ImageStyle, Platform, TextStyle, ViewStyle } from 'react-native';
 import { defaultTheme } from './themes';
 
-const { color, font } = defaultTheme;
+const { color } = defaultTheme;
 
 export type StyleSheetTypes = ViewStyle | TextStyle | ImageStyle;
 
@@ -29,8 +29,6 @@ export const flexCentered: StyleSheetTypes = {
     flex: 1,
 };
 
-export const usableScreenWidth = WINDOW_WIDTH - (deviceSize.isTablet ? 40 : 20);
-
 export const fullSize: StyleSheetTypes = {
     height: '100%',
     width: '100%',
@@ -41,6 +39,8 @@ export const lockedOption: StyleSheetTypes = {
     backgroundColor: color.black,
     opacity: 0.3,
     alignSelf: 'center',
+    top: 0,
+    bottom: 0,
 };
 
 export const baseShadowStyleIOS: StyleSheetTypes = {
@@ -49,7 +49,7 @@ export const baseShadowStyleIOS: StyleSheetTypes = {
         width: 4,
         height: 4,
     },
-    shadowOpacity: 0.2,
+    shadowOpacity: 0.3,
     shadowRadius: 3,
 };
 
@@ -73,8 +73,8 @@ export const baseShadow = (): ViewStyle | ImageStyle => {
     return {};
 };
 
-export const transparentTextShadow: StyleSheetTypes = {
-    textShadowColor: color.black_transparent,
+export const removedTextShadow: StyleSheetTypes = {
+    textShadowColor: undefined,
     textShadowOffset: {
         height: 0,
         width: 0,
@@ -82,15 +82,12 @@ export const transparentTextShadow: StyleSheetTypes = {
     textShadowRadius: 0,
 };
 
-export const biggerThan = (breakPoint: number, smallerSize: number = font.M, biggerSize: number = font.L): number =>
-    WINDOW_WIDTH > breakPoint ? biggerSize : smallerSize;
-
-// TODO: fix all these with: const insets = useSafeAreaInsets()
+// TODO: fix all these with: const insets = useSafeAreaInsets(), pass as a param
 export const platformBottom: number = Platform.OS === OS.iOS ? -35 : 0;
 
 export const selectionContainer: StyleSheetTypes = {
     alignItems: 'center',
-    height: getResponsiveHeight(deviceSize.isTablet ? 70 : 65),
+    height: getResponsiveHeight(70),
     marginBottom: platformBottom,
     width: '100%',
 };
@@ -101,8 +98,10 @@ export const optionsGap: number = getResponsiveWidth(2);
 
 export const cardAspectRatio: number = 3 / 4;
 
+export const usableScreenWidth = WINDOW_WIDTH - getTabletResize(40, 20);
+
 const MIN_NAV_BTN_SIZE = 50;
-const MAX_NAV_BTN_SIZE = deviceSize.isTablet ? 100 : 80;
+const MAX_NAV_BTN_SIZE = getTabletResize(100, 80);
 
 const getMaxNavBtnSize = (): number => {
     const fifthWidth = getResponsiveWidth(16);

@@ -52,7 +52,7 @@
     "Наташа",
     "Русский"
   ],
-  "expo.appManifest.fileReferences.showHiddenFiles": true,
+  "expo.appManifest.fileReferences.showHiddenFiles": false,
   "path-intellisense.showHiddenFiles": true,
   "cSpell.ignorePaths": [
     "package-lock.json",
@@ -61,7 +61,6 @@
     ".git/objects",
     ".vscode",
     ".vscode-insiders",
-    "app/utils/translations/locales",
     "app/data/incidentals/*"
   ]
 }

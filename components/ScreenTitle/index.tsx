@@ -1,9 +1,9 @@
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { getTitleFontSize } from '@/styles/getTitleFontSize';
 import { ReactElement } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { AppText, FontEnum } from '../AppText';
-import { border, maxNavBtnSize, usableScreenWidth } from '@/styles/styles';
+import { maxNavBtnSize, usableScreenWidth } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
 const { color } = defaultTheme;
@@ -19,29 +19,28 @@ export const ScreenTitle = (props: IScreenTitle): ReactElement => {
     const { title, fontSize } = props;
     const { userProfile } = useAppContext();
 
-    // const isIOS: boolean = Platform.OS === OS.iOS;
     const textFontSize: number = fontSize ?? getTitleFontSize(userProfile.userLanguage);
 
-    const textStyle = {
-        ...s.header_text,
-        // lineHeight: multiLine ? 45 : undefined,
-        // paddingTop: topPadding(),
-        // marginTop: isIOS && multiLine ? 0 : undefined,
-    };
-
     return (
-        <AppText style={textStyle} fontFam={FontEnum.bowlby} fontSize={textFontSize}>
-            {title}
-        </AppText>
+        <View style={s.c}>
+            <AppText style={s.header_text} fontFam={FontEnum.bowlby} fontSize={textFontSize}>
+                {title}
+            </AppText>
+        </View>
     );
 };
 
 const s = StyleSheet.create({
+    c: {
+        alignSelf: 'center',
+        flexDirection: 'row',
+        justifyContent: 'center',
+        minHeight: maxNavBtnSize,
+        width: labelContainerWidth,
+    },
     header_text: {
-        ...border(),
         alignSelf: 'center',
         color: color.gold,
-        minHeight: maxNavBtnSize,
         width: labelContainerWidth,
     },
 });

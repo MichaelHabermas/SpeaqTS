@@ -114,6 +114,11 @@ const useProvideApp = (): IAppContext => {
         updateLevelOptions(newLevelOptions);
     };
 
+    const getCurrentTotalStars = (): number => {
+        return levelOptions.reduce((acc, currLvl) => currLvl.unlocked ? acc + currLvl.stars : 0, 0);
+    };
+
+
     // For testing purposes
     const unlockAllLevelOptions = (): void => {
         const newLevelOptions: IGameLevel[] = levelOptions.map((option) => ({ ...option, unlocked: true }));
@@ -138,6 +143,7 @@ const useProvideApp = (): IAppContext => {
         currLearningLanguage,
         unlockAllLevelOptions,
         updateLevel,
+        getCurrentTotalStars,
     };
 };
 
