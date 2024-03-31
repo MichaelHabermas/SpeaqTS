@@ -26,8 +26,8 @@ export const DeckOption = ({ deckOption }: DeckOptionProps): ReactElement => {
     };
 
     return (
-        <Pressable style={s.c} onPress={handleCardPress}>
-            <View style={[s.deck_container, isSelected ? s.selected_container : s.not_selected_container]}>
+        <Pressable accessibilityLabel={deckName} style={s.c} onPress={handleCardPress}>
+            <View accessibilityLabel={deckName} style={[s.deck_container, isSelected ? s.selected_container : s.not_selected_container]}>
                 <AppText style={s.deck_option_text} fontSize={font.L}>
                     {deckName}
                 </AppText>

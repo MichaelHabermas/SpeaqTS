@@ -21,8 +21,8 @@ const TestBtn = (props: IButtonProps): ReactElement => {
     const { onPress, text } = props;
 
     return (
-        <TouchableHighlight style={s.main_button} onPress={onPress}>
-            <View style={s.button}>
+        <TouchableHighlight accessibilityLabel={text} style={s.main_button} onPress={onPress}>
+            <View accessibilityLabel={text} style={s.button}>
                 <Text adjustsFontSizeToFit={true} allowFontScaling={true} numberOfLines={1} style={s.text}>
                     {text}
                 </Text>

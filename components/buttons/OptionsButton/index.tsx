@@ -24,7 +24,11 @@ export const OptionsButton = (props: IOptionsButton): ReactElement => {
     const textFontSize = fontSize ?? getTabletResize(50, 30);
 
     return (
-        <Pressable onPress={onPress} style={[s.options_button_container, isSelected ? s.options_button_selected : {}, style]}>
+        <Pressable
+            accessibilityLabel={t(textKey)}
+            onPress={onPress}
+            style={[s.options_button_container, isSelected ? s.options_button_selected : {}, style]}
+        >
             <AppText style={s.options_button_text} fontSize={textFontSize}>
                 {t(textKey)}
             </AppText>

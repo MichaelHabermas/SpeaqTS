@@ -30,7 +30,7 @@ export const GenderModal = (props: IGenderModal): ReactElement => {
                     <View style={s.modal_text}>
                         <AppText fontSize={getTabletResize(font.L, font.M)}>{t('gender_modal_text')}</AppText>
                     </View>
-                    <Pressable style={s.button} onPress={(): void => setIsModalVisible(!isModalVisible)}>
+                    <Pressable accessibilityLabel={t('close')} style={s.button} onPress={(): void => setIsModalVisible(!isModalVisible)}>
                         <AppText style={s.text_style} fontSize={getTabletResize(font.L, font.M)}>
                             {t('close')}
                         </AppText>

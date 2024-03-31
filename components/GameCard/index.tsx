@@ -73,7 +73,7 @@ export const GameCard = (props: IGameCardProps): ReactElement => {
     };
 
     return (
-        <Pressable style={s.pressable_container} onPress={handleValidCardFlip}>
+        <Pressable accessibilityLabel={card.cardText} style={s.pressable_container} onPress={handleValidCardFlip}>
             <Animated.Image style={[flipToBackStyle, s.card_back]} source={assets.cards.otherCards.cBack} />
             <Animated.Image style={frontStyle} source={assets.cards.otherCards.cFront} />
             <Animated.Image style={frontStyle} source={card.image} />

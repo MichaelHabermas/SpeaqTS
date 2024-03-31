@@ -31,8 +31,8 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement =>
     };
 
     return (
-        <Pressable style={s.c} onPress={handleCardPress}>
-            <View style={[s.card, isSelected ? s.selected : null]}>
+        <Pressable accessibilityLabel={level} style={s.c} onPress={handleCardPress}>
+            <View accessibilityLabel={level} style={[s.card, isSelected ? s.selected : null]}>
                 <AppText style={textStyle} fontSize={fontSize}>
                     {level}
                 </AppText>

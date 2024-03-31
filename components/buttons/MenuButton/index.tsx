@@ -22,8 +22,8 @@ export const MenuButton = (props: IMenuButton): ReactElement => {
     const fontSize = getTabletResizeUnit(4.5, 2.5);
 
     return (
-        <Pressable onPress={onPress}>
-            <View style={s.menu_button_container}>
+        <Pressable accessibilityLabel={t(titleKey)} onPress={onPress}>
+            <View style={s.menu_button_container} accessibilityLabel={t(titleKey)}>
                 {chosen && <Image style={s.club} source={assets.menuAssets.orangeClub} />}
                 <AppText style={s.selection_item} fontFam={FontEnum.bowlby} fontSize={fontSize}>
                     {t(titleKey)}

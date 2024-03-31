@@ -22,8 +22,8 @@ export const ButtonMain = (props: IButtonProps): ReactElement => {
     const { t } = useTranslations();
 
     return (
-        <Pressable style={[s.main_button, style]} onPress={onPress}>
-            <View style={s.button}>
+        <Pressable accessibilityLabel={t(textKey)} style={[s.main_button, style]} onPress={onPress}>
+            <View style={s.button} accessibilityLabel={t(textKey)}>
                 <AppText style={s.text} fontSize={getResponsiveFontSize(fontSizeMultiplier, 0.1)}>
                     {t(textKey)}
                 </AppText>

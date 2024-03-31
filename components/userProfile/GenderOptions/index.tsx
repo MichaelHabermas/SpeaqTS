@@ -28,7 +28,11 @@ export const GenderOptions = (props: IGenderOptions): ReactElement => {
                 <AppText style={s.option_text} fontFam={FontEnum.bowlby} fontSize={menuOptionsLabelFontSize}>
                     {t('gender')}
                 </AppText>
-                <TouchableOpacity onPress={(): void => setIsModalVisible(!isModalVisible)} style={s.gender_info_button}>
+                <TouchableOpacity
+                    accessibilityLabel={'Help'}
+                    onPress={(): void => setIsModalVisible(!isModalVisible)}
+                    style={s.gender_info_button}
+                >
                     <Image style={s.gender_help} source={assets.buttons.helpIconLight} />
                 </TouchableOpacity>
             </View>

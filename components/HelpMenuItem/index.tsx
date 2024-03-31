@@ -20,8 +20,8 @@ export const HelpMenuItem = (props: IHelpMenuItemProps): ReactElement => {
     const { card, onPress, fontFam = FontEnum.bowlby } = props;
 
     return (
-        <TouchableOpacity style={s.c} onPress={(): void => onPress(card)}>
-            <View style={s.c_c}>
+        <TouchableOpacity accessibilityLabel={card.cardText} style={s.c} onPress={(): void => onPress(card)}>
+            <View accessibilityLabel={card.cardText} style={s.c_c}>
                 <View style={s.text_container}>
                     <AppText fontFam={fontFam} style={s.text} fontSize={getTabletResize(font.XL, font.M)}>
                         {card.cardText}
