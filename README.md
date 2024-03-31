@@ -4,23 +4,28 @@ Typescript version of Speaq, a foreign language learning game
 
 ## Running the App
 
-git clean -fXq; npm i; npm start
+`git clean -fXq; npm i; npm start`
 
 Open android studio, or use your phone to scan the generated QR code.
 
 (Best with Git Bash)
+```
 npx expo-doctor
 npx expo-doctor@latest
 npx expo install --check
 npx expo install --fix
+```
 
 ## Pushing to EAS
 
-
+1. Update version in package.json
+2. Update version in app.json
+3. Increment android.versionCode in app.json
+4. Run `npm run autoSubmit`
 
 ## Debugging
 
-Open the developer menu:
-If you’re using a physical device, shake it.
-If you’re using an iOS simulator, press Cmd-Ctrl-Z in macOS.
-If you’re using an Android emulator, press Cmd-M in macOS or Ctrl-M in Windows1.
+- Open the developer menu:
+- If you’re using a physical device, shake it.
+- If you’re using an iOS simulator, press `Cmd-Ctrl-Z` in macOS.
+- If you’re using an Android emulator, press `Cmd-M` in macOS or `Ctrl-M` in Windows.

@@ -26,7 +26,8 @@
     "production": {
       "android": {
         "serviceAccountKeyPath": "C:\\Users\\haber\\.gpc\\serviceAccountKey.json",
-        "track": "internal"
+        "track": "internal",
+        "releaseStatus": "draft"
       },
       "ios": {
         "appleId": "TODO: FILL ME IN",
