@@ -1,8 +1,8 @@
-import { cardGap, fullSize } from '@/styles/styles';
 import { ReactElement } from 'react';
 import { FlatList, StyleSheet } from 'react-native';
 import { GameCard } from '../GameCard';
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
+import { cardGap } from '@/styles/styles';
 
 export const GameCardsContainer = (): ReactElement => {
     const { currentDeck } = useGameContext();
@@ -25,8 +25,8 @@ const s = StyleSheet.create({
         gap: cardGap,
     },
     contentContainerStyle: {
-        ...fullSize,
         gap: cardGap,
+        height: '100%',
         justifyContent: 'center',
     },
 });

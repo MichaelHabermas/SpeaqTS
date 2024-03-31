@@ -1,3 +1,4 @@
+import { Language } from '@/ts/enums/Language';
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from '@/utils/constants';
 import { defaultTheme } from '@/styles/themes';
 
@@ -41,6 +42,11 @@ export const bubbleTextFontSize = (): number => {
 
 export const getTabletResize = (tabletSize: number, otherSize: number): number => {
     return deviceSize.isTablet ? tabletSize : otherSize;
+};
+
+export const fontLangAdjust = (size: number, userLanguage: Language): number => {
+    const { German, Spanish, Italian, Russian } = Language;
+    return size - ([German, Spanish, Italian, Russian].includes(userLanguage) ? 10 : 0);
 };
 
 export const getTabletResizeUnit = (tabletSize: number, otherSize: number): number => {

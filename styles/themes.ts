@@ -39,6 +39,7 @@ export const defaultTheme: ITheme = {
         white: palette.white,
         light_blue: palette.light_blue,
         dodger_blue: palette.dodger_blue,
+        max_blue: palette.max_blue,
         pink: palette.shocking_pink,
         gold: palette.gold,
         yellow: palette.paris_daisy_yellow,

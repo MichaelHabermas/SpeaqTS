@@ -52,7 +52,7 @@ const StartScreen = (): ReactElement => {
 
 export default StartScreen;
 
-const imageWidth = WINDOW_WIDTH * 0.85; // Calculate 70% of the device width
+const imageWidth = WINDOW_WIDTH * 0.85;
 
 const s = StyleSheet.create({
     container: {

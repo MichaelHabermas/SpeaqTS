@@ -17,7 +17,7 @@ export interface IGameContext {
     updateStars: (setState: Dispatch<SetStateAction<number>>) => void;
     setHelpClicks: Dispatch<SetStateAction<number>>;
     handleCardTap: (cardText: string) => void;
-    request: ISentenceParts;
+    request: ISentenceParts | undefined;
     isClosersOpen: boolean;
     speechCount: number;
 }

@@ -4,6 +4,7 @@ export const palette: Record<string, ColorValue> = {
     gold: '#F3FF6C',
     light_blue: '#00CEDD',
     dodger_blue: '#2196F3',
+    max_blue: '#4AABCF',
     shocking_pink: '#F194FF',
     black: '#000',
     black_transparent: 'rgba(0, 0, 0, 0.0)',

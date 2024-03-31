@@ -16,12 +16,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 export const MatchAndMemory = (): ReactElement => {
     const router = useRouter();
     const { speaker, streak, updateStars, setHelpClicks, request, currCardToChoose, isClosersOpen, speechCount } = useGameContext();
-    const { bottom } = useSafeAreaInsets();
+    const { top } = useSafeAreaInsets();
 
     const preText: string = request?.pre ?? '';
     const postText: string = request?.post ?? '';
     const currCardText: string | undefined = currCardToChoose?.cardText;
     const gamePlayBubbleText: string = `${preText}${currCardText}${postText}`;
+    const styleAdjustment = { height: WINDOW_HEIGHT - top };
 
     const handleNavButtonTap = (screen: ScreenName): void => {
         streak > 0 && router.push(screen);
@@ -46,7 +47,7 @@ export const MatchAndMemory = (): ReactElement => {
     return (
         <Screen navButtonProps={navButtonProps}>
             {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>}
-            <View style={[s.view, { height: WINDOW_HEIGHT - bottom }]}>
+            <View style={[s.view, styleAdjustment]}>
                 <StreakTracker />
                 <GameCardsContainer />
                 {currCardText ? (

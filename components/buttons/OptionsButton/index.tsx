@@ -1,4 +1,5 @@
-import { getTabletResize } from '@/utils/responsive';
+import { useAppContext } from '@/contexts/appContext/AppContextProvider';
+import { fontLangAdjust, getTabletResize } from '@/utils/responsive';
 import { AppText } from '@/components/AppText';
 import { ReactElement } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
@@ -18,10 +19,12 @@ interface IOptionsButton {
 
 export const OptionsButton = (props: IOptionsButton): ReactElement => {
     const { isSelected = false, onPress, style, fontSize, textKey = 'test' } = props;
-
     const { t } = useTranslations();
 
-    const textFontSize = fontSize ?? getTabletResize(50, 30);
+    const { userProfile } = useAppContext();
+
+    const baseFontSize = fontSize ?? getTabletResize(50, 30);
+    const adjustedFontSize = fontLangAdjust(baseFontSize, userProfile.userLanguage);
 
     return (
         <Pressable
@@ -29,7 +32,7 @@ export const OptionsButton = (props: IOptionsButton): ReactElement => {
             onPress={onPress}
             style={[s.options_button_container, isSelected ? s.options_button_selected : {}, style]}
         >
-            <AppText style={s.options_button_text} fontSize={textFontSize}>
+            <AppText style={s.options_button_text} fontSize={adjustedFontSize}>
                 {t(textKey)}
             </AppText>
         </Pressable>

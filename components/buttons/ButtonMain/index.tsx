@@ -46,7 +46,7 @@ const s = StyleSheet.create({
     },
     text: {
         ...removedTextShadow,
-        color: color.light_blue,
+        color: color.max_blue,
         paddingBottom: baseUnit,
         paddingHorizontal: baseUnit * 2,
         paddingTop: baseUnit * (Platform.OS === OS.iOS ? 0.75 : 0.25),

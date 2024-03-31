@@ -30,7 +30,7 @@ const App = (): ReactElement => {
 
     onLayoutRootView();
 
-    if ((!fontsLoaded && !fontError) || !assets?.menuAssets?.screenBGOverlay) {
+    if ((!fontsLoaded && !fontError) || error || !assets?.menuAssets?.screenBGOverlay || !imageAssets) {
         return <AppLoading />;
     }
 
