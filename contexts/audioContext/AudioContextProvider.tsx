@@ -1,4 +1,5 @@
 import { testAudio } from '@/assets/audio/testAudio/testAudio';
+import { isDevMode } from '@/utils/devMode';
 import { createContext, ReactElement, useContext, useEffect, useState } from 'react';
 import { Audio, AVPlaybackStatus, AVPlaybackStatusSuccess, InterruptionModeAndroid } from 'expo-av';
 import { useAppContext } from '../appContext/AppContextProvider';
@@ -68,14 +69,15 @@ const useProvideAudio = (): IAudioContext => {
 
         try {
             // Actual
-            // const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching audio: ', e));
-            // return resp?.json().catch((e) => console.warn('Error fetching audio: ', e));
-
-            // Testing purposes
-            return {
-                key: hashed_key.trim(),
-                audio: testAudio,
-            };
+            if (isDevMode) {
+                // Dev testing: prevents overuse during development
+                return {
+                    key: hashed_key.trim(),
+                    audio: testAudio,
+                };
+            }
+            const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching audio: ', e));
+            return resp?.json().catch((e) => console.warn('Error fetching audio: ', e));
         } catch (e) {
             throw new Error('No audio data found' + JSON.stringify(e));
         }

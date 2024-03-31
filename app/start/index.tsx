@@ -25,10 +25,10 @@ const StartScreen = (): ReactElement => {
     const fontSizeMultiplier = isLongTitle ? 2.5 : 3;
     const appVersion = myPkg.version as string;
     const versionText = `Version ${appVersion}`;
+    const showTestButton = isDevMode;
 
     const handleStartPress = (): void => router.replace(isProfileCreated ? LevelSelect : UserProfile);
 
-    const showTestButton = isDevMode;
     const handleTestPress = (): void => router.replace(Test);
 
     const navButtonProps = {
