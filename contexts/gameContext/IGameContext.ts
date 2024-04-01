@@ -6,7 +6,6 @@ import { Dispatch, SetStateAction } from 'react';
 
 export interface IGameContext {
     currentDeck: IGameCard[];
-    setCurrentGameDeck: () => void;
     streak: number;
     speaker: ICharacter;
     currCardToChoose: IGameCard | undefined;
@@ -19,5 +18,6 @@ export interface IGameContext {
     handleCardTap: (cardText: string) => void;
     request: ISentenceParts | undefined;
     isClosersOpen: boolean;
+    setIsClosersOpen: (isOpen: boolean) => void;
     speechCount: number;
 }

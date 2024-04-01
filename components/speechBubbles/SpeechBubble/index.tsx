@@ -54,7 +54,7 @@ export const SpeechBubble = (props: ISpeechBubbleProps): ReactElement => {
 
     return (
         <Pressable accessibilityLabel={viewText} style={s.c} onPress={handleBubbleTap}>
-            <ImageBackground imageStyle={[s.c_background_image, reverseStyle]} style={s.c_background_view} source={speaker.image}>
+            <ImageBackground imageStyle={[s.c_background_image, reverseStyle]} style={s.c_background_view} source={speaker.bubble}>
                 <View style={s.c_text}>
                     <AppText style={s.text} fontSize={bubbleTextFontSize()}>
                         {viewText}

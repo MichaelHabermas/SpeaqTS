@@ -38,7 +38,7 @@ const useProvideGame = (): IGameContext => {
     const [speaker, setSpeaker] = useState<ICharacter>(getRandomArrayElement(characters));
     const [requests, setRequests] = useState<ISentenceParts[]>(currSentenceParts);
     const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
-    const [currentDeck, setCurrentDeck] = useState<IGameCard[]>([]);
+    const [currentDeck, setCurrentDeck] = useState<IGameCard[]>(createGameDeck(currentDeckName, languageToLearn));
     const [speechCount, setSpeechCount] = useState<number>(0);
     const [gameStars, setGameStars] = useState<Stars>(INITIAL_GAME_STARS);
     const [, setHelpClicks] = useState<number>(INITIAL_CLICKS);
@@ -106,10 +106,10 @@ const useProvideGame = (): IGameContext => {
 
     const shuffleDeck = (deck?: IGameCard[]): void => setCurrentDeck(deckShuffle(deck ?? currentDeck));
 
-    const setCurrentGameDeck = (): void => {
-        const updatedDeck: IGameCard[] = createGameDeck(currentDeckName, languageToLearn);
-        shuffleDeck(updatedDeck);
-    };
+    // const setCurrentGameDeck = (): void => {
+    //     const updatedDeck: IGameCard[] = createGameDeck(currentDeckName, languageToLearn);
+    //     shuffleDeck(updatedDeck);
+    // };
 
     const shuffleDeckAndReset = (): void => {
         shuffleDeck();
@@ -172,9 +172,9 @@ const useProvideGame = (): IGameContext => {
         }
     };
 
-    useEffect(() => {
-        setCurrentGameDeck();
-    }, []);
+    // useEffect(() => {
+    //     setCurrentGameDeck();
+    // }, []);
 
     // ?? TODO: Look  at me later
     useEffect(() => {
@@ -199,7 +199,6 @@ const useProvideGame = (): IGameContext => {
 
     return {
         currentDeck,
-        setCurrentGameDeck,
         streak,
         speaker,
         currCardToChoose,
@@ -212,6 +211,7 @@ const useProvideGame = (): IGameContext => {
         handleCardTap,
         request,
         isClosersOpen,
+        setIsClosersOpen,
         speechCount,
     };
 };
