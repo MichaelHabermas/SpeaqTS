@@ -1,9 +1,10 @@
 import { assets } from '@/assets';
+import { AppText } from '@/components/AppText';
 import { Screen } from '@/components/Screen';
 import { CommencementModal } from '@/components/speechBubbles/CommencementModal';
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
 import { closers } from '@/data/incidentals/closers';
-import { baseShadow, border, cardAspectRatio } from '@/styles/styles';
+import { baseShadow, border, cardAspectRatio, StyleSheetTypes } from '@/styles/styles';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { imageStyleProps } from '@/ts/types/imageStyleProps';
@@ -13,78 +14,97 @@ import { getTabletResizeUnit } from '@/utils/responsive';
 import { useRouter } from 'expo-router';
 import { cloneDeep } from 'lodash';
 import { ReactElement, useEffect, useState } from 'react';
-import { Image, LayoutChangeEvent, StyleSheet, TouchableOpacity, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
-const halfHeight: number = WINDOW_HEIGHT / 2;
-const halfWidth: number = WINDOW_WIDTH / 2;
-const FULL_HAND_LENGTH: number = 6;
-const OPPONENT_ORDER = [0, 1, 2, 3] as const;
+import { Image, Pressable, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { defaultTheme } from '@/styles/themes';
 
 type Player = 0 | 1 | 2 | 3;
+type Hands = Record<Player, IGameCard[]>;
+type Scores = Record<Player, number>;
 
-interface IHands {
-    '0': IGameCard[];
-    '1': IGameCard[];
-    '2': IGameCard[];
-    '3': IGameCard[];
+const { color } = defaultTheme;
+const OPPONENT_ORDER = [0, 1, 2, 3] as const;
+
+const isCardInHand = (card: IGameCard, hand: IGameCard[]): boolean => hand.some(({ cardText }) => cardText === card.cardText);
+const FULL_HAND_LENGTH: number = 6;
+const isHandFull = (hand: IGameCard[]): boolean => hand.length === FULL_HAND_LENGTH;
+const canAddCardToHand = (card: IGameCard, hand: IGameCard[]): boolean => !isCardInHand(card, hand) && !isHandFull(hand);
+
+function UserCard(props: { isChosen: boolean; card: IGameCard; onPress: (card: IGameCard) => void }): ReactElement {
+    const selectedCardStyle = (): StyleSheetTypes => (props.isChosen ? s.card_selected : {});
+
+    return (
+        <Pressable
+            style={[s.card_user, selectedCardStyle()]}
+            accessibilityLabel={props.card.cardText}
+            onPress={(): void => props.onPress(props.card)}
+        >
+            <Image style={s.card_image} source={assets.cards.otherCards.cFront} />
+            <Image style={s.card_image} source={props.card.image} />
+        </Pressable>
+    );
 }
-interface IScores {
-    '0': number;
-    '1': number;
-    '2': number;
-    '3': number;
+
+function UserPlayer(props: {
+    hand: IGameCard[];
+    chosenPlayerCard: IGameCard | null;
+    onPress: (card: IGameCard) => void;
+    score: number;
+}): ReactElement {
+    return (
+        <View style={s.c_bottom}>
+            <View style={s.cards_user}>
+                {props.hand.map((card) => (
+                    <UserCard card={card} isChosen={card.id === props.chosenPlayerCard?.id} onPress={props.onPress} key={card.id} />
+                ))}
+            </View>
+            <View style={s.c_npc_right}>
+                <Image accessibilityLabel={'Player'} source={assets.chars.icons.sasha} />
+                <View style={s.c_score}>
+                    <AppText fontSize={15} style={s.score_text}>
+                        {props.score}
+                    </AppText>
+                </View>
+            </View>
+        </View>
+    );
 }
 
 export const GoFish = (): ReactElement => {
     const router = useRouter();
-    const { top } = useSafeAreaInsets();
     const { currentDeck, isClosersOpen, setIsClosersOpen } = useGameContext();
 
-    const fishDeck = deckShuffle([...cloneDeep(currentDeck), ...cloneDeep(currentDeck)]);
+    const fishDeck = [...cloneDeep(currentDeck), ...cloneDeep(currentDeck)];
 
-    const [iconWidth, setIconWidth] = useState<number>(20);
-    const [hands, setHands] = useState<IHands>({ '0': [], '1': [], '2': [], '3': [] });
-    const [scores, setScores] = useState<IScores>({ '0': 0, '1': 0, '2': 0, '3': 0 });
+    const [hands, setHands] = useState<Hands>({ '0': [], '1': [], '2': [], '3': [] });
+    const [scores, setScores] = useState<Scores>({ '0': 0, '1': 0, '2': 0, '3': 0 });
     const [currPlayerTurn, setCurrPlayerTurn] = useState<Player>(0);
     const [chosenPlayerCard, setChosenPlayerCard] = useState<IGameCard | null>(null);
 
-    const charOffset: number = iconWidth / 2;
-    const vertOffset: number = halfHeight - charOffset;
-    const horizOffset: number = halfWidth - charOffset;
-    const vertStyle = { bottom: vertOffset };
-    const horizStyle = { left: horizOffset };
-    const styleAdjustment = { height: WINDOW_HEIGHT - top };
-
-    const isCardInHand = (card: IGameCard, hand: IGameCard[]): boolean => {
-        return hand.some(({ id }) => id === card.id);
-    };
-
     const dealCards = (): void => {
+        const shuffledDeck = deckShuffle(fishDeck);
         const b: IGameCard[] = [];
         const l: IGameCard[] = [];
         const t: IGameCard[] = [];
         const r: IGameCard[] = [];
 
-        for (const card of fishDeck) {
-            if (!isCardInHand(card, b) && b.length < FULL_HAND_LENGTH) {
+        for (const card of shuffledDeck) {
+            if (canAddCardToHand(card, b)) {
                 b.push(card);
-            } else if (!isCardInHand(card, l) && l.length < FULL_HAND_LENGTH) {
+            } else if (canAddCardToHand(card, l)) {
                 l.push(card);
-            } else if (!isCardInHand(card, t) && t.length < FULL_HAND_LENGTH) {
+            } else if (canAddCardToHand(card, t)) {
                 t.push(card);
-            } else if (!isCardInHand(card, r) && r.length < FULL_HAND_LENGTH) {
+            } else if (canAddCardToHand(card, r)) {
                 r.push(card);
+            } else {
+                // Illegitimate deal
+                dealCards();
+                return;
             }
         }
 
-        const dealtHands: IHands = { 0: b, 1: l, 2: t, 3: r };
+        const dealtHands: Hands = { 0: b, 1: l, 2: t, 3: r };
         setHands(dealtHands);
-    };
-
-    const handleOnLayout = (e: LayoutChangeEvent): void => {
-        const { width } = e.nativeEvent.layout;
-        setIconWidth(width);
     };
 
     const handleNavButtonTap = (screen: ScreenName): void => {
@@ -99,20 +119,23 @@ export const GoFish = (): ReactElement => {
         handleNavButtonTap(ScreenName.Options);
     };
 
-    const navButtonProps = {
-        navLeft: handleOptionsBtn,
-        navLeftIcon: assets.buttons.optionsIconLight,
-        navRight: handleHelpBtn,
-        navRightIcon: assets.buttons.helpIconLight,
+    const isGameOver = (): boolean => {
+        const numberOfCardsInPlay: number = Object.values(hands).reduce((acc, hand) => acc + hand.length, 0);
+        return numberOfCardsInPlay <= 0;
     };
 
-    const isGameOver = (): boolean => {
-        for (const player in hands) {
-            if (hands[player].length !== 0) {
-                return false;
-            }
+    const handleGameOver = (): void => {
+        setIsClosersOpen(true);
+        const baseScores: number[] = Object.values(scores);
+        const playerScore = scores['0'];
+
+        if (Math.max(...baseScores) === playerScore) {
+            // Player wins
+            alert('You win!');
+        } else if (Math.min(...baseScores) === playerScore && baseScores.filter((score) => score === playerScore).length === 1) {
+            // Player loses
+            alert('You lost.');
         }
-        return true;
     };
 
     const updateTurn = (player: Player = currPlayerTurn): void => {
@@ -120,7 +143,7 @@ export const GoFish = (): ReactElement => {
             return;
         }
         if (isGameOver()) {
-            setIsClosersOpen(true);
+            handleGameOver();
             return;
         }
 
@@ -128,7 +151,7 @@ export const GoFish = (): ReactElement => {
         const nextPlayer: Player = nextPlayerToCheck > 3 ? 0 : (nextPlayerToCheck as Player);
 
         // If the next player has no cards, keep skipping players until a player with cards is found
-        if (hands[nextPlayer].length === 0) {
+        if (!hands[nextPlayer].length) {
             updateTurn(nextPlayer);
         } else {
             setCurrPlayerTurn(nextPlayer);
@@ -136,7 +159,8 @@ export const GoFish = (): ReactElement => {
     };
 
     const handlePlayerChoice = (player: 1 | 2 | 3): void => {
-        if (currPlayerTurn !== 0 || !chosenPlayerCard) {
+        // TODO: Add incidental for no player cards choice?
+        if (currPlayerTurn !== 0 || !chosenPlayerCard || !hands[player].length) {
             return;
         }
 
@@ -152,6 +176,8 @@ export const GoFish = (): ReactElement => {
             setScores((prev) => ({ ...prev, '0': prev['0'] + 1 }));
         }
 
+        // TODO: Speech bubbles
+
         setChosenPlayerCard(null);
         updateTurn();
     };
@@ -161,8 +187,13 @@ export const GoFish = (): ReactElement => {
     };
 
     const handleNpcTurn = (): void => {
+        if (!hands[currPlayerTurn].length) {
+            updateTurn(currPlayerTurn);
+            return;
+        }
         const chosenCard: IGameCard = getRandomArrayElement(hands[currPlayerTurn]);
-        const opponent: 0 | 1 | 2 | 3 = getRandomArrayElement([...OPPONENT_ORDER].filter((p) => p !== currPlayerTurn));
+        const acceptableOpponents: Player[] = [...OPPONENT_ORDER].filter((p) => p !== currPlayerTurn && hands[p].length > 0);
+        const opponent: Player = getRandomArrayElement(acceptableOpponents);
         const foundPair: IGameCard | undefined = hands[opponent].find(({ id }) => id === chosenCard.id);
 
         if (foundPair) {
@@ -174,6 +205,8 @@ export const GoFish = (): ReactElement => {
             });
             setScores((prev) => ({ ...prev, [currPlayerTurn]: prev[currPlayerTurn] + 1 }));
         }
+
+        // TODO: Speech bubbles
 
         updateTurn();
     };
@@ -188,72 +221,88 @@ export const GoFish = (): ReactElement => {
         }
     }, [currPlayerTurn]);
 
-    // const bubble = currCardText ? (
-    //     <SpeechBubble speaker={speaker} speechCount={speechCount} speechBubbleText={gamePlayBubbleText} isTappable />
-    // ) : (
-    //     <></>
-    // );
-    // console.log('fishDeck', fishDeck.length);
-    // console.log(
-    //     '1',
-    //     hands.1.map((hand) => hand.cardText),
-    // );
-    // console.log(
-    //     '2',
-    //     hands.2.map((hand) => hand.cardText),
-    // );
-    // console.log(
-    //     '3',
-    //     hands.3.map((hand) => hand.cardText),
-    // );
-    // console.log(
-    //     '0',
-    //     hands.0.map((hand) => hand.cardText),
-    // );
-    console.log('scores', scores);
+    const navButtonProps = {
+        navLeft: handleOptionsBtn,
+        navLeftIcon: assets.buttons.optionsIconLight,
+        navRight: handleHelpBtn,
+        navRightIcon: assets.buttons.helpIconLight,
+    };
 
     return (
         <Screen navButtonProps={navButtonProps}>
             {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>}
-            <View style={[s.c, styleAdjustment]}>
+            <View style={s.c}>
                 <View accessibilityLabel={'chars'} style={s.chars}>
-                    <TouchableOpacity
-                        accessibilityLabel={'Left Npc'}
-                        onPress={(): void => handlePlayerChoice(1)}
-                        style={[s.char_l, vertStyle]}
-                    >
-                        <Image onLayout={handleOnLayout} source={assets.chars.icons.toby} />
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                        accessibilityLabel={'Top Npc'}
-                        onPress={(): void => handlePlayerChoice(2)}
-                        style={[s.char_t, horizStyle]}
-                    >
-                        <Image source={assets.chars.icons.jessica} />
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                        accessibilityLabel={'Right Npc'}
-                        onPress={(): void => handlePlayerChoice(3)}
-                        style={[s.char_r, vertStyle]}
-                    >
-                        <Image source={assets.chars.icons.steven} />
-                    </TouchableOpacity>
-                    <View style={[s.char_b, horizStyle]}>
-                        <View style={s.cards}>
-                            {hands['0'].map((card) => (
-                                <TouchableOpacity
-                                    style={s.card}
-                                    accessibilityLabel={card.cardText}
-                                    key={card.id}
-                                    onPress={(): void => handlePlayerCardChoice(card)}
-                                >
-                                    <Image style={s.card_image} source={assets.cards.otherCards.cFront} />
-                                    <Image style={s.card_image} source={card.image} />
-                                </TouchableOpacity>
-                            ))}
-                        </View>
-                        <Image accessibilityLabel={'Player'} source={assets.chars.icons.sasha} />
+                    <View style={s.c_top}>
+                        <TouchableOpacity accessibilityLabel={'Top Npc'} style={s.p_top} onPress={(): void => handlePlayerChoice(2)}>
+                            <View style={s.cards_top}>
+                                {hands['2'].map((card) => (
+                                    <View style={[s.card_npc, s.card_top]} accessibilityLabel={card.cardText} key={card.id}>
+                                        <Image style={s.card_image} source={assets.cards.otherCards.cBack} />
+                                    </View>
+                                ))}
+                            </View>
+                            <View style={s.c_npc_right}>
+                                <Image style={s.npc_img} source={assets.chars.icons.jessica} />
+                                <View style={s.c_score}>
+                                    <AppText fontSize={15} style={s.score_text}>
+                                        {scores['2']}
+                                    </AppText>
+                                </View>
+                            </View>
+                        </TouchableOpacity>
                     </View>
+                    <View style={s.c_middle}>
+                        <View style={s.c_left}>
+                            <TouchableOpacity accessibilityLabel={'Left Npc'} style={s.p_left} onPress={(): void => handlePlayerChoice(1)}>
+                                <View style={s.cards_left}>
+                                    {hands['1'].map((card) => (
+                                        <View style={[s.card_npc, s.card_side]} accessibilityLabel={card.cardText} key={card.id}>
+                                            <Image style={s.card_image} source={assets.cards.otherCards.cBack} />
+                                        </View>
+                                    ))}
+                                </View>
+
+                                <View style={s.c_npc_right}>
+                                    <Image style={s.npc_img} source={assets.chars.icons.toby} />
+                                    <View style={s.c_score}>
+                                        <AppText fontSize={15} style={s.score_text}>
+                                            {scores['1']}
+                                        </AppText>
+                                    </View>
+                                </View>
+                            </TouchableOpacity>
+                        </View>
+                        <View style={s.c_right}>
+                            <TouchableOpacity
+                                accessibilityLabel={'Right Npc'}
+                                style={s.p_right}
+                                onPress={(): void => handlePlayerChoice(3)}
+                            >
+                                <View style={s.cards_right}>
+                                    {hands['3'].map((card) => (
+                                        <View style={[s.card_npc, s.card_side]} accessibilityLabel={card.cardText} key={card.id}>
+                                            <Image style={s.card_image} source={assets.cards.otherCards.cBack} />
+                                        </View>
+                                    ))}
+                                </View>
+                                <View style={s.c_npc_right}>
+                                    <Image style={s.npc_img} source={assets.chars.icons.steven} />
+                                    <View style={s.c_score}>
+                                        <AppText fontSize={15} style={s.score_text}>
+                                            {scores['3']}
+                                        </AppText>
+                                    </View>
+                                </View>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                    <UserPlayer
+                        hand={hands['0']}
+                        score={scores['0']}
+                        chosenPlayerCard={chosenPlayerCard}
+                        onPress={handlePlayerCardChoice}
+                    />
                 </View>
             </View>
         </Screen>
@@ -262,6 +311,7 @@ export const GoFish = (): ReactElement => {
 
 const cardStyle: imageStyleProps = {
     height: '100%',
+    aspectRatio: cardAspectRatio,
     width: '100%',
     position: 'absolute',
     resizeMode: 'contain',
@@ -269,42 +319,119 @@ const cardStyle: imageStyleProps = {
 
 const s = StyleSheet.create({
     c: {
+        height: WINDOW_HEIGHT,
         width: WINDOW_WIDTH,
     },
-    card: {
-        ...baseShadow(), // Why doesn't the Android shadow work here?
-        aspectRatio: cardAspectRatio,
-        height: getTabletResizeUnit(13, 10),
+    c_bottom: {
+        // ...border(),
+        alignItems: 'center',
+        flex: 1.5,
+        justifyContent: 'flex-end',
+    },
+    c_left: {
+        // ...border(),
+        alignItems: 'center',
+        flex: 1,
+        flexDirection: 'row-reverse',
+        justifyContent: 'flex-end',
+    },
+    c_middle: {
+        // ...border(),
+        flex: 1,
+        flexDirection: 'row',
+    },
+    c_npc_right: {
+        position: 'relative',
+    },
+    c_right: {
+        // ...border(),
+        alignItems: 'center',
+        flex: 1,
+        flexDirection: 'row',
+        justifyContent: 'flex-end',
+    },
+    c_score: {
+        ...border(color.white, 3),
+        alignItems: 'center',
+        backgroundColor: color.red,
+        borderRadius: 100,
+        height: 30,
+        justifyContent: 'center',
+        position: 'absolute',
+        width: 30,
+    },
+    c_top: {
+        // ...border(),
+        alignItems: 'center',
+        flex: 1,
     },
     card_image: cardStyle,
-    cards: {
-        ...border(),
+    card_npc: {
+        // ...border(),
+        ...baseShadow(),
+        aspectRatio: cardAspectRatio,
+        height: getTabletResizeUnit(7, 5),
+    },
+    card_selected: {
+        height: getTabletResizeUnit(13, 10),
+    },
+    card_side: {
+        marginTop: -35,
+        transform: [{ rotate: '90deg' }],
+    },
+    card_top: {
+        margin: -5,
+    },
+    card_user: {
+        // ...border(),
+        ...baseShadow(), // Why doesn't the Android shadow work here?
+        aspectRatio: cardAspectRatio,
+        height: getTabletResizeUnit(10, 7),
+        margin: -5,
+    },
+    cards_left: {
+        // ...border(),
+    },
+    cards_right: {
+        // ...border(),
+    },
+    cards_top: {
+        // ...border(),
         flexDirection: 'row',
-        width: '100%',
-        // justifyContent: 'center',
-        // position: 'relative',
+        marginLeft: 15,
     },
-    char_b: {
-        ...border(),
-        bottom: 0,
-        position: 'absolute',
-        width: '100%',
-    },
-    char_l: {
-        left: 0,
-        position: 'absolute',
-    },
-    char_r: {
-        position: 'absolute',
-        right: 0,
-    },
-    char_t: {
-        position: 'absolute',
-        top: 0,
+    cards_user: {
+        // ...border(),
+        alignItems: 'flex-end',
+        flexDirection: 'row',
+        marginLeft: 15,
     },
     chars: {
-        ...border(),
+        // ...border(),
         flex: 1,
-        position: 'relative',
+    },
+    npc_img: {
+        height: 100,
+        resizeMode: 'contain',
+        width: 100,
+    },
+    p_left: {
+        // ...border(),
+        alignItems: 'center',
+        flexDirection: 'row-reverse',
+    },
+    p_right: {
+        // ...border(),
+        alignItems: 'center',
+        flexDirection: 'row',
+    },
+    p_top: {
+        alignItems: 'center',
+        flexDirection: 'column-reverse',
+    },
+    score_text: {
+        color: color.white,
+        textAlign: 'center',
+        textAlignVertical: 'center',
     },
 });
