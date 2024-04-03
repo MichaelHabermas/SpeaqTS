@@ -23,6 +23,7 @@ type Scores = Record<Player, number>;
 
 const { color } = defaultTheme;
 const OPPONENT_ORDER = [0, 1, 2, 3] as const;
+const testCard = { cardText: 'test', id: '0', image: 77, isFlipped: false };
 
 const isCardInHand = (card: IGameCard, hand: IGameCard[]): boolean => hand.some(({ cardText }) => cardText === card.cardText);
 const FULL_HAND_LENGTH: number = 6;
@@ -73,12 +74,12 @@ export const GoFish = (): ReactElement => {
     const router = useRouter();
     const { currentDeck, isClosersOpen, setIsClosersOpen } = useGameContext();
 
-    const fishDeck = [...cloneDeep(currentDeck), ...cloneDeep(currentDeck)];
-
-    const [hands, setHands] = useState<Hands>({ '0': [], '1': [], '2': [], '3': [] });
+    const [hands, setHands] = useState<Hands>({ '0': [testCard], '1': [], '2': [], '3': [] });
     const [scores, setScores] = useState<Scores>({ '0': 0, '1': 0, '2': 0, '3': 0 });
     const [currPlayerTurn, setCurrPlayerTurn] = useState<Player>(0);
     const [chosenPlayerCard, setChosenPlayerCard] = useState<IGameCard | null>(null);
+
+    const fishDeck = [...cloneDeep(currentDeck), ...cloneDeep(currentDeck)];
 
     const dealCards = (): void => {
         const shuffledDeck = deckShuffle(fishDeck);
@@ -125,16 +126,17 @@ export const GoFish = (): ReactElement => {
     };
 
     const handleGameOver = (): void => {
+        if (isClosersOpen) {
+            return;
+        }
         setIsClosersOpen(true);
         const baseScores: number[] = Object.values(scores);
         const playerScore = scores['0'];
 
         if (Math.max(...baseScores) === playerScore) {
             // Player wins
-            alert('You win!');
         } else if (Math.min(...baseScores) === playerScore && baseScores.filter((score) => score === playerScore).length === 1) {
             // Player loses
-            alert('You lost.');
         }
     };
 
@@ -214,6 +216,12 @@ export const GoFish = (): ReactElement => {
     useEffect(() => {
         dealCards();
     }, []);
+
+    useEffect(() => {
+        if (isGameOver()) {
+            handleGameOver();
+        }
+    }, [hands]);
 
     useEffect(() => {
         if (currPlayerTurn !== 0) {
