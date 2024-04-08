@@ -2,7 +2,7 @@
   "expo": {
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/system/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.habermoose.SpeaqTS",
@@ -20,7 +20,7 @@
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS"
       ],
-      "versionCode": 3
+      "versionCode": 4
     },
     "extra": {
       "eas": {
@@ -32,7 +32,7 @@
         ]
       }
     },
-    "icon": "./assets/icon.png",
+    "icon": "./assets/system/icon.png",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.habermoose.SpeaqTS"
@@ -67,7 +67,7 @@
       "fallbackToCacheTimeout": 0
     },
     "userInterfaceStyle": "light",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "web": {
       "bundler": "metro",
       "favicon": "./assets/menuAssets/favicon.png"
