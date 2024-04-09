@@ -10,7 +10,7 @@ Open android studio, or use your phone to scan the generated QR code.
 
 (Best with Git Bash)
 
-```
+```Javascript
 npx expo-doctor
 npx expo-doctor@latest
 npx expo install --check
@@ -23,7 +23,9 @@ npx expo install --fix
 2. Update version in app.json
 3. Increment android.versionCode in app.json
 4. Run `npx expo install --check`
-5. Run `npm i; npm run autoSubmit`
+5. Run `npm i`
+6. Push changes to GitHub
+7. Run `npm run autoSubmit`
 
 ## Debugging
 
