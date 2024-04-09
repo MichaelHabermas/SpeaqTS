@@ -27,6 +27,11 @@ npx expo install --fix
 6. Push changes to GitHub
 7. Run `npm run autoSubmit`
 
+## Google Play Store Process
+
+1. In Internal Testing, create a new release, and publish
+2. In Pre-launch report overview, wait for possible errors and address
+
 ## Debugging
 
 - Open the developer menu:
