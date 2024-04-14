@@ -31,7 +31,8 @@ export const createGameDeck = (deckName: Deck, languageToLearn: LanguageLearning
     const deck: IGameCard[] = decks[deckName].map(({ id, image, languages }) => ({
         id,
         image,
-        cardText: languages[languageToLearn],
+        cardText: languages[languageToLearn].text,
+        gender: languages[languageToLearn].gender,
         isFlipped: false,
     }));
 

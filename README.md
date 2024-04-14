@@ -9,7 +9,8 @@ Typescript version of Speaq, a foreign language learning game
 Open android studio, or use your phone to scan the generated QR code.
 
 (Best with Git Bash)
-```
+
+```Javascript
 npx expo-doctor
 npx expo-doctor@latest
 npx expo install --check
@@ -21,7 +22,15 @@ npx expo install --fix
 1. Update version in package.json
 2. Update version in app.json
 3. Increment android.versionCode in app.json
-4. Run `npm run autoSubmit`
+4. Run `npx expo install --check`
+5. Run `npm i`
+6. Push changes to GitHub
+7. Run `npm run autoSubmit`
+
+## Google Play Store Process
+
+1. In Internal Testing, create a new release, and publish
+2. In Pre-launch report overview, wait for possible errors and address
 
 ## Debugging
 

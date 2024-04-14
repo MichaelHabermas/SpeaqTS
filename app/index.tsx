@@ -5,13 +5,10 @@ import { assets } from '@/assets';
 import { AppLoading } from '@/components/AppLoading';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useFonts } from 'expo-font';
-import { Redirect, SplashScreen } from 'expo-router';
-import { ReactElement, useCallback } from 'react';
+import { Redirect } from 'expo-router';
+import { ReactElement } from 'react';
 import { useAssets } from 'expo-asset';
 import { imageAssetCacheList } from '@/assets/imageAssetCacheList';
-
-// Keep the splash screen visible while we fetch resources
-SplashScreen.preventAutoHideAsync();
 
 const App = (): ReactElement => {
     const [fontsLoaded, fontError] = useFonts({
@@ -21,14 +18,6 @@ const App = (): ReactElement => {
 
     // Preloads the image assets, does not need to be used directly
     const [imageAssets, error] = useAssets(imageAssetCacheList);
-
-    const onLayoutRootView = useCallback(async () => {
-        if (fontsLoaded || fontError) {
-            await SplashScreen.hideAsync();
-        }
-    }, [fontsLoaded, fontError]);
-
-    onLayoutRootView();
 
     if ((!fontsLoaded && !fontError) || error || !assets?.menuAssets?.screenBGOverlay || !imageAssets) {
         return <AppLoading />;

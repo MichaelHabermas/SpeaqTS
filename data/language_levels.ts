@@ -49,6 +49,14 @@ export const language_levels: GameLevels = {
                 { pre: 'Go grab me ', post: '.' },
                 { pre: 'Grab me ', post: '.' },
             ],
+            '32': [
+                { pre: 'Do you see ', post: '?' },
+                { pre: 'Did you see ', post: '?' },
+            ],
+            '33': [
+                { pre: 'Did you find ', post: '?' },
+                { pre: 'I can\'t find ', post: ', can you?' },
+            ]
         },
         [Language.Spanish]: {
             '1': [{ pre: '', post: '' }],
