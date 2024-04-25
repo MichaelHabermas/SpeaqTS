@@ -1,6 +1,6 @@
 {
   "name": "speaqts",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
@@ -31,8 +31,8 @@
     "expo-dev-client": "~3.3.11",
     "expo-linking": "~6.2.2",
     "expo-localization": "~14.8.3",
-    "expo-router": "~3.4.9",
-    "expo-splash-screen": "~0.26.5",
+    "expo-router": "~3.4.8",
+    "expo-splash-screen": "~0.26.4",
     "expo-sqlite": "~13.4.0",
     "i18n-js": "^4.3.0",
     "lodash": "^4.17.21",
