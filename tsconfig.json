@@ -1,5 +1,5 @@
 {
-"compileOnSave": true,
+  "compileOnSave": true,
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
@@ -37,8 +37,8 @@
       "./node_modules/@types/node"
     ],
     "types": [
-      "react",
-      "node"
+      "node",
+      "react"
     ]
   },
   "exclude": [
