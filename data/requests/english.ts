@@ -72,7 +72,7 @@ export const englishRes: IResponses = {
     n: {
         '1': { addItem: false, pre: { N: 'No' }, post: { N: [''] } },
         '2': { addItem: false, pre: { N: 'Sorry' }, post: { N: [''] } },
-        '3': { addItem: false, pre: { N: 'Sorry, No' }, post: { N: ['.'] } },
+        '3': { addItem: false, pre: { N: 'Sorry, no' }, post: { N: ['.'] } },
         '4': { addItem: false, pre: { N: 'Take a card' }, post: { N: ['.'] } },
         '5': { addItem: false, pre: { N: 'No, take a card' }, post: { N: ['.'] } },
         '6': { addItem: false, pre: { N: 'Sorry, take a card' }, post: { N: ['.'] } },
@@ -165,6 +165,7 @@ export const englishRes: IResponses = {
  * Not typing this allows the levels inference in GoFishRequestMap, but we lose type safety on the IRequest object
  */
 export const englishReq = {
+    // Y
     '1': { pre: { N: '' }, post: { N: ['', ', please'] } },
     '2': { pre: { N: 'I want' }, post: { N: ['.', ', please.'] } },
     '3': { pre: { N: 'I would like' }, post: { N: ['.', ', please.'] } },
@@ -182,6 +183,7 @@ export const englishReq = {
     '15': { pre: { N: 'I need' }, post: { N: ['to get a pair.', 'to get a pair, please.'] } },
     '16': { pre: { N: 'I need to get' }, post: { N: ['to make a pair.', 'to make a pair, please.'] } },
 
+    // N
     '17': { pre: { N: 'See if you have' }, post: { N: ['.', ', please.', 'for me.', 'for me, please.'] } },
     '18': { pre: { N: 'Let\'s see if you have' }, post: { N: ['.', ', please.', 'for me.', 'for me, please.'] } },
     '19': { pre: { N: 'Can you see if you have' }, post: { N: ['?', ', please?', 'for me?', 'for me, please?'] } },
@@ -200,9 +202,11 @@ export const englishReq = {
     '32': { pre: { N: 'I believe you have' }, post: { N: ['.'] } },
     '33': { pre: { N: 'I believe you\'ve got' }, post: { N: ['.'] } },
 
+    // Y
     '34': { pre: { N: 'Let me have' }, post: { N: ['.', ', please.'] } },
     '35': { pre: { N: 'Let me get' }, post: { N: ['.', ', please.'] } },
 
+    // N
     '36': { pre: { N: 'Can I get' }, post: { N: ['?', ', please?'] } },
     '37': { pre: { N: 'I am looking for' }, post: { N: ['.'] } },
     '38': { pre: { N: 'I was looking for' }, post: { N: ['.'] } },
@@ -212,217 +216,52 @@ export const englishReq = {
     '42': { pre: { N: 'I\'ll take' }, post: { N: ['.', 'from you'] } },
 };
 
+/**
+ * This a map of Request keys to all their valid Response keys
+ */
 export const englishGFReqResMap: GoFishReqResMap<typeof englishReq, typeof englishRes> = {
-    '1': {
-        default: { y: ['1', '3'], n: ['1', '2'] },
-        y: [],
-        n: []
-    },
-    '2': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '3': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '4': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '5': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '6': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '7': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '8': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '9': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '10': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '11': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '12': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '13': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '14': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '15': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '16': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '17': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '18': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '19': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '20': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '21': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '22': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '23': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '24': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '25': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '26': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '27': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '28': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '29': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '30': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '31': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '32': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '33': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '34': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '35': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '36': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '37': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '38': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '39': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '40': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '41': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
-    '42': {
-        default: { y: [], n: [] },
-        y: [],
-        n: []
-    },
+    '1': { y: ['1', '3'], n: ['1'] },
+    '2': { y: ['21', '26', '30'], n: ['2', '4'] },
+    '3': { y: [], n: [] },
+    '4': { y: ['7', '8', '15', '16'], n: ['7', '8', '9', '10', '13', '14'] },
+    '5': { y: ['33', '34', '18', '19'], n: ['24', '25', '26', '27', '28', '29'] },
+    '6': { y: ['39', '41'], n: ['37', '39', '41', '16', '17'] },
+    '7': { y: ['42', '44'], n: ['43', '44', '45'] },
+    '8': { y: [], n: [] },
+    '9': { y: [], n: [] },
+    '10': { y: [], n: [] },
+    '11': { y: [], n: [] },
+    '12': { y: [], n: [] },
+    '13': { y: [], n: [] },
+    '14': { y: [], n: [] },
+    '15': { y: [], n: [] },
+    '16': { y: [], n: [] },
+    '17': { y: [], n: [] },
+    '18': { y: [], n: [] },
+    '19': { y: [], n: [] },
+    '20': { y: [], n: [] },
+    '21': { y: [], n: [] },
+    '22': { y: [], n: [] },
+    '23': { y: [], n: [] },
+    '24': { y: [], n: [] },
+    '25': { y: [], n: [] },
+    '26': { y: [], n: [] },
+    '27': { y: [], n: [] },
+    '28': { y: [], n: [] },
+    '29': { y: [], n: [] },
+    '30': { y: [], n: [] },
+    '31': { y: [], n: [] },
+    '32': { y: [], n: [] },
+    '33': { y: [], n: [] },
+    '34': { y: [], n: [] },
+    '35': { y: [], n: [] },
+    '36': { y: [], n: [] },
+    '37': { y: [], n: [] },
+    '38': { y: [], n: [] },
+    '39': { y: [], n: [] },
+    '40': { y: [], n: [] },
+    '41': { y: [], n: [] },
+    '42': { y: [], n: [] },
 };
 
 /**
@@ -430,25 +269,25 @@ export const englishGFReqResMap: GoFishReqResMap<typeof englishReq, typeof engli
  * Every 5th level is a challenge level, and should be empty (as well as the Sandbox level)
  */
 export const englishGFLevels: GoFishLevels<typeof englishGFReqResMap> = {
-    '1': ['1'],
-    '2': ['2'],
-    '3': ['2'],
-    '4': ['4'],
+    '1': [{ req: ['1'], defRes: { y: ['1', '3'], n: ['1'] } }],
+    '2': [{ req: ['2'], defRes: { y: ['26', '30'], n: ['2'] } }],
+    '3': [{ req: ['2'], defRes: { y: ['21'], n: ['4'] } }],
+    '4': [{ req: ['4'], defRes: { y: ['7', '8'], n: ['7', '8', '9', '10'] } }],
     '5': [],
-    '6': ['4'],
-    '7': ['5'],
-    '8': ['5'],
-    '9': ['6'],
+    '6': [{ req: ['4'], defRes: { y: ['15', '16'], n: ['13', '14'] } }],
+    '7': [{ req: ['5'], defRes: { y: ['33', '34'], n: ['24', '25', '26', '27'] } }],
+    '8': [{ req: ['5'], defRes: { y: ['18', '19'], n: ['28', '29'] } }],
+    '9': [{ req: ['6'], defRes: { y: ['39', '41'], n: ['37', '39', '41', '16', '17'] } }],
     '10': [],
-    '11': ['7'],
-    '12': ['34', '35'],
-    '13': ['3'],
-    '14': ['14', '15', '16'],
+    '11': [{ req: ['7'], defRes: { y: ['42', '44'], n: ['43', '44', '45'] } }],
+    '12': [{ req: ['34'], defRes: { y: [], n: [] } }, { req: ['35'], defRes: { y: [], n: [] } }],
+    '13': [{ req: ['3'], defRes: { y: [], n: [] } }],
+    '14': [{ req: ['14'], defRes: { y: [], n: [] } }, { req: ['15'], defRes: { y: [], n: [] } }, { req: ['16'], defRes: { y: [], n: [] } }],
     '15': [],
-    '16': ['36'],
-    '17': ['12', '13'],
-    '18': ['8', '10'],
-    '19': ['9', '11'],
+    '16': [{ req: ['36'], defRes: { y: [], n: [] } }],
+    '17': [{ req: ['12'], defRes: { y: [], n: [] } }, { req: ['13'], defRes: { y: [], n: [] } }],
+    '18': [{ req: ['8'], defRes: { y: [], n: [] } }, { req: ['10'], defRes: { y: [], n: [] } }],
+    '19': [{ req: ['9'], defRes: { y: [], n: [] } }, { req: ['11'], defRes: { y: [], n: [] } }],
     '20': [],
     'Sandbox': [],
 };

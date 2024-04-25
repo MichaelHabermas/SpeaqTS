@@ -34,12 +34,13 @@ interface IReqResponse<T extends IResponses> {
 }
 
 interface IDefaultResponses<T extends IResponses> extends IReqResponse<T> {
-	default: IReqResponse<T>,
+	// default: IReqResponse<T>,
 }
 
 export type GoFishReqResMap<T extends Requests, K extends IResponses> = Record<keyof T, IDefaultResponses<K>>
 
 /**
  * [Level #]: Request ID[]
+ * fix string type
  */
-export type GoFishLevels<T> = Record<string, Array<keyof T>>
+export type GoFishLevels<T> = Record<string, Array<{ req: Array<keyof T>, defRes: { y: string[], n: string[] } }>>
