@@ -19,7 +19,14 @@ const App = (): ReactElement => {
     // Preloads the image assets, does not need to be used directly
     const [imageAssets, error] = useAssets(imageAssetCacheList);
 
-    if ((!fontsLoaded && !fontError) || error || !assets?.menuAssets?.screenBGOverlay || !imageAssets) {
+    if (error) {
+        console.error('Error loading image assets:', error);
+    }
+    if (fontError) {
+        console.error('Error loading fonts:', fontError);
+    }
+
+    if (!fontsLoaded) {
         return <AppLoading />;
     }
 
