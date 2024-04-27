@@ -68,6 +68,11 @@
     ],
     "scheme": "speaq",
     "slug": "speaq",
+    "splash": {
+      "image": "./assets/menuAssets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
     "updates": {
       "fallbackToCacheTimeout": 0
     },

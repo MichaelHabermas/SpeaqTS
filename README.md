@@ -28,6 +28,8 @@ npx expo install --fix
 7. Push changes to GitHub
 8. Run `npm run autoSubmit`
 
+alt: `npx expo install --check; npx expo-doctor@latest; npm i`
+
 ## Google Play Store Process
 
 1. In Internal Testing, create a new release, and publish

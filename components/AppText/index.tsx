@@ -7,8 +7,8 @@ import { defaultTheme } from '@/styles/themes';
 const { color } = defaultTheme;
 
 export enum FontEnum {
-    alfa = 'AlfaSlabOne_400Regular',
-    bowlby = 'BowlbyOneSC_400Regular',
+    alfa = 'AlfaSlabOne400Regular',
+    bowlby = 'BowlbyOneSC400Regular',
 }
 
 interface IAppText {
