@@ -4,7 +4,7 @@ import sasha from './sasha.png';
 import steven from './steven.png';
 import toby from './toby.png';
 
-export const charBubbles = {
+export const bubbles = {
     andrea,
     jessica,
     sasha,

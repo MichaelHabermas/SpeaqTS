@@ -23,9 +23,12 @@ npx expo install --fix
 2. Update version in app.json
 3. Increment android.versionCode in app.json
 4. Run `npx expo install --check`
-5. Run `npm i`
-6. Push changes to GitHub
-7. Run `npm run autoSubmit`
+5. Run `npx expo-doctor@latest`
+6. Run `npm i`
+7. Push changes to GitHub
+8. Run `npm run autoSubmit`
+
+alt: `npx expo install --check; npx expo-doctor@latest; npm i`
 
 ## Google Play Store Process
 

@@ -20,7 +20,7 @@
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS"
       ],
-      "versionCode": 4
+      "versionCode": 6
     },
     "extra": {
       "eas": {
@@ -53,6 +53,16 @@
           "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone."
         }
       ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableProguardInReleaseBuilds": true,
+            "extraProguardRules": "-keep public class com.horcrux.svg.** {*;}",
+            "allowBackup": false
+          }
+        }
+      ],
       "expo-localization",
       "expo-router"
     ],
@@ -67,7 +77,7 @@
       "fallbackToCacheTimeout": 0
     },
     "userInterfaceStyle": "light",
-    "version": "1.0.3",
+    "version": "1.0.6",
     "web": {
       "bundler": "metro",
       "favicon": "./assets/menuAssets/favicon.png"

@@ -28,12 +28,15 @@ export const deckShuffle = (deck: IGameCard[]): IGameCard[] => {
 };
 
 export const createGameDeck = (deckName: Deck, languageToLearn: LanguageLearningOptionsType): IGameCard[] => {
-    return decks[deckName].map(({ id, image, languages }) => ({
+    const deck: IGameCard[] = decks[deckName].map(({ id, image, languages }) => ({
         id,
         image,
-        cardText: languages[languageToLearn],
+        cardText: languages[languageToLearn].text,
+        gender: languages[languageToLearn].gender,
         isFlipped: false,
     }));
+
+    return deckShuffle(deck);
 };
 
 // TODO: this will be a function to create a deck of random cards from...(selected or random decks?)

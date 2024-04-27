@@ -1,11 +1,13 @@
 import { IImageAsset } from './IImageAsset';
-import { LanguageMap } from '../types';
+import { CardLanguageMap } from '../types';
+import { GenderType } from '../enums/GenderType';
 
 export interface ICard extends IImageAsset {
-    readonly languages: LanguageMap;
+    readonly languages: CardLanguageMap;
 }
 
 export interface IGameCard extends IImageAsset {
     isFlipped: boolean;
     cardText: string;
+    gender: GenderType;
 }

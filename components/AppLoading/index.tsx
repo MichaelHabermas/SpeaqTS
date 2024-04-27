@@ -1,8 +1,9 @@
 import { ReactElement } from 'react';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 
 export const AppLoading = (): ReactElement => {
     // TODO: this is *bad* UX. Make a proper <AppLoading /> component
-    return <View accessibilityLabel={'Loading'} />;
+    return (<View accessibilityLabel={'Loading'} >
+        <Text style={{ fontSize: 100 }}>Loading...</Text>
+    </View>);
 };
-``;

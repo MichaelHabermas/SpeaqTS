@@ -1,28 +1,58 @@
 import * as React from 'react';
 window.React = React;
 
-import { assets } from '@/assets';
 import { AppLoading } from '@/components/AppLoading';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useFonts } from 'expo-font';
 import { Redirect } from 'expo-router';
 import { ReactElement } from 'react';
 import { useAssets } from 'expo-asset';
+import * as SplashScreen from 'expo-splash-screen';
 import { imageAssetCacheList } from '@/assets/imageAssetCacheList';
+import { fontAssets } from '@/assets/fonts';
+
+SplashScreen.preventAutoHideAsync();
 
 const App = (): ReactElement => {
+    const [appIsReady, setAppIsReady] = React.useState(false);
+
     const [fontsLoaded, fontError] = useFonts({
-        AlfaSlabOne_400Regular: require('@/assets/fonts/AlfaSlabOne-Regular.ttf'),
-        BowlbyOneSC_400Regular: require('@/assets/fonts/BowlbyOneSC-Regular.ttf'),
+        'AlfaSlabOne400Regular': fontAssets.AlfaSlabOne,
+        'BowlbyOneSC400Regular': fontAssets.BowlbyOneSC,
     });
 
     // Preloads the image assets, does not need to be used directly
     const [imageAssets, error] = useAssets(imageAssetCacheList);
 
-    if ((!fontsLoaded && !fontError) || error || !assets?.menuAssets?.screenBGOverlay || !imageAssets) {
+    React.useEffect(() => {
+        if (fontsLoaded || fontError) {
+            setAppIsReady(true);
+        }
+    }, [fontsLoaded, fontError]);
+
+
+    if (error) {
+        console.error('Error loading image assets:', error);
+    }
+
+    const onLayoutRootView = React.useCallback(async () => {
+        if (appIsReady) {
+            // This tells the splash screen to hide immediately! If we call this after
+            // `setAppIsReady`, then we may see a blank screen while the app is
+            // loading its initial state and rendering its first pixels. So instead,
+            // we hide the splash screen once we know the root view has already
+            // performed layout.
+            await SplashScreen.hideAsync();
+        }
+    }, [appIsReady]);
+
+    onLayoutRootView();
+
+    if (!appIsReady) {
         return <AppLoading />;
     }
 
+    // return <View onLayout={onLayoutRootView} ><Redirect href={ScreenName.Start} /></View>;
     return <Redirect href={ScreenName.Start} />;
 };
 

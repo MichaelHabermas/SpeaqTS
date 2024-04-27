@@ -1,4 +1,5 @@
 import { AppLoading } from '@/components/AppLoading';
+import { GoFish } from '@/components/gameComponent/GoFish';
 import { ReactElement } from 'react';
 import { ProvideGameContext } from '@/contexts/gameContext/GameContextProvider';
 import { MatchAndMemory } from '@/components/gameComponent/MatchAndMemory';
@@ -9,7 +10,8 @@ const getCurrentGameComponent = (currentGame: Game): ReactElement => {
     switch (currentGame) {
         case Game.MatchAndMemory:
             return <MatchAndMemory />;
-        case Game.GoFish:
+            // return <GoFish />;
+        case Game.GoFish: // return <GoFish />;
         default:
             throw new Error('Unhandled game configuration.');
     }

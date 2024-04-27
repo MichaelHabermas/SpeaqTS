@@ -1,9 +1,10 @@
+import { WINDOW_WIDTH } from '@/utils/constants';
 import { ScreenHeaderButtons } from 'components/buttons/ScreenHeaderButtons';
 import { ReactElement, ReactNode } from 'react';
-import { ImageBackground, ImageSourcePropType, View } from 'react-native';
+import { ImageBackground, ImageSourcePropType, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import s from './styles';
 import { assets } from '@/assets';
+import { flexCentered, usableScreenWidth } from '@/styles/styles';
 
 export interface INavButtonProps {
     navLeft?: () => void;
@@ -42,3 +43,15 @@ export const Screen = (props: IScreenProps): ReactElement => {
         </ImageBackground>
     );
 };
+
+const s = StyleSheet.create({
+    background: {
+        ...flexCentered,
+        width: '100%',
+    },
+    view: {
+        flex: 1,
+        // width: usableScreenWidth,
+        width: WINDOW_WIDTH,
+    },
+});
