@@ -1,17 +1,15 @@
 import * as React from 'react';
 window.React = React;
-import { View } from 'react-native';
+import { registerRootComponent } from 'expo';
 import { AppLoading } from '@/components/AppLoading';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useFonts } from 'expo-font';
-import { Redirect, Slot, Stack } from 'expo-router';
+import { Redirect } from 'expo-router';
 import { ReactElement } from 'react';
 import { useAssets } from 'expo-asset';
 import * as SplashScreen from 'expo-splash-screen';
 import { imageAssetCacheList } from '@/assets/imageAssetCacheList';
 import { fontAssets } from '@/assets/fonts';
-import { ProvideAppContext } from '@/contexts/appContext/AppContextProvider';
-import { ProvideAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 
 // SplashScreen.preventAutoHideAsync();
 
@@ -26,6 +24,18 @@ const App = (): ReactElement => {
     // Preloads the image assets, does not need to be used directly
     const [imageAssets, error] = useAssets(imageAssetCacheList);
 
+    React.useEffect(() => {
+        if (fontError) {
+            throw new Error('Error loading fonts: ' + fontError);
+        }
+    }, [fontError]);
+
+    React.useEffect(() => {
+        if (fontsLoaded) {
+            SplashScreen.hideAsync();
+        }
+    }, [fontsLoaded]);
+
     // React.useEffect(() => {
     //     console.log('a');
     //     if (fontsLoaded || fontError) {
@@ -33,7 +43,6 @@ const App = (): ReactElement => {
     //         setAppIsReady(true);
     //     }
     // }, [fontsLoaded, fontError]);
-
 
     // if (error) {
     //     console.log('c');
@@ -55,19 +64,15 @@ const App = (): ReactElement => {
 
     // onLayoutRootView();
 
-    // if (!appIsReady) {
-    //     console.log('NO');
-    //     return <AppLoading />;
-    // }
+    if (!fontsLoaded) {
+        return <AppLoading />;
+    }
     // console.log('YES');
 
     // return <View onLayout={onLayoutRootView} ><Redirect href={ScreenName.Start} /></View>;
     return (
         <Redirect href={ScreenName.Start} />
     );
-    // return (
-    //     <Slot />
-    // );
 };
 
 export default App;
