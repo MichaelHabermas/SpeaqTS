@@ -47,11 +47,10 @@ alt: `npx expo install --check; npx expo-doctor@latest; npm i`
 - Create a development build locally, rather than remotely on EAS:
   - `npx expo run:[android|ios]` or
   - `eas build --local`
-- Create and install the development build on an Android Emulator `eas build --profile development --platform android`
-- Create and install the development build on an iOS Simulator `eas build --profile development-simulator --platform ios`
-- Create and install the development build on an Android device
-  - `eas build --profile development --platform android`
-- Create and install the development build on an iOS device:
-  - eas device:create
-  - `eas build --profile development --platform ios`
+- Create and install the development build on
+  - an Android Emulator or device `eas build --profile development --platform android`
+  - an iOS Simulator `eas build --profile development-simulator --platform ios`
+  - an iOS device:
+    - eas device:create
+    - `eas build --profile development --platform ios`
 - Publish an update: `eas update --branch [branch-name] --message "[message]"`
