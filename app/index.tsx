@@ -25,18 +25,23 @@ const App = (): ReactElement => {
     const [imageAssets, error] = useAssets(imageAssetCacheList);
 
     React.useEffect(() => {
+        console.log('a');
         if (fontsLoaded || fontError) {
+            console.log('b');
             setAppIsReady(true);
         }
     }, [fontsLoaded, fontError]);
 
 
     if (error) {
+        console.log('c');
         console.error('Error loading image assets:', error);
     }
 
     const onLayoutRootView = React.useCallback(async () => {
+        console.log('d');
         if (appIsReady) {
+            console.log('e');
             // This tells the splash screen to hide immediately! If we call this after
             // `setAppIsReady`, then we may see a blank screen while the app is
             // loading its initial state and rendering its first pixels. So instead,
@@ -49,8 +54,10 @@ const App = (): ReactElement => {
     onLayoutRootView();
 
     if (!appIsReady) {
+        console.log('NO');
         return <AppLoading />;
     }
+    console.log('YES');
 
     // return <View onLayout={onLayoutRootView} ><Redirect href={ScreenName.Start} /></View>;
     return <Redirect href={ScreenName.Start} />;

@@ -1,13 +1,9 @@
 {
   "compileOnSave": true,
   "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      "lib/*": ["common/*"],
-      "@/*": ["*"]
-    },
     "allowJs": true,
     "allowSyntheticDefaultImports": true,
+    "baseUrl": ".",
     "checkJs": false,
     "declaration": false,
     "downlevelIteration": false,
@@ -22,7 +18,12 @@
       "es2021"
     ],
     "moduleResolution": "node",
+    "module": "esnext",
     "noImplicitAny": false,
+    "paths": {
+      "lib/*": ["common/*"],
+      "@/*": ["*"]
+    },
     "skipLibCheck": true,
     "sourceMap": true,
     "strict": true,
