@@ -1,6 +1,5 @@
 import * as React from 'react';
 window.React = React;
-import { registerRootComponent } from 'expo';
 import { AppLoading } from '@/components/AppLoading';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useFonts } from 'expo-font';
@@ -10,6 +9,7 @@ import { useAssets } from 'expo-asset';
 import * as SplashScreen from 'expo-splash-screen';
 import { imageAssetCacheList } from '@/assets/imageAssetCacheList';
 import { fontAssets } from '@/assets/fonts';
+import { Alert } from 'react-native';
 
 // SplashScreen.preventAutoHideAsync();
 
@@ -26,50 +26,23 @@ const App = (): ReactElement => {
 
     React.useEffect(() => {
         if (fontError) {
+            Alert.alert('fonts Loading ERROR');
             throw new Error('Error loading fonts: ' + fontError);
         }
     }, [fontError]);
 
     React.useEffect(() => {
         if (fontsLoaded) {
+            Alert.alert('fonts Loaded');
             SplashScreen.hideAsync();
         }
     }, [fontsLoaded]);
 
-    // React.useEffect(() => {
-    //     console.log('a');
-    //     if (fontsLoaded || fontError) {
-    //         console.log('b');
-    //         setAppIsReady(true);
-    //     }
-    // }, [fontsLoaded, fontError]);
-
-    // if (error) {
-    //     console.log('c');
-    //     console.error('Error loading image assets:', error);
-    // }
-
-    // const onLayoutRootView = React.useCallback(async () => {
-    //     console.log('d');
-    //     if (appIsReady) {
-    //         console.log('e');
-    //         // This tells the splash screen to hide immediately! If we call this after
-    //         // `setAppIsReady`, then we may see a blank screen while the app is
-    //         // loading its initial state and rendering its first pixels. So instead,
-    //         // we hide the splash screen once we know the root view has already
-    //         // performed layout.
-    //         await SplashScreen.hideAsync();
-    //     }
-    // }, [appIsReady]);
-
-    // onLayoutRootView();
-
     if (!fontsLoaded) {
+        Alert.alert('App is not ready');
         return <AppLoading />;
     }
-    // console.log('YES');
-
-    // return <View onLayout={onLayoutRootView} ><Redirect href={ScreenName.Start} /></View>;
+    Alert.alert('App is ready');
     return (
         <Redirect href={ScreenName.Start} />
     );

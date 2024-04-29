@@ -1,10 +1,10 @@
 import { WINDOW_WIDTH } from '@/utils/constants';
-import { ScreenHeaderButtons } from 'components/buttons/ScreenHeaderButtons';
+import { ScreenHeaderButtons } from '../../components/buttons/ScreenHeaderButtons';
 import { ReactElement, ReactNode } from 'react';
 import { ImageBackground, ImageSourcePropType, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { assets } from '@/assets';
-import { flexCentered, usableScreenWidth } from '@/styles/styles';
+import { flexCentered } from '@/styles/styles';
 
 export interface INavButtonProps {
     navLeft?: () => void;

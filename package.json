@@ -24,6 +24,7 @@
     "@react-navigation/native": "^6.0.12",
     "@react-navigation/native-stack": "^6.8.0",
     "@types/file-loader": "^5.0.4",
+    "@types/react-test-renderer": "^18.3.0",
     "core-js": "^3.30.2",
     "expo": "~50.0.15",
     "expo-asset": "~9.0.2",
@@ -48,7 +49,8 @@
     "react-native-screens": "~3.29.0",
     "react-native-web": "~0.19.6",
     "tslib": "^2.6.2",
-    "uuid": "^9.0.0"
+    "uuid": "^9.0.0",
+    "expo-font": "~11.10.3"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
