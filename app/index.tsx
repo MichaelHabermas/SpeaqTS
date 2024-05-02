@@ -42,7 +42,9 @@ const App = (): ReactElement => {
         Alert.alert('App is not ready');
         return <AppLoading />;
     }
+    
     Alert.alert('App is ready');
+
     return (
         <Redirect href={ScreenName.Start} />
     );
