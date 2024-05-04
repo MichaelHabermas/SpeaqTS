@@ -43,9 +43,10 @@ const App = (): ReactElement => {
             // Alert.alert('fonts Loaded');
             SplashScreen.hideAsync()
             setTimeout(() => {
-                SplashScreen.hideAsync()
-                setAppIsReady(true);
-            }, 5000);
+                SplashScreen.hideAsync();
+                
+                setTimeout(() => setAppIsReady(true), 3000);
+            }, 3000);
         }
     }, [fontsLoaded]);
 
