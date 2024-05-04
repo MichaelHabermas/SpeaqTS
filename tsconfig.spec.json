@@ -17,7 +17,6 @@
         "strict": true,
         "types": [
             "react-native",
-            "react-test-renderer",
             "node"
         ]
     }
