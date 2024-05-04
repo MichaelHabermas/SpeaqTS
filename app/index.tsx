@@ -32,18 +32,25 @@ const App = (): ReactElement => {
     }, [fontError]);
 
     React.useEffect(() => {
+        if (error) {
+            Alert.alert('Assets loading ERROR');
+            throw new Error('Error loading assets: ' + error);
+        }
+    }, [error]);
+
+    React.useEffect(() => {
         if (fontsLoaded) {
-            Alert.alert('fonts Loaded');
-            SplashScreen.hideAsync();
+            // Alert.alert('fonts Loaded');
+            setTimeout(() => SplashScreen.hideAsync(), 5000);
         }
     }, [fontsLoaded]);
 
     if (!fontsLoaded) {
-        Alert.alert('App is not ready');
+        // Alert.alert('App is not ready');
         return <AppLoading />;
     }
     
-    Alert.alert('App is ready');
+    // Alert.alert('App is ready');
 
     return (
         <Redirect href={ScreenName.Start} />
