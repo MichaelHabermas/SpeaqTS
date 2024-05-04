@@ -14,7 +14,7 @@ import { Alert } from 'react-native';
 SplashScreen.preventAutoHideAsync();
 
 const App = (): ReactElement => {
-    // const [appIsReady, setAppIsReady] = React.useState(false);
+    const [appIsReady, setAppIsReady] = React.useState(false);
 
     const [fontsLoaded, fontError] = useFonts({
         'AlfaSlabOne400Regular': fontAssets.AlfaSlabOne,
@@ -41,11 +41,15 @@ const App = (): ReactElement => {
     React.useEffect(() => {
         if (fontsLoaded) {
             // Alert.alert('fonts Loaded');
-            setTimeout(() => SplashScreen.hideAsync(), 5000);
+            SplashScreen.hideAsync()
+            setTimeout(() => {
+                SplashScreen.hideAsync()
+                setAppIsReady(true);
+            }, 5000);
         }
     }, [fontsLoaded]);
 
-    if (!fontsLoaded) {
+    if (!appIsReady) {
         // Alert.alert('App is not ready');
         return <AppLoading />;
     }
