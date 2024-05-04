@@ -11,7 +11,7 @@ import { imageAssetCacheList } from '@/assets/imageAssetCacheList';
 import { fontAssets } from '@/assets/fonts';
 import { Alert } from 'react-native';
 
-// SplashScreen.preventAutoHideAsync();
+SplashScreen.preventAutoHideAsync();
 
 const App = (): ReactElement => {
     // const [appIsReady, setAppIsReady] = React.useState(false);
