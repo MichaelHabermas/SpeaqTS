@@ -3,7 +3,7 @@
   "version": "1.0.7",
   "main": "expo-router/entry",
   "scripts": {
-    "cleanStart": "npx expo install --check && npx expo-doctor@latest && git clean -fXq && git clean -fXq && npm ci && npx expo start",
+    "cleanStart": "npx expo install --check && npx expo-doctor@latest && git clean -fXq && npm ci && tsc --noEmit && npx expo start",
     "start": "expo start",
     "buildAndroid": "eas build --platform android",
     "buildIOS": "eas build --platform ios",
@@ -12,9 +12,9 @@
     "autoSubmit": "eas build --auto-submit",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "eject": "expo eject",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx,.md",
-    "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx,.md --fix"
+    "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx,.md --fix",
+    "typeCheck": "tsc --noEmit"
   },
   "dependencies": {
     "@babel/preset-react": "^7.18.6",

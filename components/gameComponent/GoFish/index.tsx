@@ -16,6 +16,7 @@ import { cloneDeep } from 'lodash';
 import { ReactElement, useEffect, useState } from 'react';
 import { Image, Pressable, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { defaultTheme } from '@/styles/themes';
+import { GenderType } from '@/ts/enums/GenderType';
 
 type Player = 0 | 1 | 2 | 3;
 type Hands = Record<Player, IGameCard[]>;
@@ -23,7 +24,7 @@ type Scores = Record<Player, number>;
 
 const { color } = defaultTheme;
 const OPPONENT_ORDER = [0, 1, 2, 3] as const;
-const testCard = { cardText: 'test', id: '0', image: 77, isFlipped: false };
+const testCard: IGameCard = { cardText: 'test', id: '0', image: 77, isFlipped: false, gender: GenderType.N };
 
 const isCardInHand = (card: IGameCard, hand: IGameCard[]): boolean => hand.some(({ cardText }) => cardText === card.cardText);
 const FULL_HAND_LENGTH: number = 6;
@@ -74,8 +75,8 @@ export const GoFish = (): ReactElement => {
     const router = useRouter();
     const { currentDeck, isClosersOpen, setIsClosersOpen } = useGameContext();
 
-    const [hands, setHands] = useState<Hands>({ '0': [testCard], '1': [], '2': [], '3': [] });
-    const [scores, setScores] = useState<Scores>({ '0': 0, '1': 0, '2': 0, '3': 0 });
+    const [hands, setHands] = useState<Hands>({ 0: [testCard], 1: [], 2: [], 3: [] });
+    const [scores, setScores] = useState<Scores>({ 0: 0, 1: 0, 2: 0, 3: 0 });
     const [currPlayerTurn, setCurrPlayerTurn] = useState<Player>(0);
     const [chosenPlayerCard, setChosenPlayerCard] = useState<IGameCard | null>(null);
 

@@ -15,13 +15,13 @@ Open android studio, or use your phone to scan the generated QR code.
 3. Increment android.versionCode in app.json
 4. Run `npx expo install --check`
 5. Run `npx expo-doctor@latest`
-6. Run `git clean -fXq; npm ci`
-7. Push changes to GitHub
+6. Run `git clean -fXq; npm ci; tsc --noEmit`
+7. Save and push changes to GitHub
 8. Run `npm run autoSubmit`
 
 alt: `npx expo install --check; npx expo-doctor@latest; git clean -fXq; npm ci`
 
-alt2: `npx expo install --check; npx expo-doctor@latest; git clean -fXq; git clean -fXq; npm ci; npm start`
+alt2: `npx expo install --check; npx expo-doctor@latest; git clean -fXq; npm ci; tsc --noEmit; npx expo start`
 
 ## Google Play Store Process
 

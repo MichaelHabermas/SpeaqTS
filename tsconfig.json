@@ -20,9 +20,14 @@
     "module": "esnext",
     "noImplicitAny": false,
     "paths": {
-      "lib/*": ["common/*"],
-      "@/*": ["*"]
+      "lib/*": [
+        "common/*"
+      ],
+      "@/*": [
+        "*"
+      ]
     },
+    "resolveJsonModule": true,
     "skipLibCheck": true,
     "sourceMap": true,
     "strict": true,
@@ -45,10 +50,10 @@
     "node_modules",
     "**/__tests__/*"
   ],
-  "extends": "expo/tsconfig.base",
   "include": [
     "**/*.ts*",
     "**/*.d.ts*",
     "./app/types/env.d.ts"
-  ]
+  ],
+  "extends": "expo/tsconfig.base"
 }
