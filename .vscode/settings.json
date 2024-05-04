@@ -20,9 +20,7 @@
     ".vs": true,
     "**/locales": true
   },
-  "files.associations": {
-    ".stylelint.json": "jsonc"
-  },
+  "files.associations": { },
   "cSpell.words": [
     "audiostring",
     "bowlby",
