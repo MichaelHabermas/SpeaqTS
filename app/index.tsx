@@ -40,22 +40,13 @@ const App = (): ReactElement => {
 
     React.useEffect(() => {
         if (fontsLoaded) {
-            // Alert.alert('fonts Loaded');
-            SplashScreen.hideAsync()
-            setTimeout(() => {
-                SplashScreen.hideAsync();
-                
-                setTimeout(() => setAppIsReady(true), 3000);
-            }, 3000);
+            SplashScreen.hideAsync().then(() => setAppIsReady(true));
         }
     }, [fontsLoaded]);
 
     if (!appIsReady) {
-        // Alert.alert('App is not ready');
         return <AppLoading />;
     }
-    
-    // Alert.alert('App is ready');
 
     return (
         <Redirect href={ScreenName.Start} />
