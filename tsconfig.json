@@ -48,9 +48,7 @@
     "**/__tests__/*"
   ],
   "include": [
-    "**/*.ts*",
-    "**/*.d.ts*",
-    "./app/types/env.d.ts"
+    "**/*.ts*"
   ],
   "extends": "expo/tsconfig.base"
 }
