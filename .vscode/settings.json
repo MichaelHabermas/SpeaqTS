@@ -60,5 +60,6 @@
     ".vscode",
     ".vscode-insiders",
     "app/data/incidentals/*"
-  ]
+  ],
+  "java.compile.nullAnalysis.mode": "automatic"
 }
