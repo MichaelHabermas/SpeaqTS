@@ -26,10 +26,12 @@ const OptionsResetScreen = (): ReactElement => {
     const router = useRouter();
 
     const { resetProfile, userProfile, updateUserProfile } = useAppContext();
+    const { userLanguage } = userProfile;
 
+    const fontSizeAdj = userLanguage === Language.English ? -2 : 0
     const scrollOptions: string[] = appLanguageOptions.map((lang: Language | string) => appLanguageNamesMap[lang]);
     const initialItem: string | undefined = scrollOptions.find(
-        (scrollOption) => scrollOption === appLanguageNamesMap[userProfile.userLanguage],
+        (scrollOption) => scrollOption === appLanguageNamesMap[userLanguage],
     );
 
     const handleReset = (): void => {
@@ -54,7 +56,7 @@ const OptionsResetScreen = (): ReactElement => {
     // TODO: Add a confirmation modal for the reset button
     return (
         <Screen darkScreen navButtonProps={navButtonProps}>
-            <ScreenTitle title={t('options.options')} />
+            <ScreenTitle title={t('options.options')} fontSizeAdj={fontSizeAdj} />
 
             <View style={s.screen_container}>
                 <HorizontalSelector

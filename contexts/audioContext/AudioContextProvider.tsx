@@ -71,33 +71,31 @@ const useProvideAudio = (): IAudioContext => {
             // Actual
             if (isDevMode) {
                 // Dev testing: prevents overuse during development
-                return {
-                    key: hashed_key.trim(),
-                    audio: testAudio,
-                };
+                return { key: hashed_key.trim(), audio: testAudio };
             }
             const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching audio: ', e));
             return resp?.json().catch((e) => console.warn('Error fetching audio: ', e));
         } catch (e) {
-            throw new Error('No audio data found' + JSON.stringify(e));
+            console.warn('No audio data found' + JSON.stringify(e));
+            return { key: hashed_key.trim(), audio: testAudio };
         }
     };
 
     const checkForAudioFile = async (audioRequest: IAudioRequest): Promise<string | undefined> => {
         const hashedKey: string = constructAudioFileKey(audioRequest);
-        const localAudio: string | null = await audioCache.get(hashedKey);
+        const localAudio: string | null | void = await audioCache.get(hashedKey).catch((e) => console.error('Error checking for audio file: ', e));
 
         if (localAudio) {
             return localAudio;
         }
 
-        const audioDbRes: IAudioFileData = await fetchAudioJson({ hashed_key: hashedKey, ...audioRequest });
-        audioCache.put({ key: audioDbRes.key, value: audioDbRes.audio });
+        const audioDbRes: IAudioFileData | void = await fetchAudioJson({ hashed_key: hashedKey, ...audioRequest }).catch((e) => console.error('Error fetching audio: ', e));
+        audioDbRes && audioCache.put({ key: audioDbRes.key, value: audioDbRes.audio });
 
-        return audioDbRes.audio;
+        return audioDbRes?.audio ?? '';
     };
 
-    // ??
+    // ?? Do we need this??
     const enableAudio = async (): Promise<void> => {
         await Audio.setAudioModeAsync({
             playsInSilentModeIOS: true,

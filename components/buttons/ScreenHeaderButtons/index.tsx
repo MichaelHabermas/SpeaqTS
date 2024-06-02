@@ -2,7 +2,8 @@ import { INavButtonProps } from '@/components/Screen';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { NavButton } from '../NavButton';
-import { maxNavBtnSize, usableScreenWidth } from '@/styles/styles';
+import { maxNavBtnSize } from '@/styles/styles';
+import { WINDOW_WIDTH } from '@/utils/constants';
 
 interface IScreenHeader {
     navButtonProps: INavButtonProps;
@@ -26,15 +27,15 @@ const s = StyleSheet.create({
         width: maxNavBtnSize,
     },
     left_btn_pos: {
-        left: 0,
+        left: 10,
     },
     right_btn_pos: {
-        right: 0,
+        right: 10,
     },
     screen_header_container: {
         position: 'relative',
         top: 0,
-        width: usableScreenWidth,
+        width: WINDOW_WIDTH,
         zIndex: 10,
     },
 });

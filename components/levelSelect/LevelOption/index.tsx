@@ -1,9 +1,9 @@
-import { getResponsiveWidth, getTabletResize, getTabletResizeUnit } from '@/utils/responsive';
+import { getResponsiveWidth, getTabletResizeUnit } from '@/utils/responsive';
 import { AppText } from '@/components/AppText';
 import { ReactElement } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { baseShadow, cardAspectRatio, lockedOption, optionsGap, removedTextShadow, StyleSheetTypes } from '@/styles/styles';
+import { baseShadow, border, cardAspectRatio, lockedOption, optionsGap, removedTextShadow, StyleSheetTypes } from '@/styles/styles';
 import { IGameLevel } from '@/ts/interfaces/IGameLevel';
 import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { TriStarContainer } from '../../TriStarContainer';
@@ -22,9 +22,8 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement =>
     const levelNumber: number = Number(level);
     const isSelected: boolean = levelNumber === gameSettings.currentLevel;
     const isChallengeLevel: boolean = getIsChallengeLevel(levelNumber);
-    const fontSize: number = getTabletResizeUnit(6, 5);
-    const textStyle: StyleSheetTypes = { ...s.text, ...(isChallengeLevel ? s.red_text : {}) };
-    const scalePercent = getTabletResize(0.32, 0.28);
+    const fontSize: number = getTabletResizeUnit(6, 4.5);
+    const textStyle: StyleSheetTypes = { ...s.text,...(isChallengeLevel ? s.red_text : {}) };
 
     const handleCardPress = (): void => {
         unlocked && handleLevelSelection(levelNumber);
@@ -36,7 +35,9 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement =>
                 <AppText style={textStyle} fontSize={fontSize}>
                     {level}
                 </AppText>
-                <TriStarContainer stars={stars} scalePercent={scalePercent} />
+                <View style={s.c_stars}>
+                    <TriStarContainer stars={stars} isCardStars />
+                </View>
             </View>
             {!unlocked ? <View style={[s.card, s.locked]} /> : null}
         </Pressable>
@@ -45,8 +46,10 @@ export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement =>
 
 const s = StyleSheet.create({
     c: {
-        // TODO: how to allow shadow without padding?
         paddingHorizontal: optionsGap / 2,
+    },
+    c_stars: {
+        flex: 1,
     },
     card: {
         aspectRatio: cardAspectRatio,
@@ -69,6 +72,7 @@ const s = StyleSheet.create({
     },
     text: {
         ...removedTextShadow,
+        flex: 1,
         color: color.light_blue,
         textAlign: 'center',
         width: '100%',

@@ -4,15 +4,14 @@ import { GameOverNavButtons } from 'components/gameOver/GameOverNavButtons';
 import { Screen } from '@/components/Screen';
 import { TriStarContainer } from '@/components/TriStarContainer';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { IGameLevel } from '@/ts/interfaces/IGameLevel';
+import { Stars } from '@/ts/interfaces/IGameLevel';
 import { useTranslations } from '@/utils/translations/useTranslations';
-import { flexCentered } from '@/styles/styles';
 import { GameOverBanner } from '@/components/gameOver/GameOverBanner';
 import { GameOverDetails } from '@/components/gameOver/GameOverDetails';
 
 const GameOverScreen = (): ReactElement => {
     const { t } = useTranslations();
-    const { gameSettings, levelOptions } = useAppContext();
+    const { gameSettings, getCurrentGameStars } = useAppContext();
 
     const { currentLevel, currentDeckName } = gameSettings;
 
@@ -25,13 +24,15 @@ const GameOverScreen = (): ReactElement => {
     const translatedDeckName = t(`deck_names.${currentDeckName}`);
     const currDeckText: string = `${t('deck')}: ${translatedDeckName}`;
     const nextLevelText: string = `${t('next_level')}: ${nextLevel}`;
-    const currentGameLevel: IGameLevel | undefined = levelOptions.find(({ level }) => Number(level) === currentLevel);
+    const currentGameStars: Stars = getCurrentGameStars();
 
     return (
         <Screen darkScreen navButtonProps={{}}>
             <View style={s.c}>
                 <GameOverBanner currLevelText={currLevelText} />
-                <TriStarContainer stars={currentGameLevel?.stars ?? 0} />
+                <View style={s.c_stars}>
+                    <TriStarContainer stars={currentGameStars} />
+                </View>
                 <GameOverDetails currDeckText={currDeckText} nextLevelText={nextLevelText} />
                 <GameOverNavButtons />
             </View>
@@ -43,6 +44,11 @@ export default GameOverScreen;
 
 const s = StyleSheet.create({
     c: {
-        ...flexCentered,
+        justifyContent: 'space-between',
+        flex: 1,
+        alignItems: 'center'
     },
+    c_stars: {
+        transform: [{ scale: 0.75 }],
+    }
 });

@@ -10,8 +10,8 @@ const getCurrentGameComponent = (currentGame: Game): ReactElement => {
     switch (currentGame) {
         case Game.MatchAndMemory:
             return <MatchAndMemory />;
-            // return <GoFish />;
-        case Game.GoFish: // return <GoFish />;
+        case Game.GoFish:
+            return <GoFish />;
         default:
             throw new Error('Unhandled game configuration.');
     }

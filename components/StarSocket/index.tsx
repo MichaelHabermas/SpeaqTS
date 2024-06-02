@@ -1,6 +1,6 @@
 import { ReactElement } from 'react';
 import { Image, ImageStyle, StyleSheet, View, ViewStyle } from 'react-native';
-import { baseShadow, StyleSheetTypes } from '@/styles/styles';
+import { baseShadow, border, StyleSheetTypes } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 import { assets } from '@/assets';
 
@@ -39,7 +39,7 @@ export const StarSocket = (props: IStarSocket): ReactElement => {
     );
 };
 
-const sideOffset = baseUnit * 6;
+const sideOffset = baseUnit * 3;
 const socketOffset = (leanLeft: boolean): StyleSheetTypes => ({
     ...baseShadow(),
     top: baseUnit,

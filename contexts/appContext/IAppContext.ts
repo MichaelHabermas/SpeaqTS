@@ -23,4 +23,5 @@ export interface IAppContext {
     unlockAllLevelOptions: () => void;
     updateLevel: (stars: Stars) => void;
     getCurrentTotalStars: () => number;
+    getCurrentGameStars: () => Stars;
 }

@@ -39,10 +39,10 @@ const App = (): ReactElement => {
     }, [error]);
 
     React.useEffect(() => {
-        if (fontsLoaded) {
+        if (fontsLoaded && imageAssets) {
             SplashScreen.hideAsync().then(() => setAppIsReady(true));
         }
-    }, [fontsLoaded]);
+    }, [fontsLoaded, imageAssets]);
 
     if (!appIsReady) {
         return <AppLoading />;

@@ -13,12 +13,10 @@ interface IGameCardProps {
     card: IGameCard;
 }
 
-export const GameCard = (props: IGameCardProps): ReactElement => {
-    const { card } = props;
-
+export const GameCard = ({ card }: IGameCardProps): ReactElement => {
     const { currentDeck, handleCardTap } = useGameContext();
 
-    const flipAnimation = useRef(new Animated.Value(0)).current;
+    const flipAnimation = useRef<Animated.Value>(new Animated.Value(0)).current;
 
     const isHidden: boolean = card.isFlipped;
     const flipToFrontStyle: { transform: { rotateY: Animated.AnimatedInterpolation<string | number> }[] } = {

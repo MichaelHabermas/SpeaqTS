@@ -64,5 +64,6 @@ const s = StyleSheet.create({
     view: {
         alignItems: 'center',
         justifyContent: 'space-between',
+        flex: 1,
     },
 });

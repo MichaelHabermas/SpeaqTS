@@ -332,20 +332,17 @@ const s = StyleSheet.create({
         width: WINDOW_WIDTH,
     },
     c_bottom: {
-        // ...border(),
         alignItems: 'center',
         flex: 1.5,
         justifyContent: 'flex-end',
     },
     c_left: {
-        // ...border(),
         alignItems: 'center',
         flex: 1,
         flexDirection: 'row-reverse',
         justifyContent: 'flex-end',
     },
     c_middle: {
-        // ...border(),
         flex: 1,
         flexDirection: 'row',
     },
@@ -353,7 +350,6 @@ const s = StyleSheet.create({
         position: 'relative',
     },
     c_right: {
-        // ...border(),
         alignItems: 'center',
         flex: 1,
         flexDirection: 'row',
@@ -370,13 +366,11 @@ const s = StyleSheet.create({
         width: 30,
     },
     c_top: {
-        // ...border(),
         alignItems: 'center',
         flex: 1,
     },
     card_image: cardStyle,
     card_npc: {
-        // ...border(),
         ...baseShadow(),
         aspectRatio: cardAspectRatio,
         height: getTabletResizeUnit(7, 5),
@@ -392,7 +386,6 @@ const s = StyleSheet.create({
         margin: -5,
     },
     card_user: {
-        // ...border(),
         ...baseShadow(), // Why doesn't the Android shadow work here?
         aspectRatio: cardAspectRatio,
         height: getTabletResizeUnit(10, 7),

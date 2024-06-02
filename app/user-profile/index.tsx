@@ -19,6 +19,7 @@ import { CHOOSE_OPTION_TRANSLATION_KEY, LanguageLearningOptionsType, LanguageLea
 import { languageLearningNamesMap } from '@/utils/LanguageNamesMaps';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { centered } from '@/styles/styles';
+import { Language } from '@/ts/enums/Language';
 
 const defaultTempUserProfile: Partial<IUserProfile> = {
     userGender: defaultUserProfile.userGender,
@@ -28,11 +29,12 @@ const defaultTempUserProfile: Partial<IUserProfile> = {
 const UserProfileScreen = (): ReactElement => {
     const { t } = useTranslations();
     const router = useRouter();
-    const { updateUserProfile, resetLevelOptions } = useAppContext();
+    const { updateUserProfile, resetLevelOptions, userProfile } = useAppContext();
 
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
     const [tempUserProfile, setTempUserProfile] = useState<Partial<IUserProfile>>(defaultTempUserProfile);
-
+    
+    const fontSizeAdj = [Language.Italian, Language.French].includes(userProfile.userLanguage) ? -5 : 0;
     const isUserFemale: boolean = tempUserProfile.userGender === Gender.Female;
     const scrollOptions: Array<LanguageLearningOptionsType | string> = LanguageLearningScrollOptions.map(
         (lang: LanguageLearningOptionsType | string) =>
@@ -75,7 +77,7 @@ const UserProfileScreen = (): ReactElement => {
 
     return (
         <Screen darkScreen navButtonProps={navButtonProps}>
-            <ScreenTitle title={t('user_profile')} />
+            <ScreenTitle title={t('user_profile')} fontSizeAdj={fontSizeAdj} />
             <View style={s.c}>
                 <GenderModal isModalVisible={isModalVisible} setIsModalVisible={setIsModalVisible} />
                 <GenderOptions

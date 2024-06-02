@@ -114,10 +114,14 @@ const useProvideApp = (): IAppContext => {
         updateLevelOptions(newLevelOptions);
     };
 
+    const getCurrentGameStars = (): Stars => {
+        return levelOptions.find(({ level }) => Number(level) === currentLevel)?.stars ?? 0;
+    }
+
     const getCurrentTotalStars = (): number => {
+        // Fix me re above
         return levelOptions.reduce((acc, currLvl) => currLvl.unlocked ? acc + currLvl.stars : 0, 0);
     };
-
 
     // For testing purposes
     const unlockAllLevelOptions = (): void => {
@@ -144,6 +148,7 @@ const useProvideApp = (): IAppContext => {
         unlockAllLevelOptions,
         updateLevel,
         getCurrentTotalStars,
+        getCurrentGameStars
     };
 };
 

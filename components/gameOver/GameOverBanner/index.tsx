@@ -40,7 +40,7 @@ const blueBannerStyle: imageStyleProps = {
 const s = StyleSheet.create({
     banner: blueBannerStyle,
     c: {
-        flex: 1.5,
+        flex: 1,
         width: getResponsiveWidth(100),
     },
     text: {

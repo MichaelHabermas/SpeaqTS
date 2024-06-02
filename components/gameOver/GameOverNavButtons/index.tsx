@@ -7,7 +7,7 @@ import replay from '@/assets/buttons/replay_icon_dark.png';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { NavButton } from '../../buttons/NavButton';
-import { baseShadow } from '@/styles/styles';
+import { baseShadow, border } from '@/styles/styles';
 import { getTabletResize } from '@/utils/responsive';
 
 export const GameOverNavButtons = (): ReactElement => {
@@ -51,7 +51,7 @@ const s = StyleSheet.create({
         width: buttonSize,
     },
     c: {
-        alignItems: 'flex-start',
+        alignItems: 'center',
         flex: 1,
         flexDirection: 'row',
         justifyContent: 'space-evenly',
