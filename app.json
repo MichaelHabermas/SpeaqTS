@@ -20,7 +20,7 @@
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS"
       ],
-      "versionCode": 8
+      "versionCode": 9
     },
     "extra": {
       "eas": {
@@ -84,7 +84,7 @@
       "url": "https://u.expo.dev/8d4b59d1-0377-4f8c-9b5a-82289414a3f5"
     },
     "userInterfaceStyle": "light",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "web": {
       "bundler": "metro",
       "favicon": "./assets/menuAssets/favicon.png"

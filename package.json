@@ -1,6 +1,6 @@
 {
   "name": "speaqts",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "main": "expo-router/entry",
   "scripts": {
     "cleanStart": "npx expo install --check && npx expo-doctor@latest && npm ci && tsc --noEmit && npx expo start",
