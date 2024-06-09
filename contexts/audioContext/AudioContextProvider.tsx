@@ -13,8 +13,10 @@ import { removeConsecutiveDuplicates } from '@/utils/removeConsecutiveDuplicates
 import { cloneDeep, isEqual } from 'lodash';
 import { audioCache } from './audioCache';
 
-const apiUrl = process.env.EXPO_PUBLIC_API_URL || process.env.API_URL || '';
-const apiAuthKey = process.env.EXPO_PUBLIC_API_AUTH_KEY || process.env.API_AUTH_KEY || '';
+// const apiUrl = process.env.EXPO_PUBLIC_API_URL || process.env.API_URL || '';
+// const apiAuthKey = process.env.EXPO_PUBLIC_API_AUTH_KEY || process.env.API_AUTH_KEY || '';
+const apiUrl = 'https://speaq.decadev.co.uk/get_audio.php';
+const apiAuthKey = 'SVwzJHzjCKLvzghvzws879$uzgwhk78s78hik$vDdvdVkhckl$%2$FffCBc$zBeOPn$b$Op$lBFuT';
 // Constants.expoConfig?.android.
 const AudioContext = createContext<IAudioContext>({} as IAudioContext);
 

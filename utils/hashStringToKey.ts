@@ -1,6 +1,9 @@
 // These are the constants used in BE.
-const HASH_KEY_OFFSET = parseInt(process.env.EXPO_PUBLIC_HASH_OFFSET || process.env.HASH_OFFSET || '', 16);
-const HASH_KEY_PRIME = parseInt(process.env.EXPO_PUBLIC_HASH_PRIME || process.env.HASH_PRIME || '', 16);
+// const HASH_KEY_OFFSET = parseInt(process.env.EXPO_PUBLIC_HASH_OFFSET || process.env.HASH_OFFSET || '', 16);
+// const HASH_KEY_PRIME = parseInt(process.env.EXPO_PUBLIC_HASH_PRIME || process.env.HASH_PRIME || '', 16);
+
+const HASH_KEY_OFFSET = 0x811c9dc5;
+const HASH_KEY_PRIME = 0x01000193;
 
 export const hashStringToKey = (input: string): string => {
     if (!HASH_KEY_OFFSET || !HASH_KEY_PRIME) {
