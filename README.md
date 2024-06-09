@@ -22,6 +22,7 @@ Open android studio, or use your phone to scan the generated QR code.
 alt: `npx expo install --check; npx expo-doctor@latest; npm ci`
 
 alt2: `npx expo install --check; npx expo-doctor@latest; npm ci; tsc --noEmit; npx expo start`
+alt2: `npx expo install --check; npx expo-doctor@latest; npm ci; tsc --noEmit; npm run autoSubmit`
 
 ## Google Play Store Process
 
