@@ -26,8 +26,10 @@ alt2: `npx expo install --check; npx expo-doctor@latest; npm ci; tsc --noEmit; n
 
 ## Google Play Store Process
 
-1. In Internal Testing, create a new release, and publish
-2. In Pre-launch report overview, wait for possible errors and address
+1. In Internal Testing, create a new release, and publish/save
+2. In Closed Testing, set new build to a track so it can be reviewed.
+3. In Pre-launch report overview, wait for possible errors and address
+4. After Review complete (.5 - 2 days), Internal download should be ready
 
 ## Debugging
 

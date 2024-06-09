@@ -1,7 +1,6 @@
 import { testAudio } from '@/assets/audio/testAudio/testAudio';
 import { createContext, ReactElement, useContext, useEffect, useState } from 'react';
 import { Audio, AVPlaybackStatus, AVPlaybackStatusSuccess, InterruptionModeAndroid } from 'expo-av';
-import Constants from 'expo-constants';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IAudioContext } from './IAudioContext';
 import { IAudioFetch, IAudioFetchBody, IAudioRequest } from './IAudioFetchBody';
@@ -17,7 +16,7 @@ import { audioCache } from './audioCache';
 // const apiAuthKey = process.env.EXPO_PUBLIC_API_AUTH_KEY || process.env.API_AUTH_KEY || '';
 const apiUrl = 'https://speaq.decadev.co.uk/get_audio.php';
 const apiAuthKey = 'SVwzJHzjCKLvzghvzws879$uzgwhk78s78hik$vDdvdVkhckl$%2$FffCBc$zBeOPn$b$Op$lBFuT';
-// Constants.expoConfig?.android.
+
 const AudioContext = createContext<IAudioContext>({} as IAudioContext);
 
 const useProvideAudio = (): IAudioContext => {
