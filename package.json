@@ -3,7 +3,7 @@
   "version": "1.0.8",
   "main": "expo-router/entry",
   "scripts": {
-    "cleanStart": "npx expo install --check && npx expo-doctor@latest && git clean -fXq && npm ci && tsc --noEmit && npx expo start",
+    "cleanStart": "npx expo install --check && npx expo-doctor@latest && npm ci && tsc --noEmit && npx expo start",
     "start": "expo start",
     "buildAndroid": "eas build --platform android",
     "buildIOS": "eas build --platform ios",

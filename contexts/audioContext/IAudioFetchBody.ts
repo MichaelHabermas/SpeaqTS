@@ -16,4 +16,5 @@ export interface IAudioFetch extends IAudioRequest, IHashKey {}
 
 export interface IAudioFetchBody extends IAudioFetch {
     table_name: string;
+    auth_key: string;
 }

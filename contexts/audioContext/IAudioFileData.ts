@@ -1,4 +1,4 @@
 export interface IAudioFileData {
     audio: string;
-    key: string;
+    audio_key: string;
 }

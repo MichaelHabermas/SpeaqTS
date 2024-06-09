@@ -10,7 +10,7 @@
   "editor.codeActionsOnSave": {
     "source.fixAll": "explicit"
   },
-  "editor.formatOnSave": false,
+  "editor.formatOnSave": true,
   "files.exclude": {
     "**/.svn": true,
     "**/.hg": true,
@@ -62,5 +62,7 @@
     "app/data/incidentals/*"
   ],
   "java.compile.nullAnalysis.mode": "automatic",
-  "compile-hero.disable-compile-files-on-did-save-code": false
+  "compile-hero.disable-compile-files-on-did-save-code": false,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "notebook.defaultFormatter": "esbenp.prettier-vscode"
 }

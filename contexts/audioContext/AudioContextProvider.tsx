@@ -1,10 +1,9 @@
 import { testAudio } from '@/assets/audio/testAudio/testAudio';
-import { isDevMode } from '@/utils/devMode';
 import { createContext, ReactElement, useContext, useEffect, useState } from 'react';
 import { Audio, AVPlaybackStatus, AVPlaybackStatusSuccess, InterruptionModeAndroid } from 'expo-av';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IAudioContext } from './IAudioContext';
-import { IAudioFetch, IAudioFetchBody, IAudioRequest, IHashFetch, IHashKey } from './IAudioFetchBody';
+import { IAudioFetch, IAudioFetchBody, IAudioRequest } from './IAudioFetchBody';
 import { IRequestData } from '@/ts/interfaces/IRequestData';
 import { IAudioFileData } from './IAudioFileData';
 import { constructAudioFileKey } from '@/utils/appStorage/memoryStorageUtils';
@@ -13,8 +12,8 @@ import { removeConsecutiveDuplicates } from '@/utils/removeConsecutiveDuplicates
 import { cloneDeep, isEqual } from 'lodash';
 import { audioCache } from './audioCache';
 
-const apiUrl = 'https://colorful-lime-mackerel.cyclic.app';
-// const apiUri = 'http://192.168.1.207:3333/audio/get_audio_data'; // local
+const apiUrl = process.env.EXPO_PUBLIC_API_URL || process.env.API_URL || '';
+const apiAuthKey = process.env.EXPO_PUBLIC_API_AUTH_KEY || process.env.API_AUTH_KEY || '';
 
 const AudioContext = createContext<IAudioContext>({} as IAudioContext);
 
@@ -28,29 +27,14 @@ const useProvideAudio = (): IAudioContext => {
     const constructAudioTableName = (): string => `speaq_${userProfile.languageToLearn}`.toLowerCase();
     const isAudioCleared: boolean = !audioQueue.length && shouldPlayNextAudio;
 
-    const testAudioConnection = async (): Promise<string | undefined> => {
-        const reqUri = `${apiUrl}/audio/hash`;
-        const fetchBody: IHashFetch = { sentence: 'hi' };
-        const reqData: IRequestData = {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(fetchBody),
-            timeout: 5000,
-        };
-
-        try {
-            const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching hash: ', e));
-            const hashRes: IHashKey = await resp?.json().catch((e) => console.warn('Error parsing hash: ', e));
-            return hashRes?.hashed_key;
-        } catch (e) {
-            throw new Error('No hash data found' + JSON.stringify(e));
-        }
-    };
-
     const fetchAudioJson = async (audioRequest: IAudioFetch): Promise<IAudioFileData> => {
         if (!userProfile.languageToLearn) {
             throw new Error('Game not set up. Set Language to learn.');
         }
+        if (!apiAuthKey.trim() || !apiUrl.trim()) {
+            throw new Error('Error reading env vars for audio.');
+        }
+
         const { hashed_key, sentence, voice } = audioRequest;
         const audioTableName: string = constructAudioTableName();
         const fetchBody: IAudioFetchBody = {
@@ -58,39 +42,40 @@ const useProvideAudio = (): IAudioContext => {
             hashed_key: hashed_key.trim(),
             voice,
             sentence: sentence.trim(),
+            auth_key: apiAuthKey.trim(),
         };
-        const reqUri: string = `${apiUrl}/audio/get_audio_data`;
         const reqData: IRequestData = {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(fetchBody),
             timeout: 5000,
         };
+        const audioFallback: IAudioFileData = { audio_key: hashed_key.trim(), audio: testAudio };
 
         try {
-            // Actual
-            if (isDevMode) {
-                // Dev testing: prevents overuse during development
-                return { key: hashed_key.trim(), audio: testAudio };
-            }
-            const resp: void | Response = await fetch(reqUri, reqData).catch((e) => console.warn('Error fetching audio: ', e));
-            return resp?.json().catch((e) => console.warn('Error fetching audio: ', e));
+            const resp: void | Response = await fetch(apiUrl, reqData).catch((e) => console.warn('Error fetching audio: ', e));
+            const respJson: IAudioFileData | void = await resp?.json().catch((e) => console.warn('Error converting audio: ', e));
+            return respJson ? respJson : audioFallback;
         } catch (e) {
             console.warn('No audio data found' + JSON.stringify(e));
-            return { key: hashed_key.trim(), audio: testAudio };
+            return audioFallback;
         }
     };
 
     const checkForAudioFile = async (audioRequest: IAudioRequest): Promise<string | undefined> => {
         const hashedKey: string = constructAudioFileKey(audioRequest);
-        const localAudio: string | null | void = await audioCache.get(hashedKey).catch((e) => console.error('Error checking for audio file: ', e));
+        const localAudio: string | null | void = await audioCache
+            .get(hashedKey)
+            .catch((e) => console.error('Error checking for audio file: ', e));
 
         if (localAudio) {
             return localAudio;
         }
 
-        const audioDbRes: IAudioFileData | void = await fetchAudioJson({ hashed_key: hashedKey, ...audioRequest }).catch((e) => console.error('Error fetching audio: ', e));
-        audioDbRes && audioCache.put({ key: audioDbRes.key, value: audioDbRes.audio });
+        const audioDbRes: IAudioFileData | void = await fetchAudioJson({ hashed_key: hashedKey, ...audioRequest }).catch((e) =>
+            console.error('Error fetching audio: ', e),
+        );
+        audioDbRes && audioCache.put({ key: audioDbRes.audio_key, value: audioDbRes.audio });
 
         return audioDbRes?.audio ?? '';
     };
@@ -164,7 +149,7 @@ const useProvideAudio = (): IAudioContext => {
         }
     }, [sound, audioQueue, shouldPlayNextAudio]);
 
-    return { handlePlayAudio, isAudioCleared, testAudioConnection };
+    return { handlePlayAudio, isAudioCleared };
 };
 
 export function useAudioContext(): IAudioContext {

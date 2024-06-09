@@ -34,17 +34,11 @@ const TestBtn = (props: IButtonProps): ReactElement => {
 const TestScreen = (): ReactElement => {
     const router = useRouter();
     const { unlockAllLevelOptions, userProfile } = useAppContext();
-    const { handlePlayAudio, testAudioConnection } = useAudioContext();
+    const { handlePlayAudio } = useAudioContext();
 
-    const testEntry: IDbEntry = { key: 'test_5', value: '909 09 09' };
-
-    const [testConnectionResponse, setTestConnectionResponse] = useState<string>('');
     const [audioErrorMessage, setAudioErrorMessage] = useState<string>('');
 
-    const handleTestConnection = async (): Promise<void> => {
-        const audioTestResponse = await testAudioConnection();
-        setTestConnectionResponse(audioTestResponse ?? '');
-    };
+    const testEntry: IDbEntry = { key: 'test_5', value: '909 09 09' };
 
     const handleTestPlay = (): void => {
         if (!userProfile.languageToLearn) {
@@ -101,8 +95,6 @@ const TestScreen = (): ReactElement => {
 
                 <TestBtn text={'audio test'} onPress={handleTestPlay} />
                 <AppText fontSize={null}>{audioErrorMessage}</AppText>
-                <TestBtn text={'test connections'} onPress={handleTestConnection} />
-                <AppText fontSize={null}>{testConnectionResponse}</AppText>
                 <TestBtn text={'unlock levels'} onPress={unlockAllLevelOptions} />
             </View>
         </Screen>
