@@ -2,19 +2,22 @@ import { getResponsiveWidth } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { optionsGap, selectionContainer } from '@/styles/styles';
-import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { OptionsList } from '../OptionsList';
+import { IGameOption } from '@/ts/interfaces/IGameOption';
+import { Game } from '@/ts/enums/Game';
+import { Deck } from '@/ts/enums/Deck';
 
-// TODO: make this reusable with DeckSelectionContainer
-export const GameSelectionContainer = (): ReactElement => {
-    const { gameOptions } = useAppContext();
+interface IProps {
+    options: Array<IGameOption<Game | Deck>>;
+}
 
+export const SelectionContainer = ({ options }: IProps): ReactElement => {
     return (
         <View style={s.c}>
             <FlatList
                 style={s.c_list}
                 keyExtractor={({ name }): string => name}
-                data={gameOptions}
+                data={options}
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={s.contentContainerStyle}
                 renderItem={({ item }): ReactElement => <OptionsList option={item} />}

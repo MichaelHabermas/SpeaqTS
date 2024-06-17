@@ -7,13 +7,12 @@ import { ScreenName } from '@/ts/enums/ScreenName';
 import { getResponsiveHeight, getResponsiveWidth, getTabletResize } from '@/utils/responsive';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { MenuButton } from 'components/buttons/MenuButton';
-import { DeckSelectionContainer } from 'components/levelSelect/DeckSelectionContainer';
 import { LevelSelectionContainer } from 'components/levelSelect/LevelSelectionContainer';
 import { useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { defaultTheme } from '@/styles/themes';
-import { GameSelectionContainer } from '@/components/levelSelect/GameSelectionContainer';
+import { SelectionContainer } from '@/components/levelSelect/SelectionContainer';
 
 const { baseUnit } = defaultTheme;
 
@@ -23,12 +22,18 @@ enum MenuChoice {
     Level,
 }
 
-const getLevelScreenContainer = (menuChoice: MenuChoice): ReactElement => {
+interface IProps {
+    menuChoice: MenuChoice;
+}
+
+const ScreenContainer = ({ menuChoice }: IProps): ReactElement => {
+    const { deckOptions, gameOptions } = useAppContext();
+
     switch (menuChoice) {
         case MenuChoice.Game:
-            return <GameSelectionContainer />;
+            return <SelectionContainer options={gameOptions} />;
         case MenuChoice.Deck:
-            return <DeckSelectionContainer />;
+            return <SelectionContainer options={deckOptions} />;
         case MenuChoice.Level:
             return <LevelSelectionContainer />;
         default:
@@ -93,7 +98,7 @@ const LevelSelectScreen = (): ReactElement => {
                         />
                     </View>
                 </View>
-                {getLevelScreenContainer(menuChoice)}
+                <ScreenContainer menuChoice={menuChoice} />
             </View>
         </Screen>
     );

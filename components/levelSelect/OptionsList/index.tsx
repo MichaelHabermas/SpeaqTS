@@ -15,12 +15,11 @@ interface DeckOptionProps<T extends Deck | Game> {
     option: IGameOption<T>;
 }
 
-function isGameOption<T extends Game | Deck>(obj: IGameOption<Game | Deck>): obj is IGameOption<T> {
-    return (
-        typeof obj.name === typeof ({} as T) && // Check type as before
-        Object.values(obj.name).every((val) => typeof val === 'string')
-    ); // Check enum values
-}
+const isGameOption = (obj: IGameOption<Game | Deck>): obj is IGameOption<Game> =>
+    obj.name !== undefined && Object.values(Game).includes((obj as IGameOption<Game>).name);
+
+const isDeckOption = (obj: IGameOption<Game | Deck>): obj is IGameOption<Deck> =>
+    obj.name !== undefined && Object.values(Deck).includes((obj as IGameOption<Deck>).name);
 
 export const OptionsList = <T extends Deck | Game>({ option }: DeckOptionProps<T>): ReactElement => {
     const { name, unlocked } = option;
@@ -28,13 +27,13 @@ export const OptionsList = <T extends Deck | Game>({ option }: DeckOptionProps<T
     const { updateGameSettings, gameSettings } = useAppContext();
 
     const optionName: string = t(`game_option_names.${name}`);
-    const isSelected: boolean = name === gameSettings.currentDeckName;
+    const isSelected: boolean = name === gameSettings.currentDeckName || name === gameSettings.currentGame;
 
     const handleCardPress = (): void => {
         if (unlocked) {
-            if (isGameOption<Deck>(option)) {
+            if (isDeckOption(option)) {
                 updateGameSettings({ currentDeckName: option.name });
-            } else if (isGameOption<Game>(option)) {
+            } else if (isGameOption(option)) {
                 updateGameSettings({ currentGame: option.name });
             }
         }
