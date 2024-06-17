@@ -2,7 +2,7 @@ import { getResponsiveWidth } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { DeckOption } from '../DeckOption';
+import { OptionsList } from '../DeckOption';
 import { optionsGap, selectionContainer } from '@/styles/styles';
 
 export const DeckSelectionContainer = (): ReactElement => {
@@ -16,7 +16,7 @@ export const DeckSelectionContainer = (): ReactElement => {
                 data={deckOptions}
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={s.contentContainerStyle}
-                renderItem={({ item }): ReactElement => <DeckOption deckOption={item} />}
+                renderItem={({ item }): ReactElement => <OptionsList option={item} />}
             />
         </View>
     );

@@ -18,7 +18,6 @@
     "**/.DS_Store": true,
     "**/Thumbs.db": true,
     ".vs": true,
-    "**/locales": true
   },
   "files.associations": { },
   "cSpell.words": [
@@ -50,7 +49,7 @@
     "Наташа",
     "Русский"
   ],
-  "expo.appManifest.fileReferences.showHiddenFiles": false,
+  "expo.appManifest.fileReferences.showHiddenFiles": true,
   "path-intellisense.showHiddenFiles": true,
   "cSpell.ignorePaths": [
     "package-lock.json",

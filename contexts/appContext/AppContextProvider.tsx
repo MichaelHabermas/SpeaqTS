@@ -19,7 +19,7 @@ const AppContext = createContext<IAppContext>({} as IAppContext);
 const useProvideApp = (): IAppContext => {
     const [appData, appDataDispatch] = useReducer(appDataReducer, defaultAppData);
 
-    const { userProfile, gameSettings, deckOptions, levelOptions, levels } = appData;
+    const { userProfile, gameSettings, deckOptions, gameOptions, levelOptions, levels } = appData;
     const { currentGame, currentLevel } = gameSettings;
     const { languageToLearn } = userProfile;
 
@@ -43,13 +43,13 @@ const useProvideApp = (): IAppContext => {
         appDataDispatch({ type: AppDataActionType.UpdateGameSettings, payload: newSettings });
     };
 
-    const handleLevelSelection = (level: number): void => {
-        updateGameSettings({ currentLevel: Number(level) });
-    };
-
-    const handleDeckSelection = (deckName: Deck): void => {
-        updateGameSettings({ currentDeckName: deckName });
-    };
+    /**
+     * TODO: uncomment when second game implemented
+     * OR delete if not needed
+     */
+    // const handleGameSelection = (newGame: Game): void => {
+    //     updateGameSettings({ currentGame: newGame });
+    // };
 
     const updateUserProfile = (profileUpdate: Partial<IUserProfile>): void => {
         appDataDispatch({ type: AppDataActionType.UpdateUserProfile, payload: profileUpdate });
@@ -76,16 +76,11 @@ const useProvideApp = (): IAppContext => {
         updateLevelOptions(levelOptionsUpdate);
     };
 
-    /** TODO: uncomment when second game implemented */
-    // const handleGameSelection = (newGame: Game): void => {
-    //     updateGameSettings({ currentGame: newGame });
-    // };
-
     const incrementGameLevel = (): void => {
         if (!currentLevel) {
             throw new Error('Cannot increment game level: Game level is not set');
         }
-        handleLevelSelection(currentLevel + 1);
+        updateGameSettings({ currentLevel: currentLevel + 1 });
     };
 
     const createDefaultLevelOptions = (): IGameLevel[] => {
@@ -116,11 +111,11 @@ const useProvideApp = (): IAppContext => {
 
     const getCurrentGameStars = (): Stars => {
         return levelOptions.find(({ level }) => Number(level) === currentLevel)?.stars ?? 0;
-    }
+    };
 
     const getCurrentTotalStars = (): number => {
         // Fix me re above
-        return levelOptions.reduce((acc, currLvl) => currLvl.unlocked ? acc + currLvl.stars : 0, 0);
+        return levelOptions.reduce((acc, currLvl) => (currLvl.unlocked ? acc + currLvl.stars : 0), 0);
     };
 
     // For testing purposes
@@ -141,14 +136,14 @@ const useProvideApp = (): IAppContext => {
         gameSettings,
         incrementGameLevel,
         deckOptions,
-        handleDeckSelection,
+        gameOptions,
         levelOptions,
-        handleLevelSelection,
+        updateGameSettings,
         currLearningLanguage,
         unlockAllLevelOptions,
         updateLevel,
         getCurrentTotalStars,
-        getCurrentGameStars
+        getCurrentGameStars,
     };
 };
 

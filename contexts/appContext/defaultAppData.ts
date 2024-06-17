@@ -5,6 +5,7 @@ import { Language } from '@/ts/enums/Language';
 import { IGameSettings } from '@/ts/interfaces/IGameSettings';
 import { IUserProfile } from '@/ts/interfaces/IUserProfile';
 import { createDeckOptions } from '@/utils/createDeckOptions';
+import { createGameOptions } from '@/utils/createGameOptions';
 
 export const defaultUserProfile: IUserProfile = {
     userGender: Gender.Female,
@@ -23,5 +24,6 @@ export const defaultAppData: IAppData = {
     gameSettings: defaultGameSettings,
     levels: null,
     deckOptions: createDeckOptions(),
+    gameOptions: createGameOptions(),
     levelOptions: [],
 };

@@ -1,17 +1,20 @@
 import { AppDataAction, AppDataActionType } from './AppDataAction';
 import { defaultAppData } from './defaultAppData';
 import { language_levels } from '@/data/language_levels';
-import { IGameDeck } from '@/ts/interfaces/IGameDeck';
+import { IGameOption } from '@/ts/interfaces/IGameOption';
 import { IGameLevel } from '@/ts/interfaces/IGameLevel';
 import { IGameSettings } from '@/ts/interfaces/IGameSettings';
 import { IUserProfile } from '@/ts/interfaces/IUserProfile';
 import { Levels } from '@/ts/types';
+import { Deck } from '@/ts/enums/Deck';
+import { Game } from '@/ts/enums/Game';
 
 export interface IAppData {
     userProfile: IUserProfile;
     gameSettings: IGameSettings;
     levels: Levels | null;
-    deckOptions: IGameDeck[];
+    deckOptions: IGameOption<Deck>[];
+    gameOptions: IGameOption<Game>[];
     levelOptions: IGameLevel[];
 }
 

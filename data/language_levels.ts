@@ -2,9 +2,13 @@ import { Game } from '@/ts/enums/Game';
 import { Language } from '@/ts/enums/Language';
 import { GameLevels } from '@/ts/types';
 
-// TODO: move to outside database?
-// TODO: add "pleases" once: the backed is set up properly to generate audio (DONE, add back)
-// Level number keys must be a string
+/**
+ * TODO: move to outside database?
+ * TODO: add "pleases" once: the backed is set up properly to generate audio (DONE, add back)
+ * Level number keys must be a string
+ * TODO: make pre and post to be arrays of strings, see data.requests
+ * TODO: remove GoFish, its somewhere else
+ */
 export const language_levels: GameLevels = {
     [Game.MatchAndMemory]: {
         [Language.English]: {
@@ -55,8 +59,8 @@ export const language_levels: GameLevels = {
             ],
             '33': [
                 { pre: 'Did you find ', post: '?' },
-                { pre: 'I can\'t find ', post: ', can you?' },
-            ]
+                { pre: "I can't find ", post: ', can you?' },
+            ],
         },
         [Language.Spanish]: {
             '1': [{ pre: '', post: '' }],

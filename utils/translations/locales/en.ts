@@ -1,4 +1,5 @@
 import { Deck } from '@/ts/enums/Deck';
+import { Game } from '@/ts/enums/Game';
 
 export const en = {
     choose: 'Choose',
@@ -7,7 +8,9 @@ export const en = {
     continue: 'Continue',
     current_stars: 'Current Stars',
     deck: 'Deck',
-    deck_names: {
+    female: 'Female',
+    game: 'Game',
+    game_option_names: {
         [Deck.Numbers1]: 'Numbers 1',
         [Deck.Numbers2]: 'Numbers 2',
         [Deck.Numbers3]: 'Numbers 3',
@@ -16,8 +19,9 @@ export const en = {
         [Deck.Feelings1]: 'Feelings 1',
         [Deck.Prepositions1]: 'Prepositions 1',
         [Deck.ShapesAndColors1]: 'Shapes and Colors 1',
+        [Game.GoFish]: 'Go Fish',
+        [Game.MatchAndMemory]: 'Match & Memory',
     },
-    female: 'Female',
     gender: 'Gender',
     gender_modal_text:
         'Some languages affect the words or conjugations they use, depending on the gender of the speaker and/or the responder.',

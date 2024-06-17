@@ -21,7 +21,7 @@ const GameOverScreen = (): ReactElement => {
 
     const nextLevel: number = currentLevel + 1;
     const currLevelText: string = `${t('level')} ${currentLevel}`;
-    const translatedDeckName = t(`deck_names.${currentDeckName}`);
+    const translatedDeckName = t(`game_option_names.${currentDeckName}`);
     const currDeckText: string = `${t('deck')}: ${translatedDeckName}`;
     const nextLevelText: string = `${t('next_level')}: ${nextLevel}`;
     const currentGameStars: Stars = getCurrentGameStars();
@@ -46,9 +46,9 @@ const s = StyleSheet.create({
     c: {
         justifyContent: 'space-between',
         flex: 1,
-        alignItems: 'center'
+        alignItems: 'center',
     },
     c_stars: {
         transform: [{ scale: 0.75 }],
-    }
+    },
 });

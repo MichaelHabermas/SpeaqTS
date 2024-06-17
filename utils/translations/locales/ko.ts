@@ -1,5 +1,6 @@
 import { Deck } from '@/ts/enums/Deck';
 import { TranslationType } from '../useTranslations';
+import { Game } from '@/ts/enums/Game';
 
 export const ko: TranslationType = {
     choose: '고르다',
@@ -8,7 +9,9 @@ export const ko: TranslationType = {
     continue: '계속',
     current_stars: '현재 별',
     deck: '덱',
-    deck_names: {
+    female: '여성',
+    game: '게임',
+    game_option_names: {
         [Deck.Numbers1]: '숫자 1',
         [Deck.Numbers2]: '숫자 2',
         [Deck.Numbers3]: '숫자 3',
@@ -17,8 +20,9 @@ export const ko: TranslationType = {
         [Deck.Feelings1]: '감정 1',
         [Deck.Prepositions1]: '전치사 1',
         [Deck.ShapesAndColors1]: '모양과 색상 1',
+        [Game.GoFish]: '물고기 낚기',
+        [Game.MatchAndMemory]: '기억력 게임',
     },
-    female: '여성',
     gender: '성별',
     gender_modal_text: '일부 언어는 말하는 사람과/또는 응답하는 사람의 성별에 따라 사용하는 단어나 변형을 영향을 줍니다.',
     help: '도움말',

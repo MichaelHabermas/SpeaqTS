@@ -1,5 +1,6 @@
 import { Deck } from '@/ts/enums/Deck';
 import { TranslationType } from '../useTranslations';
+import { Game } from '@/ts/enums/Game';
 
 export const de: TranslationType = {
     choose: 'Wählen',
@@ -8,7 +9,9 @@ export const de: TranslationType = {
     continue: 'Fortsetzen',
     current_stars: 'Aktuelle Stars',
     deck: 'Deck',
-    deck_names: {
+    female: 'Weiblich',
+    game: 'Spiel',
+    game_option_names: {
         [Deck.Numbers1]: 'Zahlen 1',
         [Deck.Numbers2]: 'Zahlen 2',
         [Deck.Numbers3]: 'Zahlen 3',
@@ -17,8 +20,9 @@ export const de: TranslationType = {
         [Deck.Feelings1]: 'Gefühle 1',
         [Deck.Prepositions1]: 'Präpositionen 1',
         [Deck.ShapesAndColors1]: 'Formen und Farben 1',
+        [Game.GoFish]: 'Kartenangeln',
+        [Game.MatchAndMemory]: 'Memo-Spiel',
     },
-    female: 'Weiblich',
     gender: 'Geschlecht',
     gender_modal_text:
         'Einige Sprachen beeinflussen die Wörter oder Konjugationen, die sie verwenden, abhängig vom Geschlecht des Sprechers und/oder des Antwortenden.',

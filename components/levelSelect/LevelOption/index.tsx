@@ -17,16 +17,16 @@ interface ILevelOptionProps {
 
 export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement => {
     const { level, stars, unlocked } = levelOption;
-    const { handleLevelSelection, gameSettings } = useAppContext();
+    const { updateGameSettings, gameSettings } = useAppContext();
 
     const levelNumber: number = Number(level);
     const isSelected: boolean = levelNumber === gameSettings.currentLevel;
     const isChallengeLevel: boolean = getIsChallengeLevel(levelNumber);
     const fontSize: number = getTabletResizeUnit(6, 4.5);
-    const textStyle: StyleSheetTypes = { ...s.text,...(isChallengeLevel ? s.red_text : {}) };
+    const textStyle: StyleSheetTypes = { ...s.text, ...(isChallengeLevel ? s.red_text : {}) };
 
     const handleCardPress = (): void => {
-        unlocked && handleLevelSelection(levelNumber);
+        unlocked && updateGameSettings({ currentLevel: levelNumber });
     };
 
     return (

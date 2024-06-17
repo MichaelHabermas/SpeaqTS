@@ -1,5 +1,6 @@
 import { Deck } from '@/ts/enums/Deck';
 import { TranslationType } from '../useTranslations';
+import { Game } from '@/ts/enums/Game';
 
 export const ru: TranslationType = {
     choose: 'Выбирать',
@@ -8,7 +9,9 @@ export const ru: TranslationType = {
     continue: 'Продолжить',
     current_stars: 'Нынешние звезды',
     deck: 'Колода',
-    deck_names: {
+    female: 'Женский',
+    game: 'Игра',
+    game_option_names: {
         [Deck.Numbers1]: 'Числа 1',
         [Deck.Numbers2]: 'Числа 2',
         [Deck.Numbers3]: 'Числа 3',
@@ -17,8 +20,9 @@ export const ru: TranslationType = {
         [Deck.Feelings1]: 'Чувства 1',
         [Deck.Prepositions1]: 'Предлоги 1',
         [Deck.ShapesAndColors1]: 'Формы и Цвета 1',
+        [Game.GoFish]: 'Запросить карты',
+        [Game.MatchAndMemory]: 'Игра на память',
     },
-    female: 'Женский',
     gender: 'Пол',
     gender_modal_text:
         'Некоторые языки влияют на слова или спряжения, которые они используют, в зависимости от пола говорящего и/или отвечающего.',

@@ -1,10 +1,11 @@
 import { Deck } from '@/ts/enums/Deck';
 import { Language } from '@/ts/enums/Language';
-import { IGameDeck } from '@/ts/interfaces/IGameDeck';
+import { IGameOption } from '@/ts/interfaces/IGameOption';
 import { IGameLevel, Stars } from '@/ts/interfaces/IGameLevel';
 import { IGameSettings } from '@/ts/interfaces/IGameSettings';
 import { IUserProfile } from '@/ts/interfaces/IUserProfile';
 import { Levels } from '@/ts/types';
+import { Game } from '@/ts/enums/Game';
 
 export interface IAppContext {
     levels: Levels | null;
@@ -14,10 +15,10 @@ export interface IAppContext {
     resetLevelOptions: () => void;
     gameSettings: IGameSettings;
     incrementGameLevel: () => void;
-    deckOptions: IGameDeck[];
-    handleDeckSelection: (deckName: Deck) => void;
+    deckOptions: IGameOption<Deck>[];
+    gameOptions: IGameOption<Game>[];
     levelOptions: IGameLevel[];
-    handleLevelSelection: (level: number) => void;
+    updateGameSettings: (newSettings: Partial<IGameSettings>) => void;
     updateUserProfile: (profileUpdate: Partial<IUserProfile>) => void;
     currLearningLanguage: Language;
     unlockAllLevelOptions: () => void;

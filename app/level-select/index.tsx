@@ -13,8 +13,28 @@ import { useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { defaultTheme } from '@/styles/themes';
+import { GameSelectionContainer } from '@/components/levelSelect/GameSelectionContainer';
 
 const { baseUnit } = defaultTheme;
+
+enum MenuChoice {
+    Game,
+    Deck,
+    Level,
+}
+
+const getLevelScreenContainer = (menuChoice: MenuChoice): ReactElement => {
+    switch (menuChoice) {
+        case MenuChoice.Game:
+            return <GameSelectionContainer />;
+        case MenuChoice.Deck:
+            return <DeckSelectionContainer />;
+        case MenuChoice.Level:
+            return <LevelSelectionContainer />;
+        default:
+            throw new Error('Unhandled level select menu option.');
+    }
+};
 
 const LevelSelectScreen = (): ReactElement => {
     const { t } = useTranslations();
@@ -23,7 +43,7 @@ const LevelSelectScreen = (): ReactElement => {
     const { gameSettings, userProfile } = useAppContext();
 
     // Level or Deck (TODO: coming soon game choice, will need to change)
-    const [menuChoice, setMenuChoice] = useState<boolean>(true);
+    const [menuChoice, setMenuChoice] = useState<MenuChoice>(MenuChoice.Game);
 
     const showRightButton = !!gameSettings.currentLevel && !!gameSettings.currentDeckName;
     const navRightIcon = showRightButton ? assets.buttons.forwardIconDark : undefined;
@@ -35,6 +55,12 @@ const LevelSelectScreen = (): ReactElement => {
 
     const handleStartGame = (): void => {
         router.replace(ScreenName.Greeting);
+    };
+
+    const updateMenuChoice = (choice: MenuChoice): void => {
+        if (menuChoice !== choice) {
+            setMenuChoice(choice);
+        }
     };
 
     const navButtonProps = {
@@ -50,11 +76,24 @@ const LevelSelectScreen = (): ReactElement => {
                 <View style={s.select_header}>
                     <ScreenTitle title={t('level_select')} fontSizeAdj={fontSizeAdj} />
                     <View style={s.selections}>
-                        <MenuButton chosen={menuChoice} onPress={(): void => setMenuChoice(true)} titleKey={'level'} />
-                        <MenuButton chosen={!menuChoice} onPress={(): void => setMenuChoice(false)} titleKey={'deck'} />
+                        <MenuButton
+                            chosen={menuChoice === MenuChoice.Game}
+                            onPress={(): void => updateMenuChoice(MenuChoice.Game)}
+                            titleKey={'game'}
+                        />
+                        <MenuButton
+                            chosen={menuChoice === MenuChoice.Deck}
+                            onPress={(): void => updateMenuChoice(MenuChoice.Deck)}
+                            titleKey={'deck'}
+                        />
+                        <MenuButton
+                            chosen={menuChoice === MenuChoice.Level}
+                            onPress={(): void => updateMenuChoice(MenuChoice.Level)}
+                            titleKey={'level'}
+                        />
                     </View>
                 </View>
-                {menuChoice ? <LevelSelectionContainer /> : <DeckSelectionContainer />}
+                {getLevelScreenContainer(menuChoice)}
             </View>
         </Screen>
     );

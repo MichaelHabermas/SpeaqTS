@@ -2,34 +2,49 @@ import { ReactElement } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '../../AppText';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { IGameDeck } from '@/ts/interfaces/IGameDeck';
+import { IGameOption } from '@/ts/interfaces/IGameOption';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { baseShadow, lockedOption, optionsGap, removedTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
+import { Deck } from '@/ts/enums/Deck';
+import { Game } from '@/ts/enums/Game';
 
 const { color, font } = defaultTheme;
 
-interface DeckOptionProps {
-    deckOption: IGameDeck;
+interface DeckOptionProps<T extends Deck | Game> {
+    option: IGameOption<T>;
 }
 
-export const DeckOption = ({ deckOption }: DeckOptionProps): ReactElement => {
-    const { name, unlocked } = deckOption;
-    const { t } = useTranslations();
-    const { handleDeckSelection, gameSettings } = useAppContext();
+function isGameOption<T extends Game | Deck>(obj: IGameOption<Game | Deck>): obj is IGameOption<T> {
+    return (
+        typeof obj.name === typeof ({} as T) && // Check type as before
+        Object.values(obj.name).every((val) => typeof val === 'string')
+    ); // Check enum values
+}
 
-    const deckName: string = t(`deck_names.${name}`);
+export const OptionsList = <T extends Deck | Game>({ option }: DeckOptionProps<T>): ReactElement => {
+    const { name, unlocked } = option;
+    const { t } = useTranslations();
+    const { updateGameSettings, gameSettings } = useAppContext();
+
+    const optionName: string = t(`game_option_names.${name}`);
     const isSelected: boolean = name === gameSettings.currentDeckName;
 
     const handleCardPress = (): void => {
-        unlocked && handleDeckSelection(name);
+        if (unlocked) {
+            if (isGameOption<Deck>(option)) {
+                updateGameSettings({ currentDeckName: option.name });
+            } else if (isGameOption<Game>(option)) {
+                updateGameSettings({ currentGame: option.name });
+            }
+        }
     };
 
     return (
-        <Pressable accessibilityLabel={deckName} style={s.c} onPress={handleCardPress}>
-            <View accessibilityLabel={deckName} style={[s.deck_container, isSelected ? s.selected_container : s.not_selected_container]}>
+        <Pressable accessibilityLabel={optionName} style={s.c} onPress={handleCardPress}>
+            <View accessibilityLabel={optionName} style={[s.deck_container, isSelected ? s.selected_container : s.not_selected_container]}>
                 <AppText style={s.deck_option_text} fontSize={font.L}>
-                    {deckName}
+                    {optionName}
                 </AppText>
             </View>
             {!unlocked ? <View style={[s.deck_container, s.locked]} /> : null}

@@ -1,5 +1,6 @@
 import { Deck } from '@/ts/enums/Deck';
 import { TranslationType } from '../useTranslations';
+import { Game } from '@/ts/enums/Game';
 
 export const cn: TranslationType = {
     choose: '选择',
@@ -8,7 +9,9 @@ export const cn: TranslationType = {
     continue: '继续',
     current_stars: '目前的明星',
     deck: '套牌',
-    deck_names: {
+    female: '女性',
+    game: '游戏',
+    game_option_names: {
         [Deck.Numbers1]: '数字 1',
         [Deck.Numbers2]: '数字 2',
         [Deck.Numbers3]: '数字 3',
@@ -17,8 +20,9 @@ export const cn: TranslationType = {
         [Deck.Feelings1]: '感觉 1',
         [Deck.Prepositions1]: '介词 1',
         [Deck.ShapesAndColors1]: '形状和颜色 1',
+        [Game.GoFish]: '抓对',
+        [Game.MatchAndMemory]: '匹配和记忆',
     },
-    female: '女性',
     gender: '性别',
     gender_modal_text: '有些语言会根据说话者和/或回答者的性别，影响它们使用的词语或变位。',
     help: '帮助',
