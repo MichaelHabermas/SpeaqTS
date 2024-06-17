@@ -2,8 +2,8 @@ import { getResponsiveWidth } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { OptionsList } from '../OptionsList';
 import { optionsGap, selectionContainer } from '@/styles/styles';
+import { OptionsList } from '../OptionsList';
 
 export const DeckSelectionContainer = (): ReactElement => {
     const { deckOptions } = useAppContext();
