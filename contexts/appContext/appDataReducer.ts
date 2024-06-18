@@ -47,6 +47,12 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
                 levels: languageToLearn ? memory_levels[languageToLearn] : null, // TODO: fix me
             };
         }
+        case AppDataActionType.SetLevelOptions: {
+            return {
+                ...state,
+                gameLevelOptions: action.payload,
+            };
+        }
         case AppDataActionType.UpdateLevelOptions: {
             return {
                 ...state,

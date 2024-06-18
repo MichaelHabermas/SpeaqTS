@@ -8,6 +8,5 @@ export const createDeckOptions = (): IGameOption<Deck>[] => {
     return deckOptionsArray.map((deckOption) => ({
         name: deckOption,
         unlocked: !lockedDecks.includes(deckOption),
-        completed: false,
     }));
 };

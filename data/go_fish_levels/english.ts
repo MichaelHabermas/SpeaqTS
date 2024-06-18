@@ -318,5 +318,4 @@ export const englishGFLevels: GoFishLevels<typeof englishGFReqResMap> = {
         { req: ['11'], defRes: { y: [], n: [] } },
     ],
     '20': [],
-    Sandbox: [],
 } as const;

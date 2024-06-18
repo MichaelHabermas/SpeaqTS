@@ -5,13 +5,15 @@ import { defaultAppData } from './defaultAppData';
 import { IAppContext } from './IAppContext';
 import { memory_levels } from '@/data/memory_levels';
 import { Language } from '@/ts/enums/Language';
-import { IGameLevel, Stars } from '@/ts/interfaces/IGameLevel';
+import { GamesLevels, IGameLevel, Stars } from '@/ts/interfaces/IGameLevel';
 import { IGameSettings } from '@/ts/interfaces/IGameSettings';
 import { IUserProfile } from '@/ts/interfaces/IUserProfile';
 import { Levels } from '@/ts/types';
 import { keysOf } from '@/ts/types/utils';
 import { useStorage } from '@/utils/appStorage/useStorage';
 import { LEVEL_MIN } from '@/utils/constants';
+import { go_fish_levels } from '@/data/go_fish_levels';
+import { Game } from '@/ts/enums/Game';
 
 const AppContext = createContext<IAppContext>({} as IAppContext);
 
@@ -51,11 +53,15 @@ const useProvideApp = (): IAppContext => {
         appDataDispatch({ type: AppDataActionType.UpdateLevelOptions, payload: updatedLevels });
     };
 
+    const setLevelOptions = (updatedLevels: GamesLevels): void => {
+        appDataDispatch({ type: AppDataActionType.SetLevelOptions, payload: updatedLevels });
+    };
+
     const updateLevel = (stars: Stars): void => {
         const levelOptionsUpdate: IGameLevel[] = gameLevelOptions[currentGame].map((lvl) => {
             if (currLvl === Number(lvl.level)) {
                 // same level
-                return { ...lvl, stars, completed: stars === 3 };
+                return { ...lvl, stars };
             } else if (currLvl + 1 === Number(lvl.level)) {
                 // level after
                 return { ...lvl, unlocked: true };
@@ -75,30 +81,32 @@ const useProvideApp = (): IAppContext => {
         updateGameSettings({ currentLevel: currentLevel + 1 });
     };
 
-    const createDefaultLevelOptions = (): IGameLevel[] => {
+    const createDefaultLevelOptions = (): GamesLevels => {
         if (!languageToLearn) {
-            return [];
+            return { [Game.MatchAndMemory]: [], [Game.GoFish]: [] };
         }
 
-        const currLevelOptions: IGameLevel[] = [];
-        const languageLevel: Levels = memory_levels[languageToLearn];
-        const levelOptionsArray: string[] = keysOf(languageLevel);
+        const currMemoryOptions: IGameLevel[] = [];
+        const currGoFishOptions: IGameLevel[] = [];
+        const memoryLevels: Levels = memory_levels[languageToLearn];
+        const goFishLevels = go_fish_levels[languageToLearn];
+        const memoryOptionsArray: string[] = keysOf(memoryLevels);
+        const goFishOptionsArray: string[] = keysOf(goFishLevels) as string[];
+        const createOption = (level: string): IGameLevel => ({ level, unlocked: Number(level) === 1, stars: 0 });
 
-        levelOptionsArray.forEach((level) => {
-            currLevelOptions.push({
-                level,
-                unlocked: Number(level) === 1,
-                completed: false,
-                stars: 0,
-            });
-        });
-        return currLevelOptions;
+        memoryOptionsArray.forEach((level) => currMemoryOptions.push(createOption(level)));
+        goFishOptionsArray.forEach((level) => currGoFishOptions.push(createOption(level)));
+
+        return {
+            [Game.MatchAndMemory]: currMemoryOptions,
+            [Game.GoFish]: currGoFishOptions,
+        };
     };
 
     const resetLevelOptions = (): void => {
         resetLevels();
-        const newLevelOptions: IGameLevel[] = createDefaultLevelOptions();
-        updateLevelOptions(newLevelOptions);
+        const newLevelOptions: GamesLevels = createDefaultLevelOptions();
+        setLevelOptions(newLevelOptions);
     };
 
     const getCurrentGameStars = (): Stars => {
@@ -107,6 +115,7 @@ const useProvideApp = (): IAppContext => {
 
     const getCurrentTotalStars = (): number => {
         // Fix me re above
+        // Also, across decks and games?
         return levelOptions.reduce((acc, currLvl) => (currLvl.unlocked ? acc + currLvl.stars : 0), 0);
     };
 
