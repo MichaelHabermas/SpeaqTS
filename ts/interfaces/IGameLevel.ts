@@ -1,3 +1,4 @@
+import { Game } from '../enums/Game';
 import { IAccessStatus } from './IAccessStatus';
 
 export type Stars = 0 | 1 | 2 | 3;
@@ -10,3 +11,5 @@ export interface IGameLevel extends IAccessStatus {
     level: string;
     stars: Stars;
 }
+
+export type GamesLevels = Record<Game, IGameLevel[]>;

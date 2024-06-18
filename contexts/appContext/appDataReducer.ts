@@ -1,8 +1,8 @@
 import { AppDataAction, AppDataActionType } from './AppDataAction';
 import { defaultAppData } from './defaultAppData';
-import { language_levels } from '@/data/language_levels';
+import { memory_levels } from '@/data/memory_levels';
 import { IGameOption } from '@/ts/interfaces/IGameOption';
-import { IGameLevel } from '@/ts/interfaces/IGameLevel';
+import { GamesLevels } from '@/ts/interfaces/IGameLevel';
 import { IGameSettings } from '@/ts/interfaces/IGameSettings';
 import { IUserProfile } from '@/ts/interfaces/IUserProfile';
 import { Levels } from '@/ts/types';
@@ -15,7 +15,7 @@ export interface IAppData {
     levels: Levels | null;
     deckOptions: IGameOption<Deck>[];
     gameOptions: IGameOption<Game>[];
-    levelOptions: IGameLevel[];
+    gameLevelOptions: GamesLevels;
 }
 
 export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData => {
@@ -44,11 +44,17 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
         case AppDataActionType.ResetLevels: {
             return {
                 ...state,
-                levels: languageToLearn ? language_levels[currentGame][languageToLearn] : null,
+                levels: languageToLearn ? memory_levels[languageToLearn] : null, // TODO: fix me
             };
         }
         case AppDataActionType.UpdateLevelOptions: {
-            return { ...state, levelOptions: action.payload };
+            return {
+                ...state,
+                gameLevelOptions: {
+                    ...state.gameLevelOptions,
+                    [currentGame]: action.payload,
+                },
+            };
         }
         default: {
             return state;

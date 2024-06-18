@@ -3,8 +3,7 @@ import { AppDataActionType } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';
 import { IAppContext } from './IAppContext';
-import { language_levels } from '@/data/language_levels';
-import { Deck } from '@/ts/enums/Deck';
+import { memory_levels } from '@/data/memory_levels';
 import { Language } from '@/ts/enums/Language';
 import { IGameLevel, Stars } from '@/ts/interfaces/IGameLevel';
 import { IGameSettings } from '@/ts/interfaces/IGameSettings';
@@ -19,13 +18,14 @@ const AppContext = createContext<IAppContext>({} as IAppContext);
 const useProvideApp = (): IAppContext => {
     const [appData, appDataDispatch] = useReducer(appDataReducer, defaultAppData);
 
-    const { userProfile, gameSettings, deckOptions, gameOptions, levelOptions, levels } = appData;
+    const { userProfile, gameSettings, deckOptions, gameOptions, gameLevelOptions, levels } = appData;
     const { currentGame, currentLevel } = gameSettings;
     const { languageToLearn } = userProfile;
 
     const currLearningLanguage: Language = languageToLearn ?? Language.English;
     const isProfileCreated: boolean = !!languageToLearn;
     const currLvl: number = currentLevel ?? LEVEL_MIN;
+    const levelOptions: IGameLevel[] = gameLevelOptions[currentGame];
 
     const resetProfile = (): void => {
         appDataDispatch({ type: AppDataActionType.FullDataReset });
@@ -43,14 +43,6 @@ const useProvideApp = (): IAppContext => {
         appDataDispatch({ type: AppDataActionType.UpdateGameSettings, payload: newSettings });
     };
 
-    /**
-     * TODO: uncomment when second game implemented
-     * OR delete if not needed
-     */
-    // const handleGameSelection = (newGame: Game): void => {
-    //     updateGameSettings({ currentGame: newGame });
-    // };
-
     const updateUserProfile = (profileUpdate: Partial<IUserProfile>): void => {
         appDataDispatch({ type: AppDataActionType.UpdateUserProfile, payload: profileUpdate });
     };
@@ -60,7 +52,7 @@ const useProvideApp = (): IAppContext => {
     };
 
     const updateLevel = (stars: Stars): void => {
-        const levelOptionsUpdate: IGameLevel[] = levelOptions.map((lvl) => {
+        const levelOptionsUpdate: IGameLevel[] = gameLevelOptions[currentGame].map((lvl) => {
             if (currLvl === Number(lvl.level)) {
                 // same level
                 return { ...lvl, stars, completed: stars === 3 };
@@ -89,7 +81,7 @@ const useProvideApp = (): IAppContext => {
         }
 
         const currLevelOptions: IGameLevel[] = [];
-        const languageLevel: Levels = language_levels[currentGame][languageToLearn];
+        const languageLevel: Levels = memory_levels[languageToLearn];
         const levelOptionsArray: string[] = keysOf(languageLevel);
 
         levelOptionsArray.forEach((level) => {

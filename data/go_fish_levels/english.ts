@@ -1,4 +1,4 @@
-import { GoFishLevels, GoFishReqResMap, IResponses } from '@/ts/types/GoFish';
+import { GoFishLevels, GoFishReqResMap, IResponses, Requests } from '@/ts/types/GoFish';
 
 export const englishRes: IResponses = {
     y: {
@@ -158,13 +158,13 @@ export const englishRes: IResponses = {
         '86': { addItem: false, pre: { N: "No, I can't give you one" }, post: { N: ['.'] } },
         '87': { addItem: false, pre: { N: "Sorry, I can't give you one" }, post: { N: ['.'] } },
     },
-};
+} as const;
 
 /**
  * export const englishReq: Requests
  * Not typing this allows the levels inference in GoFishRequestMap, but we lose type safety on the IRequest object
  */
-export const englishReq = {
+export const englishReq: Requests = {
     // Y
     '1': { pre: { N: '' }, post: { N: ['', ', please'] } },
     '2': { pre: { N: 'I want' }, post: { N: ['.', ', please.'] } },
@@ -226,7 +226,7 @@ export const englishReq = {
     '40': { pre: { N: 'I am trying to find' }, post: { N: ['.'] } },
     '41': { pre: { N: 'I need to find' }, post: { N: ['.'] } },
     '42': { pre: { N: "I'll take" }, post: { N: ['.', 'from you'] } },
-};
+} as const;
 
 /**
  * This a map of Request keys to all their valid Response keys
@@ -274,7 +274,7 @@ export const englishGFReqResMap: GoFishReqResMap<typeof englishReq, typeof engli
     '40': { y: [], n: [] },
     '41': { y: [], n: [] },
     '42': { y: [], n: [] },
-};
+} as const;
 
 /**
  * [Level #]: Request ID[] (englishReq)
@@ -319,4 +319,4 @@ export const englishGFLevels: GoFishLevels<typeof englishGFReqResMap> = {
     ],
     '20': [],
     Sandbox: [],
-};
+} as const;

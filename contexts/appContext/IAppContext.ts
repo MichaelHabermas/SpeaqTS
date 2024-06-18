@@ -1,7 +1,7 @@
 import { Deck } from '@/ts/enums/Deck';
 import { Language } from '@/ts/enums/Language';
 import { IGameOption } from '@/ts/interfaces/IGameOption';
-import { IGameLevel, Stars } from '@/ts/interfaces/IGameLevel';
+import { GamesLevels, IGameLevel, Stars } from '@/ts/interfaces/IGameLevel';
 import { IGameSettings } from '@/ts/interfaces/IGameSettings';
 import { IUserProfile } from '@/ts/interfaces/IUserProfile';
 import { Levels } from '@/ts/types';

@@ -33,7 +33,7 @@ const UserProfileScreen = (): ReactElement => {
 
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
     const [tempUserProfile, setTempUserProfile] = useState<Partial<IUserProfile>>(defaultTempUserProfile);
-    
+
     const fontSizeAdj = [Language.Italian, Language.French].includes(userProfile.userLanguage) ? -5 : 0;
     const isUserFemale: boolean = tempUserProfile.userGender === Gender.Female;
     const scrollOptions: Array<LanguageLearningOptionsType | string> = LanguageLearningScrollOptions.map(
@@ -51,8 +51,8 @@ const UserProfileScreen = (): ReactElement => {
         if (!tempUserProfile?.languageToLearn) {
             return; // TODO: also create an alert?
         }
-        resetLevelOptions();
         updateUserProfile(tempUserProfile);
+        resetLevelOptions();
         router.replace(ScreenName.LevelSelect);
     };
 

@@ -25,5 +25,8 @@ export const defaultAppData: IAppData = {
     levels: null,
     deckOptions: createDeckOptions(),
     gameOptions: createGameOptions(),
-    levelOptions: [],
+    gameLevelOptions: {
+        [Game.MatchAndMemory]: [],
+        [Game.GoFish]: [],
+    },
 };
