@@ -63,5 +63,9 @@
   "java.compile.nullAnalysis.mode": "automatic",
   "compile-hero.disable-compile-files-on-did-save-code": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "notebook.defaultFormatter": "esbenp.prettier-vscode"
+  "notebook.defaultFormatter": "esbenp.prettier-vscode",
+  "javascript.experimental.updateImportsOnPaste": true,
+  "files.trimTrailingWhitespace": true,
+  "editor.wordWrapColumn": 160,
+  "editor.wordWrap": "bounded"
 }
