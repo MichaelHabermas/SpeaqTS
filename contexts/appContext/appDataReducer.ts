@@ -1,12 +1,12 @@
 import { AppDataAction, AppDataActionType } from './AppDataAction';
 import { defaultAppData } from './defaultAppData';
-import { type IGameOption } from '@/ts/interfaces/IGameOption';
-import { type GamesLevels } from '@/ts/interfaces/IGameLevel';
-import { type IGameSettings } from '@/ts/interfaces/IGameSettings';
-import { type IUserProfile } from '@/ts/interfaces/IUserProfile';
-import { type Levels } from '@/ts/types';
-import { type Deck } from '@/ts/enums/Deck';
-import { type Game } from '@/ts/enums/Game';
+import { IGameOption } from '@/ts/interfaces/IGameOption';
+import { GamesLevels } from '@/ts/interfaces/IGameLevel';
+import { IGameSettings } from '@/ts/interfaces/IGameSettings';
+import { IUserProfile } from '@/ts/interfaces/IUserProfile';
+import { Levels } from '@/ts/types';
+import { Deck } from '@/ts/enums/Deck';
+import { Game } from '@/ts/enums/Game';
 import { GameLevelsData } from '@/data/GameLevelsData';
 
 export interface IAppData {
@@ -25,7 +25,7 @@ export interface IAppData {
 }
 
 export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData => {
-  const { currentGame } = state.gameSettings;
+  const { currentGame, currentDeckName } = state.gameSettings;
   const { languageToLearn } = state.userProfile;
 
   switch (action.type) {
@@ -36,16 +36,10 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
       return { ...state, ...action.payload };
     }
     case AppDataActionType.UpdateUserProfile: {
-      return {
-        ...state,
-        userProfile: { ...state.userProfile, ...action.payload },
-      };
+      return { ...state, userProfile: { ...state.userProfile, ...action.payload } };
     }
     case AppDataActionType.UpdateGameSettings: {
-      return {
-        ...state,
-        gameSettings: { ...state.gameSettings, ...action.payload },
-      };
+      return { ...state, gameSettings: { ...state.gameSettings, ...action.payload } };
     }
     case AppDataActionType.ResetLevels: {
       return {
@@ -54,17 +48,17 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
       };
     }
     case AppDataActionType.SetLevelOptions: {
-      return {
-        ...state,
-        gameLevelOptions: action.payload,
-      };
+      return { ...state, gameLevelOptions: action.payload };
     }
     case AppDataActionType.UpdateLevelOptions: {
       return {
         ...state,
         gameLevelOptions: {
           ...state.gameLevelOptions,
-          [currentGame]: action.payload,
+          [currentGame]: {
+            ...state.gameLevelOptions[currentGame],
+            [currentDeckName ?? Deck.Numbers1]: action.payload,
+          },
         },
       };
     }

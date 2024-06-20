@@ -1,4 +1,4 @@
-import { createContext, ReactElement, useContext, useReducer } from 'react';
+import { createContext, ReactElement, useContext, useEffect, useReducer } from 'react';
 import { AppDataActionType } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';
@@ -31,10 +31,15 @@ const useProvideApp = (): IAppContext => {
   const levelOptions: IGameLevel[] = gameLevelOptions[currentGame][currentDeckName ?? Deck.Numbers1];
 
   const { FullDataReset, SetAppData, ResetLevels, UpdateGameSettings, UpdateUserProfile, UpdateLevelOptions, SetLevelOptions } = AppDataActionType;
+
   const resetProfile = (): void => appDataDispatch({ type: FullDataReset });
+
   const setAppData = (newAppData: IAppData): void => appDataDispatch({ type: SetAppData, payload: newAppData });
+
   const resetLevels = (): void => appDataDispatch({ type: ResetLevels });
+
   const updateGameSettings = (newSettings: Partial<IGameSettings>): void => appDataDispatch({ type: UpdateGameSettings, payload: newSettings });
+
   const updateUserProfile = (profileUpdate: Partial<IUserProfile>): void => appDataDispatch({ type: UpdateUserProfile, payload: profileUpdate });
 
   /** Updates levels of current game and deck */
@@ -67,6 +72,16 @@ const useProvideApp = (): IAppContext => {
     updateGameSettings({ currentLevel: currentLevel + 1 });
   };
 
+  const handleLevelOnDeckChange = (): void => {
+    let newCurrentLevel = 1;
+    const firstLockedLevel = levelOptions.find((level) => !level.unlocked);
+    if (firstLockedLevel) {
+      newCurrentLevel = Number(firstLockedLevel.level) - 1;
+    }
+
+    updateGameSettings({ currentLevel: newCurrentLevel });
+  };
+
   const createOption = (level: string): IGameLevel => ({ level, unlocked: Number(level) === 1, stars: 0 });
 
   const createDefaultLevelOptions = (): GamesLevels => {
@@ -80,8 +95,6 @@ const useProvideApp = (): IAppContext => {
 
     const memoryOptionsArray: string[] = keysOf(memoryLevels);
     const goFishOptionsArray: string[] = keysOf(goFishLevels) as string[];
-    console.log('goFishOptionsArray', goFishOptionsArray);
-
     const decks: Deck[] = Object.values(Deck);
 
     decks.forEach((deck) => {
@@ -117,6 +130,15 @@ const useProvideApp = (): IAppContext => {
   };
 
   useStorage({ appData, setAppData });
+
+  // Prevents changing to a locked level on deck change
+  useEffect(() => {
+    if (!currentDeckName) {
+      return;
+    }
+
+    handleLevelOnDeckChange();
+  }, [currentDeckName]);
 
   return {
     levels,

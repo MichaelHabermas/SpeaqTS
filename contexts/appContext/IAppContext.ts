@@ -5,16 +5,17 @@ import { type IUserProfile } from '@/ts/interfaces/IUserProfile';
 import { type IAppData } from './appDataReducer';
 
 export interface IAppContext extends Omit<IAppData, 'gameLevelOptions'> {
-    isProfileCreated: boolean;
-    resetProfile: () => void;
-    resetLevelOptions: () => void;
-    incrementGameLevel: () => void;
-    levelOptions: IGameLevel[];
-    updateGameSettings: (newSettings: Partial<IGameSettings>) => void;
-    updateUserProfile: (profileUpdate: Partial<IUserProfile>) => void;
-    currLearningLanguage: Language;
-    unlockAllLevelOptions: () => void;
-    updateLevel: (stars: Stars) => void;
-    getCurrentTotalStars: () => number;
-    getCurrentGameStars: () => Stars;
+  isProfileCreated: boolean;
+  resetProfile: () => void;
+  resetLevelOptions: () => void;
+  incrementGameLevel: () => void;
+  levelOptions: IGameLevel[];
+  updateGameSettings: (newSettings: Partial<IGameSettings>) => void;
+  updateUserProfile: (profileUpdate: Partial<IUserProfile>) => void;
+  currLearningLanguage: Language;
+  /** For testing purposes */
+  unlockAllLevelOptions: () => void;
+  updateLevel: (stars: Stars) => void;
+  getCurrentTotalStars: () => number;
+  getCurrentGameStars: () => Stars;
 }
