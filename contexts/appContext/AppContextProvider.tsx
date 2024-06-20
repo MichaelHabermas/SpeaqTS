@@ -115,14 +115,13 @@ const useProvideApp = (): IAppContext => {
     setLevelOptions(newLevelOptions);
   };
 
-  // TODO: FIX ME levelOptions
-  const getCurrentGameStars = (): Stars => levelOptions.find(({ level }) => Number(level) === currentLevel)?.stars ?? 0;
+  const getCurrentLevelStars = (): Stars => levelOptions.find(({ level }) => Number(level) === currentLevel)?.stars ?? 0;
 
   // TODO: FIX ME levelOptions
   // Also, across decks and games?
   const getCurrentTotalStars = (): number => levelOptions.reduce((acc, currLvl) => (currLvl.unlocked ? acc + currLvl.stars : 0), 0);
 
-  // TODO: FIX ME levelOptions
+  // TODO: FIX ME levelOptions, across decks and games
   /** For testing purposes */
   const unlockAllLevelOptions = (): void => {
     const newLevelOptions: IGameLevel[] = levelOptions.map((option) => ({ ...option, unlocked: true }));
@@ -156,7 +155,7 @@ const useProvideApp = (): IAppContext => {
     unlockAllLevelOptions,
     updateLevel,
     getCurrentTotalStars,
-    getCurrentGameStars,
+    getCurrentLevelStars,
   };
 };
 

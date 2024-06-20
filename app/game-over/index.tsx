@@ -11,7 +11,7 @@ import { GameOverDetails } from '@/components/gameOver/GameOverDetails';
 
 const GameOverScreen = (): ReactElement => {
   const { t } = useTranslations();
-  const { gameSettings, getCurrentGameStars } = useAppContext();
+  const { gameSettings, getCurrentLevelStars } = useAppContext();
 
   const { currentLevel, currentDeckName } = gameSettings;
 
@@ -24,7 +24,7 @@ const GameOverScreen = (): ReactElement => {
   const translatedDeckName = t(`game_option_names.${currentDeckName}`);
   const currDeckText: string = `${t('deck')}: ${translatedDeckName}`;
   const nextLevelText: string = `${t('next_level')}: ${nextLevel}`;
-  const currentGameStars: Stars = getCurrentGameStars();
+  const currentGameStars: Stars = getCurrentLevelStars();
 
   return (
     <Screen darkScreen navButtonProps={{}}>
