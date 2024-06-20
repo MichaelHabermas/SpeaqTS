@@ -10,45 +10,45 @@ import { GameOverBanner } from '@/components/gameOver/GameOverBanner';
 import { GameOverDetails } from '@/components/gameOver/GameOverDetails';
 
 const GameOverScreen = (): ReactElement => {
-    const { t } = useTranslations();
-    const { gameSettings, getCurrentGameStars } = useAppContext();
+  const { t } = useTranslations();
+  const { gameSettings, getCurrentGameStars } = useAppContext();
 
-    const { currentLevel, currentDeckName } = gameSettings;
+  const { currentLevel, currentDeckName } = gameSettings;
 
-    if (!currentLevel || !currentDeckName) {
-        throw new Error('GOS: Current game setup lost.');
-    }
+  if (!currentLevel || !currentDeckName) {
+    throw new Error('GOS: Current game setup lost.');
+  }
 
-    const nextLevel: number = currentLevel + 1;
-    const currLevelText: string = `${t('level')} ${currentLevel}`;
-    const translatedDeckName = t(`game_option_names.${currentDeckName}`);
-    const currDeckText: string = `${t('deck')}: ${translatedDeckName}`;
-    const nextLevelText: string = `${t('next_level')}: ${nextLevel}`;
-    const currentGameStars: Stars = getCurrentGameStars();
+  const nextLevel: number = currentLevel + 1;
+  const currLevelText: string = `${t('level')} ${currentLevel}`;
+  const translatedDeckName = t(`game_option_names.${currentDeckName}`);
+  const currDeckText: string = `${t('deck')}: ${translatedDeckName}`;
+  const nextLevelText: string = `${t('next_level')}: ${nextLevel}`;
+  const currentGameStars: Stars = getCurrentGameStars();
 
-    return (
-        <Screen darkScreen navButtonProps={{}}>
-            <View style={s.c}>
-                <GameOverBanner currLevelText={currLevelText} />
-                <View style={s.c_stars}>
-                    <TriStarContainer stars={currentGameStars} />
-                </View>
-                <GameOverDetails currDeckText={currDeckText} nextLevelText={nextLevelText} />
-                <GameOverNavButtons />
-            </View>
-        </Screen>
-    );
+  return (
+    <Screen darkScreen navButtonProps={{}}>
+      <View style={s.c}>
+        <GameOverBanner currLevelText={currLevelText} />
+        <View style={s.c_stars}>
+          <TriStarContainer stars={currentGameStars} />
+        </View>
+        <GameOverDetails currDeckText={currDeckText} nextLevelText={nextLevelText} />
+        <GameOverNavButtons />
+      </View>
+    </Screen>
+  );
 };
 
 export default GameOverScreen;
 
 const s = StyleSheet.create({
-    c: {
-        justifyContent: 'space-between',
-        flex: 1,
-        alignItems: 'center',
-    },
-    c_stars: {
-        transform: [{ scale: 0.75 }],
-    },
+  c: {
+    justifyContent: 'space-between',
+    flex: 1,
+    alignItems: 'center',
+  },
+  c_stars: {
+    transform: [{ scale: 0.75 }],
+  },
 });

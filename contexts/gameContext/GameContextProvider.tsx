@@ -19,208 +19,208 @@ const COMMENCEMENT_SPEECH_BUFFER = 7000;
 const GameContext = createContext<IGameContext>({} as IGameContext);
 
 const useProvideGame = (): IGameContext => {
-    const router = useRouter();
+  const router = useRouter();
 
-    const { userProfile, gameSettings, levels, updateLevel, levelOptions } = useAppContext();
+  const { userProfile, gameSettings, levels, updateLevel, levelOptions } = useAppContext();
 
-    const { currentDeckName, currentLevel } = gameSettings;
-    const { languageToLearn } = userProfile;
+  const { currentDeckName, currentLevel } = gameSettings;
+  const { languageToLearn } = userProfile;
 
-    if (!currentDeckName || !currentLevel || !languageToLearn || !levels) {
-        throw new Error('Game improperly set up');
+  if (!currentDeckName || !currentLevel || !languageToLearn || !levels) {
+    throw new Error('Game improperly set up');
+  }
+
+  const currSentenceParts: ISentenceParts[] = levels[currentLevel];
+
+  // TODO: make into a reducer?
+  const [currCardToChoose, setCurrCardToChoose] = useState<IGameCard | undefined>();
+  const [streak, setStreak] = useState<number>(INIT_STREAK);
+  const [speaker, setSpeaker] = useState<ICharacter>(getRandomArrayElement(characters));
+  const [requests, setRequests] = useState<ISentenceParts[]>(currSentenceParts);
+  const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
+  const [currentDeck, setCurrentDeck] = useState<IGameCard[]>(createGameDeck(currentDeckName, languageToLearn));
+  const [speechCount, setSpeechCount] = useState<number>(0);
+  const [gameStars, setGameStars] = useState<Stars>(INITIAL_GAME_STARS);
+  const [, setHelpClicks] = useState<number>(INITIAL_CLICKS);
+  const [, setChallengeHelpClicks] = useState<number>(INITIAL_CLICKS);
+  const [, setWrongChoiceClicks] = useState<number>(INITIAL_CLICKS);
+  const [isClosersOpen, setIsClosersOpen] = useState<boolean>(false);
+
+  const isChallengeLevel: boolean = getIsChallengeLevel(currentLevel);
+  const request: ISentenceParts | undefined = requests[requestIdx];
+
+  const decrementGameStars = (): void => {
+    setGameStars((prev) => {
+      const newStarVal = prev - 1;
+      return isStar(newStarVal) ? newStarVal : 0;
+    });
+  };
+
+  const updateStars = (setState: Dispatch<SetStateAction<number>>): void => {
+    setState((prev) => {
+      if (gameStars > 0 && prev >= 1) {
+        decrementGameStars();
+      }
+      return prev < 1 ? prev + 1 : 0;
+    });
+  };
+
+  const handleCardTap = (cardText: string): void => {
+    /**
+     * Prevents over-selecting cards, or from rushing ahead of the audio.
+     * TODO: consider stopping the audio prematurely on tap, or preventing progress until audio is done
+     * if (streak <= 0 || !isAudioCleared) {
+     */
+    if (streak <= 0) {
+      return;
     }
 
-    const currSentenceParts: ISentenceParts[] = levels[currentLevel];
+    const isCorrectChoice = cardText === currCardToChoose?.cardText;
+    const isLastCard = streak <= 1;
+    setSpeechCount(0);
 
-    // TODO: make into a reducer?
-    const [currCardToChoose, setCurrCardToChoose] = useState<IGameCard | undefined>();
-    const [streak, setStreak] = useState<number>(INIT_STREAK);
-    const [speaker, setSpeaker] = useState<ICharacter>(getRandomArrayElement(characters));
-    const [requests, setRequests] = useState<ISentenceParts[]>(currSentenceParts);
-    const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
-    const [currentDeck, setCurrentDeck] = useState<IGameCard[]>(createGameDeck(currentDeckName, languageToLearn));
-    const [speechCount, setSpeechCount] = useState<number>(0);
-    const [gameStars, setGameStars] = useState<Stars>(INITIAL_GAME_STARS);
-    const [, setHelpClicks] = useState<number>(INITIAL_CLICKS);
-    const [, setChallengeHelpClicks] = useState<number>(INITIAL_CLICKS);
-    const [, setWrongChoiceClicks] = useState<number>(INITIAL_CLICKS);
-    const [isClosersOpen, setIsClosersOpen] = useState<boolean>(false);
+    if (isCorrectChoice && isLastCard) {
+      setIsClosersOpen(true);
+    } else if (isCorrectChoice) {
+      handleCorrectCardChoice();
+    } else {
+      // Incorrect choice
+      updateStars(setWrongChoiceClicks);
+      resetGame();
+    }
+  };
 
-    const isChallengeLevel: boolean = getIsChallengeLevel(currentLevel);
-    const request: ISentenceParts | undefined = requests[requestIdx];
+  const endCurrentGamePlay = (): void => {
+    if (isClosersOpen) {
+      const currentLevelStars: Stars = levelOptions.find(({ level }) => Number(level) === currentLevel)?.stars ?? 0;
+      const newStars: Stars = gameStars > currentLevelStars ? gameStars : currentLevelStars;
 
-    const decrementGameStars = (): void => {
-        setGameStars((prev) => {
-            const newStarVal = prev - 1;
-            return isStar(newStarVal) ? newStarVal : 0;
-        });
-    };
+      // TODO: DO BETTER (look at greetings screen)
+      setTimeout(() => handleGameOver(newStars), COMMENCEMENT_SPEECH_BUFFER);
+    }
+  };
 
-    const updateStars = (setState: Dispatch<SetStateAction<number>>): void => {
-        setState((prev) => {
-            if (gameStars > 0 && prev >= 1) {
-                decrementGameStars();
-            }
-            return prev < 1 ? prev + 1 : 0;
-        });
-    };
+  const decrementStreak = (): void => setStreak((prev) => prev - 1);
 
-    const handleCardTap = (cardText: string): void => {
-        /**
-         * Prevents over-selecting cards, or from rushing ahead of the audio.
-         * TODO: consider stopping the audio prematurely on tap, or preventing progress until audio is done
-         * if (streak <= 0 || !isAudioCleared) {
-         */
-        if (streak <= 0) {
-            return;
-        }
+  const resetStreak = (): void => setStreak(INIT_STREAK);
 
-        const isCorrectChoice = cardText === currCardToChoose?.cardText;
-        const isLastCard = streak <= 1;
-        setSpeechCount(0);
+  const shuffleDeck = (deck?: IGameCard[]): void => setCurrentDeck(deckShuffle(deck ?? currentDeck));
 
-        if (isCorrectChoice && isLastCard) {
-            setIsClosersOpen(true);
-        } else if (isCorrectChoice) {
-            handleCorrectCardChoice();
-        } else {
-            // Incorrect choice
-            updateStars(setWrongChoiceClicks);
-            resetGame();
-        }
-    };
+  // const setCurrentGameDeck = (): void => {
+  //     const updatedDeck: IGameCard[] = createGameDeck(currentDeckName, languageToLearn);
+  //     shuffleDeck(updatedDeck);
+  // };
 
-    const endCurrentGamePlay = (): void => {
-        if (isClosersOpen) {
-            const currentLevelStars: Stars = levelOptions.find(({ level }) => Number(level) === currentLevel)?.stars ?? 0;
-            const newStars: Stars = gameStars > currentLevelStars ? gameStars : currentLevelStars;
+  const shuffleDeckAndReset = (): void => {
+    shuffleDeck();
+    resetStreak();
+  };
 
-            // TODO: DO BETTER (look at greetings screen)
-            setTimeout(() => handleGameOver(newStars), COMMENCEMENT_SPEECH_BUFFER);
-        }
-    };
+  const setRandomRequestIdx = (): void => {
+    const randomIdx: number = getRandomIdx(requests.length);
+    setRequestIdx(randomIdx);
+  };
 
-    const decrementStreak = (): void => setStreak((prev) => prev - 1);
+  const determineNextCard = (): void => {
+    const currentAvailableCards: IGameCard[] = currentDeck.map((c) => (c.isFlipped ? null : c)).filter((c): c is IGameCard => !!c);
 
-    const resetStreak = (): void => setStreak(INIT_STREAK);
+    if (currentAvailableCards.length) {
+      const newCardToChoose: IGameCard = getRandomArrayElement(currentAvailableCards);
 
-    const shuffleDeck = (deck?: IGameCard[]): void => setCurrentDeck(deckShuffle(deck ?? currentDeck));
+      requests.length > 1 && setRandomRequestIdx();
+      setCurrCardToChoose(newCardToChoose);
+    }
+  };
 
-    // const setCurrentGameDeck = (): void => {
-    //     const updatedDeck: IGameCard[] = createGameDeck(currentDeckName, languageToLearn);
-    //     shuffleDeck(updatedDeck);
-    // };
+  const resetGame = (): void => {
+    shuffleDeckAndReset();
+  };
 
-    const shuffleDeckAndReset = (): void => {
-        shuffleDeck();
-        resetStreak();
-    };
+  const handleCorrectCardChoice = (): void => {
+    const randomChar: ICharacter = getRandomArrayElement(characters);
 
-    const setRandomRequestIdx = (): void => {
-        const randomIdx: number = getRandomIdx(requests.length);
-        setRequestIdx(randomIdx);
-    };
+    determineNextCard();
+    decrementStreak();
+    setSpeaker(randomChar);
+  };
 
-    const determineNextCard = (): void => {
-        const currentAvailableCards: IGameCard[] = currentDeck.map((c) => (c.isFlipped ? null : c)).filter((c): c is IGameCard => !!c);
+  const handleGameOver = (stars: Stars): void => {
+    updateLevel(stars);
+    decrementStreak();
 
-        if (currentAvailableCards.length) {
-            const newCardToChoose: IGameCard = getRandomArrayElement(currentAvailableCards);
+    setTimeout(() => router.replace(ScreenName.GameOver), 100);
+  };
 
-            requests.length > 1 && setRandomRequestIdx();
-            setCurrCardToChoose(newCardToChoose);
-        }
-    };
+  const constructChallengeLevel = (): void => {
+    let cumulativeRequests: ISentenceParts[] = [];
 
-    const resetGame = (): void => {
-        shuffleDeckAndReset();
-    };
+    for (let i = CHALLENGE_LEVEL_MULTIPLE; i > LEVEL_MIN; i--) {
+      const levelToAddIdx: number = currentLevel - i;
+      const newRequests: ISentenceParts[] = levels[levelToAddIdx] ?? [];
+      cumulativeRequests = [...cumulativeRequests, ...newRequests];
+    }
 
-    const handleCorrectCardChoice = (): void => {
-        const randomChar: ICharacter = getRandomArrayElement(characters);
+    setRequests(cumulativeRequests);
+  };
 
-        determineNextCard();
-        decrementStreak();
-        setSpeaker(randomChar);
-    };
+  // ??
+  const updateLevelRequests = (): void => {
+    if (isChallengeLevel) {
+      constructChallengeLevel();
+    } else {
+      setRequests(currSentenceParts);
+    }
+  };
 
-    const handleGameOver = (stars: Stars): void => {
-        updateLevel(stars);
-        decrementStreak();
+  // useEffect(() => {
+  //     setCurrentGameDeck();
+  // }, []);
 
-        setTimeout(() => router.replace(ScreenName.GameOver), 100);
-    };
+  // ?? TODO: Look  at me later
+  useEffect(() => {
+    updateLevelRequests();
+  }, [currentLevel]);
 
-    const constructChallengeLevel = (): void => {
-        let cumulativeRequests: ISentenceParts[] = [];
+  useEffect(() => {
+    determineNextCard();
+  }, [currentDeck]);
 
-        for (let i = CHALLENGE_LEVEL_MULTIPLE; i > LEVEL_MIN; i--) {
-            const levelToAddIdx: number = currentLevel - i;
-            const newRequests: ISentenceParts[] = levels[levelToAddIdx] ?? [];
-            cumulativeRequests = [...cumulativeRequests, ...newRequests];
-        }
+  useEffect(() => {
+    const shouldDecrementStarsForBubbleClicks = speechCount === 3 && isChallengeLevel && gameStars > 0;
 
-        setRequests(cumulativeRequests);
-    };
+    if (shouldDecrementStarsForBubbleClicks) {
+      updateStars(setChallengeHelpClicks);
+    }
+  }, [speechCount]);
 
-    // ??
-    const updateLevelRequests = (): void => {
-        if (isChallengeLevel) {
-            constructChallengeLevel();
-        } else {
-            setRequests(currSentenceParts);
-        }
-    };
+  useEffect(() => {
+    endCurrentGamePlay();
+  }, [isClosersOpen]);
 
-    // useEffect(() => {
-    //     setCurrentGameDeck();
-    // }, []);
-
-    // ?? TODO: Look  at me later
-    useEffect(() => {
-        updateLevelRequests();
-    }, [currentLevel]);
-
-    useEffect(() => {
-        determineNextCard();
-    }, [currentDeck]);
-
-    useEffect(() => {
-        const shouldDecrementStarsForBubbleClicks = speechCount === 3 && isChallengeLevel && gameStars > 0;
-
-        if (shouldDecrementStarsForBubbleClicks) {
-            updateStars(setChallengeHelpClicks);
-        }
-    }, [speechCount]);
-
-    useEffect(() => {
-        endCurrentGamePlay();
-    }, [isClosersOpen]);
-
-    return {
-        currentDeck,
-        streak,
-        speaker,
-        currCardToChoose,
-        requests,
-        requestIdx,
-        handleGameOver,
-        handleCorrectCardChoice,
-        updateStars,
-        setHelpClicks,
-        handleCardTap,
-        request,
-        isClosersOpen,
-        setIsClosersOpen,
-        speechCount,
-    };
+  return {
+    currentDeck,
+    streak,
+    speaker,
+    currCardToChoose,
+    requests,
+    requestIdx,
+    handleGameOver,
+    handleCorrectCardChoice,
+    updateStars,
+    setHelpClicks,
+    handleCardTap,
+    request,
+    isClosersOpen,
+    setIsClosersOpen,
+    speechCount,
+  };
 };
 
 export function useGameContext(): IGameContext {
-    return useContext(GameContext);
+  return useContext(GameContext);
 }
 
 export function ProvideGameContext({ children }): ReactElement {
-    const contextValue: IGameContext = useProvideGame();
-    return <GameContext.Provider value={contextValue}>{children}</GameContext.Provider>;
+  const contextValue: IGameContext = useProvideGame();
+  return <GameContext.Provider value={contextValue}>{children}</GameContext.Provider>;
 }

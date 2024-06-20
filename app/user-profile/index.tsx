@@ -22,89 +22,84 @@ import { centered } from '@/styles/styles';
 import { Language } from '@/ts/enums/Language';
 
 const defaultTempUserProfile: Partial<IUserProfile> = {
-    userGender: defaultUserProfile.userGender,
-    languageToLearn: defaultUserProfile.languageToLearn,
+  userGender: defaultUserProfile.userGender,
+  languageToLearn: defaultUserProfile.languageToLearn,
 };
 
 const UserProfileScreen = (): ReactElement => {
-    const { t } = useTranslations();
-    const router = useRouter();
-    const { updateUserProfile, resetLevelOptions, userProfile } = useAppContext();
+  const { t } = useTranslations();
+  const router = useRouter();
+  const { updateUserProfile, resetLevelOptions, userProfile } = useAppContext();
 
-    const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
-    const [tempUserProfile, setTempUserProfile] = useState<Partial<IUserProfile>>(defaultTempUserProfile);
+  const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
+  const [tempUserProfile, setTempUserProfile] = useState<Partial<IUserProfile>>(defaultTempUserProfile);
 
-    const fontSizeAdj = [Language.Italian, Language.French].includes(userProfile.userLanguage) ? -5 : 0;
-    const isUserFemale: boolean = tempUserProfile.userGender === Gender.Female;
-    const scrollOptions: Array<LanguageLearningOptionsType | string> = LanguageLearningScrollOptions.map(
-        (lang: LanguageLearningOptionsType | string) =>
-            lang !== CHOOSE_OPTION_TRANSLATION_KEY ? languageLearningNamesMap[lang] : t('choose'),
-    );
+  const fontSizeAdj = [Language.Italian, Language.French].includes(userProfile.userLanguage) ? -5 : 0;
+  const isUserFemale: boolean = tempUserProfile.userGender === Gender.Female;
+  const scrollOptions: Array<LanguageLearningOptionsType | string> = LanguageLearningScrollOptions.map((lang: LanguageLearningOptionsType | string) =>
+    lang !== CHOOSE_OPTION_TRANSLATION_KEY ? languageLearningNamesMap[lang] : t('choose'),
+  );
 
-    const handleSelectGender = (gender: Gender): void => {
-        if (gender !== tempUserProfile?.userGender) {
-            setTempUserProfile({ ...tempUserProfile, userGender: gender });
-        }
-    };
+  const handleSelectGender = (gender: Gender): void => {
+    if (gender !== tempUserProfile?.userGender) {
+      setTempUserProfile({ ...tempUserProfile, userGender: gender });
+    }
+  };
 
-    const handleSaveProfile = (): void => {
-        if (!tempUserProfile?.languageToLearn) {
-            return; // TODO: also create an alert?
-        }
-        updateUserProfile(tempUserProfile);
-        resetLevelOptions();
-        router.replace(ScreenName.LevelSelect);
-    };
+  const handleSaveProfile = (): void => {
+    if (!tempUserProfile?.languageToLearn) {
+      return; // TODO: also create an alert?
+    }
 
-    const resetToStartScreen = (): void => {
-        router.replace(ScreenName.Start);
-    };
+    updateUserProfile(tempUserProfile);
+    resetLevelOptions();
+    router.replace(ScreenName.LevelSelect);
+  };
 
-    const handleLanguageToLearnUpdate = (item: LanguageLearningOptionsType | string): void => {
-        const langKey: LanguageLearningOptionsType | typeof CHOOSE_OPTION_TRANSLATION_KEY | undefined = getKeyByValue(
-            languageLearningNamesMap,
-            item,
-        );
-        const newLangToLearn: LanguageLearningOptionsType | null = !langKey || langKey === CHOOSE_OPTION_TRANSLATION_KEY ? null : langKey;
+  const resetToStartScreen = (): void => {
+    router.replace(ScreenName.Start);
+  };
 
-        setTempUserProfile((prev) => ({ ...prev, languageToLearn: newLangToLearn }));
-    };
+  const handleLanguageToLearnUpdate = (item: LanguageLearningOptionsType | string): void => {
+    const langKey: LanguageLearningOptionsType | typeof CHOOSE_OPTION_TRANSLATION_KEY | undefined = getKeyByValue(languageLearningNamesMap, item);
+    const newLangToLearn: LanguageLearningOptionsType | null = !langKey || langKey === CHOOSE_OPTION_TRANSLATION_KEY ? null : langKey;
 
-    const navButtonProps = {
-        navLeft: resetToStartScreen,
-        navLeftIcon: assets.buttons.backIconDark,
-    };
+    setTempUserProfile((prev) => ({ ...prev, languageToLearn: newLangToLearn }));
+  };
 
-    return (
-        <Screen darkScreen navButtonProps={navButtonProps}>
-            <ScreenTitle title={t('user_profile')} fontSizeAdj={fontSizeAdj} />
-            <View style={s.c}>
-                <GenderModal isModalVisible={isModalVisible} setIsModalVisible={setIsModalVisible} />
-                <GenderOptions
-                    isUserFemale={isUserFemale}
-                    handleSelectGender={handleSelectGender}
-                    isModalVisible={isModalVisible}
-                    setIsModalVisible={setIsModalVisible}
-                />
-                <HorizontalSelector labelKey={'learning'} scrollOptions={scrollOptions} update={handleLanguageToLearnUpdate} />
-                <View style={s.save_container}>
-                    {tempUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} textKey={'save'} />}
-                </View>
-            </View>
-        </Screen>
-    );
+  const navButtonProps = {
+    navLeft: resetToStartScreen,
+    navLeftIcon: assets.buttons.backIconDark,
+  };
+
+  return (
+    <Screen darkScreen navButtonProps={navButtonProps}>
+      <ScreenTitle title={t('user_profile')} fontSizeAdj={fontSizeAdj} />
+      <View style={s.c}>
+        <GenderModal isModalVisible={isModalVisible} setIsModalVisible={setIsModalVisible} />
+        <GenderOptions
+          isUserFemale={isUserFemale}
+          handleSelectGender={handleSelectGender}
+          isModalVisible={isModalVisible}
+          setIsModalVisible={setIsModalVisible}
+        />
+        <HorizontalSelector labelKey={'learning'} scrollOptions={scrollOptions} update={handleLanguageToLearnUpdate} />
+        <View style={s.save_container}>{tempUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} textKey={'save'} />}</View>
+      </View>
+    </Screen>
+  );
 };
 
 export default UserProfileScreen;
 
 const s = StyleSheet.create({
-    c: {
-        alignItems: 'center',
-        flex: 1,
-        justifyContent: 'space-evenly',
-    },
-    save_container: {
-        ...centered,
-        height: getResponsiveHeight(25),
-    },
+  c: {
+    alignItems: 'center',
+    flex: 1,
+    justifyContent: 'space-evenly',
+  },
+  save_container: {
+    ...centered,
+    height: getResponsiveHeight(25),
+  },
 });

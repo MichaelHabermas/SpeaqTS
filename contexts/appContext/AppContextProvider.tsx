@@ -4,7 +4,6 @@ import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';
 import { type IAppContext } from './IAppContext';
 import { memory_levels } from '@/data/memory_levels';
-import { Language } from '@/ts/enums/Language';
 import { defaultGameLevels, type GamesLevels, type IGameLevel, type Stars } from '@/ts/interfaces/IGameLevel';
 import { type IGameSettings } from '@/ts/interfaces/IGameSettings';
 import { IUserProfile } from '@/ts/interfaces/IUserProfile';
@@ -25,7 +24,6 @@ const useProvideApp = (): IAppContext => {
   const { currentGame, currentLevel, currentDeckName } = gameSettings;
   const { languageToLearn } = userProfile;
 
-  const currLearningLanguage: Language = languageToLearn ?? Language.English;
   const isProfileCreated: boolean = !!languageToLearn;
   const currLvl: number = currentLevel ?? LEVEL_MIN;
   const levelOptions: IGameLevel[] = gameLevelOptions[currentGame][currentDeckName ?? Deck.Numbers1];
@@ -117,12 +115,14 @@ const useProvideApp = (): IAppContext => {
     setLevelOptions(newLevelOptions);
   };
 
+  // TODO: FIX ME levelOptions
   const getCurrentGameStars = (): Stars => levelOptions.find(({ level }) => Number(level) === currentLevel)?.stars ?? 0;
 
-  // Fix me re above
+  // TODO: FIX ME levelOptions
   // Also, across decks and games?
   const getCurrentTotalStars = (): number => levelOptions.reduce((acc, currLvl) => (currLvl.unlocked ? acc + currLvl.stars : 0), 0);
 
+  // TODO: FIX ME levelOptions
   /** For testing purposes */
   const unlockAllLevelOptions = (): void => {
     const newLevelOptions: IGameLevel[] = levelOptions.map((option) => ({ ...option, unlocked: true }));
@@ -153,7 +153,6 @@ const useProvideApp = (): IAppContext => {
     gameOptions,
     levelOptions,
     updateGameSettings,
-    currLearningLanguage,
     unlockAllLevelOptions,
     updateLevel,
     getCurrentTotalStars,

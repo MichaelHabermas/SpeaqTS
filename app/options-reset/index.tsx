@@ -22,86 +22,80 @@ import { defaultTheme } from '@/styles/themes';
 const { color, font } = defaultTheme;
 
 const OptionsResetScreen = (): ReactElement => {
-    const { t } = useTranslations();
-    const router = useRouter();
+  const { t } = useTranslations();
+  const router = useRouter();
 
-    const { resetProfile, userProfile, updateUserProfile } = useAppContext();
-    const { userLanguage } = userProfile;
+  const { resetProfile, userProfile, updateUserProfile } = useAppContext();
+  const { userLanguage } = userProfile;
 
-    const fontSizeAdj = userLanguage === Language.English ? -2 : 0
-    const scrollOptions: string[] = appLanguageOptions.map((lang: Language | string) => appLanguageNamesMap[lang]);
-    const initialItem: string | undefined = scrollOptions.find(
-        (scrollOption) => scrollOption === appLanguageNamesMap[userLanguage],
-    );
+  const fontSizeAdj = userLanguage === Language.English ? -2 : 0;
+  const scrollOptions: string[] = appLanguageOptions.map((lang: Language | string) => appLanguageNamesMap[lang]);
+  const initialItem: string | undefined = scrollOptions.find((scrollOption) => scrollOption === appLanguageNamesMap[userLanguage]);
 
-    const handleReset = (): void => {
-        resetProfile();
-        router.replace(ScreenName.Start);
-    };
+  const handleReset = (): void => {
+    resetProfile();
+    router.replace(ScreenName.Start);
+  };
 
-    const handleUpdate = throttle((item: string): void => {
-        const newUserLang: Language | typeof CHOOSE_OPTION_TRANSLATION_KEY | undefined = getKeyByValue(appLanguageNamesMap, item);
+  const handleUpdate = throttle((item: string): void => {
+    const newUserLang: Language | typeof CHOOSE_OPTION_TRANSLATION_KEY | undefined = getKeyByValue(appLanguageNamesMap, item);
 
-        if (!newUserLang || newUserLang === CHOOSE_OPTION_TRANSLATION_KEY) {
-            return;
-        }
-        updateUserProfile({ userLanguage: newUserLang });
-    }, 200);
+    if (!newUserLang || newUserLang === CHOOSE_OPTION_TRANSLATION_KEY) {
+      return;
+    }
 
-    const navButtonProps = {
-        navLeft: (): void => router.replace(ScreenName.Start),
-        navLeftIcon: assets.buttons.backIconDark,
-    };
+    updateUserProfile({ userLanguage: newUserLang });
+  }, 200);
 
-    // TODO: Add a confirmation modal for the reset button
-    return (
-        <Screen darkScreen navButtonProps={navButtonProps}>
-            <ScreenTitle title={t('options.options')} fontSizeAdj={fontSizeAdj} />
+  const navButtonProps = {
+    navLeft: (): void => router.replace(ScreenName.Start),
+    navLeftIcon: assets.buttons.backIconDark,
+  };
 
-            <View style={s.screen_container}>
-                <HorizontalSelector
-                    labelKey={'user_language'}
-                    scrollOptions={scrollOptions}
-                    update={handleUpdate}
-                    initialItem={initialItem}
-                />
-                <View style={s.reset}>
-                    <AppText style={s.message} fontSize={getTabletResize(font.XL, font.M)}>
-                        {t('options.reset_profile')}
-                    </AppText>
+  // TODO: Add a confirmation modal for the reset button
+  return (
+    <Screen darkScreen navButtonProps={navButtonProps}>
+      <ScreenTitle title={t('options.options')} fontSizeAdj={fontSizeAdj} />
 
-                    <AppText style={s.sub_message} fontSize={null}>
-                        {t('options.reset_profile_warning')}
-                    </AppText>
+      <View style={s.screen_container}>
+        <HorizontalSelector labelKey={'user_language'} scrollOptions={scrollOptions} update={handleUpdate} initialItem={initialItem} />
+        <View style={s.reset}>
+          <AppText style={s.message} fontSize={getTabletResize(font.XL, font.M)}>
+            {t('options.reset_profile')}
+          </AppText>
 
-                    <OptionsButton onPress={handleReset} style={s.button_text} textKey={'reset'} />
-                </View>
-            </View>
-        </Screen>
-    );
+          <AppText style={s.sub_message} fontSize={null}>
+            {t('options.reset_profile_warning')}
+          </AppText>
+
+          <OptionsButton onPress={handleReset} style={s.button_text} textKey={'reset'} />
+        </View>
+      </View>
+    </Screen>
+  );
 };
 
 export default OptionsResetScreen;
 
 const s = StyleSheet.create({
-    button_text: {
-        ...centered,
-        ...removedTextShadow,
-        color: color.light_blue,
-    },
-    message: {
-        color: color.white,
-    },
-    reset: {
-        alignItems: 'center',
-        gap: getResponsiveWidth(5),
-    },
-    screen_container: {
-        height: '80%',
-        justifyContent: 'space-evenly',
-    },
-    sub_message: {
-        color: color.gold,
-        width: '90%',
-    },
+  button_text: {
+    ...centered,
+    ...removedTextShadow,
+    color: color.light_blue,
+  },
+  message: {
+    color: color.white,
+  },
+  reset: {
+    alignItems: 'center',
+    gap: getResponsiveWidth(5),
+  },
+  screen_container: {
+    height: '80%',
+    justifyContent: 'space-evenly',
+  },
+  sub_message: {
+    color: color.gold,
+    width: '90%',
+  },
 });

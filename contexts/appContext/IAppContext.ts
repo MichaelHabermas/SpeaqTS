@@ -12,7 +12,6 @@ export interface IAppContext extends Omit<IAppData, 'gameLevelOptions'> {
   levelOptions: IGameLevel[];
   updateGameSettings: (newSettings: Partial<IGameSettings>) => void;
   updateUserProfile: (profileUpdate: Partial<IUserProfile>) => void;
-  currLearningLanguage: Language;
   /** For testing purposes */
   unlockAllLevelOptions: () => void;
   updateLevel: (stars: Stars) => void;
