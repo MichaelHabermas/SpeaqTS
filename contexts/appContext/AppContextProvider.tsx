@@ -4,7 +4,7 @@ import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';
 import { type IAppContext } from './IAppContext';
 import { memory_levels } from '@/data/memory_levels';
-import { defaultGameLevels, type GamesLevels, type IGameLevel, type Stars } from '@/ts/interfaces/IGameLevel';
+import { DeckLevels, defaultGameLevels, type GamesLevels, type IGameLevel, type Stars } from '@/ts/interfaces/IGameLevel';
 import { type IGameSettings } from '@/ts/interfaces/IGameSettings';
 import { IUserProfile } from '@/ts/interfaces/IUserProfile';
 import { Levels } from '@/ts/types';
@@ -14,6 +14,9 @@ import { LEVEL_MIN } from '@/utils/constants';
 import { go_fish_levels } from '@/data/go_fish_levels';
 import { Game } from '@/ts/enums/Game';
 import { Deck } from '@/ts/enums/Deck';
+import { initialLockedDecks } from '@/utils/createDeckOptions';
+import { cloneDeep } from 'lodash';
+import { IGameOption } from '@/ts/interfaces/IGameOption';
 
 const AppContext = createContext<IAppContext>({} as IAppContext);
 
@@ -23,12 +26,17 @@ const useProvideApp = (): IAppContext => {
   const { userProfile, gameSettings, deckOptions, gameOptions, gameLevelOptions, levels } = appData;
   const { currentGame, currentLevel, currentDeckName } = gameSettings;
   const { languageToLearn } = userProfile;
+  const { Numbers1, Numbers2, Numbers3, Feelings1, Animals1, Food1, Prepositions1, ShapesAndColors1 } = Deck;
+  const { FullDataReset, SetAppData, ResetLevels, UpdateGameSettings, UpdateUserProfile, UpdateLevelOptions, SetLevelOptions, UpdateDeckOptions } =
+    AppDataActionType;
 
   const isProfileCreated: boolean = !!languageToLearn;
   const currLvl: number = currentLevel ?? LEVEL_MIN;
-  const levelOptions: IGameLevel[] = gameLevelOptions[currentGame][currentDeckName ?? Deck.Numbers1];
-
-  const { FullDataReset, SetAppData, ResetLevels, UpdateGameSettings, UpdateUserProfile, UpdateLevelOptions, SetLevelOptions } = AppDataActionType;
+  const deckLevels: DeckLevels = gameLevelOptions[currentGame];
+  const levelOptions: IGameLevel[] = deckLevels[currentDeckName ?? Numbers1];
+  const deckUnlockProgression: Deck[] = [Numbers1, Feelings1, Animals1, Food1, Numbers2, Numbers3, Prepositions1, ShapesAndColors1];
+  const unlockedDecks: Deck[] = deckOptions.filter(({ unlocked }) => unlocked).map(({ name }) => name);
+  const edgeDeck: Deck | null = unlockedDecks.length ? unlockedDecks[unlockedDecks.length - 1] : null;
 
   const resetProfile = (): void => appDataDispatch({ type: FullDataReset });
 
@@ -39,6 +47,8 @@ const useProvideApp = (): IAppContext => {
   const updateGameSettings = (newSettings: Partial<IGameSettings>): void => appDataDispatch({ type: UpdateGameSettings, payload: newSettings });
 
   const updateUserProfile = (profileUpdate: Partial<IUserProfile>): void => appDataDispatch({ type: UpdateUserProfile, payload: profileUpdate });
+
+  const updateDeckOptions = (decksUpdate: IGameOption<Deck>[]): void => appDataDispatch({ type: UpdateDeckOptions, payload: decksUpdate });
 
   /** Updates levels of current game and deck */
   const updateLevelOptions = (updatedLevels: IGameLevel[]): void => appDataDispatch({ type: UpdateLevelOptions, payload: updatedLevels });
@@ -62,7 +72,6 @@ const useProvideApp = (): IAppContext => {
     updateLevelOptions(levelOptionsUpdate);
   };
 
-  /** this is me **/
   const incrementGameLevel = (): void => {
     if (!currentLevel) {
       throw new Error('Cannot increment game level: Game level is not set');
@@ -73,6 +82,7 @@ const useProvideApp = (): IAppContext => {
   const handleLevelOnDeckChange = (): void => {
     let newCurrentLevel = 1;
     const firstLockedLevel = levelOptions.find((level) => !level.unlocked);
+
     if (firstLockedLevel) {
       newCurrentLevel = Number(firstLockedLevel.level) - 1;
     }
@@ -80,7 +90,31 @@ const useProvideApp = (): IAppContext => {
     updateGameSettings({ currentLevel: newCurrentLevel });
   };
 
-  const createOption = (level: string): IGameLevel => ({ level, unlocked: Number(level) === 1, stars: 0 });
+  const unlockNextDeck = (): void => {
+    const newDeckOptions: IGameOption<Deck>[] = cloneDeep(deckOptions);
+    let hasDeckUnlocked = false;
+
+    deckUnlockProgression.forEach((deck) => {
+      if (deck !== Feelings1 && !hasDeckUnlocked) {
+        const currDeckOption = newDeckOptions.find(({ name }) => name === deck);
+
+        if (currDeckOption && !currDeckOption.unlocked) {
+          hasDeckUnlocked = true;
+          currDeckOption.unlocked = true;
+        }
+      }
+    });
+
+    updateDeckOptions(newDeckOptions);
+  };
+
+  const createOption = (level: string, deck: Deck): IGameLevel => {
+    const isInitialUnlocked = !initialLockedDecks.includes(deck);
+    const numLvl = Number(level);
+    const unlocked = isInitialUnlocked ? numLvl === 1 : numLvl <= 6;
+
+    return { level, unlocked, stars: 0 };
+  };
 
   const createDefaultLevelOptions = (): GamesLevels => {
     if (!languageToLearn) {
@@ -99,8 +133,8 @@ const useProvideApp = (): IAppContext => {
       const currMemoryOptions: IGameLevel[] = [];
       const currGoFishOptions: IGameLevel[] = [];
 
-      memoryOptionsArray.forEach((level) => currMemoryOptions.push(createOption(level)));
-      goFishOptionsArray.forEach((level) => currGoFishOptions.push(createOption(level)));
+      memoryOptionsArray.forEach((level) => currMemoryOptions.push(createOption(level, deck)));
+      goFishOptionsArray.forEach((level) => currGoFishOptions.push(createOption(level, deck)));
 
       newGameLevels[Game.MatchAndMemory][deck] = currMemoryOptions;
       newGameLevels[Game.GoFish][deck] = currGoFishOptions;
@@ -117,13 +151,41 @@ const useProvideApp = (): IAppContext => {
 
   const getCurrentLevelStars = (): Stars => levelOptions.find(({ level }) => Number(level) === currentLevel)?.stars ?? 0;
 
-  // TODO: FIX ME levelOptions
-  // Also, across decks and games?
-  const getCurrentTotalStars = (): number => levelOptions.reduce((acc, currLvl) => (currLvl.unlocked ? acc + currLvl.stars : 0), 0);
+  const getCurrentGameDeckTotalStars = (lvlOptions: IGameLevel[]): number =>
+    lvlOptions.reduce((acc, currLvl) => (currLvl.unlocked ? acc + currLvl.stars : 0), 0);
+
+  // not yet used
+  const getCurrentGameTotalStars = (game: Game): number => {
+    let totalStars = 0;
+    const decks = Object.values(Deck);
+
+    decks.forEach((deck) => {
+      totalStars += getCurrentGameDeckTotalStars(gameLevelOptions[game][deck]);
+    });
+
+    return totalStars;
+  };
+
+  // not yet used
+  const getCurrentTotalStars = (): number => {
+    let totalStars = 0;
+    const games = Object.values(Game);
+
+    games.forEach((game) => {
+      totalStars += getCurrentGameTotalStars(game);
+    });
+
+    return totalStars;
+  };
 
   // TODO: FIX ME levelOptions, across decks and games
   /** For testing purposes */
   const unlockAllLevelOptions = (): void => {
+    // const decks = Object.values(Deck);
+    // const games = Object.values(Game);
+
+    // const newGameLevels: GamesLevels = games
+
     const newLevelOptions: IGameLevel[] = levelOptions.map((option) => ({ ...option, unlocked: true }));
     updateLevelOptions(newLevelOptions);
   };
@@ -138,6 +200,13 @@ const useProvideApp = (): IAppContext => {
 
     handleLevelOnDeckChange();
   }, [currentDeckName]);
+
+  /** Deck unlock mechanism. TODO: Verify functionality */
+  useEffect(() => {
+    if (currentDeckName === edgeDeck && getCurrentGameDeckTotalStars(levelOptions) >= levelOptions.length * 3 * 0.7) {
+      unlockNextDeck();
+    }
+  }, [getCurrentGameDeckTotalStars(levelOptions)]);
 
   return {
     levels,
@@ -154,7 +223,7 @@ const useProvideApp = (): IAppContext => {
     updateGameSettings,
     unlockAllLevelOptions,
     updateLevel,
-    getCurrentTotalStars,
+    getCurrentGameDeckTotalStars,
     getCurrentLevelStars,
   };
 };

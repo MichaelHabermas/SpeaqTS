@@ -1,56 +1,65 @@
-import { IAppData } from './appDataReducer';
-import { GamesLevels, IGameLevel } from '@/ts/interfaces/IGameLevel';
-import { IGameSettings } from '@/ts/interfaces/IGameSettings';
-import { IUserProfile } from '@/ts/interfaces/IUserProfile';
+import { type Deck } from '@/ts/enums/Deck';
+import { type IAppData } from './appDataReducer';
+import { type GamesLevels, type IGameLevel } from '@/ts/interfaces/IGameLevel';
+import { type IGameOption } from '@/ts/interfaces/IGameOption';
+import { type IGameSettings } from '@/ts/interfaces/IGameSettings';
+import { type IUserProfile } from '@/ts/interfaces/IUserProfile';
 
 export enum AppDataActionType {
-    SetAppData = 'SET_APP_DATA',
-    UpdateGameSettings = 'UPDATE_GAME_SETTINGS',
-    FullDataReset = 'FULL_DATA_RESET',
-    ResetLevels = 'RESET_LEVELS',
-    UpdateLevelOptions = 'UPDATE_LEVEL_OPTIONS',
-    SetLevelOptions = 'SET_LEVEL_OPTIONS',
-    UpdateUserProfile = 'UPDATE_USER_PROFILE',
+  SetAppData = 'SET_APP_DATA',
+  UpdateGameSettings = 'UPDATE_GAME_SETTINGS',
+  FullDataReset = 'FULL_DATA_RESET',
+  ResetLevels = 'RESET_LEVELS',
+  UpdateLevelOptions = 'UPDATE_LEVEL_OPTIONS',
+  SetLevelOptions = 'SET_LEVEL_OPTIONS',
+  UpdateUserProfile = 'UPDATE_USER_PROFILE',
+  UpdateDeckOptions = 'UPDATE_DECK_OPTIONS',
 }
 
 interface IFullDataReset {
-    type: AppDataActionType.FullDataReset;
+  type: AppDataActionType.FullDataReset;
 }
 
 interface ISetAppData {
-    type: AppDataActionType.SetAppData;
-    payload: IAppData;
+  type: AppDataActionType.SetAppData;
+  payload: IAppData;
 }
 
 interface IUpdateUserProfile {
-    type: AppDataActionType.UpdateUserProfile;
-    payload: Partial<IUserProfile>;
+  type: AppDataActionType.UpdateUserProfile;
+  payload: Partial<IUserProfile>;
 }
 
 interface IUpdateGameSettings {
-    type: AppDataActionType.UpdateGameSettings;
-    payload: Partial<IGameSettings>;
+  type: AppDataActionType.UpdateGameSettings;
+  payload: Partial<IGameSettings>;
+}
+
+interface IUpdateDeckOptions {
+  type: AppDataActionType.UpdateDeckOptions;
+  payload: IGameOption<Deck>[];
 }
 
 interface IResetLevels {
-    type: AppDataActionType.ResetLevels;
+  type: AppDataActionType.ResetLevels;
 }
 
 interface IUpdateLevelOptions {
-    type: AppDataActionType.UpdateLevelOptions;
-    payload: IGameLevel[];
+  type: AppDataActionType.UpdateLevelOptions;
+  payload: IGameLevel[];
 }
 
 interface ISetLevelOptions {
-    type: AppDataActionType.SetLevelOptions;
-    payload: GamesLevels;
+  type: AppDataActionType.SetLevelOptions;
+  payload: GamesLevels;
 }
 
 export type AppDataAction =
-    | ISetAppData
-    | IUpdateGameSettings
-    | ISetLevelOptions
-    | IUpdateUserProfile
-    | IUpdateLevelOptions
-    | IFullDataReset
-    | IResetLevels;
+  | ISetAppData
+  | IUpdateGameSettings
+  | ISetLevelOptions
+  | IUpdateUserProfile
+  | IUpdateLevelOptions
+  | IFullDataReset
+  | IResetLevels
+  | IUpdateDeckOptions;

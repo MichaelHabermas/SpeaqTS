@@ -38,6 +38,9 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
     case AppDataActionType.UpdateUserProfile: {
       return { ...state, userProfile: { ...state.userProfile, ...action.payload } };
     }
+    case AppDataActionType.UpdateDeckOptions: {
+      return { ...state, deckOptions: action.payload };
+    }
     case AppDataActionType.UpdateGameSettings: {
       return { ...state, gameSettings: { ...state.gameSettings, ...action.payload } };
     }

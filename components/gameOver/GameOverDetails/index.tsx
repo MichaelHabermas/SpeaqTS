@@ -15,10 +15,10 @@ interface IGameOverDetailsProps {
 
 export const GameOverDetails = ({ currDeckText, nextLevelText }: IGameOverDetailsProps): ReactElement => {
   const { t } = useTranslations();
-  const { getCurrentTotalStars, getCurrentLevelStars } = useAppContext();
+  const { getCurrentGameDeckTotalStars, getCurrentLevelStars, levelOptions } = useAppContext();
 
   const fontSize = getTabletResize(font.XL, font.L);
-  const currentStars = `${t('current_stars')}: ${getCurrentTotalStars() + getCurrentLevelStars()}`;
+  const currentStars = `${t('current_stars')}: ${getCurrentGameDeckTotalStars(levelOptions) + getCurrentLevelStars()}`;
 
   return (
     <View style={s.c}>

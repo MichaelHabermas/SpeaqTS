@@ -15,6 +15,6 @@ export interface IAppContext extends Omit<IAppData, 'gameLevelOptions'> {
   /** For testing purposes */
   unlockAllLevelOptions: () => void;
   updateLevel: (stars: Stars) => void;
-  getCurrentTotalStars: () => number;
+  getCurrentGameDeckTotalStars: (lvlOptions: IGameLevel[]) => number;
   getCurrentLevelStars: () => Stars;
 }
