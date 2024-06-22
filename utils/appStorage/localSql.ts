@@ -1,4 +1,4 @@
-import * as SQLite from 'expo-sqlite';
+import { SQLiteRunResult, openDatabaseSync } from 'expo-sqlite';
 
 const DB_NAME = 'localSpeaqDb.db';
 const AUDIO_DB_TABLE_NAME = 'audio';
@@ -16,53 +16,37 @@ export interface IDbEntry {
   value: string;
 }
 
-const db = SQLite.openDatabaseSync(DB_NAME);
+const db = openDatabaseSync(DB_NAME);
 
 const close = (): void => db.closeSync();
 
-const createAudioTable = async (): Promise<void> => {
-  const statement = await db.prepareAsync(`CREATE TABLE IF NOT EXISTS ${AUDIO_DB_TABLE_NAME} (key TEXT UNIQUE PRIMARY KEY NOT NULL, value TEXT NOT NULL);`);
+const createAudioTable = (): Promise<void> =>
+  db
+    .execAsync(`CREATE TABLE IF NOT EXISTS ${AUDIO_DB_TABLE_NAME} (key TEXT UNIQUE PRIMARY KEY NOT NULL, value TEXT NOT NULL);`)
+    .catch((error) => console.error('Error creating Audio Table query', error));
 
-  try {
-    await statement.executeAsync();
-  } catch (error) {
-    console.error('Error creating Audio Table query', error);
-  }
-};
+const addEntry = ({ key, value }: IDbEntry): Promise<SQLiteRunResult | void> =>
+  db
+    .runAsync(`INSERT OR REPLACE INTO ${AUDIO_DB_TABLE_NAME} (key, value) VALUES (?, ?);`, key, value)
+    .catch((error) => console.error('Error adding entry', error));
 
-const addEntry = async ({ key, value }: IDbEntry): Promise<boolean> => {
-  const statement = await db.prepareAsync(`INSERT OR REPLACE INTO ${AUDIO_DB_TABLE_NAME} (key, value) VALUES ($key, $value)`);
-
-  try {
-    await statement.executeAsync({ $key: key, $value: value });
-  } catch (error) {
-    console.error('Error executing add Entry SQL query', error);
-  }
-
-  return false;
-};
-
-const removeEntry = async (key: string): Promise<void> => {
-  const statement = await db.prepareAsync(`DELETE FROM ${AUDIO_DB_TABLE_NAME} WHERE key = $key;`);
-
-  try {
-    await statement.executeAsync({ $key: key });
-  } catch (error) {
-    console.error('Error executing removeEntry SQL query', error);
-  }
-};
+const removeEntry = (key: string): Promise<SQLiteRunResult | void> =>
+  db.runAsync(`DELETE FROM ${AUDIO_DB_TABLE_NAME} WHERE key = $key;`, { $key: key }).catch((error) => console.error('Error removing entry', error));
 
 const getAudioEntry = async (key: string): Promise<IDbEntry | null> => {
   const statement = await db.prepareAsync(`SELECT * FROM ${AUDIO_DB_TABLE_NAME} WHERE key = $key;`);
+  let res: IDbEntry | null = null;
 
   try {
     let result = await statement.executeAsync<IDbEntry>({ $key: key });
-    return result.getFirstAsync() ?? null;
+    res = (await result.getFirstAsync()) ?? null;
   } catch (error) {
     console.error('Error executing Get Audio Entry SQL query', error);
+  } finally {
+    await statement.finalizeAsync();
   }
 
-  return null;
+  return res;
 };
 
 const getEntries = async (): Promise<IDbEntry[]> => db.getAllAsync<IDbEntry>(`SELECT * FROM ${AUDIO_DB_TABLE_NAME};`);
