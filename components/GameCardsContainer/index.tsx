@@ -5,28 +5,28 @@ import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
 import { cardGap } from '@/styles/styles';
 
 export const GameCardsContainer = (): ReactElement => {
-    const { currentDeck } = useGameContext();
+  const { currentDeck } = useGameContext();
 
-    return (
-        <FlatList
-            keyExtractor={({ id }): string => id}
-            data={currentDeck}
-            numColumns={3}
-            contentContainerStyle={s.contentContainerStyle}
-            columnWrapperStyle={s.columnWrapperStyle}
-            scrollEnabled={false}
-            renderItem={({ item }): ReactElement => <GameCard card={item} />}
-        />
-    );
+  return (
+    <FlatList
+      keyExtractor={({ id }): string => id}
+      data={currentDeck}
+      numColumns={3}
+      contentContainerStyle={s.contentContainerStyle}
+      columnWrapperStyle={s.columnWrapperStyle}
+      scrollEnabled={false}
+      renderItem={({ item }): ReactElement => <GameCard card={item} />}
+    />
+  );
 };
 
 const s = StyleSheet.create({
-    columnWrapperStyle: {
-        gap: cardGap,
-    },
-    contentContainerStyle: {
-        gap: cardGap,
-        height: '100%',
-        justifyContent: 'center',
-    },
+  columnWrapperStyle: {
+    gap: cardGap,
+  },
+  contentContainerStyle: {
+    gap: cardGap,
+    height: '100%',
+    justifyContent: 'center',
+  },
 });

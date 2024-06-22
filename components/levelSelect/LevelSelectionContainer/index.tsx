@@ -12,49 +12,49 @@ const CARD_WIDTH = baseUnit * 10.5;
 const ITEM_WIDTH = CARD_WIDTH + CARD_PADDING;
 
 export const LevelSelectionContainer = (): ReactElement => {
-    const { levelOptions, resetLevelOptions } = useAppContext();
+  const { levelOptions, resetLevelOptions } = useAppContext();
 
-    const numOfColumns = (): number => {
-        let columns = Math.floor(WINDOW_WIDTH / ITEM_WIDTH);
+  const numOfColumns = (): number => {
+    let columns = Math.floor(WINDOW_WIDTH / ITEM_WIDTH);
 
-        if (columns > 5) {
-            return 5;
-        } else if (columns < 3) {
-            return 3;
-        }
-        return columns;
-    };
+    if (columns > 5) {
+      return 5;
+    } else if (columns < 3) {
+      return 3;
+    }
+    return columns;
+  };
 
-    useEffect(() => {
-        if (!levelOptions.length) {
-            resetLevelOptions();
-        }
-    }, []);
+  useEffect(() => {
+    if (!levelOptions.length) {
+      resetLevelOptions();
+    }
+  }, []);
 
-    return (
-        <View style={s.c}>
-            <FlatList
-                style={s.c_list}
-                keyExtractor={(item): string => String(item.level)}
-                data={levelOptions}
-                numColumns={numOfColumns()}
-                contentContainerStyle={s.contentContainerStyle}
-                showsVerticalScrollIndicator={false}
-                renderItem={({ item }): ReactElement => <LevelOption levelOption={item} />}
-            />
-        </View>
-    );
+  return (
+    <View style={s.c}>
+      <FlatList
+        style={s.c_list}
+        keyExtractor={(item): string => String(item.level)}
+        data={levelOptions}
+        numColumns={numOfColumns()}
+        contentContainerStyle={s.contentContainerStyle}
+        showsVerticalScrollIndicator={false}
+        renderItem={({ item }): ReactElement => <LevelOption levelOption={item} />}
+      />
+    </View>
+  );
 };
 
 const s = StyleSheet.create({
-    c: {
-        ...selectionContainer,
-    },
-    c_list: {
-        // paddingTop: baseUnit * 12,
-    },
-    contentContainerStyle: {
-        gap: optionsGap,
-        width: '100%',
-    },
+  c: {
+    ...selectionContainer,
+  },
+  c_list: {
+    // paddingTop: baseUnit * 12,
+  },
+  contentContainerStyle: {
+    gap: optionsGap,
+    width: '100%',
+  },
 });

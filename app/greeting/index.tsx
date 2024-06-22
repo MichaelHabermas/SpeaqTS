@@ -12,50 +12,50 @@ import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 import { getResponsiveHeight } from '@/utils/responsive';
 
 const Greeting = (): ReactElement => {
-    const router = useRouter();
-    const { gameSettings, userProfile } = useAppContext();
-    const { isAudioCleared } = useAudioContext();
+  const router = useRouter();
+  const { gameSettings, userProfile } = useAppContext();
+  const { isAudioCleared } = useAudioContext();
 
-    const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
-    const [canProgress, setCanProgress] = useState<boolean>(false);
-    const [bubbleChars] = useState<ICommencementChars>(createIncidentalBubbleChars(userProfile, gameSettings.currentLevel, openers));
+  const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
+  const [canProgress, setCanProgress] = useState<boolean>(false);
+  const [bubbleChars] = useState<ICommencementChars>(createIncidentalBubbleChars(userProfile, gameSettings.currentLevel, openers));
 
-    const progressToGamePlay = (): void => {
-        // <Button onPress={progressToGamePlay} title='go' />
-        setTimeout(() => router.replace(ScreenName.GamePlay), 1000);
-    };
+  const progressToGamePlay = (): void => {
+    // <Button onPress={progressToGamePlay} title='go' />
+    setTimeout(() => router.replace(ScreenName.GamePlay), 1000);
+  };
 
-    useEffect(() => {
-        // TODO: not bad, can do better. Maybe gather into a hook
-        setTimeout(() => setShowSecondBubble(true), 3000);
-    }, []);
+  useEffect(() => {
+    // TODO: not bad, can do better. Maybe gather into a hook
+    setTimeout(() => setShowSecondBubble(true), 3000);
+  }, []);
 
-    useEffect(() => {
-        setCanProgress(true);
-    }, [showSecondBubble]);
+  useEffect(() => {
+    setCanProgress(true);
+  }, [showSecondBubble]);
 
-    useEffect(() => {
-        if (isAudioCleared && canProgress) {
-            progressToGamePlay();
-        }
-    }, [canProgress, isAudioCleared]);
+  useEffect(() => {
+    if (isAudioCleared && canProgress) {
+      progressToGamePlay();
+    }
+  }, [canProgress, isAudioCleared]);
 
-    return (
-        <Screen navButtonProps={{}}>
-            <View style={s.bubbles_container}>
-                <CommencementBubble bubbleChar={bubbleChars.first} />
-                {showSecondBubble && <CommencementBubble bubbleChar={bubbleChars.second} isReversed />}
-            </View>
-        </Screen>
-    );
+  return (
+    <Screen navButtonProps={{}}>
+      <View style={s.bubbles_container}>
+        <CommencementBubble bubbleChar={bubbleChars.first} />
+        {showSecondBubble && <CommencementBubble bubbleChar={bubbleChars.second} isReversed />}
+      </View>
+    </Screen>
+  );
 };
 
 export default Greeting;
 
 const s = StyleSheet.create({
-    bubbles_container: {
-        alignItems: 'center',
-        height: getResponsiveHeight(80),
-        justifyContent: 'space-evenly',
-    },
+  bubbles_container: {
+    alignItems: 'center',
+    height: getResponsiveHeight(80),
+    justifyContent: 'space-evenly',
+  },
 });

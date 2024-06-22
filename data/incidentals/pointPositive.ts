@@ -4,108 +4,108 @@ import { Language } from '@/ts/enums/Language';
 import { TimeOfDay } from '@/utils/getTimeOfDay';
 
 const GENERAL_POINT_POSITIVE: GeneralIncidentals = {
-    '1': {
-        [Language.English]: [],
-        [Language.Spanish]: [],
-        [Language.French]: [],
-        [Language.Italian]: [],
-        [Language.German]: [],
-        [Language.Russian]: [],
-    },
-    '2': {
-        [Language.English]: [],
-        [Language.Spanish]: [],
-        [Language.French]: [],
-        [Language.Italian]: [],
-        [Language.German]: [],
-        [Language.Russian]: [],
-    },
-    '3': {
-        [Language.English]: [],
-        [Language.Spanish]: [],
-        [Language.French]: [],
-        [Language.Italian]: [],
-        [Language.German]: [],
-        [Language.Russian]: [],
-    },
-    '4': {
-        [Language.English]: [],
-        [Language.Spanish]: [],
-        [Language.French]: [],
-        [Language.Italian]: [],
-        [Language.German]: [],
-        [Language.Russian]: [],
-    },
+  '1': {
+    [Language.English]: [],
+    [Language.Spanish]: [],
+    [Language.French]: [],
+    [Language.Italian]: [],
+    [Language.German]: [],
+    [Language.Russian]: [],
+  },
+  '2': {
+    [Language.English]: [],
+    [Language.Spanish]: [],
+    [Language.French]: [],
+    [Language.Italian]: [],
+    [Language.German]: [],
+    [Language.Russian]: [],
+  },
+  '3': {
+    [Language.English]: [],
+    [Language.Spanish]: [],
+    [Language.French]: [],
+    [Language.Italian]: [],
+    [Language.German]: [],
+    [Language.Russian]: [],
+  },
+  '4': {
+    [Language.English]: [],
+    [Language.Spanish]: [],
+    [Language.French]: [],
+    [Language.Italian]: [],
+    [Language.German]: [],
+    [Language.Russian]: [],
+  },
 } as const;
 
 const GENDERED_POINT_POSITIVE: GenderedIncidentals = {
-    [GenderTarget.User]: {
-        [Gender.Female]: {
-            [Language.English]: [],
-            [Language.Spanish]: [],
-            [Language.French]: [],
-            [Language.Italian]: [],
-            [Language.German]: [],
-            [Language.Russian]: [],
-        },
-        [Gender.Male]: {
-            [Language.English]: [],
-            [Language.Spanish]: [],
-            [Language.French]: [],
-            [Language.Italian]: [],
-            [Language.German]: [],
-            [Language.Russian]: [],
-        },
+  [GenderTarget.User]: {
+    [Gender.Female]: {
+      [Language.English]: [],
+      [Language.Spanish]: [],
+      [Language.French]: [],
+      [Language.Italian]: [],
+      [Language.German]: [],
+      [Language.Russian]: [],
     },
-    [GenderTarget.Self]: {
-        [Gender.Female]: {
-            [Language.English]: [],
-            [Language.Spanish]: [],
-            [Language.French]: [],
-            [Language.Italian]: [],
-            [Language.German]: [],
-            [Language.Russian]: [],
-        },
-        [Gender.Male]: {
-            [Language.English]: [],
-            [Language.Spanish]: [],
-            [Language.French]: [],
-            [Language.Italian]: [],
-            [Language.German]: [],
-            [Language.Russian]: [],
-        },
+    [Gender.Male]: {
+      [Language.English]: [],
+      [Language.Spanish]: [],
+      [Language.French]: [],
+      [Language.Italian]: [],
+      [Language.German]: [],
+      [Language.Russian]: [],
     },
+  },
+  [GenderTarget.Self]: {
+    [Gender.Female]: {
+      [Language.English]: [],
+      [Language.Spanish]: [],
+      [Language.French]: [],
+      [Language.Italian]: [],
+      [Language.German]: [],
+      [Language.Russian]: [],
+    },
+    [Gender.Male]: {
+      [Language.English]: [],
+      [Language.Spanish]: [],
+      [Language.French]: [],
+      [Language.Italian]: [],
+      [Language.German]: [],
+      [Language.Russian]: [],
+    },
+  },
 } as const;
 
 const TIME_OF_DAY_POINT_POSITIVE: TimeOfDayIncidentals = {
-    [TimeOfDay.Morning]: {
-        [Language.English]: [],
-        [Language.Spanish]: [],
-        [Language.French]: [],
-        [Language.Italian]: [],
-        [Language.German]: [],
-        [Language.Russian]: [],
-    },
-    [TimeOfDay.Day]: {
-        [Language.English]: [],
-        [Language.Spanish]: [],
-        [Language.French]: [],
-        [Language.Italian]: [],
-        [Language.German]: [],
-        [Language.Russian]: [],
-    },
-    [TimeOfDay.Evening]: {
-        [Language.English]: [],
-        [Language.Spanish]: [],
-        [Language.French]: [],
-        [Language.Italian]: [],
-        [Language.German]: [],
-        [Language.Russian]: [],
-    },
+  [TimeOfDay.Morning]: {
+    [Language.English]: [],
+    [Language.Spanish]: [],
+    [Language.French]: [],
+    [Language.Italian]: [],
+    [Language.German]: [],
+    [Language.Russian]: [],
+  },
+  [TimeOfDay.Day]: {
+    [Language.English]: [],
+    [Language.Spanish]: [],
+    [Language.French]: [],
+    [Language.Italian]: [],
+    [Language.German]: [],
+    [Language.Russian]: [],
+  },
+  [TimeOfDay.Evening]: {
+    [Language.English]: [],
+    [Language.Spanish]: [],
+    [Language.French]: [],
+    [Language.Italian]: [],
+    [Language.German]: [],
+    [Language.Russian]: [],
+  },
 } as const;
 
 export const pointPositive: IIncidentals = {
-    [IncidentalCategory.General]: GENERAL_POINT_POSITIVE,
-    [IncidentalCategory.TimeOfDay]: TIME_OF_DAY_POINT_POSITIVE,
-    [IncidentalCategory.Gender]: GENDERED_POINT_POSITIVE,
+  [IncidentalCategory.General]: GENERAL_POINT_POSITIVE,
+  [IncidentalCategory.TimeOfDay]: TIME_OF_DAY_POINT_POSITIVE,
+  [IncidentalCategory.Gender]: GENDERED_POINT_POSITIVE,
 } as const;

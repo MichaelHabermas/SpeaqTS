@@ -4,8 +4,8 @@ import { LanguageLearningOptionsType } from '@/utils/constants';
 import { TimeOfDay } from '@/utils/getTimeOfDay';
 
 export interface IJoke {
-    setup: string;
-    punchline: string;
+  setup: string;
+  punchline: string;
 }
 
 export type Jokes = Record<LanguageLearningOptionsType, IJoke[]>;
@@ -14,7 +14,7 @@ export type TimeOfDayJokes = GenericJoke<TimeOfDay>;
 export type GenderedJokes = Record<GenderTarget, GenericJoke<Gender>>;
 
 export interface IJokeCidentals {
-    [IncidentalCategory.General]: Jokes;
-    [IncidentalCategory.TimeOfDay]: TimeOfDayJokes;
-    [IncidentalCategory.Gender]: GenderedJokes;
+  [IncidentalCategory.General]: Jokes;
+  [IncidentalCategory.TimeOfDay]: TimeOfDayJokes;
+  [IncidentalCategory.Gender]: GenderedJokes;
 }

@@ -22,66 +22,66 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 const { baseUnit } = defaultTheme;
 
 const HelpScreen = (): ReactElement => {
-    const { t } = useTranslations();
-    const router = useRouter();
-    const { top } = useSafeAreaInsets();
+  const { t } = useTranslations();
+  const router = useRouter();
+  const { top } = useSafeAreaInsets();
 
-    const { gameSettings, userProfile } = useAppContext();
-    const { handlePlayAudio } = useAudioContext();
-    const { languageToLearn } = userProfile;
+  const { gameSettings, userProfile } = useAppContext();
+  const { handlePlayAudio } = useAudioContext();
+  const { languageToLearn } = userProfile;
 
-    if (!gameSettings.currentDeckName || !languageToLearn) {
-        throw new Error('Game improperly set up');
-    }
+  if (!gameSettings.currentDeckName || !languageToLearn) {
+    throw new Error('Game improperly set up');
+  }
 
-    const containerHeight = getResponsiveHeight(90) - top;
-    const currentDeck: IGameCard[] = createGameDeck(gameSettings.currentDeckName, languageToLearn);
-    // This is a ref to prevent shuffle on each card tap, but a shuffle for every time returned to screen.
-    const listData = useRef<IGameCard[]>(deckShuffle(currentDeck));
+  const containerHeight = getResponsiveHeight(90) - top;
+  const currentDeck: IGameCard[] = createGameDeck(gameSettings.currentDeckName, languageToLearn);
+  // This is a ref to prevent shuffle on each card tap, but a shuffle for every time returned to screen.
+  const listData = useRef<IGameCard[]>(deckShuffle(currentDeck));
 
-    //TODO: prevent multiple taps be same means as commencement bubbles, when fixed
-    const handlePress = throttle((item: IGameCard): void => {
-        const randomGender: Gender = getRandomArrayElement(genders);
-        const voice: PollyVoice = getPollyVoice(randomGender, languageToLearn);
-        handlePlayAudio({ sentence: item.cardText, voice });
-    }, 1000);
+  //TODO: prevent multiple taps be same means as commencement bubbles, when fixed
+  const handlePress = throttle((item: IGameCard): void => {
+    const randomGender: Gender = getRandomArrayElement(genders);
+    const voice: PollyVoice = getPollyVoice(randomGender, languageToLearn);
+    handlePlayAudio({ sentence: item.cardText, voice });
+  }, 1000);
 
-    const navButtonProps = {
-        navRight: (): void => router.back(),
-        navRightIcon: assets.buttons.cancelIconDark,
-        // navLeft: (): boolean => {} // To sentence Help screen
-        navLeftIcon: assets.buttons.helpIconDark,
-    };
+  const navButtonProps = {
+    navRight: (): void => router.back(),
+    navRightIcon: assets.buttons.cancelIconDark,
+    // navLeft: (): boolean => {} // To sentence Help screen
+    navLeftIcon: assets.buttons.helpIconDark,
+  };
 
-    return (
-        <Screen darkScreen navButtonProps={navButtonProps}>
-            <ScreenTitle title={t('help')} />
-            <View style={[s.c, { height: containerHeight }]}>
-                <FlatList
-                    data={listData.current}
-                    keyExtractor={({ id }): string => id}
-                    showsVerticalScrollIndicator={false}
-                    contentContainerStyle={s.contentContainerStyle}
-                    renderItem={({ item }): ReactElement => <HelpMenuItem card={item} onPress={handlePress} />}
-                />
-            </View>
-        </Screen>
-    );
+  return (
+    <Screen darkScreen navButtonProps={navButtonProps}>
+      <ScreenTitle title={t('help')} />
+      <View style={[s.c, { height: containerHeight }]}>
+        <FlatList
+          data={listData.current}
+          keyExtractor={({ id }): string => id}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={s.contentContainerStyle}
+          renderItem={({ item }): ReactElement => <HelpMenuItem card={item} onPress={handlePress} />}
+        />
+      </View>
+    </Screen>
+  );
 };
 
 export default HelpScreen;
 
 const s = StyleSheet.create({
-    c: {
-        alignSelf: 'center',
-        bottom: 0,
-        marginBottom: platformBottom,
-        position: 'absolute',
-        width: '100%',
-    },
-    contentContainerStyle: {
-        gap: optionsGap,
-        paddingVertical: baseUnit * 2,
-        width: '100%',
-    },
+  c: {
+    alignSelf: 'center',
+    bottom: 0,
+    marginBottom: platformBottom,
+    position: 'absolute',
+    width: '100%',
+  },
+  contentContainerStyle: {
+    gap: optionsGap,
+    paddingVertical: baseUnit * 2,
+    width: '100%',
+  },
 });

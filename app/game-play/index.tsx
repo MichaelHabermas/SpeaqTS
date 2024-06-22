@@ -7,28 +7,28 @@ import { Game } from '@/ts/enums/Game';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 
 const getCurrentGameComponent = (currentGame: Game): ReactElement => {
-    switch (currentGame) {
-        case Game.MatchAndMemory:
-            return <MatchAndMemory />;
-        case Game.GoFish:
-            return <GoFish />;
-        default:
-            throw new Error('Unhandled game configuration.');
-    }
+  switch (currentGame) {
+    case Game.MatchAndMemory:
+      return <MatchAndMemory />;
+    case Game.GoFish:
+      return <GoFish />;
+    default:
+      throw new Error('Unhandled game configuration.');
+  }
 };
 
 const GamePlayScreen = (): ReactElement => {
-    const { userProfile, gameSettings, levels } = useAppContext();
+  const { userProfile, gameSettings, levels } = useAppContext();
 
-    const currentGameComponent = getCurrentGameComponent(gameSettings.currentGame);
-    const { currentDeckName, currentLevel } = gameSettings;
-    const { languageToLearn } = userProfile;
+  const currentGameComponent = getCurrentGameComponent(gameSettings.currentGame);
+  const { currentDeckName, currentLevel } = gameSettings;
+  const { languageToLearn } = userProfile;
 
-    if (!currentDeckName || !currentLevel || !languageToLearn || !levels) {
-        return <AppLoading />;
-    }
+  if (!currentDeckName || !currentLevel || !languageToLearn || !levels) {
+    return <AppLoading />;
+  }
 
-    return <ProvideGameContext>{currentGameComponent}</ProvideGameContext>;
+  return <ProvideGameContext>{currentGameComponent}</ProvideGameContext>;
 };
 
 export default GamePlayScreen;

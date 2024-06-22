@@ -10,36 +10,36 @@ import { defaultTheme } from '@/styles/themes';
 const { color } = defaultTheme;
 
 export const StreakTracker = (): ReactElement => {
-    const { t } = useTranslations();
-    const { streak } = useGameContext();
+  const { t } = useTranslations();
+  const { streak } = useGameContext();
 
-    const trackerText: string = `${t('streak')}: ${streak}`;
-    const fontSize = getTabletResize(35, 25);
+  const trackerText: string = `${t('streak')}: ${streak}`;
+  const fontSize = getTabletResize(35, 25);
 
-    return (
-        <View style={s.streak_container}>
-            <View style={s.streak_bubble}>
-                <AppText style={s.streak_text} fontSize={fontSize}>
-                    {trackerText}
-                </AppText>
-            </View>
-        </View>
-    );
+  return (
+    <View style={s.streak_container}>
+      <View style={s.streak_bubble}>
+        <AppText style={s.streak_text} fontSize={fontSize}>
+          {trackerText}
+        </AppText>
+      </View>
+    </View>
+  );
 };
 
 const s = StyleSheet.create({
-    streak_bubble: {
-        backgroundColor: color.red,
-        borderRadius: 100,
-        paddingHorizontal: 30,
-        paddingVertical: 5,
-    },
-    streak_container: {
-        ...centered,
-        height: maxNavBtnSize,
-    },
-    streak_text: {
-        textAlign: 'center',
-        textAlignVertical: 'center',
-    },
+  streak_bubble: {
+    backgroundColor: color.red,
+    borderRadius: 100,
+    paddingHorizontal: 30,
+    paddingVertical: 5,
+  },
+  streak_container: {
+    ...centered,
+    height: maxNavBtnSize,
+  },
+  streak_text: {
+    textAlign: 'center',
+    textAlignVertical: 'center',
+  },
 });

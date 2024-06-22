@@ -14,43 +14,41 @@ import { Alert } from 'react-native';
 SplashScreen.preventAutoHideAsync();
 
 const App = (): ReactElement => {
-    const [appIsReady, setAppIsReady] = React.useState(false);
+  const [appIsReady, setAppIsReady] = React.useState(false);
 
-    const [fontsLoaded, fontError] = useFonts({
-        'AlfaSlabOne400Regular': fontAssets.AlfaSlabOne,
-        'BowlbyOneSC400Regular': fontAssets.BowlbyOneSC,
-    });
+  const [fontsLoaded, fontError] = useFonts({
+    AlfaSlabOne400Regular: fontAssets.AlfaSlabOne,
+    BowlbyOneSC400Regular: fontAssets.BowlbyOneSC,
+  });
 
-    // Preloads the image assets, does not need to be used directly
-    const [imageAssets, error] = useAssets(imageAssetCacheList);
+  // Preloads the image assets, does not need to be used directly
+  const [imageAssets, error] = useAssets(imageAssetCacheList);
 
-    React.useEffect(() => {
-        if (fontError) {
-            Alert.alert('fonts Loading ERROR');
-            throw new Error('Error loading fonts: ' + fontError);
-        }
-    }, [fontError]);
-
-    React.useEffect(() => {
-        if (error) {
-            Alert.alert('Assets loading ERROR');
-            throw new Error('Error loading assets: ' + error);
-        }
-    }, [error]);
-
-    React.useEffect(() => {
-        if (fontsLoaded && imageAssets) {
-            SplashScreen.hideAsync().then(() => setAppIsReady(true));
-        }
-    }, [fontsLoaded, imageAssets]);
-
-    if (!appIsReady) {
-        return <AppLoading />;
+  React.useEffect(() => {
+    if (fontError) {
+      Alert.alert('fonts Loading ERROR');
+      throw new Error('Error loading fonts: ' + fontError);
     }
+  }, [fontError]);
 
-    return (
-        <Redirect href={ScreenName.Start} />
-    );
+  React.useEffect(() => {
+    if (error) {
+      Alert.alert('Assets loading ERROR');
+      throw new Error('Error loading assets: ' + error);
+    }
+  }, [error]);
+
+  React.useEffect(() => {
+    if (fontsLoaded && imageAssets) {
+      SplashScreen.hideAsync().then(() => setAppIsReady(true));
+    }
+  }, [fontsLoaded, imageAssets]);
+
+  if (!appIsReady) {
+    return <AppLoading />;
+  }
+
+  return <Redirect href={ScreenName.Start} />;
 };
 
 export default App;

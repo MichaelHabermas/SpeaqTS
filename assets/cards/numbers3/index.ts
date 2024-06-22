@@ -12,16 +12,16 @@ import card_80 from './card_80.png';
 import card_90 from './card_90.png';
 
 export const numbers3 = {
-    card_10,
-    card_20,
-    card_30,
-    card_40,
-    card_50,
-    card_60,
-    card_70,
-    card_80,
-    card_90,
-    card_100,
-    card_1000,
-    card_10000,
+  card_10,
+  card_20,
+  card_30,
+  card_40,
+  card_50,
+  card_60,
+  card_70,
+  card_80,
+  card_90,
+  card_100,
+  card_1000,
+  card_10000,
 };

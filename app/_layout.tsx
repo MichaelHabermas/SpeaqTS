@@ -4,11 +4,11 @@ import { ProvideAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ProvideAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 
 export default function Layout(): ReactElement {
-    return (
-        <ProvideAppContext>
-            <ProvideAudioContext>
-                <Stack screenOptions={{ headerShown: false }} />
-            </ProvideAudioContext>
-        </ProvideAppContext>
-    );
+  return (
+    <ProvideAppContext>
+      <ProvideAudioContext>
+        <Stack screenOptions={{ headerShown: false }} />
+      </ProvideAudioContext>
+    </ProvideAppContext>
+  );
 }

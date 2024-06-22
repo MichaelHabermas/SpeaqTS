@@ -12,16 +12,16 @@ import surrounded_by from './surrounded_by.png';
 import under from './under.png';
 
 export const prepositions1 = {
-    above,
-    below,
-    in_front,
-    behind,
-    next_to,
-    between,
-    on,
-    near,
-    far,
-    inside,
-    under,
-    surrounded_by,
+  above,
+  below,
+  in_front,
+  behind,
+  next_to,
+  between,
+  on,
+  near,
+  far,
+  inside,
+  under,
+  surrounded_by,
 };

@@ -8,35 +8,35 @@ import { Game } from '@/ts/enums/Game';
 import { Deck } from '@/ts/enums/Deck';
 
 interface IProps {
-    options: Array<IGameOption<Game | Deck>>;
+  options: Array<IGameOption<Game | Deck>>;
 }
 
 export const SelectionContainer = ({ options }: IProps): ReactElement => {
-    return (
-        <View style={s.c}>
-            <FlatList
-                style={s.c_list}
-                keyExtractor={({ name }): string => name}
-                data={options}
-                showsVerticalScrollIndicator={false}
-                contentContainerStyle={s.contentContainerStyle}
-                renderItem={({ item }): ReactElement => <OptionsList option={item} />}
-            />
-        </View>
-    );
+  return (
+    <View style={s.c}>
+      <FlatList
+        style={s.c_list}
+        keyExtractor={({ name }): string => name}
+        data={options}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={s.contentContainerStyle}
+        renderItem={({ item }): ReactElement => <OptionsList option={item} />}
+      />
+    </View>
+  );
 };
 
 const s = StyleSheet.create({
-    c: {
-        ...selectionContainer,
-        alignContent: 'center',
-        alignSelf: 'center',
-    },
-    c_list: {
-        maxWidth: getResponsiveWidth(90),
-    },
-    contentContainerStyle: {
-        gap: optionsGap,
-        width: '100%',
-    },
+  c: {
+    ...selectionContainer,
+    alignContent: 'center',
+    alignSelf: 'center',
+  },
+  c_list: {
+    maxWidth: getResponsiveWidth(90),
+  },
+  contentContainerStyle: {
+    gap: optionsGap,
+    width: '100%',
+  },
 });

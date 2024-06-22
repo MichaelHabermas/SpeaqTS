@@ -11,25 +11,25 @@ import { ScreenName } from '@/ts/enums/ScreenName';
 import { useTranslations } from '@/utils/translations/useTranslations';
 
 const SentenceHelpScreen = (): ReactElement => {
-    const { t } = useTranslations();
-    const router = useRouter();
-    const { gameSettings } = useAppContext();
+  const { t } = useTranslations();
+  const router = useRouter();
+  const { gameSettings } = useAppContext();
 
-    const screenTitle: string = `${t('level')} ${gameSettings.currentLevel}`;
-    const navButtonProps = {
-        navLeft: (): void => router.back(),
-        navLeftIcon: assets.buttons.backIconDark,
-    };
+  const screenTitle: string = `${t('level')} ${gameSettings.currentLevel}`;
+  const navButtonProps = {
+    navLeft: (): void => router.back(),
+    navLeftIcon: assets.buttons.backIconDark,
+  };
 
-    return (
-        <Screen darkScreen navButtonProps={navButtonProps}>
-            <ScreenTitle title={screenTitle} />
-            <AppText fontSize={null} style={s.options_screen_message}>
-                {'Dame ____, per favore. = Give me _____,' + ' please.'}
-            </AppText>
-            <ButtonMain onPress={(): void => router.replace(ScreenName.Start)} textKey={'continue'} />
-        </Screen>
-    );
+  return (
+    <Screen darkScreen navButtonProps={navButtonProps}>
+      <ScreenTitle title={screenTitle} />
+      <AppText fontSize={null} style={s.options_screen_message}>
+        {'Dame ____, per favore. = Give me _____,' + ' please.'}
+      </AppText>
+      <ButtonMain onPress={(): void => router.replace(ScreenName.Start)} textKey={'continue'} />
+    </Screen>
+  );
 };
 
 export default SentenceHelpScreen;

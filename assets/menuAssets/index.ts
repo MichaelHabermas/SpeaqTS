@@ -11,15 +11,15 @@ import starSocket from './star_center_socket.png';
 import starField from './star_field.png';
 
 export const menuAssets = {
-    betaTitle,
-    blueBanner,
-    menuItemMarker,
-    orangeClub,
-    screenBG,
-    screenBGOverlay,
-    speaqLogo,
-    splashImage,
-    star,
-    starField,
-    starSocket,
+  betaTitle,
+  blueBanner,
+  menuItemMarker,
+  orangeClub,
+  screenBG,
+  screenBGOverlay,
+  speaqLogo,
+  splashImage,
+  star,
+  starField,
+  starSocket,
 };

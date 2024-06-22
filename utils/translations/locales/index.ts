@@ -11,12 +11,12 @@ import { TranslationType } from '../useTranslations';
 export type TranslationCode = 'en' | 'es' | 'de' | 'fr' | 'it' | 'ru' | 'ko' | 'cn';
 
 export const translationCodes: Record<TranslationCode, TranslationType> = {
-    de,
-    en,
-    es,
-    fr,
-    it,
-    ru,
-    ko,
-    cn,
+  de,
+  en,
+  es,
+  fr,
+  it,
+  ru,
+  ko,
+  cn,
 };

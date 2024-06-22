@@ -12,16 +12,16 @@ import vegetables from './vegetables.png';
 import water from './water.png';
 
 export const food1 = {
-    bread,
-    vegetables,
-    tea,
-    meat,
-    water,
-    egg,
-    cheese,
-    chicken,
-    rice,
-    coffee,
-    milk,
-    fish,
+  bread,
+  vegetables,
+  tea,
+  meat,
+  water,
+  egg,
+  cheese,
+  chicken,
+  rice,
+  coffee,
+  milk,
+  fish,
 };

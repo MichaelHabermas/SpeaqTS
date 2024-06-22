@@ -7,71 +7,67 @@ import { defaultTheme } from '@/styles/themes';
 const { color } = defaultTheme;
 
 export enum FontEnum {
-    alfa = 'AlfaSlabOne400Regular',
-    bowlby = 'BowlbyOneSC400Regular',
+  alfa = 'AlfaSlabOne400Regular',
+  bowlby = 'BowlbyOneSC400Regular',
 }
 
 interface IAppText {
-    children: ReactNode;
-    fontFam?: FontEnum;
-    style?: StyleSheetTypes;
-    // "null" means use default font size
-    fontSize: number | null;
-    onLayout?: (event: LayoutChangeEvent) => void;
+  children: ReactNode;
+  fontFam?: FontEnum;
+  style?: StyleSheetTypes;
+  // "null" means use default font size
+  fontSize: number | null;
+  onLayout?: (event: LayoutChangeEvent) => void;
 }
 
 export const multilineTextTopPadding = getTabletResize(20, 5);
 
 export const AppText = (props: IAppText): ReactElement => {
-    const { children, style, onLayout, fontSize, fontFam = FontEnum.alfa } = props;
+  const { children, style, onLayout, fontSize, fontFam = FontEnum.alfa } = props;
 
-    const [numberOfLines, setNumberOfLines] = useState<number>(1);
+  const [numberOfLines, setNumberOfLines] = useState<number>(1);
 
-    const textFontSize: number = fontSize ?? getTabletResizeUnit(3, 2);
-    const isMultiLine: boolean = numberOfLines > 1;
+  const textFontSize: number = fontSize ?? getTabletResizeUnit(3, 2);
+  const isMultiLine: boolean = numberOfLines > 1;
 
-    const getTextLineHeight = (): number | undefined => {
-        if (!isMultiLine) {
-            return undefined;
-        }
+  const getTextLineHeight = (): number | undefined => {
+    if (!isMultiLine) {
+      return undefined;
+    }
 
-        return getLineHeight(textFontSize);
-    };
+    return getLineHeight(textFontSize);
+  };
 
-    const handleLinesChange = (lines: TextLayoutLine[]): void => {
-        if (lines.length !== numberOfLines) {
-            setNumberOfLines(lines.length);
-        }
-    };
+  const handleLinesChange = (lines: TextLayoutLine[]): void => {
+    if (lines.length !== numberOfLines) {
+      setNumberOfLines(lines.length);
+    }
+  };
 
-    const textStyles = {
-        fontFamily: fontFam,
-        fontSize: textFontSize,
-        lineHeight: getTextLineHeight(),
-        paddingTop: (isMultiLine ? multilineTextTopPadding : 0) + (typeof style?.paddingTop === 'number' ? style.paddingTop : 0),
-    };
+  const textStyles = {
+    fontFamily: fontFam,
+    fontSize: textFontSize,
+    lineHeight: getTextLineHeight(),
+    paddingTop: (isMultiLine ? multilineTextTopPadding : 0) + (typeof style?.paddingTop === 'number' ? style.paddingTop : 0),
+  };
 
-    return (
-        <Text
-            style={[s.base_text, style, textStyles]}
-            onLayout={onLayout}
-            onTextLayout={(b): void => handleLinesChange(b.nativeEvent.lines)}
-        >
-            {children}
-        </Text>
-    );
+  return (
+    <Text style={[s.base_text, style, textStyles]} onLayout={onLayout} onTextLayout={(b): void => handleLinesChange(b.nativeEvent.lines)}>
+      {children}
+    </Text>
+  );
 };
 
 const s = StyleSheet.create({
-    base_text: {
-        color: color.white,
-        textAlign: 'center',
-        textAlignVertical: 'center',
-        textShadowColor: 'rgba(0, 0, 0, 0.25)',
-        textShadowOffset: {
-            width: 2,
-            height: 2,
-        },
-        textShadowRadius: 8,
+  base_text: {
+    color: color.white,
+    textAlign: 'center',
+    textAlignVertical: 'center',
+    textShadowColor: 'rgba(0, 0, 0, 0.25)',
+    textShadowOffset: {
+      width: 2,
+      height: 2,
     },
+    textShadowRadius: 8,
+  },
 });

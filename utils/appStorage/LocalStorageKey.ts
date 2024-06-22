@@ -1,3 +1,3 @@
 export enum LocalStorageKey {
-    AppData = 'Speaq_App_Data',
+  AppData = 'Speaq_App_Data',
 }

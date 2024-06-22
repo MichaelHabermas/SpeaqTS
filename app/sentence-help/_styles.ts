@@ -5,15 +5,15 @@ import { defaultTheme } from '@/styles/themes';
 const { color } = defaultTheme;
 
 export default StyleSheet.create({
-    button_text: {
-        ...centered,
-        ...removedTextShadow,
-        color: color.light_blue,
-        fontSize: 30,
-    },
-    options_screen_message: {
-        color: color.white,
-        fontSize: 60,
-        textAlign: 'center',
-    },
+  button_text: {
+    ...centered,
+    ...removedTextShadow,
+    color: color.light_blue,
+    fontSize: 30,
+  },
+  options_screen_message: {
+    color: color.white,
+    fontSize: 60,
+    textAlign: 'center',
+  },
 });

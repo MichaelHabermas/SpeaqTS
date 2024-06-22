@@ -5,34 +5,33 @@ import { saveAppDataToStorage } from './saveStateToStorage';
 import { IAppData } from '@/contexts/appContext/appDataReducer';
 
 interface IUseStorageProps {
-    appData: IAppData;
-    setAppData: (newAppData: IAppData) => void;
+  appData: IAppData;
+  setAppData: (newAppData: IAppData) => void;
 }
 
 /**
  * Handles local game data storage logic
  */
 export const useStorage = ({ appData, setAppData }: IUseStorageProps): void => {
+  const shouldUpdateAppData = (storedState: IAppData | null): boolean => !isEqual(appData, storedState);
 
-    const shouldUpdateAppData = (storedState: IAppData | null): boolean => !isEqual(appData, storedState);
+  const updateAppData = (newAppData: IAppData | null): void => {
+    if (newAppData && shouldUpdateAppData(newAppData)) {
+      setAppData(newAppData);
+    }
+  };
 
-    const updateAppData = (newAppData: IAppData | null): void => {
-        if (newAppData && shouldUpdateAppData(newAppData)) {
-            setAppData(newAppData);
-        }
-    };
+  const loadAppData = (): void => {
+    retrieveAppDataFromStorage()
+      .then((storedState: IAppData | null) => updateAppData(storedState))
+      .catch((e) => console.error('Error loading app data: ', e));
+  };
 
-    const loadAppData = (): void => {
-        retrieveAppDataFromStorage()
-            .then((storedState: IAppData | null) => updateAppData(storedState))
-            .catch((e) => console.error('Error loading app data: ', e));
-    };
-    
-    useEffect(() => {
-        loadAppData();
-    }, []);
+  useEffect(() => {
+    loadAppData();
+  }, []);
 
-    useEffect(() => {
-        saveAppDataToStorage(appData);
-    }, [appData]);
+  useEffect(() => {
+    saveAppDataToStorage(appData);
+  }, [appData]);
 };

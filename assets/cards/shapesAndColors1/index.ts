@@ -12,16 +12,16 @@ import whiteOval from './white_oval.png';
 import yellowTriangle from './yellow_triangle.png';
 
 export const shapesAndColors1 = {
-    yellowTriangle,
-    greenCylinder,
-    greyArrow,
-    blackLine,
-    blueCircle,
-    brownCone,
-    rainbowRectangle,
-    redSquare,
-    pinkCrescent,
-    purpleCube,
-    whiteOval,
-    orangeSphere,
+  yellowTriangle,
+  greenCylinder,
+  greyArrow,
+  blackLine,
+  blueCircle,
+  brownCone,
+  rainbowRectangle,
+  redSquare,
+  pinkCrescent,
+  purpleCube,
+  whiteOval,
+  orangeSphere,
 };

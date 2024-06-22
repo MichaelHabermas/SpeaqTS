@@ -10,34 +10,28 @@ export const { width, height } = Dimensions.get('window');
 export const WINDOW_WIDTH = width;
 export const WINDOW_HEIGHT = height;
 
-export type LanguageLearningOptionsType =
-    | Language.English
-    | Language.Spanish
-    | Language.French
-    | Language.German
-    | Language.Russian
-    | Language.Italian;
+export type LanguageLearningOptionsType = Language.English | Language.Spanish | Language.French | Language.German | Language.Russian | Language.Italian;
 
 export const languageLearningOptions: LanguageLearningOptionsType[] = [
-    Language.English,
-    Language.Spanish,
-    Language.French,
-    Language.Italian,
-    Language.German,
-    Language.Russian,
+  Language.English,
+  Language.Spanish,
+  Language.French,
+  Language.Italian,
+  Language.German,
+  Language.Russian,
 ];
 
 export type AppLanguageOptionsType = readonly Language[];
 
 export const appLanguageOptions: AppLanguageOptionsType = [
-    Language.English,
-    Language.Spanish,
-    Language.French,
-    Language.Italian,
-    Language.German,
-    Language.Russian,
-    Language.Korean,
-    Language.Mandarin,
+  Language.English,
+  Language.Spanish,
+  Language.French,
+  Language.Italian,
+  Language.German,
+  Language.Russian,
+  Language.Korean,
+  Language.Mandarin,
 ] as const;
 
 export const LanguageLearningScrollOptions = [CHOOSE_OPTION_TRANSLATION_KEY, ...languageLearningOptions] as const;

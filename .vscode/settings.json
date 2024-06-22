@@ -67,5 +67,6 @@
   "javascript.experimental.updateImportsOnPaste": true,
   "files.trimTrailingWhitespace": true,
   "editor.wordWrapColumn": 160,
-  "editor.wordWrap": "bounded"
+  "editor.wordWrap": "bounded",
+  "notebook.formatOnSave.enabled": true
 }

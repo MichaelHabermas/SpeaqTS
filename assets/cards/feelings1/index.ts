@@ -12,16 +12,16 @@ import suspicious from './suspicious.png';
 import tired from './tired.png';
 
 export const feelings1 = {
-    angry,
-    confident,
-    confused,
-    embarrassed,
-    frightened,
-    guilty,
-    happy,
-    sad,
-    shy,
-    surprised,
-    suspicious,
-    tired,
+  angry,
+  confident,
+  confused,
+  embarrassed,
+  frightened,
+  guilty,
+  happy,
+  sad,
+  shy,
+  surprised,
+  suspicious,
+  tired,
 };

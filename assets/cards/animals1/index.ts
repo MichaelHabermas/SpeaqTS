@@ -12,16 +12,16 @@ import rabbit from './animals1Rabbit.png';
 import snake from './animals1Snake.png';
 
 export const animals1 = {
-    bird,
-    bug,
-    cat,
-    chicken,
-    cow,
-    dog,
-    fish,
-    horse,
-    mouse,
-    pig,
-    rabbit,
-    snake,
+  bird,
+  bug,
+  cat,
+  chicken,
+  cow,
+  dog,
+  fish,
+  horse,
+  mouse,
+  pig,
+  rabbit,
+  snake,
 };

@@ -6,12 +6,12 @@ import { Levels } from '@/ts/types';
 
 // TODO, fix return type
 export const getGameLevels = (game: Game, language: LanguageLearningOptionsType): Levels => {
-    switch (game) {
-        case Game.MatchAndMemory:
-            return memory_levels[language];
-        case Game.GoFish:
-            return go_fish_levels[language];
-        default:
-            throw new Error(`Game ${game} not found.`);
-    }
+  switch (game) {
+    case Game.MatchAndMemory:
+      return memory_levels[language];
+    case Game.GoFish:
+      return go_fish_levels[language];
+    default:
+      throw new Error(`Game ${game} not found.`);
+  }
 };

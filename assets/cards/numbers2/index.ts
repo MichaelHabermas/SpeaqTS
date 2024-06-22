@@ -12,16 +12,16 @@ import card_21 from './card_21.png';
 import card_22 from './card_22.png';
 
 export const numbers2 = {
-    card_11,
-    card_12,
-    card_13,
-    card_14,
-    card_15,
-    card_16,
-    card_17,
-    card_18,
-    card_19,
-    card_20,
-    card_21,
-    card_22,
+  card_11,
+  card_12,
+  card_13,
+  card_14,
+  card_15,
+  card_16,
+  card_17,
+  card_18,
+  card_19,
+  card_20,
+  card_21,
+  card_22,
 };

@@ -7,51 +7,51 @@ import { assets } from '@/assets';
 import { flexCentered } from '@/styles/styles';
 
 export interface INavButtonProps {
-    navLeft?: () => void;
-    navLeftIcon?: ImageSourcePropType;
-    navRight?: () => void;
-    navRightIcon?: ImageSourcePropType;
+  navLeft?: () => void;
+  navLeftIcon?: ImageSourcePropType;
+  navRight?: () => void;
+  navRightIcon?: ImageSourcePropType;
 }
 
 interface IScreenProps {
-    children: ReactNode;
-    darkScreen?: boolean;
-    navButtonProps: INavButtonProps;
+  children: ReactNode;
+  darkScreen?: boolean;
+  navButtonProps: INavButtonProps;
 }
 
 export const Screen = (props: IScreenProps): ReactElement => {
-    const { children, navButtonProps, darkScreen = false } = props;
+  const { children, navButtonProps, darkScreen = false } = props;
 
-    const screen: ReactElement = (
-        <SafeAreaView>
-            <ScreenHeaderButtons navButtonProps={navButtonProps} />
-            <View style={s.view}>{children}</View>
-        </SafeAreaView>
-    );
+  const screen: ReactElement = (
+    <SafeAreaView>
+      <ScreenHeaderButtons navButtonProps={navButtonProps} />
+      <View style={s.view}>{children}</View>
+    </SafeAreaView>
+  );
 
-    const backgroundScreen: ReactElement = darkScreen ? (
-        <ImageBackground source={assets.menuAssets.screenBGOverlay} style={s.background}>
-            {screen}
-        </ImageBackground>
-    ) : (
-        screen
-    );
+  const backgroundScreen: ReactElement = darkScreen ? (
+    <ImageBackground source={assets.menuAssets.screenBGOverlay} style={s.background}>
+      {screen}
+    </ImageBackground>
+  ) : (
+    screen
+  );
 
-    return (
-        <ImageBackground source={assets.menuAssets.screenBG} style={s.background}>
-            {backgroundScreen}
-        </ImageBackground>
-    );
+  return (
+    <ImageBackground source={assets.menuAssets.screenBG} style={s.background}>
+      {backgroundScreen}
+    </ImageBackground>
+  );
 };
 
 const s = StyleSheet.create({
-    background: {
-        ...flexCentered,
-        width: '100%',
-    },
-    view: {
-        flex: 1,
-        // width: usableScreenWidth,
-        width: WINDOW_WIDTH,
-    },
+  background: {
+    ...flexCentered,
+    width: '100%',
+  },
+  view: {
+    flex: 1,
+    // width: usableScreenWidth,
+    width: WINDOW_WIDTH,
+  },
 });

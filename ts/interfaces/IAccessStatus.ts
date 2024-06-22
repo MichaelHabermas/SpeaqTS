@@ -1,3 +1,3 @@
 export interface IAccessStatus {
-    unlocked: boolean;
+  unlocked: boolean;
 }

@@ -10,18 +10,18 @@ import { prepositions1 } from './prepositions';
 import { shapesAndColors1 } from './shapesAndColors1';
 
 const otherCards = {
-    cBack,
-    cFront,
+  cBack,
+  cFront,
 } as const;
 
 export const cards = {
-    otherCards,
-    animals1,
-    feelings1,
-    numbers1,
-    numbers2,
-    numbers3,
-    prepositions1,
-    shapesAndColors1,
-    food1,
+  otherCards,
+  animals1,
+  feelings1,
+  numbers1,
+  numbers2,
+  numbers3,
+  prepositions1,
+  shapesAndColors1,
+  food1,
 } as const;

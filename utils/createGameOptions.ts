@@ -5,7 +5,7 @@ const gameOptions: Game[] = Object.values(Game);
 const lockedGames: Game[] = [];
 
 export const createGameOptions = (): IGameOption<Game>[] =>
-    gameOptions.map((gameOption) => ({
-        name: gameOption,
-        unlocked: !lockedGames.includes(gameOption),
-    }));
+  gameOptions.map((gameOption) => ({
+    name: gameOption,
+    unlocked: !lockedGames.includes(gameOption),
+  }));

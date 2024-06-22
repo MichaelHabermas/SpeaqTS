@@ -4,10 +4,10 @@ import { cards } from './cards';
 import { menuAssets } from './menuAssets';
 
 export const assets = {
-    buttons,
-    cards,
-    chars,
-    menuAssets,
+  buttons,
+  cards,
+  chars,
+  menuAssets,
 };
 
 // export const gameAudio = {

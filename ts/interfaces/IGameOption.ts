@@ -3,5 +3,5 @@ import { Game } from '../enums/Game';
 import { IAccessStatus } from './IAccessStatus';
 
 export interface IGameOption<T extends Deck | Game> extends IAccessStatus {
-    name: T;
+  name: T;
 }

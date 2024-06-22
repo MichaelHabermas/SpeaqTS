@@ -4,12 +4,12 @@ import { LocalStorageKey } from './LocalStorageKey';
 import { IAppData } from '@/contexts/appContext/appDataReducer';
 
 export const retrieveAppDataFromStorage = async (): Promise<IAppData | null> => {
-    try {
-        const serializedState: string | null = await AsyncStorage.getItem(LocalStorageKey.AppData);
+  try {
+    const serializedState: string | null = await AsyncStorage.getItem(LocalStorageKey.AppData);
 
-        return serializedState !== null ? JSON.parse(serializedState) : null;
-    } catch (error) {
-        console.error('Error retrieving AppData from storage:', error);
-        return null;
-    }
+    return serializedState !== null ? JSON.parse(serializedState) : null;
+  } catch (error) {
+    console.error('Error retrieving AppData from storage:', error);
+    return null;
+  }
 };

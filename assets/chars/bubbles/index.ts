@@ -5,9 +5,9 @@ import steven from './steven.png';
 import toby from './toby.png';
 
 export const bubbles = {
-    andrea,
-    jessica,
-    sasha,
-    steven,
-    toby,
+  andrea,
+  jessica,
+  sasha,
+  steven,
+  toby,
 };
