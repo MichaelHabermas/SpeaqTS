@@ -17,7 +17,7 @@ export interface IAppData {
   /** Level data for the current game and learning lang */
   levels: Levels | null;
   /** Available Decks */
-  deckOptions: IGameOption<Deck>[];
+  deckOptions: Record<Game, IGameOption<Deck>[]>;
   /** Available Games */
   gameOptions: IGameOption<Game>[];
   /** Data for the user's progress, by Game */
@@ -39,7 +39,13 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
       return { ...state, userProfile: { ...state.userProfile, ...action.payload } };
     }
     case AppDataActionType.UpdateDeckOptions: {
-      return { ...state, deckOptions: action.payload };
+      return {
+        ...state,
+        deckOptions: {
+          ...state.deckOptions,
+          [currentGame]: action.payload,
+        },
+      };
     }
     case AppDataActionType.UpdateGameSettings: {
       return { ...state, gameSettings: { ...state.gameSettings, ...action.payload } };

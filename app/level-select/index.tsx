@@ -27,13 +27,13 @@ interface IProps {
 }
 
 const ScreenContainer = ({ menuChoice }: IProps): ReactElement => {
-  const { deckOptions, gameOptions } = useAppContext();
+  const { deckOptions, gameOptions, gameSettings } = useAppContext();
 
   switch (menuChoice) {
     case MenuChoice.Game:
       return <SelectionContainer options={gameOptions} />;
     case MenuChoice.Deck:
-      return <SelectionContainer options={deckOptions} />;
+      return <SelectionContainer options={deckOptions[gameSettings.currentGame]} />;
     case MenuChoice.Level:
       return <LevelSelectionContainer />;
     default:

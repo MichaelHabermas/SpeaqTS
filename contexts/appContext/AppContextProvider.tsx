@@ -18,6 +18,13 @@ import { initialLockedDecks } from '@/utils/createDeckOptions';
 import { cloneDeep } from 'lodash';
 import { IGameOption } from '@/ts/interfaces/IGameOption';
 
+const { Numbers1, Numbers2, Numbers3, Feelings1, Animals1, Food1, Prepositions1, ShapesAndColors1 } = Deck;
+const { FullDataReset, SetAppData, ResetLevels, UpdateGameSettings, UpdateUserProfile, UpdateLevelOptions, SetLevelOptions, UpdateDeckOptions } =
+  AppDataActionType;
+const DECK_UNLOCK_PROGRESSION: Deck[] = [Numbers1, Feelings1, Animals1, Food1, Numbers2, Numbers3, Prepositions1, ShapesAndColors1] as const;
+const NUM_STARS_PER_LVL = 3;
+const PERCENT_COMPLETED_TO_UNLOCK = 0.7;
+
 const AppContext = createContext<IAppContext>({} as IAppContext);
 
 const useProvideApp = (): IAppContext => {
@@ -26,17 +33,14 @@ const useProvideApp = (): IAppContext => {
   const { userProfile, gameSettings, deckOptions, gameOptions, gameLevelOptions, levels } = appData;
   const { currentGame, currentLevel, currentDeckName } = gameSettings;
   const { languageToLearn } = userProfile;
-  const { Numbers1, Numbers2, Numbers3, Feelings1, Animals1, Food1, Prepositions1, ShapesAndColors1 } = Deck;
-  const { FullDataReset, SetAppData, ResetLevels, UpdateGameSettings, UpdateUserProfile, UpdateLevelOptions, SetLevelOptions, UpdateDeckOptions } =
-    AppDataActionType;
 
   const isProfileCreated: boolean = !!languageToLearn;
   const currLvl: number = currentLevel ?? LEVEL_MIN;
   const deckLevels: DeckLevels = gameLevelOptions[currentGame];
   const levelOptions: IGameLevel[] = deckLevels[currentDeckName ?? Numbers1];
-  const deckUnlockProgression: Deck[] = [Numbers1, Feelings1, Animals1, Food1, Numbers2, Numbers3, Prepositions1, ShapesAndColors1];
-  const unlockedDecks: Deck[] = deckOptions.filter(({ unlocked }) => unlocked).map(({ name }) => name);
+  const unlockedDecks: Deck[] = deckOptions[currentGame].filter(({ unlocked }) => unlocked).map(({ name }) => name);
   const edgeDeck: Deck | null = unlockedDecks.length ? unlockedDecks[unlockedDecks.length - 1] : null;
+  const currentGameDeckTotalStars = getCurrentGameDeckTotalStars(levelOptions);
 
   const resetProfile = (): void => appDataDispatch({ type: FullDataReset });
 
@@ -91,10 +95,10 @@ const useProvideApp = (): IAppContext => {
   };
 
   const unlockNextDeck = (): void => {
-    const newDeckOptions: IGameOption<Deck>[] = cloneDeep(deckOptions);
+    const newDeckOptions: IGameOption<Deck>[] = cloneDeep(deckOptions[currentGame]);
     let hasDeckUnlocked = false;
 
-    deckUnlockProgression.forEach((deck) => {
+    DECK_UNLOCK_PROGRESSION.forEach((deck) => {
       if (deck !== Feelings1 && !hasDeckUnlocked) {
         const currDeckOption = newDeckOptions.find(({ name }) => name === deck);
 
@@ -151,8 +155,9 @@ const useProvideApp = (): IAppContext => {
 
   const getCurrentLevelStars = (): Stars => levelOptions.find(({ level }) => Number(level) === currentLevel)?.stars ?? 0;
 
-  const getCurrentGameDeckTotalStars = (lvlOptions: IGameLevel[]): number =>
-    lvlOptions.reduce((acc, currLvl) => (currLvl.unlocked ? acc + currLvl.stars : 0), 0);
+  function getCurrentGameDeckTotalStars(lvlOptions: IGameLevel[]): number {
+    return lvlOptions.reduce((acc, currLvl) => (currLvl.unlocked ? acc + currLvl.stars : 0), 0);
+  }
 
   // not yet used
   const getCurrentGameTotalStars = (game: Game): number => {
@@ -181,8 +186,8 @@ const useProvideApp = (): IAppContext => {
   // TODO: FIX ME levelOptions, across decks and games
   /** For testing purposes */
   const unlockAllLevelOptions = (): void => {
+    // const game s = Object.values(Game);
     // const decks = Object.values(Deck);
-    // const games = Object.values(Game);
 
     // const newGameLevels: GamesLevels = games
 
@@ -194,19 +199,18 @@ const useProvideApp = (): IAppContext => {
 
   // Prevents changing to a locked level on deck change
   useEffect(() => {
-    if (!currentDeckName) {
-      return;
+    if (currentDeckName) {
+      handleLevelOnDeckChange();
     }
-
-    handleLevelOnDeckChange();
   }, [currentDeckName]);
 
   /** Deck unlock mechanism. TODO: Verify functionality */
   useEffect(() => {
-    if (currentDeckName === edgeDeck && getCurrentGameDeckTotalStars(levelOptions) >= levelOptions.length * 3 * 0.7) {
+    const requiredStarsToUnlockNextLevel = levelOptions.length * NUM_STARS_PER_LVL * PERCENT_COMPLETED_TO_UNLOCK;
+    if (currentDeckName === edgeDeck && currentGameDeckTotalStars >= requiredStarsToUnlockNextLevel) {
       unlockNextDeck();
     }
-  }, [getCurrentGameDeckTotalStars(levelOptions)]);
+  }, [currentGameDeckTotalStars]);
 
   return {
     levels,
