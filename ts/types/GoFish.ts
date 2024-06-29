@@ -43,4 +43,12 @@ export type GoFishReqResMap<T extends Requests, K extends IResponses> = Record<k
  * [Level #]: Request ID[]
  * fix string type
  */
-export type GoFishLevels<T> = Record<string, Array<{ req: Array<keyof T>; defRes: { y: string[]; n: string[] } }>>;
+export type GoFishLevels<T> = Record<
+  string,
+  Array<{
+    /** Requests */
+    req: Array<keyof T>;
+    /** Default Responses */
+    defRes: { y: string[]; n: string[] };
+  }>
+>;

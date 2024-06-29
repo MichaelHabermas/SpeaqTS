@@ -9,7 +9,6 @@ export enum AppDataActionType {
   SetAppData = 'SET_APP_DATA',
   UpdateGameSettings = 'UPDATE_GAME_SETTINGS',
   FullDataReset = 'FULL_DATA_RESET',
-  ResetLevels = 'RESET_LEVELS',
   UpdateLevelOptions = 'UPDATE_LEVEL_OPTIONS',
   SetLevelOptions = 'SET_LEVEL_OPTIONS',
   UpdateUserProfile = 'UPDATE_USER_PROFILE',
@@ -40,10 +39,6 @@ interface IUpdateDeckOptions {
   payload: IGameOption<Deck>[];
 }
 
-interface IResetLevels {
-  type: AppDataActionType.ResetLevels;
-}
-
 interface IUpdateLevelOptions {
   type: AppDataActionType.UpdateLevelOptions;
   payload: IGameLevel[];
@@ -61,5 +56,4 @@ export type AppDataAction =
   | IUpdateUserProfile
   | IUpdateLevelOptions
   | IFullDataReset
-  | IResetLevels
   | IUpdateDeckOptions;

@@ -1,4 +1,3 @@
-import { assets } from '@/assets';
 import { AppText } from '@/components/AppText';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { ReactElement } from 'react';
@@ -13,7 +12,7 @@ export interface IGoFishUserPlayerProps extends IGoFishBasePlayerProps {
   onPress: (card: IGameCard) => void;
 }
 
-export const UserPlayer = ({ hand, chosenPlayerCard, onPress, score }: IGoFishUserPlayerProps): ReactElement => {
+export const UserPlayer = ({ hand, chosenPlayerCard, onPress, score, char }: IGoFishUserPlayerProps): ReactElement => {
   return (
     <View style={s.c}>
       <View style={s.cards_user}>
@@ -22,7 +21,7 @@ export const UserPlayer = ({ hand, chosenPlayerCard, onPress, score }: IGoFishUs
         ))}
       </View>
       <View style={s.c_npc_right}>
-        <Image accessibilityLabel={'Player'} source={assets.chars.icons.sasha} />
+        <Image accessibilityLabel={'Player'} source={char.icon} />
         <View style={s.c_score}>
           <AppText fontSize={15} style={s.score_text}>
             {score}

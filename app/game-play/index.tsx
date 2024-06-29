@@ -18,13 +18,13 @@ const getCurrentGameComponent = (currentGame: Game): ReactElement => {
 };
 
 const GamePlayScreen = (): ReactElement => {
-  const { userProfile, gameSettings, levels } = useAppContext();
+  const { userProfile, gameSettings } = useAppContext();
 
   const currentGameComponent = getCurrentGameComponent(gameSettings.currentGame);
   const { currentDeckName, currentLevel } = gameSettings;
   const { languageToLearn } = userProfile;
 
-  if (!currentDeckName || !currentLevel || !languageToLearn || !levels) {
+  if (!currentDeckName || !currentLevel || !languageToLearn) {
     return <AppLoading />;
   }
 

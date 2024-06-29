@@ -8,7 +8,7 @@ import { IGoFishNpcProps } from './interfaces';
 import { defaultTheme } from '@/styles/themes';
 import { imageStyleProps } from '@/ts/types/imageStyleProps';
 
-export const TopPlayer = ({ hand, onPress, score }: IGoFishNpcProps): ReactElement => {
+export const TopPlayer = ({ hand, onPress, score, char }: IGoFishNpcProps): ReactElement => {
   return (
     <View style={s.c}>
       <TouchableOpacity accessibilityLabel={'Top Npc'} style={s.p_top} onPress={(): void => onPress()}>
@@ -20,7 +20,7 @@ export const TopPlayer = ({ hand, onPress, score }: IGoFishNpcProps): ReactEleme
           ))}
         </View>
         <View style={s.c_npc_right}>
-          <Image style={s.npc_img} source={assets.chars.icons.jessica} />
+          <Image style={s.npc_img} source={char.icon} />
           <View style={s.c_score}>
             <AppText fontSize={15} style={s.score_text}>
               {score}

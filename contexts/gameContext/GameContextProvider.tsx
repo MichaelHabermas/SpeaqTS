@@ -11,6 +11,7 @@ import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { isStar, Stars } from '@/ts/interfaces/IGameLevel';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useRouter } from 'expo-router';
+import { memory_levels } from '@/data/memory_levels';
 
 const INITIAL_GAME_STARS = 3;
 const INITIAL_CLICKS = 0;
@@ -21,16 +22,17 @@ const GameContext = createContext<IGameContext>({} as IGameContext);
 const useProvideGame = (): IGameContext => {
   const router = useRouter();
 
-  const { userProfile, gameSettings, levels, updateLevel, levelOptions } = useAppContext();
+  const { userProfile, gameSettings, updateLevel, levelOptions } = useAppContext();
 
   const { currentDeckName, currentLevel } = gameSettings;
   const { languageToLearn } = userProfile;
 
-  if (!currentDeckName || !currentLevel || !languageToLearn || !levels) {
+  if (!currentDeckName || !currentLevel || !languageToLearn) {
     throw new Error('Game improperly set up');
   }
 
-  const currSentenceParts: ISentenceParts[] = levels[currentLevel];
+  // TODO: this may need to change based on game choice.l
+  const currSentenceParts: ISentenceParts[] = memory_levels[currentLevel];
 
   // TODO: make into a reducer?
   const [currCardToChoose, setCurrCardToChoose] = useState<IGameCard | undefined>();
@@ -41,10 +43,11 @@ const useProvideGame = (): IGameContext => {
   const [currentDeck, setCurrentDeck] = useState<IGameCard[]>(createGameDeck(currentDeckName, languageToLearn));
   const [speechCount, setSpeechCount] = useState<number>(0);
   const [gameStars, setGameStars] = useState<Stars>(INITIAL_GAME_STARS);
+  const [isClosersOpen, setIsClosersOpen] = useState<boolean>(false);
+
   const [, setHelpClicks] = useState<number>(INITIAL_CLICKS);
   const [, setChallengeHelpClicks] = useState<number>(INITIAL_CLICKS);
   const [, setWrongChoiceClicks] = useState<number>(INITIAL_CLICKS);
-  const [isClosersOpen, setIsClosersOpen] = useState<boolean>(false);
 
   const isChallengeLevel: boolean = getIsChallengeLevel(currentLevel);
   const request: ISentenceParts | undefined = requests[requestIdx];
@@ -86,7 +89,7 @@ const useProvideGame = (): IGameContext => {
     } else {
       // Incorrect choice
       updateStars(setWrongChoiceClicks);
-      resetGame();
+      shuffleDeckAndReset();
     }
   };
 
@@ -132,10 +135,6 @@ const useProvideGame = (): IGameContext => {
     }
   };
 
-  const resetGame = (): void => {
-    shuffleDeckAndReset();
-  };
-
   const handleCorrectCardChoice = (): void => {
     const randomChar: ICharacter = getRandomArrayElement(characters);
 
@@ -156,7 +155,7 @@ const useProvideGame = (): IGameContext => {
 
     for (let i = CHALLENGE_LEVEL_MULTIPLE; i > LEVEL_MIN; i--) {
       const levelToAddIdx: number = currentLevel - i;
-      const newRequests: ISentenceParts[] = levels[levelToAddIdx] ?? [];
+      const newRequests: ISentenceParts[] = memory_levels[levelToAddIdx] ?? [];
       cumulativeRequests = [...cumulativeRequests, ...newRequests];
     }
 

@@ -1,4 +1,5 @@
-import { GoFishLevels, GoFishReqResMap, IResponses, Requests } from '@/ts/types/GoFish';
+import { GoFishLevels, IResponses, Requests } from '@/ts/types/GoFish';
+import { GFReqResMap } from '.';
 
 export const englishRes: IResponses = {
   y: {
@@ -228,10 +229,8 @@ export const englishReq: Requests = {
   '42': { pre: { N: "I'll take" }, post: { N: ['.', 'from you'] } },
 } as const;
 
-/**
- * This a map of Request keys to all their valid Response keys
- */
-export const englishGFReqResMap: GoFishReqResMap<typeof englishReq, typeof englishRes> = {
+/** This a map of Request keys to all their valid Response keys */
+export const englishGFReqResMap: GFReqResMap = {
   '1': { y: ['1', '3'], n: ['1'] },
   '2': { y: ['21', '26', '30'], n: ['2', '4'] },
   '3': { y: [], n: [] },
@@ -277,11 +276,11 @@ export const englishGFReqResMap: GoFishReqResMap<typeof englishReq, typeof engli
 } as const;
 
 /**
- * [Level #]: Request ID[] (englishReq)
- * defRed  = default response
+ * [Level #]: Request ID[] (englishReq) *
+ * defRes = default response *
  * Every 5th level is a challenge level, and should be empty (as well as the Sandbox level)
  */
-export const englishGFLevels: GoFishLevels<typeof englishGFReqResMap> = {
+export const englishGFLevels: GoFishLevels<GFReqResMap> = {
   '1': [{ req: ['1'], defRes: { y: ['1', '3'], n: ['1'] } }],
   '2': [{ req: ['2'], defRes: { y: ['26', '30'], n: ['2'] } }],
   '3': [{ req: ['2'], defRes: { y: ['21'], n: ['4'] } }],

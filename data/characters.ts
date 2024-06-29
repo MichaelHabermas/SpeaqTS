@@ -27,6 +27,23 @@ const femaleVoices: CharacterVoice = {
 
 export const characters: ICharacter[] = [
   {
+    id: 'Jessica',
+    name: {
+      [Language.English]: 'Jessica',
+      [Language.Spanish]: 'Lucia',
+      [Language.French]: 'Camille',
+      [Language.Italian]: 'Giorgia',
+      [Language.German]: 'Gretchen',
+      [Language.Russian]: 'Оксана',
+      // [Language.Korean]: 'Seoyeon',
+      // [Language.Mandarin]: 'Zhiyu',
+    },
+    bubble: assets.chars.bubbles.jessica,
+    icon: assets.chars.icons.jessica,
+    gender: Gender.Female,
+    charVoice: femaleVoices,
+  },
+  {
     id: 'Toby',
     name: {
       [Language.English]: 'Toby',
@@ -91,23 +108,6 @@ export const characters: ICharacter[] = [
     },
     bubble: assets.chars.bubbles.andrea,
     icon: assets.chars.icons.andrea,
-    gender: Gender.Female,
-    charVoice: femaleVoices,
-  },
-  {
-    id: 'Jessica',
-    name: {
-      [Language.English]: 'Jessica',
-      [Language.Spanish]: 'Lucia',
-      [Language.French]: 'Camille',
-      [Language.Italian]: 'Giorgia',
-      [Language.German]: 'Gretchen',
-      [Language.Russian]: 'Оксана',
-      // [Language.Korean]: 'Seoyeon',
-      // [Language.Mandarin]: 'Zhiyu',
-    },
-    bubble: assets.chars.bubbles.jessica,
-    icon: assets.chars.icons.jessica,
     gender: Gender.Female,
     charVoice: femaleVoices,
   },

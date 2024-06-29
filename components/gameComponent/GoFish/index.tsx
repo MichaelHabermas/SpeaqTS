@@ -6,39 +6,63 @@ import { closers } from '@/data/incidentals/closers';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from '@/utils/constants';
-import { deckShuffle, getRandomArrayElement } from '@/utils/gameLogic';
+import { deckShuffle, getRandomArrayElement, shuffler } from '@/utils/gameLogic';
 import { useRouter } from 'expo-router';
 import { cloneDeep } from 'lodash';
 import { ReactElement, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { GenderType } from '@/ts/enums/GenderType';
 import { UserPlayer } from './UserPlayer';
 import { RightPlayer } from './RightPlayer';
 import { LeftPlayer } from './LeftPlayer';
 import { TopPlayer } from './TopPlayer';
+import { useAppContext } from '@/contexts/appContext/AppContextProvider';
+import { IGoFishLevelMap, go_fish_levels } from '@/data/go_fish_levels';
+import { characters } from '@/data/characters';
+import { ICharacter } from '@/ts/interfaces/ICharacter';
 
 type Player = 0 | 1 | 2 | 3;
 type Hands = Record<Player, IGameCard[]>;
 type Scores = Record<Player, number>;
 
 const OPPONENT_ORDER = [0, 1, 2, 3] as const;
-const TEST_CARD: IGameCard = { cardText: 'test', id: '0', image: 77, isFlipped: false, gender: GenderType.N };
 const FULL_HAND_LENGTH = 6;
 
 const isCardInHand = (card: IGameCard, hand: IGameCard[]): boolean => hand.some(({ cardText }) => cardText === card.cardText);
 const isHandFull = (hand: IGameCard[]): boolean => hand.length === FULL_HAND_LENGTH;
 const canAddCardToHand = (card: IGameCard, hand: IGameCard[]): boolean => !isCardInHand(card, hand) && !isHandFull(hand);
 
+const getInitialChars = (playerChar: ICharacter): ICharacter[] => {
+  const unusedChars: ICharacter[] = characters.filter((char) => char.id !== playerChar.id);
+  const shuffledChars: ICharacter[] = shuffler(unusedChars);
+  return shuffledChars.slice(0, 3);
+};
+
 export const GoFish = (): ReactElement => {
   const router = useRouter();
+  const { userProfile, gameSettings } = useAppContext();
   const { currentDeck, isClosersOpen, setIsClosersOpen } = useGameContext();
 
-  const [hands, setHands] = useState<Hands>({ 0: [TEST_CARD], 1: [], 2: [], 3: [] });
+  const [hands, setHands] = useState<Hands>({ 0: [], 1: [], 2: [], 3: [] });
   const [scores, setScores] = useState<Scores>({ 0: 0, 1: 0, 2: 0, 3: 0 });
   const [currPlayerTurn, setCurrPlayerTurn] = useState<Player>(0);
   const [chosenPlayerCard, setChosenPlayerCard] = useState<IGameCard | null>(null);
 
+  const npcs: ICharacter[] = getInitialChars(userProfile.character);
+  const playerChar: ICharacter = userProfile.character;
+
+  if (!userProfile.languageToLearn || !gameSettings.currentLevel || !currentDeck) {
+    throw new Error('Go Fish Game improperly set up.');
+  }
+
+  // TODO: This will change to userProfile.languageToLearn
+  const fishLanguageLevelData: IGoFishLevelMap = go_fish_levels[userProfile.languageToLearn];
+  const fishLevel = fishLanguageLevelData.levels[gameSettings.currentLevel];
+  /** Create deck with 2 of each card */
   const fishDeck = [...cloneDeep(currentDeck), ...cloneDeep(currentDeck)];
+
+  // get the requests
+
+  // get the responses
 
   const dealCards = (): void => {
     const shuffledDeck = deckShuffle(fishDeck);
@@ -199,13 +223,15 @@ export const GoFish = (): ReactElement => {
     <Screen navButtonProps={navButtonProps}>
       {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>}
       <View style={s.c}>
-        <View accessibilityLabel={'chars'} style={s.chars}>
-          <TopPlayer hand={hands['2']} score={scores['2']} onPress={(): void => handlePlayerChoice(2)} />
+        <View accessibilityLabel={'Characters'} style={s.chars}>
+          <TopPlayer char={npcs[1]} hand={hands['2']} score={scores['2']} onPress={(): void => handlePlayerChoice(2)} />
+
           <View style={s.c_middle}>
-            <LeftPlayer hand={hands['1']} score={scores['1']} onPress={(): void => handlePlayerChoice(1)} />
-            <RightPlayer hand={hands['3']} score={scores['3']} onPress={(): void => handlePlayerChoice(3)} />
+            <LeftPlayer char={npcs[0]} hand={hands['1']} score={scores['1']} onPress={(): void => handlePlayerChoice(1)} />
+            <RightPlayer char={npcs[2]} hand={hands['3']} score={scores['3']} onPress={(): void => handlePlayerChoice(3)} />
           </View>
-          <UserPlayer hand={hands['0']} score={scores['0']} chosenPlayerCard={chosenPlayerCard} onPress={handlePlayerCardChoice} />
+
+          <UserPlayer char={playerChar} hand={hands['0']} score={scores['0']} chosenPlayerCard={chosenPlayerCard} onPress={handlePlayerCardChoice} />
         </View>
       </View>
     </Screen>
@@ -222,7 +248,6 @@ const s = StyleSheet.create({
     flexDirection: 'row',
   },
   chars: {
-    // ...border(),
     flex: 1,
   },
 });

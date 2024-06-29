@@ -1,3 +1,4 @@
+import { characters } from '@/data/characters';
 import { type IAppData } from './appDataReducer';
 import { Game } from '@/ts/enums/Game';
 import { Gender } from '@/ts/enums/Gender';
@@ -12,6 +13,7 @@ export const defaultUserProfile: IUserProfile = {
   userGender: Gender.Female,
   userLanguage: Language.English,
   languageToLearn: null,
+  character: characters[0],
 } as const;
 
 const defaultGameSettings: IGameSettings = {
@@ -23,7 +25,6 @@ const defaultGameSettings: IGameSettings = {
 export const defaultAppData: IAppData = {
   userProfile: defaultUserProfile,
   gameSettings: defaultGameSettings,
-  levels: null,
   deckOptions: {
     [Game.MatchAndMemory]: createDeckOptions(),
     [Game.GoFish]: createDeckOptions(),

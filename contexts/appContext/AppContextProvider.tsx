@@ -16,11 +16,10 @@ import { Game } from '@/ts/enums/Game';
 import { Deck } from '@/ts/enums/Deck';
 import { initialLockedDecks } from '@/utils/createDeckOptions';
 import { cloneDeep } from 'lodash';
-import { IGameOption } from '@/ts/interfaces/IGameOption';
+import { type IGameOption } from '@/ts/interfaces/IGameOption';
 
 const { Numbers1, Numbers2, Numbers3, Feelings1, Animals1, Food1, Prepositions1, ShapesAndColors1 } = Deck;
-const { FullDataReset, SetAppData, ResetLevels, UpdateGameSettings, UpdateUserProfile, UpdateLevelOptions, SetLevelOptions, UpdateDeckOptions } =
-  AppDataActionType;
+const { FullDataReset, SetAppData, UpdateGameSettings, UpdateUserProfile, UpdateLevelOptions, SetLevelOptions, UpdateDeckOptions } = AppDataActionType;
 const DECK_UNLOCK_PROGRESSION: Deck[] = [Numbers1, Feelings1, Animals1, Food1, Numbers2, Numbers3, Prepositions1, ShapesAndColors1] as const;
 const NUM_STARS_PER_LVL = 3;
 const PERCENT_COMPLETED_TO_UNLOCK = 0.7;
@@ -30,7 +29,7 @@ const AppContext = createContext<IAppContext>({} as IAppContext);
 const useProvideApp = (): IAppContext => {
   const [appData, appDataDispatch] = useReducer(appDataReducer, defaultAppData);
 
-  const { userProfile, gameSettings, deckOptions, gameOptions, gameLevelOptions, levels } = appData;
+  const { userProfile, gameSettings, deckOptions, gameOptions, gameLevelOptions } = appData;
   const { currentGame, currentLevel, currentDeckName } = gameSettings;
   const { languageToLearn } = userProfile;
 
@@ -38,15 +37,13 @@ const useProvideApp = (): IAppContext => {
   const currLvl: number = currentLevel ?? LEVEL_MIN;
   const deckLevels: DeckLevels = gameLevelOptions[currentGame];
   const levelOptions: IGameLevel[] = deckLevels[currentDeckName ?? Numbers1];
-  const unlockedDecks: Deck[] = deckOptions[currentGame].filter(({ unlocked }) => unlocked).map(({ name }) => name);
+  const unlockedDecks: Deck[] = deckOptions[currentGame]?.filter(({ unlocked }) => unlocked).map(({ name }) => name) ?? []; // look at me
   const edgeDeck: Deck | null = unlockedDecks.length ? unlockedDecks[unlockedDecks.length - 1] : null;
   const currentGameDeckTotalStars = getCurrentGameDeckTotalStars(levelOptions);
 
   const resetProfile = (): void => appDataDispatch({ type: FullDataReset });
 
   const setAppData = (newAppData: IAppData): void => appDataDispatch({ type: SetAppData, payload: newAppData });
-
-  const resetLevels = (): void => appDataDispatch({ type: ResetLevels });
 
   const updateGameSettings = (newSettings: Partial<IGameSettings>): void => appDataDispatch({ type: UpdateGameSettings, payload: newSettings });
 
@@ -148,7 +145,6 @@ const useProvideApp = (): IAppContext => {
   };
 
   const resetLevelOptions = (): void => {
-    resetLevels();
     const newLevelOptions: GamesLevels = createDefaultLevelOptions();
     setLevelOptions(newLevelOptions);
   };
@@ -213,7 +209,6 @@ const useProvideApp = (): IAppContext => {
   }, [currentGameDeckTotalStars]);
 
   return {
-    levels,
     userProfile,
     isProfileCreated,
     resetProfile,
