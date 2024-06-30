@@ -47,8 +47,9 @@ export const GoFish = (): ReactElement => {
   const [currPlayerTurn, setCurrPlayerTurn] = useState<Player>(0);
   const [chosenPlayerCard, setChosenPlayerCard] = useState<IGameCard | null>(null);
 
-  const npcs: ICharacter[] = getInitialChars(userProfile.character);
   const playerChar: ICharacter = userProfile.character;
+  // might need ref or state
+  const npcs: ICharacter[] = getInitialChars(userProfile.character);
 
   if (!userProfile.languageToLearn || !gameSettings.currentLevel || !currentDeck) {
     throw new Error('Go Fish Game improperly set up.');
