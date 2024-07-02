@@ -1,18 +1,6 @@
 import { Language } from '@/ts/enums/Language';
 import { englishGFLevels, englishGFReqResMap, englishReq, englishRes } from './english';
-import { LanguageLearningOptionsType } from '@/utils/constants';
-import { GoFishLevels, GoFishReqResMap, IResponses, Requests } from '@/ts/types/GoFish';
-
-export type GFReqResMap = GoFishReqResMap<Requests, IResponses>;
-
-export interface IGoFishLevelMap {
-  levels: GoFishLevels<GFReqResMap>;
-  requests: Requests;
-  responses: IResponses;
-  req_res_map: GFReqResMap;
-}
-
-export type GoFishLanguageLevels = Record<LanguageLearningOptionsType, IGoFishLevelMap>;
+import { GoFishLanguageLevels } from '@/ts/types/GoFish';
 
 export const go_fish_levels: GoFishLanguageLevels = {
   [Language.English]: {

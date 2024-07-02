@@ -32,7 +32,7 @@ const useProvideGame = (): IGameContext => {
   }
 
   // TODO: this may need to change based on game choice.l
-  const currSentenceParts: ISentenceParts[] = memory_levels[currentLevel];
+  const currSentenceParts: ISentenceParts[] = memory_levels[languageToLearn].levels[currentLevel];
 
   // TODO: make into a reducer?
   const [currCardToChoose, setCurrCardToChoose] = useState<IGameCard | undefined>();

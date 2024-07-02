@@ -17,6 +17,6 @@ export type LanguageMap = Record<LanguageLearningOptionsType, string>;
 
 export type Levels = Record<string, ISentenceParts[]>;
 
-export type LanguageLevels = Record<LanguageLearningOptionsType, Levels>;
+export type LanguageLevels = Record<LanguageLearningOptionsType, { levels: Levels }>;
 
 export type GameLevels = Record<Game, LanguageLevels>;

@@ -12,14 +12,15 @@ import { ScreenName } from '@/ts/enums/ScreenName';
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
 import { WINDOW_HEIGHT } from '@/utils/constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { getRandomArrayElement } from '@/utils/gameLogic';
 
 export const MatchAndMemory = (): ReactElement => {
   const router = useRouter();
   const { speaker, streak, updateStars, setHelpClicks, request, currCardToChoose, isClosersOpen, speechCount } = useGameContext();
   const { top } = useSafeAreaInsets();
 
-  const preText: string = request?.pre ?? '';
-  const postText: string = request?.post ?? '';
+  const preText: string = getRandomArrayElement(request?.pre ?? []);
+  const postText: string = getRandomArrayElement(request?.post ?? []);
   const currCardText: string | undefined = currCardToChoose?.cardText;
   const gamePlayBubbleText: string = `${preText}${currCardText}${postText}`;
   const styleAdjustment = { height: WINDOW_HEIGHT - top };

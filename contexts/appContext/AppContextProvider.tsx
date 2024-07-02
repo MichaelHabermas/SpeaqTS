@@ -17,6 +17,7 @@ import { Deck } from '@/ts/enums/Deck';
 import { initialLockedDecks } from '@/utils/createDeckOptions';
 import { cloneDeep } from 'lodash';
 import { type IGameOption } from '@/ts/interfaces/IGameOption';
+import { GFLevels } from '@/ts/types/GoFish';
 
 const { Numbers1, Numbers2, Numbers3, Feelings1, Animals1, Food1, Prepositions1, ShapesAndColors1 } = Deck;
 const { FullDataReset, SetAppData, UpdateGameSettings, UpdateUserProfile, UpdateLevelOptions, SetLevelOptions, UpdateDeckOptions } = AppDataActionType;
@@ -80,6 +81,7 @@ const useProvideApp = (): IAppContext => {
     updateGameSettings({ currentLevel: currentLevel + 1 });
   };
 
+  /** When changing decks, rebuild the available levels for the new deck. */
   const handleLevelOnDeckChange = (): void => {
     let newCurrentLevel = 1;
     const firstLockedLevel = levelOptions.find((level) => !level.unlocked);
@@ -123,11 +125,11 @@ const useProvideApp = (): IAppContext => {
     }
 
     const newGameLevels: GamesLevels = { ...defaultGameLevels };
-    const memoryLevels: Levels = memory_levels[languageToLearn];
-    const goFishLevels = go_fish_levels[languageToLearn];
+    const memoryLevels: Levels = memory_levels[languageToLearn].levels;
+    const goFishLevels: GFLevels = go_fish_levels[languageToLearn].levels;
 
     const memoryOptionsArray: string[] = keysOf(memoryLevels);
-    const goFishOptionsArray: string[] = keysOf(goFishLevels) as string[];
+    const goFishOptionsArray: string[] = keysOf(goFishLevels);
     const decks: Deck[] = Object.values(Deck);
 
     decks.forEach((deck) => {
