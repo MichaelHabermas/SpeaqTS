@@ -1,11 +1,11 @@
-import { AppDataAction, AppDataActionType } from './AppDataAction';
+import { type AppDataAction, AppDataActionType } from './AppDataAction';
 import { defaultAppData } from './defaultAppData';
-import { IGameOption } from '@/ts/interfaces/IGameOption';
-import { GamesLevels } from '@/ts/interfaces/IGameLevel';
-import { IGameSettings } from '@/ts/interfaces/IGameSettings';
-import { IUserProfile } from '@/ts/interfaces/IUserProfile';
-import { Deck } from '@/ts/enums/Deck';
-import { Game } from '@/ts/enums/Game';
+import { type IGameOption } from '@/ts/interfaces/IGameOption';
+import { type GamesLevels } from '@/ts/interfaces/IGameLevel';
+import { type IGameSettings } from '@/ts/interfaces/IGameSettings';
+import { type IUserProfile } from '@/ts/interfaces/IUserProfile';
+import { type Deck } from '@/ts/enums/Deck';
+import { type Game } from '@/ts/enums/Game';
 
 export interface IAppData {
   /** Gender, user lang, learning lang */

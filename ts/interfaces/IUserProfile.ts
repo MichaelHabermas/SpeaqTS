@@ -7,5 +7,5 @@ export interface IUserProfile {
   userGender: Gender;
   userLanguage: Language;
   languageToLearn: LanguageLearningOptionsType | null;
-  character: ICharacter;
+  playerChar: ICharacter;
 }

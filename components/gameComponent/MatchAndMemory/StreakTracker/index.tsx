@@ -1,17 +1,17 @@
 import { getTabletResize } from '@/utils/responsive';
 import { ReactElement } from 'react';
-import { AppText } from '../AppText';
+import { AppText } from '../../../AppText';
 import { useTranslations } from '@/utils/translations/useTranslations';
-import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
 import { StyleSheet, View } from 'react-native';
 import { centered, maxNavBtnSize } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
+import { useMatchAndMemoryContext } from '@/contexts/matchAndMemoryContext/MatchAndMemoryContextProvider';
 
 const { color } = defaultTheme;
 
 export const StreakTracker = (): ReactElement => {
   const { t } = useTranslations();
-  const { streak } = useGameContext();
+  const { streak } = useMatchAndMemoryContext();
 
   const trackerText: string = `${t('streak')}: ${streak}`;
   const fontSize = getTabletResize(35, 25);

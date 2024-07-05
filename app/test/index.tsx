@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useNavigation, useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
 import { Text, TouchableHighlight, View } from 'react-native';
 import s from '@/app/test/_styles';
@@ -33,6 +33,7 @@ const TestBtn = (props: IButtonProps): ReactElement => {
 
 const TestScreen = (): ReactElement => {
   const router = useRouter();
+  // const nav = useNavigation();
   const { unlockAllLevelOptions, userProfile } = useAppContext();
   const { handlePlayAudio } = useAudioContext();
 
@@ -94,6 +95,7 @@ const TestScreen = (): ReactElement => {
         <TestBtn text={'delete db item'} onPress={deleteItem} />
         <TestBtn text={'get local db entries'} onPress={getDbEntries} />
 
+        {/* <TestBtn text={'reset stack'} onPress={() => router.} /> */}
         <TestBtn text={'add to cache'} onPress={addCacheItem} />
         <TestBtn text={'get cache item'} onPress={getCacheItem} />
         <TestBtn text={'get cache entries'} onPress={getCacheEntries} />

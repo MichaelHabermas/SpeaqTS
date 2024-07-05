@@ -1,5 +1,5 @@
 import { testAudio } from '@/assets/audio/testAudio/testAudio';
-import { createContext, ReactElement, useContext, useEffect, useState } from 'react';
+import { createContext, ReactElement, useContext, useEffect, useRef, useState } from 'react';
 import { Audio, AVPlaybackStatus, AVPlaybackStatusSuccess, InterruptionModeAndroid } from 'expo-av';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IAudioContext } from './IAudioContext';
@@ -25,9 +25,10 @@ const useProvideAudio = (): IAudioContext => {
   const [sound, setSound] = useState<Audio.Sound | undefined>();
   const [audioQueue, setAudioQueue] = useState<IAudioRequest[]>([]);
   const [shouldPlayNextAudio, setShouldPlayNextAudio] = useState<boolean>(true);
+  const isAudioClearedRef = useRef<boolean>(!audioQueue.length && !sound && shouldPlayNextAudio);
+  const isAudioPlayingRef = useRef<boolean>(false);
 
   const constructAudioTableName = (): string => `speaq_${userProfile.languageToLearn}`.toLowerCase();
-  const isAudioCleared: boolean = !audioQueue.length && shouldPlayNextAudio;
 
   const fetchAudioJson = async (audioRequest: IAudioFetch): Promise<IAudioFileData> => {
     if (!userProfile.languageToLearn) {
@@ -52,12 +53,12 @@ const useProvideAudio = (): IAudioContext => {
       body: JSON.stringify(fetchBody),
       timeout: 5000,
     };
-    const audioFallback: IAudioFileData = { audio_key: hashed_key.trim(), audio: testAudio };
+    const audioFallback: IAudioFileData = { audio_key: 'testAudio.mp3', audio: testAudio };
 
     try {
       const resp: void | Response = await fetch(apiUrl, reqData).catch((e) => console.warn('Error fetching audio: ', e));
       const respJson: IAudioFileData | void = await resp?.json().catch((e) => console.warn('Error converting audio: ', e, resp));
-      return respJson ? respJson : audioFallback;
+      return respJson ?? audioFallback;
     } catch (e) {
       console.warn('No audio data found' + JSON.stringify(e));
       return audioFallback;
@@ -94,18 +95,21 @@ const useProvideAudio = (): IAudioContext => {
     return (res as AVPlaybackStatusSuccess).didJustFinish !== undefined;
   };
 
-  const unloadSound = (sound: Audio.Sound | undefined): Promise<AVPlaybackStatus | void> | undefined => {
-    return sound?.unloadAsync().catch((e) => console.error('Error unloading sound: ', e));
+  const unloadSound = async (sound: Audio.Sound | undefined): Promise<void> => {
+    await sound?.unloadAsync().catch((e) => console.error('Error unloading sound: ', e));
+    setSound(undefined);
   };
 
   const onPlaybackStatusUpdate = async (playbackStatus: AVPlaybackStatus): Promise<void> => {
     if (isAVPlaybackStatusSuccess(playbackStatus) && playbackStatus.didJustFinish) {
+      isAudioPlayingRef.current = false;
       await unloadSound(sound);
       setShouldPlayNextAudio(true);
     }
   };
 
   const playAudio = async (audioString: string): Promise<void> => {
+    isAudioPlayingRef.current = true;
     const uri = constructBase64AudioUri(audioString);
     const soundObj = new Audio.Sound();
     soundObj.setOnPlaybackStatusUpdate(onPlaybackStatusUpdate);
@@ -137,7 +141,8 @@ const useProvideAudio = (): IAudioContext => {
   };
 
   useEffect(() => {
-    if (audioQueue.length > 0 && shouldPlayNextAudio) {
+    if (audioQueue.length > 0 && shouldPlayNextAudio && !sound) {
+      isAudioClearedRef.current = false;
       const currentAudioQueue = cloneDeep(audioQueue);
       const audioToPlay = currentAudioQueue.shift();
 
@@ -147,9 +152,15 @@ const useProvideAudio = (): IAudioContext => {
         handlePlayNextAudio(audioToPlay);
       }
     }
-  }, [sound, audioQueue, shouldPlayNextAudio]);
+  }, [sound, audioQueue.length, shouldPlayNextAudio]);
 
-  return { handlePlayAudio, isAudioCleared };
+  useEffect(() => {
+    if (!audioQueue.length && !sound && !isAudioClearedRef.current && !isAudioPlayingRef.current) {
+      isAudioClearedRef.current = true;
+    }
+  }, [audioQueue.length, sound]);
+
+  return { handlePlayAudio, isAudioClearedRef, isAudioPlayingRef };
 };
 
 export function useAudioContext(): IAudioContext {

@@ -1,27 +1,18 @@
 import { CommencementBubble } from '@/components/speechBubbles/CommencementBubble';
-import { ReactElement, useEffect, useState } from 'react';
+import { ReactElement } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
-import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { IIncidentals } from '@/data/incidentals/types';
-import { ICommencementChars } from '@/ts/interfaces/ICommencementChars';
-import { createIncidentalBubbleChars } from '../createIncidentalBubbleChars';
 import { getResponsiveHeight } from '@/utils/responsive';
+import { useDoubleBubble } from '@/hooks/useDoubleBubble';
+import { ScreenName } from '@/ts/enums/ScreenName';
 
-interface IIncidentalModalProps {
+type IncidentalModalProps = {
   incidentals: IIncidentals;
   isOpen: boolean;
-}
+};
 
-export const CommencementModal = ({ incidentals, isOpen }: IIncidentalModalProps): ReactElement => {
-  const { gameSettings, userProfile } = useAppContext();
-
-  const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
-  const [bubbleChars] = useState<ICommencementChars>(createIncidentalBubbleChars(userProfile, gameSettings.currentLevel, incidentals));
-
-  useEffect(() => {
-    // TODO: do better (look at greetings screen)
-    setTimeout(() => setShowSecondBubble(true), 3000);
-  }, []);
+export const CommencementModal = ({ incidentals, isOpen }: IncidentalModalProps): ReactElement => {
+  const { showSecondBubble, bubbleChars } = useDoubleBubble({ screen: ScreenName.GameOver, incidentals });
 
   return (
     <Modal animationType={'fade'} transparent={true} visible={isOpen}>

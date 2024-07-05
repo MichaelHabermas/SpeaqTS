@@ -5,7 +5,6 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { baseShadow, border, cardAspectRatio, lockedOption, optionsGap, removedTextShadow, StyleSheetTypes } from '@/styles/styles';
 import { IGameLevel } from '@/ts/interfaces/IGameLevel';
-import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { TriStarContainer } from '../../TriStarContainer';
 import { defaultTheme } from '@/styles/themes';
 
@@ -17,11 +16,10 @@ interface ILevelOptionProps {
 
 export const LevelOption = ({ levelOption }: ILevelOptionProps): ReactElement => {
   const { level, stars, unlocked } = levelOption;
-  const { updateGameSettings, gameSettings } = useAppContext();
+  const { updateGameSettings, gameSettings, isChallengeLevel } = useAppContext();
 
   const levelNumber: number = Number(level);
   const isSelected: boolean = levelNumber === gameSettings.currentLevel;
-  const isChallengeLevel: boolean = getIsChallengeLevel(levelNumber);
   const fontSize: number = getTabletResizeUnit(6, 4.5);
   const textStyle: StyleSheetTypes = { ...s.text, ...(isChallengeLevel ? s.red_text : {}) };
 

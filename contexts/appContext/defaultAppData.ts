@@ -13,7 +13,7 @@ export const defaultUserProfile: IUserProfile = {
   userGender: Gender.Female,
   userLanguage: Language.English,
   languageToLearn: null,
-  character: characters[0],
+  playerChar: characters[0],
 } as const;
 
 const defaultGameSettings: IGameSettings = {
