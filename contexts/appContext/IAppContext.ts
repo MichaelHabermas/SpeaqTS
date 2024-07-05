@@ -9,6 +9,7 @@ export interface IAppContext extends Omit<IAppData, 'gameLevelOptions'> {
   resetProfile: () => void;
   resetLevelOptions: () => void;
   incrementGameLevel: () => void;
+  isChallengeLevel: boolean;
   levelOptions: IGameLevel[];
   updateGameSettings: (newSettings: Partial<IGameSettings>) => void;
   updateUserProfile: (profileUpdate: Partial<IUserProfile>) => void;

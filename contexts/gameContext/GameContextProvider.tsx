@@ -3,7 +3,6 @@ import { IGameContext } from './IGameContext';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { createGameDeck, deckShuffle } from '@/utils/gameLogic';
-import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { isStar, Stars } from '@/ts/interfaces/IGameLevel';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useRouter } from 'expo-router';
@@ -17,7 +16,7 @@ const GameContext = createContext<IGameContext>({} as IGameContext);
 const useProvideGame = (): IGameContext => {
   const router = useRouter();
 
-  const { userProfile, gameSettings, updateLevel, levelOptions } = useAppContext();
+  const { userProfile, gameSettings, updateLevel, levelOptions, isChallengeLevel } = useAppContext();
 
   const { currentDeckName, currentLevel } = gameSettings;
   const { languageToLearn } = userProfile;
@@ -35,9 +34,6 @@ const useProvideGame = (): IGameContext => {
   const [, setHelpClicks] = useState<number>(INITIAL_CLICKS);
   const [, setChallengeHelpClicks] = useState<number>(INITIAL_CLICKS);
   const [, setWrongChoiceClicks] = useState<number>(INITIAL_CLICKS);
-
-  const isSandBoxLevel: boolean = currentLevel === levelOptions.length + 1;
-  const isChallengeLevel: boolean = getIsChallengeLevel(currentLevel, isSandBoxLevel);
 
   const decrementGameStars = (): void => {
     setLevelStars((prev) => {

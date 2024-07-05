@@ -18,6 +18,7 @@ import { initialLockedDecks } from '@/utils/createDeckOptions';
 import { cloneDeep } from 'lodash';
 import { type IGameOption } from '@/ts/interfaces/IGameOption';
 import { GFLevels } from '@/ts/types/GoFish';
+import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 
 const { Numbers1, Numbers2, Numbers3, Feelings1, Animals1, Food1, Prepositions1, ShapesAndColors1 } = Deck;
 const { FullDataReset, SetAppData, UpdateGameSettings, UpdateUserProfile, UpdateLevelOptions, SetLevelOptions, UpdateDeckOptions } = AppDataActionType;
@@ -41,7 +42,8 @@ const useProvideApp = (): IAppContext => {
   const unlockedDecks: Deck[] = deckOptions[currentGame]?.filter(({ unlocked }) => unlocked).map(({ name }) => name) ?? []; // look at me
   const edgeDeck: Deck | null = unlockedDecks.length ? unlockedDecks[unlockedDecks.length - 1] : null;
   const currentGameDeckTotalStars = getCurrentGameDeckTotalStars(levelOptions);
-  const sandboxLevel: number = levelOptions.length + 1;
+  const isSandBoxLevel: boolean = currLvl === levelOptions.length + 1;
+  const isChallengeLevel: boolean = getIsChallengeLevel(currLvl, isSandBoxLevel);
 
   const resetProfile = (): void => appDataDispatch({ type: FullDataReset });
 
@@ -61,7 +63,7 @@ const useProvideApp = (): IAppContext => {
   const updateLevel = (stars: Stars): void => {
     const levelOptionsUpdate: IGameLevel[] = levelOptions.map((lvl) => {
       // TODO: handle challenge level
-      if (currLvl === sandboxLevel) {
+      if (isSandBoxLevel) {
         // TODO: handle Sandbox level
       } else if (currLvl === Number(lvl.level)) {
         // same level
@@ -78,10 +80,7 @@ const useProvideApp = (): IAppContext => {
   };
 
   const incrementGameLevel = (): void => {
-    if (!currentLevel) {
-      throw new Error('Cannot increment game level: Game level is not set');
-    }
-    updateGameSettings({ currentLevel: currentLevel + 1 });
+    updateGameSettings({ currentLevel: currLvl + 1 });
   };
 
   /** When changing decks, rebuild the available levels for the new deck. */
@@ -154,7 +153,7 @@ const useProvideApp = (): IAppContext => {
     setLevelOptions(newLevelOptions);
   };
 
-  const getCurrentLevelStars = (): Stars => levelOptions.find(({ level }) => Number(level) === currentLevel)?.stars ?? 0;
+  const getCurrentLevelStars = (): Stars => levelOptions.find(({ level }) => Number(level) === currLvl)?.stars ?? 0;
 
   function getCurrentGameDeckTotalStars(lvlOptions: IGameLevel[]): number {
     return lvlOptions.reduce((acc, currLvl) => (currLvl.unlocked ? acc + currLvl.stars : 0), 0);
@@ -220,6 +219,7 @@ const useProvideApp = (): IAppContext => {
     getCurrentGameDeckTotalStars,
     getCurrentLevelStars,
     incrementGameLevel,
+    isChallengeLevel,
     isProfileCreated,
     levelOptions,
     resetLevelOptions,

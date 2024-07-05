@@ -7,8 +7,9 @@ import { IIncidentals } from '@/data/incidentals/types';
 import { ICommencementChars } from '@/ts/interfaces/ICommencementChars';
 
 export const createIncidentalBubbleChars = (userProfile: IUserProfile, gameLevel: number | null, incidentals: IIncidentals): ICommencementChars => {
-  const first: ICharacter = getRandomArrayElement(characters);
-  const second: ICharacter = getRandomArrayElement(characters.filter(({ id }) => first.id !== id));
+  const availableChars: ICharacter[] = characters.filter((char) => char.id !== userProfile.playerChar.id);
+  const first: ICharacter = getRandomArrayElement(availableChars);
+  const second: ICharacter = getRandomArrayElement(availableChars.filter(({ id }) => first.id !== id));
   const firstBubbleText: string = getIncidentalBubbleText(userProfile, gameLevel, first.gender, incidentals);
   const secondBubbleText: string = getIncidentalBubbleText(userProfile, gameLevel, second.gender, incidentals);
 

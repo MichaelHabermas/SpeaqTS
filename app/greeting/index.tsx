@@ -14,7 +14,7 @@ import { getResponsiveHeight } from '@/utils/responsive';
 const Greeting = (): ReactElement => {
   const router = useRouter();
   const { gameSettings, userProfile } = useAppContext();
-  const { isAudioCleared } = useAudioContext();
+  const { isAudioClearedRef, isAudioPlayingRef } = useAudioContext();
 
   const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
   const [canProgress, setCanProgress] = useState<boolean>(false);
@@ -22,30 +22,35 @@ const Greeting = (): ReactElement => {
 
   const progressToGamePlay = (): void => {
     // <Button onPress={progressToGamePlay} title='go' />
-    setTimeout(() => router.replace(ScreenName.GamePlay), 1000);
+    setTimeout(() => {
+      setShowSecondBubble(false);
+      setCanProgress(false);
+      router.replace(ScreenName.GamePlay);
+    }, 1000);
   };
 
   useEffect(() => {
-    // TODO: not bad, can do better. Maybe gather into a hook
-    if (!showSecondBubble && isAudioCleared) {
+    isAudioClearedRef.current = false;
+  }, []);
+
+  useEffect(() => {
+    if (!showSecondBubble && isAudioClearedRef.current && !isAudioPlayingRef.current) {
       setShowSecondBubble(true);
     }
-    // setTimeout(() => setShowSecondBubble(true), 3000);
-  }, [isAudioCleared]);
+  }, [isAudioClearedRef.current, isAudioPlayingRef.current]);
 
   useEffect(() => {
     if (showSecondBubble) {
+      isAudioClearedRef.current = false;
       setCanProgress(true);
     }
   }, [showSecondBubble]);
 
   useEffect(() => {
-    console.log('isAudioCleared', isAudioCleared);
-    console.log('canProgress', canProgress);
-    if (isAudioCleared && canProgress) {
+    if (canProgress && isAudioClearedRef.current && !isAudioPlayingRef.current) {
       progressToGamePlay();
     }
-  }, [canProgress, isAudioCleared]);
+  }, [canProgress, isAudioClearedRef.current, isAudioPlayingRef.current]);
 
   return (
     <Screen navButtonProps={{}}>

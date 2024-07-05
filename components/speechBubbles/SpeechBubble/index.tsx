@@ -4,7 +4,6 @@ import { AppText } from '../../AppText';
 import { imageStyleProps } from '@/ts/types/imageStyleProps';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ICharacter } from '@/ts/interfaces/ICharacter';
-import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
 import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 import { bubbleTextFontSize, getResponsiveHeight } from '@/utils/responsive';
@@ -22,13 +21,11 @@ interface ISpeechBubbleProps {
 export const SpeechBubble = (props: ISpeechBubbleProps): ReactElement => {
   const { speaker, speechCount, speechBubbleText, isReversed, isTappable = false } = props;
 
-  const { gameSettings, userProfile } = useAppContext();
+  const { userProfile, isChallengeLevel } = useAppContext();
   const { handlePlayAudio } = useAudioContext();
 
   const { languageToLearn } = userProfile;
-  const { currentLevel } = gameSettings;
 
-  const isChallengeLevel: boolean = getIsChallengeLevel(currentLevel);
   const viewText: string = speechCount < 3 && isChallengeLevel ? BUBBLE_TEXT_REPLACEMENT : speechBubbleText;
   const reverseStyle: imageStyleProps = isReversed ? { transform: [{ scaleX: -1 }] } : {};
 
