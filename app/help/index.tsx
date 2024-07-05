@@ -31,7 +31,7 @@ const HelpScreen = (): ReactElement => {
   const { languageToLearn } = userProfile;
 
   if (!gameSettings.currentDeckName || !languageToLearn) {
-    throw new Error('Game improperly set up');
+    throw new Error('Game improperly set up: Help Screen');
   }
 
   const containerHeight = getResponsiveHeight(90) - top;

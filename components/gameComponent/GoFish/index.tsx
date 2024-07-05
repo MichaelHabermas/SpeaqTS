@@ -8,7 +8,7 @@ import { IGameCard } from '@/ts/interfaces/ICard';
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from '@/utils/constants';
 import { deckShuffle, getRandomArrayElement, shuffler } from '@/utils/gameLogic';
 import { useRouter } from 'expo-router';
-import { cloneDeep } from 'lodash';
+import { capitalize, cloneDeep } from 'lodash';
 import { ReactElement, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { UserPlayer } from './UserPlayer';
@@ -16,9 +16,12 @@ import { RightPlayer } from './RightPlayer';
 import { LeftPlayer } from './LeftPlayer';
 import { TopPlayer } from './TopPlayer';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { IGoFishLevelMap, go_fish_levels } from '@/data/go_fish_levels';
+import { go_fish_levels } from '@/data/go_fish_levels';
 import { characters } from '@/data/characters';
 import { ICharacter } from '@/ts/interfaces/ICharacter';
+import { GenderType } from '@/ts/enums/GenderType';
+import { keysOf } from '@/ts/types/utils';
+import { IGoFishLevelMap } from '@/ts/types/GoFish';
 
 type Player = 0 | 1 | 2 | 3;
 type Hands = Record<Player, IGameCard[]>;
@@ -40,30 +43,51 @@ const getInitialChars = (playerChar: ICharacter): ICharacter[] => {
 export const GoFish = (): ReactElement => {
   const router = useRouter();
   const { userProfile, gameSettings } = useAppContext();
-  const { currentDeck, isClosersOpen, setIsClosersOpen } = useGameContext();
+  const { currentDeck } = useGameContext();
 
+  const { currentDeckName, currentLevel } = gameSettings;
+  const { languageToLearn, playerChar } = userProfile;
+
+  // maybe make this populate on initial render with useEffect (or make ref)
+  const [npcs] = useState<ICharacter[]>(getInitialChars(playerChar));
   const [hands, setHands] = useState<Hands>({ 0: [], 1: [], 2: [], 3: [] });
   const [scores, setScores] = useState<Scores>({ 0: 0, 1: 0, 2: 0, 3: 0 });
   const [currPlayerTurn, setCurrPlayerTurn] = useState<Player>(0);
   const [chosenPlayerCard, setChosenPlayerCard] = useState<IGameCard | null>(null);
+  const [reqRes, setReqRes] = useState<{ req: string; res: string }>({ req: '', res: '' });
+  const [isClosersOpen, setIsClosersOpen] = useState<boolean>(false);
 
-  const playerChar: ICharacter = userProfile.character;
-  // might need ref or state
-  const npcs: ICharacter[] = getInitialChars(userProfile.character);
-
-  if (!userProfile.languageToLearn || !gameSettings.currentLevel || !currentDeck) {
-    throw new Error('Go Fish Game improperly set up.');
+  if (!currentDeckName || !currentLevel || !languageToLearn) {
+    throw new Error('Game improperly set up: Go Fish');
   }
 
-  // TODO: This will change to userProfile.languageToLearn
-  const fishLanguageLevelData: IGoFishLevelMap = go_fish_levels[userProfile.languageToLearn];
-  const fishLevel = fishLanguageLevelData.levels[gameSettings.currentLevel];
   /** Create deck with 2 of each card */
   const fishDeck = [...cloneDeep(currentDeck), ...cloneDeep(currentDeck)];
+  const { levels, requests, responses, req_res_map }: IGoFishLevelMap = go_fish_levels[languageToLearn];
+  const fishLevel = levels[currentLevel];
 
-  // get the requests
+  const getReqKey = (): string => getRandomArrayElement(keysOf(fishLevel));
 
-  // get the responses
+  const getRequest = (card: IGameCard, reqIndex: string): string => {
+    const { gender, cardText } = card;
+    const req = requests[reqIndex];
+    const pre = req.pre[gender];
+    const post = getRandomArrayElement(req.post[gender] ?? req.post[GenderType.N]);
+    console.log(`${pre} ${cardText}${post}`);
+    return capitalize(`${pre} ${cardText}${post}`);
+  };
+
+  const getResponse = (card: IGameCard, reqIndex: string): string => {
+    const { gender, cardText } = card;
+    const { pre, post, addItem } = responses[reqIndex];
+    console.log(capitalize(`${pre[gender]}${addItem ? ' ' + cardText : ''}${getRandomArrayElement(post[gender])}`));
+    return capitalize(`${pre[gender]}${addItem ? ' ' + cardText : ''}${getRandomArrayElement(post[gender])}`);
+  };
+
+  const updateReqRes = (card: IGameCard) => {
+    const reqIndex = getReqKey();
+    setReqRes({ req: getRequest(card, reqIndex), res: getResponse(card, reqIndex) });
+  };
 
   const dealCards = (): void => {
     const shuffledDeck = deckShuffle(fishDeck);
@@ -93,7 +117,7 @@ export const GoFish = (): ReactElement => {
   };
 
   const handleNavButtonTap = (screen: ScreenName): void => {
-    router.push(screen);
+    router.navigate(screen);
   };
 
   const handleHelpBtn = (): void => {
@@ -178,6 +202,7 @@ export const GoFish = (): ReactElement => {
       return;
     }
     const chosenCard: IGameCard = getRandomArrayElement(hands[currPlayerTurn]);
+    updateReqRes(chosenCard);
     const acceptableOpponents: Player[] = [...OPPONENT_ORDER].filter((p) => p !== currPlayerTurn && hands[p].length > 0);
     const opponent: Player = getRandomArrayElement(acceptableOpponents);
     const foundPair: IGameCard | undefined = hands[opponent].find(({ id }) => id === chosenCard.id);
@@ -222,7 +247,7 @@ export const GoFish = (): ReactElement => {
 
   return (
     <Screen navButtonProps={navButtonProps}>
-      {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>}
+      {/* {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>} */}
       <View style={s.c}>
         <View accessibilityLabel={'Characters'} style={s.chars}>
           <TopPlayer char={npcs[1]} hand={hands['2']} score={scores['2']} onPress={(): void => handlePlayerChoice(2)} />

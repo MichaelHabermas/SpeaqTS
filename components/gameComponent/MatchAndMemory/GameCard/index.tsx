@@ -6,6 +6,7 @@ import { assets } from '@/assets';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { AnimatedStyle } from '@/ts/types/AnimatedStyle';
 import { getResponsiveHeight } from '@/utils/responsive';
+import { useMatchAndMemoryContext } from '@/contexts/matchAndMemoryContext/MatchAndMemoryContextProvider';
 
 const cardHeight: number = (getResponsiveHeight(80) - maxNavBtnSize) * 0.22;
 
@@ -14,7 +15,8 @@ interface IGameCardProps {
 }
 
 export const GameCard = ({ card }: IGameCardProps): ReactElement => {
-  const { currentDeck, handleCardTap } = useGameContext();
+  const { currentDeck } = useGameContext();
+  const { handleCardTap } = useMatchAndMemoryContext();
 
   const flipAnimation = useRef<Animated.Value>(new Animated.Value(0)).current;
 

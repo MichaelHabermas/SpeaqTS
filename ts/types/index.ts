@@ -11,6 +11,7 @@ interface IGameCardData {
   text: string;
   gender: GenderType;
 }
+
 export type CardLanguageMap = Record<LanguageLearningOptionsType, IGameCardData>;
 
 export type LanguageMap = Record<LanguageLearningOptionsType, string>;

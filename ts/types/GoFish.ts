@@ -1,13 +1,14 @@
+import { LanguageLearningOptionsType } from '@/utils/constants';
 import { GenderType } from '../enums/GenderType';
 
 interface ISentencePartsGF {
   pre: {
-    [GenderType.N]?: string;
+    [GenderType.N]: string;
     [GenderType.M]?: string;
     [GenderType.F]?: string;
   };
   post: {
-    [GenderType.N]?: string[];
+    [GenderType.N]: string[];
     [GenderType.M]?: string[];
     [GenderType.F]?: string[];
   };
@@ -33,22 +34,24 @@ interface IReqResponse<T extends IResponses> {
   n: Array<keyof T['n']>;
 }
 
-interface IDefaultResponses<T extends IResponses> extends IReqResponse<T> {
-  // default: IReqResponse<T>,
+interface IPotentialResponses<T extends IResponses> extends IReqResponse<T> {}
+
+type GoFishReqResMap<T extends Requests, K extends IResponses> = Record<keyof T, IPotentialResponses<K>>;
+
+export type GFReqResMap = GoFishReqResMap<Requests, IResponses>;
+
+export interface IGoFishLevelMap {
+  levels: GFLevels;
+  requests: Requests;
+  responses: IResponses;
+  req_res_map: GFReqResMap;
 }
 
-export type GoFishReqResMap<T extends Requests, K extends IResponses> = Record<keyof T, IDefaultResponses<K>>;
+export type GoFishLanguageLevels = Record<LanguageLearningOptionsType, IGoFishLevelMap>;
 
-/**
- * [Level #]: Request ID[]
- * fix string type
- */
-export type GoFishLevels<T> = Record<
-  string,
-  Array<{
-    /** Requests */
-    req: Array<keyof T>;
-    /** Default Responses */
-    defRes: { y: string[]; n: string[] };
-  }>
->;
+export type ResLevel = { y: string[]; n: string[] };
+export type RecResLevel = Record<string, ResLevel>;
+
+/** { [level #]: { [Request #]: { y: (+ Response keys)[]; n: (- Response keys)[] } } } */
+// export type GFLevels = Record<string, RecResLevel>;
+export type GFLevels = { [level: string]: RecResLevel };

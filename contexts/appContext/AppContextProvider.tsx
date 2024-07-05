@@ -21,7 +21,7 @@ import { GFLevels } from '@/ts/types/GoFish';
 
 const { Numbers1, Numbers2, Numbers3, Feelings1, Animals1, Food1, Prepositions1, ShapesAndColors1 } = Deck;
 const { FullDataReset, SetAppData, UpdateGameSettings, UpdateUserProfile, UpdateLevelOptions, SetLevelOptions, UpdateDeckOptions } = AppDataActionType;
-const DECK_UNLOCK_PROGRESSION: Deck[] = [Numbers1, Feelings1, Animals1, Food1, Numbers2, Numbers3, Prepositions1, ShapesAndColors1] as const;
+const DECK_UNLOCK_PROGRESSION: Deck[] = [Numbers1, Numbers2, ShapesAndColors1, Food1, Animals1, Numbers3, Feelings1, Prepositions1] as const;
 const NUM_STARS_PER_LVL = 3;
 const PERCENT_COMPLETED_TO_UNLOCK = 0.7;
 
@@ -41,6 +41,7 @@ const useProvideApp = (): IAppContext => {
   const unlockedDecks: Deck[] = deckOptions[currentGame]?.filter(({ unlocked }) => unlocked).map(({ name }) => name) ?? []; // look at me
   const edgeDeck: Deck | null = unlockedDecks.length ? unlockedDecks[unlockedDecks.length - 1] : null;
   const currentGameDeckTotalStars = getCurrentGameDeckTotalStars(levelOptions);
+  const sandboxLevel: number = levelOptions.length + 1;
 
   const resetProfile = (): void => appDataDispatch({ type: FullDataReset });
 
@@ -52,22 +53,24 @@ const useProvideApp = (): IAppContext => {
 
   const updateDeckOptions = (decksUpdate: IGameOption<Deck>[]): void => appDataDispatch({ type: UpdateDeckOptions, payload: decksUpdate });
 
-  /** Updates levels of current game and deck */
+  /** Updates levels of current game by deck */
   const updateLevelOptions = (updatedLevels: IGameLevel[]): void => appDataDispatch({ type: UpdateLevelOptions, payload: updatedLevels });
 
   const setLevelOptions = (updatedLevels: GamesLevels): void => appDataDispatch({ type: SetLevelOptions, payload: updatedLevels });
 
   const updateLevel = (stars: Stars): void => {
     const levelOptionsUpdate: IGameLevel[] = levelOptions.map((lvl) => {
-      if (currLvl === Number(lvl.level)) {
+      // TODO: handle challenge level
+      if (currLvl === sandboxLevel) {
+        // TODO: handle Sandbox level
+      } else if (currLvl === Number(lvl.level)) {
         // same level
         return { ...lvl, stars };
       } else if (currLvl + 1 === Number(lvl.level)) {
         // level after
         return { ...lvl, unlocked: true };
       }
-      // TODO: handle challenge level
-      // TODO: handle Sandbox level
+
       return lvl;
     });
 
@@ -129,7 +132,7 @@ const useProvideApp = (): IAppContext => {
     const goFishLevels: GFLevels = go_fish_levels[languageToLearn].levels;
 
     const memoryOptionsArray: string[] = keysOf(memoryLevels);
-    const goFishOptionsArray: string[] = keysOf(goFishLevels);
+    const goFishOptionsArray: string[] = Object.keys(goFishLevels);
     const decks: Deck[] = Object.values(Deck);
 
     decks.forEach((deck) => {
@@ -211,21 +214,21 @@ const useProvideApp = (): IAppContext => {
   }, [currentGameDeckTotalStars]);
 
   return {
-    userProfile,
-    isProfileCreated,
-    resetProfile,
-    updateUserProfile,
-    resetLevelOptions,
-    gameSettings,
-    incrementGameLevel,
     deckOptions,
     gameOptions,
-    levelOptions,
-    updateGameSettings,
-    unlockAllLevelOptions,
-    updateLevel,
+    gameSettings,
     getCurrentGameDeckTotalStars,
     getCurrentLevelStars,
+    incrementGameLevel,
+    isProfileCreated,
+    levelOptions,
+    resetLevelOptions,
+    resetProfile,
+    unlockAllLevelOptions,
+    updateGameSettings,
+    updateLevel,
+    updateUserProfile,
+    userProfile,
   };
 };
 

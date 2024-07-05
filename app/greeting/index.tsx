@@ -27,14 +27,21 @@ const Greeting = (): ReactElement => {
 
   useEffect(() => {
     // TODO: not bad, can do better. Maybe gather into a hook
-    setTimeout(() => setShowSecondBubble(true), 3000);
-  }, []);
+    if (!showSecondBubble && isAudioCleared) {
+      setShowSecondBubble(true);
+    }
+    // setTimeout(() => setShowSecondBubble(true), 3000);
+  }, [isAudioCleared]);
 
   useEffect(() => {
-    setCanProgress(true);
+    if (showSecondBubble) {
+      setCanProgress(true);
+    }
   }, [showSecondBubble]);
 
   useEffect(() => {
+    console.log('isAudioCleared', isAudioCleared);
+    console.log('canProgress', canProgress);
     if (isAudioCleared && canProgress) {
       progressToGamePlay();
     }

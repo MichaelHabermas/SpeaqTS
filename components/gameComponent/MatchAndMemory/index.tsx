@@ -3,20 +3,22 @@ import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { assets } from '@/assets';
 import { CommencementModal } from '@/components/speechBubbles/CommencementModal';
-import { GameCardsContainer } from '@/components/GameCardsContainer';
+import { GameCardsContainer } from '@/components/gameComponent/MatchAndMemory/GameCardsContainer';
 import { Screen } from '@/components/Screen';
 import { SpeechBubble } from '@/components/speechBubbles/SpeechBubble';
-import { StreakTracker } from '@/components/StreakTracker';
+import { StreakTracker } from '@/components/gameComponent/MatchAndMemory/StreakTracker';
 import { closers } from '@/data/incidentals/closers';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
 import { WINDOW_HEIGHT } from '@/utils/constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getRandomArrayElement } from '@/utils/gameLogic';
+import { useMatchAndMemoryContext } from '@/contexts/matchAndMemoryContext/MatchAndMemoryContextProvider';
 
 export const MatchAndMemory = (): ReactElement => {
   const router = useRouter();
-  const { speaker, streak, updateStars, setHelpClicks, request, currCardToChoose, isClosersOpen, speechCount } = useGameContext();
+  const { updateStars, setHelpClicks, speechCount } = useGameContext();
+  const { speaker, streak, request, currCardToChoose, isClosersOpen } = useMatchAndMemoryContext();
   const { top } = useSafeAreaInsets();
 
   const preText: string = getRandomArrayElement(request?.pre ?? []);
@@ -26,7 +28,7 @@ export const MatchAndMemory = (): ReactElement => {
   const styleAdjustment = { height: WINDOW_HEIGHT - top };
 
   const handleNavButtonTap = (screen: ScreenName): void => {
-    streak > 0 && router.push(screen);
+    streak > 0 && router.navigate(screen);
   };
 
   const handleHelpBtn = (): void => {

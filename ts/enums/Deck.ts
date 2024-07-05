@@ -7,4 +7,6 @@ export enum Deck {
   Feelings1 = 'FEELINGS_1',
   Prepositions1 = 'PREPOSITIONS_1',
   ShapesAndColors1 = 'SHAPES_AND_COLORS_1',
+  // TODO: handle
+  // Sandbox = 'SANDBOX',
 }
