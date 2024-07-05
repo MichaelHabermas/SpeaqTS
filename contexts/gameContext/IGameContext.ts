@@ -1,10 +1,8 @@
 import { type IGameCard } from '@/ts/interfaces/ICard';
-import { type Stars } from '@/ts/interfaces/IGameLevel';
 import { type Dispatch, type SetStateAction } from 'react';
 
 export interface IGameContext {
   currentDeck: IGameCard[];
-  handleGameOver: (stars: Stars) => void;
   updateStars: (setState: Dispatch<SetStateAction<number>>) => void;
   setHelpClicks: Dispatch<SetStateAction<number>>;
   speechCount: number;

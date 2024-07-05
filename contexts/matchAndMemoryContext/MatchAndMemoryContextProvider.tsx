@@ -40,7 +40,7 @@ const useProvideMatchAndMemory = (): IMatchAndMemoryContext => {
     /**
      * Prevents over-selecting cards, or from rushing ahead of the audio.
      * TODO: consider stopping the audio prematurely on tap, or preventing progress until audio is done
-     * if (streak <= 0 || !isAudioCleared) {
+     * if (streak <= 0 || isAudioClearedRef.current && !isAudioPlayingRef.current) {
      */
     if (streak <= 0) {
       return;
@@ -115,19 +115,10 @@ const useProvideMatchAndMemory = (): IMatchAndMemoryContext => {
     setRequests(cumulativeRequests);
   };
 
-  // const setCurrentGameDeck = (): void => {
-  //     const updatedDeck: IGameCard[] = createGameDeck(currentDeckName, languageToLearn);
-  //     shuffleDeck(updatedDeck);
-  // };
-  // useEffect(() => {
-  //     setCurrentGameDeck();
-  // }, []);
-
   useEffect(() => {
     determineNextCard();
   }, [currentDeck]);
 
-  // ?? TODO: Look  at me later
   useEffect(() => {
     updateLevelRequests();
   }, [currentLevel]);

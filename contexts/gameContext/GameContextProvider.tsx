@@ -4,18 +4,13 @@ import { useAppContext } from '../appContext/AppContextProvider';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { createGameDeck, deckShuffle } from '@/utils/gameLogic';
 import { isStar, Stars } from '@/ts/interfaces/IGameLevel';
-import { ScreenName } from '@/ts/enums/ScreenName';
-import { useRouter } from 'expo-router';
 
 const INITIAL_GAME_STARS = 3;
 const INITIAL_CLICKS = 0;
-const COMMENCEMENT_SPEECH_BUFFER = 7000;
 
 const GameContext = createContext<IGameContext>({} as IGameContext);
 
 const useProvideGame = (): IGameContext => {
-  const router = useRouter();
-
   const { userProfile, gameSettings, updateLevel, levelOptions, isChallengeLevel } = useAppContext();
 
   const { currentDeckName, currentLevel } = gameSettings;
@@ -26,7 +21,7 @@ const useProvideGame = (): IGameContext => {
   }
 
   const [currentDeck, setCurrentDeck] = useState<IGameCard[]>(createGameDeck(currentDeckName, languageToLearn));
-  /** Number of times the speech bubble has been triggered. */
+  // Number of times the speech bubble has been triggered.
   const [speechCount, setSpeechCount] = useState<0 | 1 | 2 | 3>(0);
   const [levelStars, setLevelStars] = useState<Stars>(INITIAL_GAME_STARS);
 
@@ -53,20 +48,10 @@ const useProvideGame = (): IGameContext => {
 
   const shuffleCurrentDeck = (deck: IGameCard[]): void => setCurrentDeck(deckShuffle(deck));
 
-  const handleGameOver = (stars: Stars): void => {
-    updateLevel(stars);
-    setTimeout(() => router.replace(ScreenName.GameOver), 100);
-  };
-
   const endCurrentGamePlay = (): void => {
     const currentLevelStars: Stars = levelOptions.find(({ level }) => Number(level) === currentLevel)?.stars ?? 0;
     const newStars: Stars = levelStars > currentLevelStars ? levelStars : currentLevelStars;
-
-    // TODO: DO BETTER (look at greetings screen)
-    setTimeout(() => {
-      handleGameOver(newStars);
-      // setIsClosersOpen(false);
-    }, COMMENCEMENT_SPEECH_BUFFER);
+    updateLevel(newStars);
   };
 
   useEffect(() => {
@@ -79,7 +64,6 @@ const useProvideGame = (): IGameContext => {
 
   return {
     currentDeck,
-    handleGameOver,
     updateStars,
     setHelpClicks,
     speechCount,

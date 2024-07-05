@@ -1,8 +1,6 @@
 import { assets } from '@/assets';
 import { Screen } from '@/components/Screen';
-import { CommencementModal } from '@/components/speechBubbles/CommencementModal';
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
-import { closers } from '@/data/incidentals/closers';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from '@/utils/constants';
