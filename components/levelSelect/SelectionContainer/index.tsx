@@ -33,7 +33,7 @@ const s = StyleSheet.create({
     alignSelf: 'center',
   },
   c_list: {
-    maxWidth: getResponsiveWidth(90),
+    maxWidth: getResponsiveWidth(95),
   },
   contentContainerStyle: {
     gap: optionsGap,

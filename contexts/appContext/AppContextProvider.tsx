@@ -202,7 +202,7 @@ const useProvideApp = (): IAppContext => {
     if (currentDeckName) {
       handleLevelOnDeckChange();
     }
-  }, [currentDeckName]);
+  }, [currentDeckName, currentGame]);
 
   /** Deck unlock mechanism. TODO: Verify functionality */
   useEffect(() => {
