@@ -8,7 +8,7 @@ import { characters } from '@/data/characters';
 import { deckShuffle, getRandomArrayElement, shuffler } from '@/utils/gameLogic';
 import { go_fish_levels } from '@/data/go_fish_levels';
 import { GenderType } from '@/ts/enums/GenderType';
-import { IGoFishLevelMap } from '@/ts/types/GoFish';
+import { IGoFishLevelMap, RecResLevel } from '@/ts/types/GoFish';
 import { keysOf } from '@/ts/types/utils';
 import { cloneDeep, capitalize } from 'lodash';
 import { useGameContext } from '../gameContext/GameContextProvider';
@@ -30,7 +30,7 @@ const GoFishContext = createContext<IGoFishContext>({} as IGoFishContext);
 
 const useProvideGoFish = (): IGoFishContext => {
   const { userProfile, gameSettings } = useAppContext();
-  const { currentDeck } = useGameContext();
+  const { currentDeck, endCurrentGamePlay } = useGameContext();
 
   const { currentDeckName, currentLevel } = gameSettings;
   const { languageToLearn, playerChar } = userProfile;
@@ -41,6 +41,7 @@ const useProvideGoFish = (): IGoFishContext => {
   const [currPlayerTurn, setCurrPlayerTurn] = useState<Player>(0);
   const [chosenPlayerCard, setChosenPlayerCard] = useState<IGameCard | null>(null);
   const [reqRes, setReqRes] = useState<{ req: string; res: string }>({ req: '', res: '' });
+  const [isClosersOpen, setIsClosersOpen] = useState<boolean>(false);
   const responseRef = useRef<'y' | 'n' | null>(null);
 
   if (!currentDeckName || !currentLevel || !languageToLearn) {
@@ -50,7 +51,7 @@ const useProvideGoFish = (): IGoFishContext => {
   /** Create deck with 2 of each card */
   const fishDeck = [...cloneDeep(currentDeck), ...cloneDeep(currentDeck)];
   const { levels, requests, responses, req_res_map }: IGoFishLevelMap = go_fish_levels[languageToLearn];
-  const fishLevel = levels[currentLevel];
+  const fishLevel: RecResLevel = levels[currentLevel];
 
   const dealCards = (): void => {
     const shuffledDeck = deckShuffle(fishDeck);
@@ -128,9 +129,9 @@ const useProvideGoFish = (): IGoFishContext => {
   };
 
   const updateTurn = (player: Player = currPlayerTurn): void => {
-    // if (isClosersOpen) {
-    //   return;
-    // }
+    if (isClosersOpen) {
+      return;
+    }
     if (isGameOver()) {
       handleGameOver();
       return;
@@ -238,7 +239,13 @@ const useProvideGoFish = (): IGoFishContext => {
     }
   }, [currPlayerTurn]);
 
-  return { npcs, hands, scores, handlePlayerChoice, chosenPlayerCard, handlePlayerCardChoice };
+  useEffect(() => {
+    if (isClosersOpen) {
+      endCurrentGamePlay();
+    }
+  }, [isClosersOpen]);
+
+  return { npcs, hands, scores, handlePlayerChoice, chosenPlayerCard, handlePlayerCardChoice, isClosersOpen };
 };
 
 export function useGoFishContext(): IGoFishContext {

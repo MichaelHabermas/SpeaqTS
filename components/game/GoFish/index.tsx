@@ -3,14 +3,16 @@ import { Screen } from '@/components/Screen';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from '@/utils/constants';
 import { useRouter } from 'expo-router';
-import { ReactElement } from 'react';
+import { ReactElement, useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { PlayersContainer } from './PlayersContainer';
 import { useGoFishContext } from '@/contexts/goFishContext/GoFishContextProvider';
+import { CommencementModal } from '@/components/speechBubbles/CommencementModal';
+import { closers } from '@/data/incidentals/closers';
 
 export const GoFish = (): ReactElement => {
   const router = useRouter();
-  const {} = useGoFishContext();
+  const { isClosersOpen } = useGoFishContext();
 
   const handleNavButtonTap = (screen: ScreenName): void => {
     router.navigate(screen);
@@ -33,7 +35,7 @@ export const GoFish = (): ReactElement => {
 
   return (
     <Screen navButtonProps={navButtonProps}>
-      {/* {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>} */}
+      {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>}
       {/* TODO: Speech Modal */}
       <View style={s.c}>
         <PlayersContainer />

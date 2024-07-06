@@ -9,4 +9,5 @@ export interface IGoFishContext {
   handlePlayerChoice: (player: 1 | 2 | 3) => void;
   chosenPlayerCard: IGameCard | null;
   handlePlayerCardChoice: (card: IGameCard) => void;
+  isClosersOpen: boolean;
 }

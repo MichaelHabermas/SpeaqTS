@@ -1,14 +1,6 @@
 import { Language } from '@/ts/enums/Language';
 import { LanguageLevels } from '@/ts/types';
-
-const s = ['.'];
-const q = ['?'];
-// en
-const enSP = [...s, ', please.'];
-const enQP = [...q, ', please?'];
-// es
-const esSP = [...s, ', por favor.'];
-const esQP = [...q, ', por favor?'];
+import { enQP, enSP, frQ, q, s } from './sentenceEnders';
 
 /**
  * Level number keys must be a string
@@ -103,22 +95,22 @@ export const memory_levels: LanguageLevels = {
       '3': [{ pre: ["C'est "], post: s }],
       '4': [{ pre: ['Je veux '], post: s }],
       '5': [],
-      '6': [{ pre: ['As-tu '], post: [' ?'] }],
-      '7': [{ pre: ['Avez-vous '], post: [' ?'] }],
-      '8': [{ pre: ['Je voudrais '], post: [' ?'] }],
-      '9': [{ pre: ['Vous voyez '], post: [' ?'] }],
+      '6': [{ pre: ['As-tu '], post: frQ }],
+      '7': [{ pre: ['Avez-vous '], post: frQ }],
+      '8': [{ pre: ['Je voudrais '], post: frQ }],
+      '9': [{ pre: ['Vous voyez '], post: frQ }],
       '10': [],
-      '11': [{ pre: ['Y a-t-il '], post: [' ?'] }],
+      '11': [{ pre: ['Y a-t-il '], post: frQ }],
       '12': [{ pre: ['Passe moi '], post: s }],
       '13': [{ pre: ['Donne-moi '], post: s }],
-      '14': [{ pre: ['Pouvez-vous me donner '], post: [' ?'] }],
+      '14': [{ pre: ['Pouvez-vous me donner '], post: frQ }],
       '15': [],
-      '16': [{ pre: ['Puis-je avoir '], post: [' ?'] }],
+      '16': [{ pre: ['Puis-je avoir '], post: frQ }],
       '17': [{ pre: ['Laisse moi avoir '], post: s }],
       '18': [{ pre: ['Si vous avez '], post: [", donnez-le' moi."] }],
       '19': [{ pre: ['Si vous en voyez un, passez-moi '], post: s }],
       '20': [],
-      '21': [{ pre: ['Voulez-vous me prêter '], post: [' ?'] }],
+      '21': [{ pre: ['Voulez-vous me prêter '], post: frQ }],
     },
   },
   [Language.Italian]: {
