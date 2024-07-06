@@ -2,8 +2,8 @@ import { ReactElement } from 'react';
 import { ProvideGameContext } from '@/contexts/gameContext/GameContextProvider';
 import { Game } from '@/ts/enums/Game';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { GoFishWrapper } from '@/components/gameComponent/GoFish/GoFishWrapper';
-import { MatchAndMemoryWrapper } from '@/components/gameComponent/MatchAndMemory/MatchAndMemoryWrapper';
+import { GoFishWrapper } from '@/components/game/GoFish/GoFishWrapper';
+import { MatchAndMemoryWrapper } from '@/components/game/MatchAndMemory/MatchAndMemoryWrapper';
 
 const getCurrentGameComponent = (currentGame: Game): ReactElement => {
   switch (currentGame) {

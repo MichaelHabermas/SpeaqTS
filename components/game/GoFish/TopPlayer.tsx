@@ -4,7 +4,7 @@ import { baseShadow, border, cardAspectRatio } from '@/styles/styles';
 import { getTabletResizeUnit } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
-import { IGoFishNpcProps } from './interfaces';
+import { IGoFishNpcProps } from './types';
 import { defaultTheme } from '@/styles/themes';
 import { imageStyleProps } from '@/ts/types/imageStyleProps';
 

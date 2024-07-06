@@ -1,30 +1,29 @@
 import { AppText } from '@/components/AppText';
-import { IGameCard } from '@/ts/interfaces/ICard';
 import { ReactElement } from 'react';
 import { Image, View, StyleSheet } from 'react-native';
 import { UserCard } from './UserCard';
 import { border } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
-import { IGoFishBasePlayerProps } from './interfaces';
+import { useAppContext } from '@/contexts/appContext/AppContextProvider';
+import { useGoFishContext } from '@/contexts/goFishContext/GoFishContextProvider';
 
-export interface IGoFishUserPlayerProps extends IGoFishBasePlayerProps {
-  chosenPlayerCard: IGameCard | null;
-  onPress: (card: IGameCard) => void;
-}
+export const UserPlayer = (): ReactElement => {
+  const { userProfile } = useAppContext();
+  const { hands, scores, chosenPlayerCard, handlePlayerCardChoice } = useGoFishContext();
+  const { playerChar } = userProfile;
 
-export const UserPlayer = ({ hand, chosenPlayerCard, onPress, score, char }: IGoFishUserPlayerProps): ReactElement => {
   return (
     <View style={s.c}>
       <View style={s.cards_user}>
-        {hand.map((card) => (
-          <UserCard card={card} isChosen={card.id === chosenPlayerCard?.id} onPress={onPress} key={card.id} />
+        {hands['0'].map((card) => (
+          <UserCard card={card} isChosen={card.id === chosenPlayerCard?.id} onPress={handlePlayerCardChoice} key={card.id} />
         ))}
       </View>
       <View style={s.c_npc_right}>
-        <Image accessibilityLabel={'Player'} source={char.icon} />
+        <Image accessibilityLabel={'Player'} source={playerChar.icon} />
         <View style={s.c_score}>
           <AppText fontSize={15} style={s.score_text}>
-            {score}
+            {scores['0']}
           </AppText>
         </View>
       </View>

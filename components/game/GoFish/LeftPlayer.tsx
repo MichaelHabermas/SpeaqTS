@@ -4,15 +4,15 @@ import { baseShadow, border, cardAspectRatio } from '@/styles/styles';
 import { getTabletResizeUnit } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
-import { IGoFishNpcProps } from './interfaces';
+import { IGoFishNpcProps } from './types';
 import { defaultTheme } from '@/styles/themes';
 import { imageStyleProps } from '@/ts/types/imageStyleProps';
 
-export const RightPlayer = ({ hand, onPress, score, char }: IGoFishNpcProps): ReactElement => {
+export const LeftPlayer = ({ hand, onPress, score, char }: IGoFishNpcProps): ReactElement => {
   return (
     <View style={s.c}>
-      <TouchableOpacity accessibilityLabel={'Right Npc'} style={s.p_right} onPress={(): void => onPress()}>
-        <View style={s.cards_right}>
+      <TouchableOpacity accessibilityLabel={'Left Npc'} style={s.p_left} onPress={(): void => onPress()}>
+        <View style={s.cards_left}>
           {hand.map((card) => (
             <View style={[s.card_npc, s.card_side]} accessibilityLabel={card.cardText} key={card.id}>
               <Image style={s.card_image} source={assets.cards.otherCards.cBack} />
@@ -45,11 +45,8 @@ const s = StyleSheet.create({
   c: {
     alignItems: 'center',
     flex: 1,
-    flexDirection: 'row',
+    flexDirection: 'row-reverse',
     justifyContent: 'flex-end',
-  },
-  c_npc_right: {
-    position: 'relative',
   },
   c_score: {
     ...border(color.white, 3),
@@ -61,6 +58,9 @@ const s = StyleSheet.create({
     position: 'absolute',
     width: 30,
   },
+  c_npc_right: {
+    position: 'relative',
+  },
   card_image: cardStyle,
   card_npc: {
     ...baseShadow(),
@@ -71,7 +71,7 @@ const s = StyleSheet.create({
     marginTop: -35,
     transform: [{ rotate: '90deg' }],
   },
-  cards_right: {
+  cards_left: {
     // ...border(),
   },
   chars: {
@@ -83,10 +83,10 @@ const s = StyleSheet.create({
     resizeMode: 'contain',
     width: 100,
   },
-  p_right: {
+  p_left: {
     // ...border(),
     alignItems: 'center',
-    flexDirection: 'row',
+    flexDirection: 'row-reverse',
   },
   score_text: {
     color: color.white,
