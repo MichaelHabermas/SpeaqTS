@@ -1,4 +1,4 @@
-import { createContext, ReactElement, useContext, useEffect, useState } from 'react';
+import { createContext, ReactElement, useContext, useEffect, useRef, useState } from 'react';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IGoFishContext } from './IGoFishContext';
 import { Hands, Scores, Player } from '@/components/game/GoFish/types';
@@ -41,6 +41,7 @@ const useProvideGoFish = (): IGoFishContext => {
   const [currPlayerTurn, setCurrPlayerTurn] = useState<Player>(0);
   const [chosenPlayerCard, setChosenPlayerCard] = useState<IGameCard | null>(null);
   const [reqRes, setReqRes] = useState<{ req: string; res: string }>({ req: '', res: '' });
+  const responseRef = useRef<'y' | 'n' | null>(null);
 
   if (!currentDeckName || !currentLevel || !languageToLearn) {
     throw new Error('Game improperly set up: Go Fish Context');
@@ -50,6 +51,33 @@ const useProvideGoFish = (): IGoFishContext => {
   const fishDeck = [...cloneDeep(currentDeck), ...cloneDeep(currentDeck)];
   const { levels, requests, responses, req_res_map }: IGoFishLevelMap = go_fish_levels[languageToLearn];
   const fishLevel = levels[currentLevel];
+
+  const dealCards = (): void => {
+    const shuffledDeck = deckShuffle(fishDeck);
+    const top: IGameCard[] = [];
+    const right: IGameCard[] = [];
+    const bottom: IGameCard[] = [];
+    const left: IGameCard[] = [];
+
+    for (const card of shuffledDeck) {
+      if (canAddCardToHand(card, bottom)) {
+        bottom.push(card);
+      } else if (canAddCardToHand(card, left)) {
+        left.push(card);
+      } else if (canAddCardToHand(card, top)) {
+        top.push(card);
+      } else if (canAddCardToHand(card, right)) {
+        right.push(card);
+      } else {
+        // Illegitimate deal
+        dealCards();
+        return;
+      }
+    }
+
+    const dealtHands: Hands = { 0: bottom, 1: left, 2: top, 3: right };
+    setHands(dealtHands);
+  };
 
   const getReqKey = (): string => getRandomArrayElement(keysOf(fishLevel));
 
@@ -77,33 +105,6 @@ const useProvideGoFish = (): IGoFishContext => {
   const updateReqRes = (card: IGameCard) => {
     const reqIndex = getReqKey();
     setReqRes({ req: getRequest(card, reqIndex), res: getResponse(card, reqIndex) });
-  };
-
-  const dealCards = (): void => {
-    const shuffledDeck = deckShuffle(fishDeck);
-    const top: IGameCard[] = [];
-    const right: IGameCard[] = [];
-    const bottom: IGameCard[] = [];
-    const left: IGameCard[] = [];
-
-    for (const card of shuffledDeck) {
-      if (canAddCardToHand(card, bottom)) {
-        bottom.push(card);
-      } else if (canAddCardToHand(card, left)) {
-        left.push(card);
-      } else if (canAddCardToHand(card, top)) {
-        top.push(card);
-      } else if (canAddCardToHand(card, right)) {
-        right.push(card);
-      } else {
-        // Illegitimate deal
-        dealCards();
-        return;
-      }
-    }
-
-    const dealtHands: Hands = { 0: bottom, 1: left, 2: top, 3: right };
-    setHands(dealtHands);
   };
 
   const isGameOver = (): boolean => {
@@ -146,6 +147,20 @@ const useProvideGoFish = (): IGoFishContext => {
     }
   };
 
+  const handleFoundPair = (opponent: Player, chosenCard: IGameCard): void => {
+    setHands((prev) => {
+      const newHands = cloneDeep(prev);
+      newHands[currPlayerTurn] = newHands[currPlayerTurn].filter(({ id }) => id !== chosenCard.id);
+      newHands[opponent] = newHands[opponent].filter(({ id }) => id !== chosenCard.id);
+      return newHands;
+    });
+    setScores((prev) => ({ ...prev, [currPlayerTurn]: prev[currPlayerTurn] + 1 }));
+  };
+
+  const handleMissedPair = (): void => {
+    responseRef.current = 'n';
+  };
+
   const handlePlayerChoice = (player: 1 | 2 | 3): void => {
     // TODO: Add incidental for no player cards choice?
     if (currPlayerTurn !== 0 || !chosenPlayerCard || !hands[player]?.length) {
@@ -155,6 +170,7 @@ const useProvideGoFish = (): IGoFishContext => {
     const foundPair: IGameCard | undefined = hands[player].find(({ id }) => id === chosenPlayerCard.id);
 
     if (foundPair) {
+      //y
       setHands((prev) => {
         const newHands = cloneDeep(prev);
         newHands['0'] = newHands['0'].filter(({ id }) => id !== chosenPlayerCard.id);
@@ -162,6 +178,8 @@ const useProvideGoFish = (): IGoFishContext => {
         return newHands;
       });
       setScores((prev) => ({ ...prev, '0': prev['0'] + 1 }));
+    } else {
+      handleMissedPair();
     }
 
     // TODO: Speech bubbles
@@ -179,6 +197,7 @@ const useProvideGoFish = (): IGoFishContext => {
       updateTurn(currPlayerTurn);
       return;
     }
+
     const chosenCard: IGameCard = getRandomArrayElement(hands[currPlayerTurn]);
     updateReqRes(chosenCard);
     const acceptableOpponents: Player[] = [...OPPONENT_ORDER].filter((p) => p !== currPlayerTurn && hands[p]?.length > 0);
@@ -186,6 +205,7 @@ const useProvideGoFish = (): IGoFishContext => {
     const foundPair: IGameCard | undefined = hands[opponent].find(({ id }) => id === chosenCard.id);
 
     if (foundPair) {
+      // y
       setHands((prev) => {
         const newHands = cloneDeep(prev);
         newHands[currPlayerTurn] = newHands[currPlayerTurn].filter(({ id }) => id !== chosenCard.id);
@@ -193,6 +213,8 @@ const useProvideGoFish = (): IGoFishContext => {
         return newHands;
       });
       setScores((prev) => ({ ...prev, [currPlayerTurn]: prev[currPlayerTurn] + 1 }));
+    } else {
+      handleMissedPair();
     }
 
     // TODO: Speech bubbles
