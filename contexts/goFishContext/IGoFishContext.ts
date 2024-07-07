@@ -15,7 +15,7 @@ export interface IGoFishContext {
   isSpeechOpen: boolean;
   setIsSpeechOpen: (isOpen: boolean) => void;
   /** first: Requester; second: Responder */
-  speechChars: ICommencementChars;
+  speechChars: ICommencementChars | null;
   handleFoundPair: () => void;
   currPlayerTurn: 0 | 1 | 2 | 3;
 }

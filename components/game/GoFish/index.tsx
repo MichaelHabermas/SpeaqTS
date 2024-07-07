@@ -13,7 +13,7 @@ import { RequestResponseModal } from './RequestResponseModal';
 
 export const GoFish = (): ReactElement => {
   const router = useRouter();
-  const { isClosersOpen, isSpeechOpen } = useGoFishContext();
+  const { isClosersOpen, isSpeechOpen, speechChars } = useGoFishContext();
 
   const handleNavButtonTap = (screen: ScreenName): void => {
     router.navigate(screen);
@@ -37,7 +37,7 @@ export const GoFish = (): ReactElement => {
   return (
     <Screen navButtonProps={navButtonProps}>
       {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>}
-      {isSpeechOpen ? <RequestResponseModal /> : <></>}
+      {isSpeechOpen && speechChars ? <RequestResponseModal /> : <></>}
       <View style={s.c}>
         <PlayersContainer />
       </View>

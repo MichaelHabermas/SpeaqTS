@@ -16,8 +16,8 @@ export const RequestResponseModal = (): ReactElement => {
   const handleEndTurn = (): void => {
     setInterval(() => {
       handleFoundPair();
-      updateTurn();
       setIsSpeechOpen(false);
+      updateTurn();
       setUserInputRequested(false);
       setCanProgress(false);
       setShowSecondBubble(false);
@@ -51,7 +51,7 @@ export const RequestResponseModal = (): ReactElement => {
     }
   }, [canProgress, isAudioClearedRef.current, isAudioPlayingRef.current]);
 
-  return (
+  return speechChars ? (
     <Modal animationType={'fade'} transparent={true} visible={isSpeechOpen}>
       <View style={s.bubblesContainer}>
         <CommencementBubble bubbleChar={speechChars.first} />
@@ -62,6 +62,8 @@ export const RequestResponseModal = (): ReactElement => {
         {showSecondBubble && <CommencementBubble bubbleChar={speechChars.second} isReversed />}
       </View>
     </Modal>
+  ) : (
+    <></>
   );
 };
 

@@ -44,7 +44,8 @@ const useProvideGoFish = (): IGoFishContext => {
   const [chosenCard, setChosenCard] = useState<IGameCard | null>(null);
 
   // first: Requester; second: Responder
-  const [speechChars, setSpeechChars] = useState<ICommencementChars>({ first: { char: playerChar, text: '' }, second: { char: playerChar, text: '' } });
+  // const [speechChars, setSpeechChars] = useState<ICommencementChars>({ first: { char: playerChar, text: '' }, second: { char: playerChar, text: '' } });
+  const [speechChars, setSpeechChars] = useState<ICommencementChars | null>(null);
   const responseRef = useRef<'y' | 'n'>('n');
 
   const [isClosersOpen, setIsClosersOpen] = useState<boolean>(false);
@@ -133,8 +134,20 @@ const useProvideGoFish = (): IGoFishContext => {
     const req = getRequest(card, reqIndex);
     const res = getResponse(card, reqIndex);
     setSpeechChars({ first: { char: currentRequester, text: req }, second: { char: currentResponder, text: res } });
-    setIsSpeechOpen(true);
+    // setIsSpeechOpen(true);
   };
+
+  useEffect(() => {
+    if (speechChars) {
+      setIsSpeechOpen(true);
+    }
+  }, [speechChars]);
+
+  useEffect(() => {
+    if (!isSpeechOpen) {
+      setSpeechChars(null);
+    }
+  }, [isSpeechOpen]);
 
   const updateTurn = (player: Player = currPlayerTurn): void => {
     if (isClosersOpen) {
@@ -158,7 +171,7 @@ const useProvideGoFish = (): IGoFishContext => {
 
   const handleFoundPair = (): void => {
     if (responseRef.current === 'y' && chosenCard) {
-      const secondId = speechChars.second.char.id;
+      const secondId = speechChars?.second.char.id;
       const opponent = secondId === playerChar.id ? 0 : npcs.findIndex(({ id }) => id === secondId) + 1;
 
       setHands((prev) => {
@@ -210,12 +223,6 @@ const useProvideGoFish = (): IGoFishContext => {
       handleNpcTurn();
     }
   }, [currPlayerTurn]);
-
-  // useEffect(() => {
-  //   if (isGameOver()) {
-  //     handleGameOver();
-  //   }
-  // }, [hands]);
 
   useEffect(() => {
     if (isClosersOpen) {
