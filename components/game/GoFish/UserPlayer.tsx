@@ -9,14 +9,14 @@ import { useGoFishContext } from '@/contexts/goFishContext/GoFishContextProvider
 
 export const UserPlayer = (): ReactElement => {
   const { userProfile } = useAppContext();
-  const { hands, scores, chosenPlayerCard, handlePlayerCardChoice } = useGoFishContext();
+  const { hands, scores, chosenCard, currPlayerTurn, setChosenCard } = useGoFishContext();
   const { playerChar } = userProfile;
 
   return (
     <View style={s.c}>
       <View style={s.cards_user}>
         {hands['0'].map((card) => (
-          <UserCard card={card} isChosen={card.id === chosenPlayerCard?.id} onPress={handlePlayerCardChoice} key={card.id} />
+          <UserCard card={card} isChosen={currPlayerTurn === 0 && card.id === chosenCard?.id} onPress={setChosenCard} key={card.id} />
         ))}
       </View>
       <View style={s.c_npc_right}>

@@ -10,8 +10,9 @@ import { go_fish_levels } from '@/data/go_fish_levels';
 import { GenderType } from '@/ts/enums/GenderType';
 import { IGoFishLevelMap, RecResLevel } from '@/ts/types/GoFish';
 import { keysOf } from '@/ts/types/utils';
-import { cloneDeep, capitalize } from 'lodash';
+import { cloneDeep, capitalize, set } from 'lodash';
 import { useGameContext } from '../gameContext/GameContextProvider';
+import { ICommencementChars } from '@/ts/interfaces/ICommencementChars';
 
 const OPPONENT_ORDER = [0, 1, 2, 3] as const;
 const FULL_HAND_LENGTH = 6;
@@ -34,15 +35,20 @@ const useProvideGoFish = (): IGoFishContext => {
 
   const { currentDeckName, currentLevel } = gameSettings;
   const { languageToLearn, playerChar } = userProfile;
-  // maybe make this populate on initial render with useEffect (or make ref)
+
+  // make a reducer for these? and combine the players
   const [npcs] = useState<ICharacter[]>(getInitialChars(playerChar));
   const [hands, setHands] = useState<Hands>({ 0: [], 1: [], 2: [], 3: [] });
   const [scores, setScores] = useState<Scores>({ 0: 0, 1: 0, 2: 0, 3: 0 });
   const [currPlayerTurn, setCurrPlayerTurn] = useState<Player>(0);
-  const [chosenPlayerCard, setChosenPlayerCard] = useState<IGameCard | null>(null);
-  const [reqRes, setReqRes] = useState<{ req: string; res: string }>({ req: '', res: '' });
+  const [chosenCard, setChosenCard] = useState<IGameCard | null>(null);
+
+  // first: Requester; second: Responder
+  const [speechChars, setSpeechChars] = useState<ICommencementChars>({ first: { char: playerChar, text: '' }, second: { char: playerChar, text: '' } });
+  const responseRef = useRef<'y' | 'n'>('n');
+
   const [isClosersOpen, setIsClosersOpen] = useState<boolean>(false);
-  const responseRef = useRef<'y' | 'n' | null>(null);
+  const [isSpeechOpen, setIsSpeechOpen] = useState<boolean>(false);
 
   if (!currentDeckName || !currentLevel || !languageToLearn) {
     throw new Error('Game improperly set up: Go Fish Context');
@@ -80,6 +86,28 @@ const useProvideGoFish = (): IGoFishContext => {
     setHands(dealtHands);
   };
 
+  const isGameOver = (): boolean => {
+    const numberOfCardsInPlay: number = Object.values(hands).reduce((acc, hand) => acc + hand.length ?? 0, 0);
+    return numberOfCardsInPlay <= 0;
+  };
+
+  const handleGameOver = (): void => {
+    // need?
+    if (isClosersOpen) {
+      return;
+    }
+
+    setIsClosersOpen(true);
+    const baseScores: number[] = Object.values(scores);
+    const playerScore = scores['0'];
+
+    if (Math.max(...baseScores) <= playerScore) {
+      // TODO: Player wins
+    } else {
+      // TODO: Player loses
+    }
+  };
+
   const getReqKey = (): string => getRandomArrayElement(keysOf(fishLevel));
 
   const getRequest = (card: IGameCard, reqIndex: string): string => {
@@ -87,45 +115,25 @@ const useProvideGoFish = (): IGoFishContext => {
     const req = requests[reqIndex];
     const pre = req.pre[gender] ?? req.pre[GenderType.N];
     const post = getRandomArrayElement(req.post[gender] ?? req.post[GenderType.N]);
-    const cap = capitalize(`${pre} ${cardText}${post}`);
-    console.log('getRequest', cap);
-    return capitalize(cap);
+    return capitalize(`${pre} ${cardText}${post}`);
   };
 
   const getResponse = (card: IGameCard, reqIndex: string): string => {
     const { gender, cardText } = card;
-    // fix me
-    console.log('gender', gender);
-    const { pre, post, addItem } = responses['y'][reqIndex];
+    const { pre, post, addItem } = responses[responseRef.current][reqIndex];
     const preOption = pre[gender] ?? pre[GenderType.N];
     const postOptions = post[gender] ?? post[GenderType.N];
-    console.log('1', capitalize(`${preOption}${addItem ? ' ' + cardText : ''}${getRandomArrayElement(postOptions)}`));
     return capitalize(`${preOption}${addItem ? ' ' + cardText : ''}${getRandomArrayElement(postOptions)}`);
   };
 
-  const updateReqRes = (card: IGameCard) => {
+  const updateSpeechChars = (card: IGameCard, opponent: Player) => {
     const reqIndex = getReqKey();
-    setReqRes({ req: getRequest(card, reqIndex), res: getResponse(card, reqIndex) });
-  };
-
-  const isGameOver = (): boolean => {
-    const numberOfCardsInPlay: number = Object.values(hands).reduce((acc, hand) => acc + hand.length ?? 0, 0);
-    return numberOfCardsInPlay <= 0;
-  };
-
-  const handleGameOver = (): void => {
-    // if (isClosersOpen) {
-    //   return;
-    // }
-    // setIsClosersOpen(true);
-    const baseScores: number[] = Object.values(scores);
-    const playerScore = scores['0'];
-
-    if (Math.max(...baseScores) === playerScore) {
-      // Player wins
-    } else if (Math.min(...baseScores) === playerScore && baseScores.filter((score) => score === playerScore).length === 1) {
-      // Player loses
-    }
+    const currentRequester = currPlayerTurn === 0 ? playerChar : npcs[currPlayerTurn - 1];
+    const currentResponder = opponent === 0 ? playerChar : npcs[opponent - 1];
+    const req = getRequest(card, reqIndex);
+    const res = getResponse(card, reqIndex);
+    setSpeechChars({ first: { char: currentRequester, text: req }, second: { char: currentResponder, text: res } });
+    setIsSpeechOpen(true);
   };
 
   const updateTurn = (player: Player = currPlayerTurn): void => {
@@ -148,49 +156,35 @@ const useProvideGoFish = (): IGoFishContext => {
     }
   };
 
-  const handleFoundPair = (opponent: Player, chosenCard: IGameCard): void => {
-    setHands((prev) => {
-      const newHands = cloneDeep(prev);
-      newHands[currPlayerTurn] = newHands[currPlayerTurn].filter(({ id }) => id !== chosenCard.id);
-      newHands[opponent] = newHands[opponent].filter(({ id }) => id !== chosenCard.id);
-      return newHands;
-    });
-    setScores((prev) => ({ ...prev, [currPlayerTurn]: prev[currPlayerTurn] + 1 }));
+  const handleFoundPair = (): void => {
+    if (responseRef.current === 'y' && chosenCard) {
+      const secondId = speechChars.second.char.id;
+      const opponent = secondId === playerChar.id ? 0 : npcs.findIndex(({ id }) => id === secondId) + 1;
+
+      setHands((prev) => {
+        const newHands = cloneDeep(prev);
+        newHands[currPlayerTurn] = newHands[currPlayerTurn].filter(({ id }) => id !== chosenCard.id);
+        newHands[opponent] = newHands[opponent].filter(({ id }) => id !== chosenCard.id);
+        return newHands;
+      });
+      setScores((prev) => ({ ...prev, [currPlayerTurn]: prev[currPlayerTurn] + 1 }));
+    }
+    setChosenCard(null);
   };
 
-  const handleMissedPair = (): void => {
-    responseRef.current = 'n';
+  const updateResponseType = (isPaired: boolean): void => {
+    responseRef.current = isPaired ? 'y' : 'n';
   };
 
   const handlePlayerChoice = (player: 1 | 2 | 3): void => {
     // TODO: Add incidental for no player cards choice?
-    if (currPlayerTurn !== 0 || !chosenPlayerCard || !hands[player]?.length) {
+    if (currPlayerTurn !== 0 || !chosenCard || !hands[player]?.length) {
       return;
     }
 
-    const foundPair: IGameCard | undefined = hands[player].find(({ id }) => id === chosenPlayerCard.id);
-
-    if (foundPair) {
-      //y
-      setHands((prev) => {
-        const newHands = cloneDeep(prev);
-        newHands['0'] = newHands['0'].filter(({ id }) => id !== chosenPlayerCard.id);
-        newHands[player] = newHands[player].filter(({ id }) => id !== chosenPlayerCard.id);
-        return newHands;
-      });
-      setScores((prev) => ({ ...prev, '0': prev['0'] + 1 }));
-    } else {
-      handleMissedPair();
-    }
-
-    // TODO: Speech bubbles
-
-    setChosenPlayerCard(null);
-    updateTurn();
-  };
-
-  const handlePlayerCardChoice = (card: IGameCard): void => {
-    setChosenPlayerCard(card);
+    const foundPair: IGameCard | undefined = hands[player].find(({ id }) => id === chosenCard.id);
+    updateResponseType(!!foundPair);
+    updateSpeechChars(chosenCard, player);
   };
 
   const handleNpcTurn = (): void => {
@@ -200,27 +194,11 @@ const useProvideGoFish = (): IGoFishContext => {
     }
 
     const chosenCard: IGameCard = getRandomArrayElement(hands[currPlayerTurn]);
-    updateReqRes(chosenCard);
-    const acceptableOpponents: Player[] = [...OPPONENT_ORDER].filter((p) => p !== currPlayerTurn && hands[p]?.length > 0);
+    const acceptableOpponents: Player[] = [...OPPONENT_ORDER].filter((p) => p !== currPlayerTurn && hands[p].length > 0);
     const opponent: Player = getRandomArrayElement(acceptableOpponents);
     const foundPair: IGameCard | undefined = hands[opponent].find(({ id }) => id === chosenCard.id);
-
-    if (foundPair) {
-      // y
-      setHands((prev) => {
-        const newHands = cloneDeep(prev);
-        newHands[currPlayerTurn] = newHands[currPlayerTurn].filter(({ id }) => id !== chosenCard.id);
-        newHands[opponent] = newHands[opponent].filter(({ id }) => id !== chosenCard.id);
-        return newHands;
-      });
-      setScores((prev) => ({ ...prev, [currPlayerTurn]: prev[currPlayerTurn] + 1 }));
-    } else {
-      handleMissedPair();
-    }
-
-    // TODO: Speech bubbles
-
-    updateTurn();
+    updateResponseType(!!foundPair);
+    updateSpeechChars(chosenCard, opponent);
   };
 
   useEffect(() => {
@@ -228,16 +206,16 @@ const useProvideGoFish = (): IGoFishContext => {
   }, []);
 
   useEffect(() => {
-    if (isGameOver()) {
-      handleGameOver();
-    }
-  }, [hands]);
-
-  useEffect(() => {
     if (currPlayerTurn !== 0) {
       handleNpcTurn();
     }
   }, [currPlayerTurn]);
+
+  // useEffect(() => {
+  //   if (isGameOver()) {
+  //     handleGameOver();
+  //   }
+  // }, [hands]);
 
   useEffect(() => {
     if (isClosersOpen) {
@@ -245,7 +223,21 @@ const useProvideGoFish = (): IGoFishContext => {
     }
   }, [isClosersOpen]);
 
-  return { npcs, hands, scores, handlePlayerChoice, chosenPlayerCard, handlePlayerCardChoice, isClosersOpen };
+  return {
+    npcs,
+    hands,
+    scores,
+    speechChars,
+    updateTurn,
+    handlePlayerChoice,
+    chosenCard,
+    setChosenCard,
+    isSpeechOpen,
+    setIsSpeechOpen,
+    isClosersOpen,
+    handleFoundPair,
+    currPlayerTurn,
+  };
 };
 
 export function useGoFishContext(): IGoFishContext {

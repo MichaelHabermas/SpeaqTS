@@ -7,7 +7,7 @@ export const getRandomIdx = (length: number): number => Math.floor(Math.random()
 
 export const getRandomArrayElement = <T>(arr: T[]): T => {
   if (!arr.length) {
-    throw new Error('Array for random element must have length.');
+    throw new Error('Array for random element cannot be empty.');
   }
 
   const randomIndex: number = getRandomIdx(arr.length);

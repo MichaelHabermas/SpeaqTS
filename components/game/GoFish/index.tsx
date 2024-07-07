@@ -9,10 +9,11 @@ import { PlayersContainer } from './PlayersContainer';
 import { useGoFishContext } from '@/contexts/goFishContext/GoFishContextProvider';
 import { CommencementModal } from '@/components/speechBubbles/CommencementModal';
 import { closers } from '@/data/incidentals/closers';
+import { RequestResponseModal } from './RequestResponseModal';
 
 export const GoFish = (): ReactElement => {
   const router = useRouter();
-  const { isClosersOpen } = useGoFishContext();
+  const { isClosersOpen, isSpeechOpen } = useGoFishContext();
 
   const handleNavButtonTap = (screen: ScreenName): void => {
     router.navigate(screen);
@@ -36,7 +37,7 @@ export const GoFish = (): ReactElement => {
   return (
     <Screen navButtonProps={navButtonProps}>
       {isClosersOpen ? <CommencementModal incidentals={closers} isOpen={isClosersOpen} /> : <></>}
-      {/* TODO: Speech Modal */}
+      {isSpeechOpen ? <RequestResponseModal /> : <></>}
       <View style={s.c}>
         <PlayersContainer />
       </View>
