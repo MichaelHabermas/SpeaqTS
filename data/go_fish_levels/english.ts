@@ -1,5 +1,5 @@
 import { GFLevels, GFReqResMap, IResponses, Requests } from '@/ts/types/GoFish';
-import { enQP, enQPost, enSP, enSPost, nullPost, q, qPost, sPost } from '../sentenceEnders';
+import { enQP, enQPost, enSP, enSPost, nullPost, qPost, sPost } from '../sentenceEnders';
 
 //TODO: make GenderTypes for all, mandatory, and empty if need be. (?)
 //TODO: ending spreads
@@ -10,7 +10,7 @@ import { enQP, enQPost, enSP, enSPost, nullPost, q, qPost, sPost } from '../sent
  */
 export const englishReq: Requests = {
   // Y
-  '1': { pre: { N: '' }, post: enSPost },
+  '1': { pre: { N: '' }, post: enQPost },
   '2': { pre: { N: 'I want' }, post: enSPost },
   '3': { pre: { N: 'I would like' }, post: enSPost },
   '4': { pre: { N: 'Do you have' }, post: qPost },

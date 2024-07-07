@@ -34,7 +34,7 @@ export const useDoubleBubble = ({ screen, incidentals }: DoubleBubbleProps): Dou
     }, 1500);
   };
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     isAudioClearedRef.current = false;
   }, []);
 
