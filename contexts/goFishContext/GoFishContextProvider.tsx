@@ -55,12 +55,12 @@ const useProvideGoFish = (): IGoFishContext => {
     throw new Error('Game improperly set up: Go Fish Context');
   }
 
-  /** Create deck with 2 of each card */
-  const fishDeck = [...cloneDeep(currentDeck), ...cloneDeep(currentDeck)];
   const { levels, requests, responses, req_res_map }: IGoFishLevelMap = go_fish_levels[languageToLearn];
   const fishLevel: RecResLevel = levels[currentLevel];
 
   const dealCards = (): void => {
+    /** Create deck with 2 of each card */
+    const fishDeck = [...cloneDeep(currentDeck), ...cloneDeep(currentDeck)];
     const shuffledDeck = deckShuffle(fishDeck);
     const top: IGameCard[] = [];
     const right: IGameCard[] = [];
@@ -236,14 +236,11 @@ const useProvideGoFish = (): IGoFishContext => {
     hands,
     scores,
     speechChars,
-    updateTurn,
     handlePlayerChoice,
     chosenCard,
     setChosenCard,
     isSpeechOpen,
-    setIsSpeechOpen,
     isClosersOpen,
-    handleFoundPair,
     currPlayerTurn,
     handleEndTurn,
   };
