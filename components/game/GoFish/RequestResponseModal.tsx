@@ -7,22 +7,16 @@ import { useGoFishContext } from '@/contexts/goFishContext/GoFishContextProvider
 
 export const RequestResponseModal = (): ReactElement => {
   const { isAudioClearedRef, isAudioPlayingRef } = useAudioContext();
-  const { speechChars, isSpeechOpen, setIsSpeechOpen, updateTurn, handleFoundPair } = useGoFishContext();
+  const { speechChars, isSpeechOpen, handleEndTurn } = useGoFishContext();
 
   const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
   const [canProgress, setCanProgress] = useState<boolean>(false);
+  // not used yet
   const [userInputRequested, setUserInputRequested] = useState<boolean>(false);
 
-  const handleEndTurn = (): void => {
-    setInterval(() => {
-      handleFoundPair();
-      setIsSpeechOpen(false);
-      updateTurn();
-      setUserInputRequested(false);
-      setCanProgress(false);
-      setShowSecondBubble(false);
-    }, 2000);
-  };
+  if (!speechChars) {
+    throw new Error('Speech chars are not defined: RequestResponseModal');
+  }
 
   useLayoutEffect(() => {
     isAudioClearedRef.current = false;
@@ -51,7 +45,7 @@ export const RequestResponseModal = (): ReactElement => {
     }
   }, [canProgress, isAudioClearedRef.current, isAudioPlayingRef.current]);
 
-  return speechChars ? (
+  return (
     <Modal animationType={'fade'} transparent={true} visible={isSpeechOpen}>
       <View style={s.bubblesContainer}>
         <CommencementBubble bubbleChar={speechChars.first} />
@@ -62,8 +56,6 @@ export const RequestResponseModal = (): ReactElement => {
         {showSecondBubble && <CommencementBubble bubbleChar={speechChars.second} isReversed />}
       </View>
     </Modal>
-  ) : (
-    <></>
   );
 };
 

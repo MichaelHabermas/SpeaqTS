@@ -18,4 +18,5 @@ export interface IGoFishContext {
   speechChars: ICommencementChars | null;
   handleFoundPair: () => void;
   currPlayerTurn: 0 | 1 | 2 | 3;
+  handleEndTurn: () => void;
 }

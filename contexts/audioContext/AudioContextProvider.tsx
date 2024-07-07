@@ -56,8 +56,10 @@ const useProvideAudio = (): IAudioContext => {
     const audioFallback: IAudioFileData = { audio_key: 'testAudio.mp3', audio: testAudio };
 
     try {
-      const resp: void | Response = await fetch(apiUrl, reqData).catch((e) => console.warn('Error fetching audio: ', e));
-      const respJson: IAudioFileData | void = await resp?.json().catch((e) => console.warn('Error converting audio: ', e, resp));
+      const resp: Response | void = await fetch(apiUrl, reqData).catch((e) => console.warn('Error fetching audio: ', e));
+      const respJson: IAudioFileData | void = await resp
+        ?.json()
+        .catch((e) => console.warn('Error converting audio: ', e, '\n REQUEST:', JSON.stringify(reqData), '\n RESPONSE: ', resp));
       return respJson ?? audioFallback;
     } catch (e) {
       console.warn('No audio data found' + JSON.stringify(e));
@@ -79,16 +81,6 @@ const useProvideAudio = (): IAudioContext => {
     audioDbRes && audioCache.put({ key: audioDbRes.audio_key, value: audioDbRes.audio });
 
     return audioDbRes?.audio ?? '';
-  };
-
-  // ?? Do we need this??
-  const enableAudio = async (): Promise<void> => {
-    await Audio.setAudioModeAsync({
-      playsInSilentModeIOS: true,
-      staysActiveInBackground: false,
-      interruptionModeAndroid: InterruptionModeAndroid.DoNotMix,
-      shouldDuckAndroid: false,
-    });
   };
 
   const isAVPlaybackStatusSuccess = (res: AVPlaybackStatus | void): res is AVPlaybackStatusSuccess => {
@@ -116,7 +108,6 @@ const useProvideAudio = (): IAudioContext => {
     setSound(soundObj);
 
     try {
-      await enableAudio();
       await soundObj.loadAsync({ uri }, { shouldPlay: true }).catch((error) => console.error('Error loading audio: ', error));
     } catch (error) {
       console.error('Error playing audio:', error);

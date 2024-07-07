@@ -116,7 +116,7 @@ const useProvideGoFish = (): IGoFishContext => {
     const req = requests[reqIndex];
     const pre = req.pre[gender] ?? req.pre[GenderType.N];
     const post = getRandomArrayElement(req.post[gender] ?? req.post[GenderType.N]);
-    return capitalize(`${pre} ${cardText}${post}`);
+    return capitalize(`${pre}${cardText}${post}`);
   };
 
   const getResponse = (card: IGameCard, reqIndex: string): string => {
@@ -124,7 +124,7 @@ const useProvideGoFish = (): IGoFishContext => {
     const { pre, post, addItem } = responses[responseRef.current][reqIndex];
     const preOption = pre[gender] ?? pre[GenderType.N];
     const postOptions = post[gender] ?? post[GenderType.N];
-    return capitalize(`${preOption}${addItem ? ' ' + cardText : ''}${getRandomArrayElement(postOptions)}`);
+    return capitalize(`${preOption}${addItem ? cardText : ''}${getRandomArrayElement(postOptions)}`);
   };
 
   const updateSpeechChars = (card: IGameCard, opponent: Player) => {
@@ -136,18 +136,6 @@ const useProvideGoFish = (): IGoFishContext => {
     setSpeechChars({ first: { char: currentRequester, text: req }, second: { char: currentResponder, text: res } });
     // setIsSpeechOpen(true);
   };
-
-  useEffect(() => {
-    if (speechChars) {
-      setIsSpeechOpen(true);
-    }
-  }, [speechChars]);
-
-  useEffect(() => {
-    if (!isSpeechOpen) {
-      setSpeechChars(null);
-    }
-  }, [isSpeechOpen]);
 
   const updateTurn = (player: Player = currPlayerTurn): void => {
     if (isClosersOpen) {
@@ -214,6 +202,15 @@ const useProvideGoFish = (): IGoFishContext => {
     updateSpeechChars(chosenCard, opponent);
   };
 
+  const handleEndTurn = (): void => {
+    setInterval(() => {
+      setSpeechChars(null);
+      setIsSpeechOpen(false);
+      handleFoundPair();
+      updateTurn();
+    }, 2000);
+  };
+
   useEffect(() => {
     dealCards();
   }, []);
@@ -230,6 +227,18 @@ const useProvideGoFish = (): IGoFishContext => {
     }
   }, [isClosersOpen]);
 
+  useEffect(() => {
+    if (speechChars) {
+      setIsSpeechOpen(true);
+    }
+  }, [speechChars]);
+
+  // useEffect(() => {
+  //   if (!isSpeechOpen && speechChars) {
+  //     setSpeechChars(null);
+  //   }
+  // }, [isSpeechOpen]);
+
   return {
     npcs,
     hands,
@@ -244,6 +253,7 @@ const useProvideGoFish = (): IGoFishContext => {
     isClosersOpen,
     handleFoundPair,
     currPlayerTurn,
+    handleEndTurn,
   };
 };
 
