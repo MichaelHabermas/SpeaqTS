@@ -7,7 +7,7 @@ import { useGoFishContext } from '@/contexts/goFishContext/GoFishContextProvider
 
 export const RequestResponseModal = (): ReactElement => {
   const { isAudioClearedRef, isAudioPlayingRef } = useAudioContext();
-  const { speechChars, isSpeechOpen, handleEndTurn } = useGoFishContext();
+  const { speechChars, handleEndTurn } = useGoFishContext();
 
   const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
   const [canProgress, setCanProgress] = useState<boolean>(false);
@@ -18,7 +18,7 @@ export const RequestResponseModal = (): ReactElement => {
     throw new Error('Speech chars are not defined: RequestResponseModal');
   }
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     isAudioClearedRef.current = false;
   }, []);
 
@@ -46,7 +46,7 @@ export const RequestResponseModal = (): ReactElement => {
   }, [canProgress, isAudioClearedRef.current, isAudioPlayingRef.current]);
 
   return (
-    <Modal animationType={'fade'} transparent={true} visible={isSpeechOpen}>
+    <Modal animationType={'fade'} transparent={true}>
       <View style={s.bubblesContainer}>
         <CommencementBubble bubbleChar={speechChars.first} />
         {/* TODO: SpeechButton */}
