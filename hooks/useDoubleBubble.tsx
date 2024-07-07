@@ -5,7 +5,7 @@ import { IIncidentals } from '@/data/incidentals/types';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { ICommencementChars } from '@/ts/interfaces/ICommencementChars';
 import { useRouter } from 'expo-router';
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 type DoubleBubbleProps = {
   screen: ScreenName;
@@ -47,7 +47,6 @@ export const useDoubleBubble = ({ screen, incidentals }: DoubleBubbleProps): Dou
 
   useEffect(() => {
     const noAudio = isAudioClearedRef.current && !isAudioPlayingRef.current;
-
     if (!noAudio) {
       return;
     }

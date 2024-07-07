@@ -40,6 +40,7 @@
         "policy": "appVersion"
       }
     },
+    "jsEngine": "hermes",
     "name": "SpeaqTS",
     "orientation": "portrait",
     "owner": "speaq",
