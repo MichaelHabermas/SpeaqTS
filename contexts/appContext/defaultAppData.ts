@@ -1,4 +1,5 @@
 import { characters } from '@/data/characters';
+import { PollyVoice } from '@/utils/polly/PollyVoice';
 import { type IAppData } from './appDataReducer';
 import { Game } from '@/ts/enums/Game';
 import { Gender } from '@/ts/enums/Gender';
@@ -13,7 +14,7 @@ export const defaultUserProfile: IUserProfile = {
   userGender: Gender.Female,
   userLanguage: Language.English,
   languageToLearn: null,
-  playerChar: characters[0],
+  playerChar: { ...characters[0], name: 'Jessica', charVoice: PollyVoice.Kendra },
 } as const;
 
 const defaultGameSettings: IGameSettings = {
@@ -31,4 +32,5 @@ export const defaultAppData: IAppData = {
   },
   gameOptions: createGameOptions(),
   gameLevelOptions: defaultGameLevels,
+  gameChars: [],
 };

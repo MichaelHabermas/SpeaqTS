@@ -1,10 +1,10 @@
 import { IGameCard } from '@/ts/interfaces/ICard';
-import { ICharacter } from '@/ts/interfaces/ICharacter';
+import { IGameCharacter } from '@/ts/interfaces/ICharacter';
 
 export interface IGoFishNpcProps {
   hand: IGameCard[];
   score: number;
-  char: ICharacter;
+  char: IGameCharacter;
   onPress: () => void;
 }
 

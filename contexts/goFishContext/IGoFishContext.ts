@@ -1,10 +1,10 @@
 import { Hands, Scores } from '@/components/game/GoFish/types';
 import { IGameCard } from '@/ts/interfaces/ICard';
-import { ICharacter } from '@/ts/interfaces/ICharacter';
+import { IGameCharacter } from '@/ts/interfaces/ICharacter';
 import { ICommencementChars } from '@/ts/interfaces/ICommencementChars';
 
 export interface IGoFishContext {
-  npcs: ICharacter[];
+  npcs: IGameCharacter[];
   hands: Hands;
   scores: Scores;
   handlePlayerChoice: (player: 1 | 2 | 3) => void;

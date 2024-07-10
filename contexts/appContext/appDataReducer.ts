@@ -1,3 +1,4 @@
+import { type IGameCharacter } from '@/ts/interfaces/ICharacter';
 import { type AppDataAction, AppDataActionType } from './AppDataAction';
 import { defaultAppData } from './defaultAppData';
 import { type IGameOption } from '@/ts/interfaces/IGameOption';
@@ -18,6 +19,8 @@ export interface IAppData {
   gameOptions: IGameOption<Game>[];
   /** Data for the user's progress, by Game */
   gameLevelOptions: GamesLevels;
+  /** Game characters by language */
+  gameChars: IGameCharacter[];
 }
 
 export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData => {
@@ -47,6 +50,9 @@ export const appDataReducer = (state: IAppData, action: AppDataAction): IAppData
     }
     case AppDataActionType.SetLevelOptions: {
       return { ...state, gameLevelOptions: action.payload };
+    }
+    case AppDataActionType.SetGameCharacters: {
+      return { ...state, gameChars: action.payload };
     }
     case AppDataActionType.UpdateLevelOptions: {
       if (!currentDeckName) {

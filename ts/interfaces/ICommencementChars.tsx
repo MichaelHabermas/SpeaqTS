@@ -1,7 +1,7 @@
-import { ICharacter } from './ICharacter';
+import { IGameCharacter } from './ICharacter';
 
 export interface ICommencementChar {
-  char: ICharacter;
+  char: IGameCharacter;
   text: string;
 }
 

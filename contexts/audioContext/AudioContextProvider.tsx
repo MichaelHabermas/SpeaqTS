@@ -1,6 +1,6 @@
 import { testAudio } from '@/assets/audio/testAudio/testAudio';
 import { createContext, ReactElement, useContext, useEffect, useRef, useState } from 'react';
-import { Audio, AVPlaybackStatus, AVPlaybackStatusSuccess, InterruptionModeAndroid } from 'expo-av';
+import { Audio, AVPlaybackStatus, AVPlaybackStatusSuccess } from 'expo-av';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IAudioContext } from './IAudioContext';
 import { IAudioFetch, IAudioFetchBody, IAudioRequest } from './IAudioFetchBody';
@@ -94,9 +94,12 @@ const useProvideAudio = (): IAudioContext => {
 
   const onPlaybackStatusUpdate = async (playbackStatus: AVPlaybackStatus): Promise<void> => {
     if (isAVPlaybackStatusSuccess(playbackStatus) && playbackStatus.didJustFinish) {
+      console.log('didJustFinish', playbackStatus.didJustFinish);
       isAudioPlayingRef.current = false;
       await unloadSound(sound);
       setShouldPlayNextAudio(true);
+    } else {
+      console.log('playbackStatus', playbackStatus);
     }
   };
 
@@ -134,9 +137,9 @@ const useProvideAudio = (): IAudioContext => {
   useEffect(() => {
     if (audioQueue.length > 0 && shouldPlayNextAudio && !sound) {
       isAudioClearedRef.current = false;
-      const currentAudioQueue = cloneDeep(audioQueue);
+      const currentAudioQueue = audioQueue.slice();
       const audioToPlay = currentAudioQueue.shift();
-
+      console.log('audioToPlay', audioToPlay);
       if (audioToPlay) {
         setAudioQueue(currentAudioQueue);
         setShouldPlayNextAudio(false);
@@ -150,6 +153,18 @@ const useProvideAudio = (): IAudioContext => {
       isAudioClearedRef.current = true;
     }
   }, [audioQueue.length, sound]);
+
+  useEffect(() => {
+    console.log('sound', !!sound);
+  }, [sound]);
+
+  useEffect(() => {
+    console.log('audioQueue.length', audioQueue.length);
+  }, [audioQueue.length]);
+
+  useEffect(() => {
+    console.log('isAudioClearedRef, isAudioPlayingRef', isAudioClearedRef.current, isAudioPlayingRef.current);
+  }, [isAudioClearedRef.current, isAudioPlayingRef.current]);
 
   return { handlePlayAudio, isAudioClearedRef, isAudioPlayingRef };
 };

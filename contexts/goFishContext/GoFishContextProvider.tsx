@@ -3,8 +3,7 @@ import { useAppContext } from '../appContext/AppContextProvider';
 import { IGoFishContext } from './IGoFishContext';
 import { Hands, Scores, Player } from '@/components/game/GoFish/types';
 import { IGameCard } from '@/ts/interfaces/ICard';
-import { ICharacter } from '@/ts/interfaces/ICharacter';
-import { characters } from '@/data/characters';
+import { IGameCharacter } from '@/ts/interfaces/ICharacter';
 import { deckShuffle, getRandomArrayElement, shuffler } from '@/utils/gameLogic';
 import { go_fish_levels } from '@/data/go_fish_levels';
 import { GenderType } from '@/ts/enums/GenderType';
@@ -21,23 +20,25 @@ const isCardInHand = (card: IGameCard, hand: IGameCard[]): boolean => hand.some(
 const isHandFull = (hand: IGameCard[]): boolean => hand.length === FULL_HAND_LENGTH;
 const canAddCardToHand = (card: IGameCard, hand: IGameCard[]): boolean => !isCardInHand(card, hand) && !isHandFull(hand);
 
-const getInitialChars = (playerChar: ICharacter): ICharacter[] => {
-  const unusedChars: ICharacter[] = characters.filter((char) => char.id !== playerChar.id);
-  const shuffledChars: ICharacter[] = shuffler(unusedChars);
+const getInitialChars = (playerChar: IGameCharacter, gameChars: IGameCharacter[]): IGameCharacter[] => {
+  const unusedChars: IGameCharacter[] = gameChars.filter((char) => char.id !== playerChar.id);
+  const shuffledChars: IGameCharacter[] = shuffler(unusedChars);
   return shuffledChars.slice(0, 3);
 };
 
 const GoFishContext = createContext<IGoFishContext>({} as IGoFishContext);
 
 const useProvideGoFish = (): IGoFishContext => {
-  const { userProfile, gameSettings } = useAppContext();
+  const { userProfile, gameSettings, gameChars } = useAppContext();
   const { currentDeck, endCurrentGamePlay } = useGameContext();
 
   const { currentDeckName, currentLevel } = gameSettings;
   const { languageToLearn, playerChar } = userProfile;
 
+  // const [goFishData, goFishDispatch] = useReducer(goFishReducer, defaultGoFishData);
+
   // make a reducer for these? and combine the players
-  const [npcs] = useState<ICharacter[]>(getInitialChars(playerChar));
+  const [npcs] = useState<IGameCharacter[]>(getInitialChars(playerChar, gameChars));
   const [hands, setHands] = useState<Hands>({ 0: [], 1: [], 2: [], 3: [] });
   const [scores, setScores] = useState<Scores>({ 0: 0, 1: 0, 2: 0, 3: 0 });
   const [currPlayerTurn, setCurrPlayerTurn] = useState<Player>(0);
@@ -116,7 +117,7 @@ const useProvideGoFish = (): IGoFishContext => {
     const req = requests[reqIndex];
     const pre = req.pre[gender] ?? req.pre[GenderType.N];
     const post = getRandomArrayElement(req.post[gender] ?? req.post[GenderType.N]);
-    return capitalize(`${pre}${cardText}${post}`);
+    return capitalize(`${pre}${pre ? ' ' : ''}${cardText}${post}`);
   };
 
   const getResponse = (card: IGameCard, reqIndex: string): string => {

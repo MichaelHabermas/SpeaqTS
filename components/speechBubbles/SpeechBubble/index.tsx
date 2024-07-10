@@ -3,7 +3,7 @@ import { ImageBackground, Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '../../AppText';
 import { imageStyleProps } from '@/ts/types/imageStyleProps';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { ICharacter } from '@/ts/interfaces/ICharacter';
+import { IGameCharacter } from '@/ts/interfaces/ICharacter';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
 import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 import { bubbleTextFontSize, getResponsiveHeight } from '@/utils/responsive';
@@ -13,13 +13,14 @@ const BUBBLE_TEXT_REPLACEMENT = '...'; // See about using an emoji?
 interface ISpeechBubbleProps {
   speechCount: number;
   speechBubbleText: string;
-  speaker: ICharacter;
+  speaker: IGameCharacter;
   isReversed?: boolean;
   isTappable?: boolean;
+  opt?: () => void;
 }
 
 export const SpeechBubble = (props: ISpeechBubbleProps): ReactElement => {
-  const { speaker, speechCount, speechBubbleText, isReversed, isTappable = false } = props;
+  const { speaker, opt, speechCount, speechBubbleText, isReversed, isTappable = false } = props;
 
   const { userProfile, isChallengeLevel } = useAppContext();
   const { handlePlayAudio } = useAudioContext();
@@ -34,12 +35,12 @@ export const SpeechBubble = (props: ISpeechBubbleProps): ReactElement => {
     if (!languageToLearn) {
       throw new Error('Language to learn is not defined');
     }
-    const voice: PollyVoice = speaker.charVoice[languageToLearn];
-
+    const voice: PollyVoice = speaker.charVoice;
     handlePlayAudio({ sentence: speechBubbleText, voice });
   };
 
   const handleBubbleTap = (): void => {
+    opt && opt();
     if (isTappable) {
       handleBubbleSpeech();
     }

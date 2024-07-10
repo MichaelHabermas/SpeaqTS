@@ -1,4 +1,5 @@
 import { type Deck } from '@/ts/enums/Deck';
+import { IGameCharacter } from '@/ts/interfaces/ICharacter';
 import { type IAppData } from './appDataReducer';
 import { type GamesLevels, type IGameLevel } from '@/ts/interfaces/IGameLevel';
 import { type IGameOption } from '@/ts/interfaces/IGameOption';
@@ -13,6 +14,7 @@ export enum AppDataActionType {
   SetLevelOptions = 'SET_LEVEL_OPTIONS',
   UpdateUserProfile = 'UPDATE_USER_PROFILE',
   UpdateDeckOptions = 'UPDATE_DECK_OPTIONS',
+  SetGameCharacters = 'SET_GAME_CHARACTERS',
 }
 
 interface IFullDataReset {
@@ -49,6 +51,11 @@ interface ISetLevelOptions {
   payload: GamesLevels;
 }
 
+interface ISetGameCharacters {
+  type: AppDataActionType.SetGameCharacters;
+  payload: IGameCharacter[];
+}
+
 export type AppDataAction =
   | ISetAppData
   | IUpdateGameSettings
@@ -56,4 +63,5 @@ export type AppDataAction =
   | IUpdateUserProfile
   | IUpdateLevelOptions
   | IFullDataReset
+  | ISetGameCharacters
   | IUpdateDeckOptions;

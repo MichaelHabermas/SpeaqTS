@@ -1,28 +1,32 @@
+import { characters, femaleVoices, maleVoices } from '@/data/characters';
+import { go_fish_levels } from '@/data/go_fish_levels';
+import { memory_levels } from '@/data/memory_levels';
+import { Deck } from '@/ts/enums/Deck';
+import { Game } from '@/ts/enums/Game';
+import { Gender } from '@/ts/enums/Gender';
+import { IGameCharacter } from '@/ts/interfaces/ICharacter';
+import { DeckLevels, defaultGameLevels, type GamesLevels, type IGameLevel, type Stars } from '@/ts/interfaces/IGameLevel';
+import { type IGameOption } from '@/ts/interfaces/IGameOption';
+import { type IGameSettings } from '@/ts/interfaces/IGameSettings';
+import { IUserProfile } from '@/ts/interfaces/IUserProfile';
+import { Levels } from '@/ts/types';
+import { GFLevels } from '@/ts/types/GoFish';
+import { keysOf } from '@/ts/types/utils';
+import { useStorage } from '@/utils/appStorage/useStorage';
+import { LEVEL_MIN } from '@/utils/constants';
+import { initialLockedDecks } from '@/utils/createDeckOptions';
+import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
+import { cloneDeep } from 'lodash';
 import { createContext, ReactElement, useContext, useEffect, useReducer } from 'react';
 import { AppDataActionType } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';
 import { type IAppContext } from './IAppContext';
-import { memory_levels } from '@/data/memory_levels';
-import { DeckLevels, defaultGameLevels, type GamesLevels, type IGameLevel, type Stars } from '@/ts/interfaces/IGameLevel';
-import { type IGameSettings } from '@/ts/interfaces/IGameSettings';
-import { IUserProfile } from '@/ts/interfaces/IUserProfile';
-import { Levels } from '@/ts/types';
-import { keysOf } from '@/ts/types/utils';
-import { useStorage } from '@/utils/appStorage/useStorage';
-import { LEVEL_MIN } from '@/utils/constants';
-import { go_fish_levels } from '@/data/go_fish_levels';
-import { Game } from '@/ts/enums/Game';
-import { Deck } from '@/ts/enums/Deck';
-import { initialLockedDecks } from '@/utils/createDeckOptions';
-import { cloneDeep } from 'lodash';
-import { type IGameOption } from '@/ts/interfaces/IGameOption';
-import { GFLevels } from '@/ts/types/GoFish';
-import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 
 const { Numbers1, Numbers2, Numbers3, Feelings1, Animals1, Food1, Prepositions1, ShapesAndColors1 } = Deck;
-const { FullDataReset, SetAppData, UpdateGameSettings, UpdateUserProfile, UpdateLevelOptions, SetLevelOptions, UpdateDeckOptions } = AppDataActionType;
-const DECK_UNLOCK_PROGRESSION: Deck[] = [Numbers1, Numbers2, ShapesAndColors1, Food1, Animals1, Numbers3, Feelings1, Prepositions1] as const;
+const { FullDataReset, SetAppData, UpdateGameSettings, SetGameCharacters, UpdateUserProfile, UpdateLevelOptions, SetLevelOptions, UpdateDeckOptions } =
+  AppDataActionType;
+const DECK_UNLOCK_PROGRESSION: Deck[] = [Numbers1, Numbers2, ShapesAndColors1, Food1, Animals1, Numbers3, Prepositions1] as const; // add feelings1 later
 const NUM_STARS_PER_LVL = 3;
 const PERCENT_COMPLETED_TO_UNLOCK = 0.7;
 
@@ -31,7 +35,7 @@ const AppContext = createContext<IAppContext>({} as IAppContext);
 const useProvideApp = (): IAppContext => {
   const [appData, appDataDispatch] = useReducer(appDataReducer, defaultAppData);
 
-  const { userProfile, gameSettings, deckOptions, gameOptions, gameLevelOptions } = appData;
+  const { userProfile, gameSettings, deckOptions, gameChars, gameOptions, gameLevelOptions } = appData;
   const { currentGame, currentLevel, currentDeckName } = gameSettings;
   const { languageToLearn } = userProfile;
 
@@ -59,6 +63,24 @@ const useProvideApp = (): IAppContext => {
   const updateLevelOptions = (updatedLevels: IGameLevel[]): void => appDataDispatch({ type: UpdateLevelOptions, payload: updatedLevels });
 
   const setLevelOptions = (updatedLevels: GamesLevels): void => appDataDispatch({ type: SetLevelOptions, payload: updatedLevels });
+
+  const setGameCharacters = (): void => {
+    if (!languageToLearn) {
+      return;
+    }
+    const newGameChars: IGameCharacter[] = [];
+
+    characters.forEach((char) => {
+      const voices = char.gender === Gender.Male ? maleVoices : femaleVoices;
+      newGameChars.push({
+        ...char,
+        name: char.name[languageToLearn],
+        charVoice: voices[languageToLearn],
+      });
+    });
+
+    appDataDispatch({ type: SetGameCharacters, payload: newGameChars });
+  };
 
   const updateLevel = (stars: Stars): void => {
     const levelOptionsUpdate: IGameLevel[] = levelOptions.map((lvl) => {
@@ -204,6 +226,10 @@ const useProvideApp = (): IAppContext => {
     }
   }, [currentDeckName, currentGame]);
 
+  useEffect(() => {
+    setGameCharacters();
+  }, [languageToLearn]);
+
   /** Deck unlock mechanism. TODO: Verify functionality */
   useEffect(() => {
     const requiredStarsToUnlockNextLevel = levelOptions.length * NUM_STARS_PER_LVL * PERCENT_COMPLETED_TO_UNLOCK;
@@ -229,6 +255,7 @@ const useProvideApp = (): IAppContext => {
     updateLevel,
     updateUserProfile,
     userProfile,
+    gameChars,
   };
 };
 

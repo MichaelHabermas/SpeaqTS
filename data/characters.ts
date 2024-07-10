@@ -4,7 +4,7 @@ import { Language } from '@/ts/enums/Language';
 import { CharacterVoice, ICharacter } from '@/ts/interfaces/ICharacter';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
 
-const maleVoices: CharacterVoice = {
+export const maleVoices: CharacterVoice = {
   [Language.English]: PollyVoice.Matthew,
   [Language.French]: PollyVoice.Remi,
   [Language.German]: PollyVoice.Hans,
@@ -14,7 +14,7 @@ const maleVoices: CharacterVoice = {
   // [Language.Korean]: 'Seoyeon',
   // [Language.Mandarin]: 'Zhiyu',
 };
-const femaleVoices: CharacterVoice = {
+export const femaleVoices: CharacterVoice = {
   [Language.English]: PollyVoice.Kendra,
   [Language.French]: PollyVoice.Lea,
   [Language.German]: PollyVoice.Vicki,

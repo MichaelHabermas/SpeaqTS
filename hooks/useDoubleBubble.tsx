@@ -19,10 +19,10 @@ type DoubleBubble = {
 
 export const useDoubleBubble = ({ screen, incidentals }: DoubleBubbleProps): DoubleBubble => {
   const router = useRouter();
-  const { gameSettings, userProfile } = useAppContext();
+  const { gameSettings, userProfile, gameChars } = useAppContext();
   const { isAudioClearedRef, isAudioPlayingRef } = useAudioContext();
 
-  const [bubbleChars] = useState<ICommencementChars>(createIncidentalBubbleChars(userProfile, gameSettings.currentLevel, incidentals));
+  const [bubbleChars] = useState<ICommencementChars>(createIncidentalBubbleChars(userProfile, gameSettings.currentLevel, incidentals, gameChars));
   const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
   const [canProgress, setCanProgress] = useState<boolean>(false);
 

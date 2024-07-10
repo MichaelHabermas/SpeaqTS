@@ -1,9 +1,8 @@
 import { createContext, ReactElement, useContext, useEffect, useState } from 'react';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IMatchAndMemoryContext } from './IMatchAndMemoryContext';
-import { ICharacter } from '@/ts/interfaces/ICharacter';
+import { IGameCharacter } from '@/ts/interfaces/ICharacter';
 import { getRandomArrayElement, getRandomIdx } from '@/utils/gameLogic';
-import { characters } from '@/data/characters';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { memory_levels } from '@/data/memory_levels';
 import { ISentenceParts } from '@/ts/interfaces/ISentenceParts';
@@ -15,7 +14,7 @@ export const INIT_STREAK = 12;
 const MatchAndMemoryContext = createContext<IMatchAndMemoryContext>({} as IMatchAndMemoryContext);
 
 const useProvideMatchAndMemory = (): IMatchAndMemoryContext => {
-  const { userProfile, gameSettings } = useAppContext();
+  const { userProfile, gameSettings, gameChars } = useAppContext();
   const { currentDeck, shuffleCurrentDeck, isChallengeLevel, setSpeechCount, updateStars, setWrongChoiceClicks, endCurrentGamePlay } = useGameContext();
 
   const { currentDeckName, currentLevel } = gameSettings;
@@ -30,7 +29,7 @@ const useProvideMatchAndMemory = (): IMatchAndMemoryContext => {
   const [requests, setRequests] = useState<ISentenceParts[]>(currSentenceParts);
   const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);
   const [currCardToChoose, setCurrCardToChoose] = useState<IGameCard | undefined>();
-  const [speaker, setSpeaker] = useState<ICharacter>(getRandomArrayElement(characters));
+  const [speaker, setSpeaker] = useState<IGameCharacter>(getRandomArrayElement(gameChars));
   const [streak, setStreak] = useState<number>(INIT_STREAK);
   const [isClosersOpen, setIsClosersOpen] = useState<boolean>(false);
 
@@ -89,7 +88,7 @@ const useProvideMatchAndMemory = (): IMatchAndMemoryContext => {
   };
 
   const handleCorrectCardChoice = (): void => {
-    const randomChar: ICharacter = getRandomArrayElement(characters);
+    const randomChar: IGameCharacter = getRandomArrayElement(gameChars);
     determineNextCard();
     decrementStreak();
     setSpeaker(randomChar);

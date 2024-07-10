@@ -1,15 +1,19 @@
-import { characters } from '@/data/characters';
 import { IUserProfile } from '@/ts/interfaces/IUserProfile';
 import { getRandomArrayElement } from '@/utils/gameLogic';
 import { getIncidentalBubbleText } from './getIncidentalBubbleText';
-import { ICharacter } from '@/ts/interfaces/ICharacter';
+import { IGameCharacter } from '@/ts/interfaces/ICharacter';
 import { IIncidentals } from '@/data/incidentals/types';
 import { ICommencementChars } from '@/ts/interfaces/ICommencementChars';
 
-export const createIncidentalBubbleChars = (userProfile: IUserProfile, gameLevel: number | null, incidentals: IIncidentals): ICommencementChars => {
-  const availableChars: ICharacter[] = characters.filter((char) => char.id !== userProfile.playerChar.id);
-  const first: ICharacter = getRandomArrayElement(availableChars);
-  const second: ICharacter = getRandomArrayElement(availableChars.filter(({ id }) => first.id !== id));
+export const createIncidentalBubbleChars = (
+  userProfile: IUserProfile,
+  gameLevel: number | null,
+  incidentals: IIncidentals,
+  gameChars: IGameCharacter[],
+): ICommencementChars => {
+  const availableChars: IGameCharacter[] = gameChars.filter((char) => char.id !== userProfile.playerChar.id);
+  const first: IGameCharacter = getRandomArrayElement(availableChars);
+  const second: IGameCharacter = getRandomArrayElement(availableChars.filter(({ id }) => first.id !== id));
   const firstBubbleText: string = getIncidentalBubbleText(userProfile, gameLevel, first.gender, incidentals);
   const secondBubbleText: string = getIncidentalBubbleText(userProfile, gameLevel, second.gender, incidentals);
 

@@ -46,14 +46,14 @@ export const RequestResponseModal = (): ReactElement => {
   }, [canProgress, isAudioClearedRef.current, isAudioPlayingRef.current]);
 
   return (
-    <Modal animationType={'fade'} transparent={true}>
+    <Modal animationType={'fade'} transparent={true} onTouchStart={() => console.log('tapped')}>
       <View style={s.bubblesContainer}>
-        <CommencementBubble bubbleChar={speechChars.first} />
+        <CommencementBubble opt={handleEndTurn} bubbleChar={speechChars.first} />
         {/* TODO: SpeechButton */}
         {/* <Touchable onPress={() => {}}>
           <SpeechButton />
         </Touchable> */}
-        {showSecondBubble && <CommencementBubble bubbleChar={speechChars.second} isReversed />}
+        {showSecondBubble && <CommencementBubble opt={handleEndTurn} bubbleChar={speechChars.second} isReversed />}
       </View>
     </Modal>
   );

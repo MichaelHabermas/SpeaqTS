@@ -6,11 +6,16 @@ import { LanguageMap } from '../types';
 
 export type CharacterVoice = Record<LanguageLearningOptionsType, PollyVoice>;
 
-export interface ICharacter {
+export interface IGameCharacter {
   readonly id: string;
-  readonly name: LanguageMap;
+  readonly name: string;
   readonly gender: Gender;
-  readonly charVoice: CharacterVoice;
+  readonly charVoice: PollyVoice;
   bubble: ImageSourcePropType;
   icon: ImageSourcePropType;
+}
+
+export interface ICharacter extends Omit<IGameCharacter, 'name' | 'charVoice'> {
+  readonly name: LanguageMap;
+  readonly charVoice: CharacterVoice;
 }
