@@ -22,7 +22,8 @@ Open android studio, or use your phone to scan the generated QR code.
 alt: `npx expo install --check; npx expo-doctor@latest; npm ci`
 
 alt2: `npx expo install --check; npx expo-doctor@latest; npm ci; tsc --noEmit; npx expo start`
-alt2: `npx expo install --check; npx expo-doctor@latest; npm ci; tsc --noEmit; npm run autoSubmit`
+
+alt3: `npx expo install --check; npx expo-doctor@latest; npm ci; tsc --noEmit; npm run autoSubmit`
 
 ## Google Play Store Process
 
@@ -37,6 +38,11 @@ alt2: `npx expo install --check; npx expo-doctor@latest; npm ci; tsc --noEmit; n
 - If you’re using a physical device, shake it.
 - If you’re using an iOS simulator, press `Cmd-Ctrl-Z` in macOS.
 - If you’re using an Android emulator, press `Cmd-M` in macOS or `Ctrl-M` in Windows.
+
+### Debug Logging
+
+- npx react-native log-android
+- npx react-native log-ios
 
 ## Unsorted
 

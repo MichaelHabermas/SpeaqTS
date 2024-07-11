@@ -33,7 +33,7 @@ export const SpeechBubble = (props: ISpeechBubbleProps): ReactElement => {
   // TODO: This should be declared in the context?
   const handleBubbleSpeech = (): void => {
     if (!languageToLearn) {
-      throw new Error('Language to learn is not defined');
+      throw new Error('Language to learn is not defined: SpeechBubble');
     }
     const voice: PollyVoice = speaker.charVoice;
     handlePlayAudio({ sentence: speechBubbleText, voice });

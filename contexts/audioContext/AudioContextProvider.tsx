@@ -32,10 +32,10 @@ const useProvideAudio = (): IAudioContext => {
 
   const fetchAudioJson = async (audioRequest: IAudioFetch): Promise<IAudioFileData> => {
     if (!userProfile.languageToLearn) {
-      throw new Error('Game not set up. Set Language to learn.');
+      throw new Error('Game not set up. Set Language to learn: fetchAudioJson');
     }
     if (!apiAuthKey.trim() || !apiUrl.trim()) {
-      throw new Error('Error reading env vars for audio.');
+      throw new Error('Error reading env vars for audio: fetchAudioJson');
     }
 
     const { hashed_key, sentence, voice } = audioRequest;
@@ -94,12 +94,9 @@ const useProvideAudio = (): IAudioContext => {
 
   const onPlaybackStatusUpdate = async (playbackStatus: AVPlaybackStatus): Promise<void> => {
     if (isAVPlaybackStatusSuccess(playbackStatus) && playbackStatus.didJustFinish) {
-      console.log('didJustFinish', playbackStatus.didJustFinish);
       isAudioPlayingRef.current = false;
       await unloadSound(sound);
       setShouldPlayNextAudio(true);
-    } else {
-      console.log('playbackStatus', playbackStatus);
     }
   };
 
@@ -139,7 +136,7 @@ const useProvideAudio = (): IAudioContext => {
       isAudioClearedRef.current = false;
       const currentAudioQueue = audioQueue.slice();
       const audioToPlay = currentAudioQueue.shift();
-      console.log('audioToPlay', audioToPlay);
+
       if (audioToPlay) {
         setAudioQueue(currentAudioQueue);
         setShouldPlayNextAudio(false);
@@ -153,18 +150,6 @@ const useProvideAudio = (): IAudioContext => {
       isAudioClearedRef.current = true;
     }
   }, [audioQueue.length, sound]);
-
-  useEffect(() => {
-    console.log('sound', !!sound);
-  }, [sound]);
-
-  useEffect(() => {
-    console.log('audioQueue.length', audioQueue.length);
-  }, [audioQueue.length]);
-
-  useEffect(() => {
-    console.log('isAudioClearedRef, isAudioPlayingRef', isAudioClearedRef.current, isAudioPlayingRef.current);
-  }, [isAudioClearedRef.current, isAudioPlayingRef.current]);
 
   return { handlePlayAudio, isAudioClearedRef, isAudioPlayingRef };
 };

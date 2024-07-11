@@ -46,7 +46,7 @@ export const RequestResponseModal = (): ReactElement => {
   }, [canProgress, isAudioClearedRef.current, isAudioPlayingRef.current]);
 
   return (
-    <Modal animationType={'fade'} transparent={true} onTouchStart={() => console.log('tapped')}>
+    <Modal animationType={'fade'} transparent={true}>
       <View style={s.bubblesContainer}>
         <CommencementBubble opt={handleEndTurn} bubbleChar={speechChars.first} />
         {/* TODO: SpeechButton */}
