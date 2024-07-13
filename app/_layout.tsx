@@ -2,7 +2,7 @@ import { AppLoading } from '@/components/AppLoading';
 import { useLoadedAssets } from '@/hooks/useLoadedAssets';
 import { SplashScreen, Stack } from 'expo-router';
 import * as React from 'react';
-import { ReactElement, useEffect } from 'react';
+import { ReactElement } from 'react';
 import { ProvideAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ProvideAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 
