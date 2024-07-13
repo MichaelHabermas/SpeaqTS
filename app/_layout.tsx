@@ -1,28 +1,20 @@
 import { AppLoading } from '@/components/AppLoading';
-import { useFonts } from 'expo-font';
+import { useLoadedAssets } from '@/hooks/useLoadedAssets';
 import { SplashScreen, Stack } from 'expo-router';
 import * as React from 'react';
 import { ReactElement, useEffect } from 'react';
 import { ProvideAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ProvideAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 
-SplashScreen.preventAutoHideAsync();
+SplashScreen.preventAutoHideAsync().catch((error) => console.error('SplashScreen:', error));
 
 export default function Layout(): ReactElement {
-  const [loaded, error] = useFonts({
-    AlfaSlabOne400Regular: require('../assets/fonts/AlfaSlabOne-Regular.ttf'),
-    BowlbyOneSC400Regular: require('../assets/fonts/BowlbyOneSC-Regular.ttf'),
-  });
+  const isLoadingComplete = useLoadedAssets();
 
-  useEffect(() => {
-    if (loaded || error) {
-      SplashScreen.hideAsync();
-    }
-  }, [loaded, error]);
-
-  if (!loaded && !error) {
+  if (!isLoadingComplete) {
     return <AppLoading />;
   }
+
   return (
     <ProvideAppContext>
       <ProvideAudioContext>
