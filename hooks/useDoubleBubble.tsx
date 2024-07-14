@@ -28,7 +28,7 @@ export const useDoubleBubble = ({ screen, incidentals }: DoubleBubbleProps): Dou
 
   const progressToScreen = (): void => {
     setTimeout(() => {
-      router.replace(screen);
+      router.navigate(screen);
       setShowSecondBubble(false);
       setCanProgress(false);
     }, 1500);

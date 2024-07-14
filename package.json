@@ -4,7 +4,7 @@
   "main": "expo-router/entry",
   "scripts": {
     "cleanCheck": "npx expo install --check && npx expo-doctor@latest && npm i && tsc --noEmit",
-    "cleanStart": "npx expo install --check && npx expo-doctor@latest && npm i && tsc --noEmit && npx expo start",
+    "cleanStart": "npx expo install --check && npx expo-doctor@latest && npm i && tsc --noEmit && npx expo start -c",
     "start": "expo start",
     "buildAndroid": "eas build --platform android",
     "buildIOS": "eas build --platform ios",
@@ -19,8 +19,8 @@
     "pretty": "prettier --write \"./**/*.{ts,tsx}\""
   },
   "dependencies": {
-    "@expo-google-fonts/alfa-slab-one": "^0.2.2",
-    "@expo-google-fonts/bowlby-one-sc": "^0.2.2",
+    "@expo-google-fonts/alfa-slab-one": "^0.2.3",
+    "@expo-google-fonts/bowlby-one-sc": "^0.2.3",
     "@react-native-async-storage/async-storage": "1.23.1",
     "@react-navigation/native": "^6.0.12",
     "@react-navigation/native-stack": "^6.8.0",

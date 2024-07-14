@@ -41,14 +41,17 @@ alt3: `npx expo install --check; npx expo-doctor@latest; npm ci; tsc --noEmit; n
 
 ### Debug Logging
 
-- npx react-native log-android
-- npx react-native log-ios
+- `npx react-native log-android`
+- `npx react-native log-ios`
 
 ## Unsorted
 
 - Create a development build locally, rather than remotely on EAS:
   - `npx expo run:[android|ios]` or
   - `eas build --local`
+- Create and install a preview build for testing
+  - `eas build -p android --profile preview`
+  - Prebuild to test in Android studio: `npx expo prebuild -p android`
 - Create and install the development build on
   - an Android Emulator or device `eas build --profile development --platform android`
   - an iOS Simulator `eas build --profile development-simulator --platform ios`

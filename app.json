@@ -49,8 +49,8 @@
         "expo-font",
         {
           "fonts": [
-            "./assets/fonts/AlfaSlabOne-Regular.ttf",
-            "./assets/fonts/BowlbyOneSC-Regular.ttf"
+            "node_modules/@expo-google-fonts/alfa-slab-one/AlfaSlabOne_400Regular.ttf",
+            "node_modules/@expo-google-fonts/bowlby-one-sc/BowlbyOneSC_400Regular.ttf"
           ]
         }
       ],

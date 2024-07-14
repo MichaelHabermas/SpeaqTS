@@ -1,14 +1,14 @@
 import { getLineHeight, getTabletResize, getTabletResizeUnit } from '@/utils/responsive';
 import { ReactElement, ReactNode, useState } from 'react';
-import { LayoutChangeEvent, StyleSheet, Text, TextLayoutLine } from 'react-native';
+import { LayoutChangeEvent, Platform, StyleSheet, Text, TextLayoutLine } from 'react-native';
 import { StyleSheetTypes } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
 const { color } = defaultTheme;
 
 export enum FontEnum {
-  alfa = 'AlfaSlabOne400Regular',
-  bowlby = 'BowlbyOneSC400Regular',
+  alfa = 'AlfaSlabOne_400Regular',
+  bowlby = 'BowlbyOneSC_400Regular',
 }
 
 interface IAppText {
@@ -45,7 +45,10 @@ export const AppText = (props: IAppText): ReactElement => {
   };
 
   const textStyles = {
-    fontFamily: fontFam,
+    fontFamily: Platform.select({
+      android: fontFam === FontEnum.alfa ? FontEnum.alfa : FontEnum.bowlby,
+      ios: fontFam === FontEnum.alfa ? 'AlfaSlabOne-Regular' : 'BowlbyOneSC-Regular', // PostScript names
+    }),
     fontSize: textFontSize,
     lineHeight: getTextLineHeight(),
     paddingTop: (isMultiLine ? multilineTextTopPadding : 0) + (typeof style?.paddingTop === 'number' ? style.paddingTop : 0),
