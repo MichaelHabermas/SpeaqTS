@@ -9,7 +9,7 @@ import { IAudioFileData } from './IAudioFileData';
 import { constructAudioFileKey } from '@/utils/appStorage/memoryStorageUtils';
 import { constructBase64AudioUri } from '@/utils/polly/pollyUtils';
 import { removeConsecutiveDuplicates } from '@/utils/removeConsecutiveDuplicates';
-import { cloneDeep, isEqual } from 'lodash';
+import { isEqual } from 'lodash';
 import { audioCache } from './audioCache';
 
 // const apiUrl = process.env.EXPO_PUBLIC_API_URL || process.env.API_URL || '';
@@ -87,15 +87,26 @@ const useProvideAudio = (): IAudioContext => {
     return (res as AVPlaybackStatusSuccess).didJustFinish !== undefined;
   };
 
-  const unloadSound = async (sound: Audio.Sound | undefined): Promise<void> => {
+  const unloadSound = async (): Promise<void> => {
     await sound?.unloadAsync().catch((e) => console.error('Error unloading sound: ', e));
     setSound(undefined);
   };
 
+  const handleAudioOops = (): void => {
+    console.log('HITS OOPs');
+    if (sound) {
+      sound
+        .getStatusAsync()
+        .then((s) => console.log('Oops:', s))
+        .catch((e) => console.log('Oops ERROR:', e));
+    }
+  };
+
   const onPlaybackStatusUpdate = async (playbackStatus: AVPlaybackStatus): Promise<void> => {
-    if (isAVPlaybackStatusSuccess(playbackStatus) && playbackStatus.didJustFinish) {
+    console.log(playbackStatus);
+    if (isAVPlaybackStatusSuccess(playbackStatus) && playbackStatus.didJustFinish && !playbackStatus.isLooping) {
       isAudioPlayingRef.current = false;
-      await unloadSound(sound);
+      await unloadSound();
       setShouldPlayNextAudio(true);
     }
   };
@@ -104,11 +115,14 @@ const useProvideAudio = (): IAudioContext => {
     isAudioPlayingRef.current = true;
     const uri = constructBase64AudioUri(audioString);
     const soundObj = new Audio.Sound();
+    // await soundObj.setProgressUpdateIntervalAsync(1000);
     soundObj.setOnPlaybackStatusUpdate(onPlaybackStatusUpdate);
     setSound(soundObj);
 
     try {
-      await soundObj.loadAsync({ uri }, { shouldPlay: true }).catch((error) => console.error('Error loading audio: ', error));
+      await soundObj
+        .loadAsync({ uri }, { shouldPlay: true, progressUpdateIntervalMillis: 5000 })
+        .catch((error) => console.error('Error loading audio:' + ' ', error));
     } catch (error) {
       console.error('Error playing audio:', error);
     }
@@ -134,14 +148,17 @@ const useProvideAudio = (): IAudioContext => {
   useEffect(() => {
     if (audioQueue.length > 0 && shouldPlayNextAudio && !sound) {
       isAudioClearedRef.current = false;
-      const currentAudioQueue = audioQueue.slice();
-      const audioToPlay = currentAudioQueue.shift();
 
-      if (audioToPlay) {
-        setAudioQueue(currentAudioQueue);
-        setShouldPlayNextAudio(false);
-        handlePlayNextAudio(audioToPlay);
-      }
+      setAudioQueue((prev) => {
+        const audioToPlay = prev.shift();
+
+        if (audioToPlay) {
+          setShouldPlayNextAudio(false);
+          handlePlayNextAudio(audioToPlay);
+          return prev;
+        }
+        return [];
+      });
     }
   }, [sound, audioQueue.length, shouldPlayNextAudio]);
 
@@ -151,7 +168,7 @@ const useProvideAudio = (): IAudioContext => {
     }
   }, [audioQueue.length, sound]);
 
-  return { handlePlayAudio, isAudioClearedRef, isAudioPlayingRef };
+  return { handlePlayAudio, isAudioClearedRef, isAudioPlayingRef, handleAudioOops };
 };
 
 export function useAudioContext(): IAudioContext {

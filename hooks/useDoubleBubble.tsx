@@ -1,10 +1,10 @@
 import { createIncidentalBubbleChars } from '@/components/speechBubbles/createIncidentalBubbleChars';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
+import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { IIncidentals } from '@/data/incidentals/types';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { ICommencementChars } from '@/ts/interfaces/ICommencementChars';
-import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 
 type DoubleBubbleProps = {
@@ -18,9 +18,9 @@ type DoubleBubble = {
 };
 
 export const useDoubleBubble = ({ screen, incidentals }: DoubleBubbleProps): DoubleBubble => {
-  const router = useRouter();
   const { gameSettings, userProfile, gameChars } = useAppContext();
   const { isAudioClearedRef, isAudioPlayingRef } = useAudioContext();
+  const { handleNavigate } = useNavigationContext();
 
   const [bubbleChars] = useState<ICommencementChars>(createIncidentalBubbleChars(userProfile, gameSettings.currentLevel, incidentals, gameChars));
   const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
@@ -28,7 +28,7 @@ export const useDoubleBubble = ({ screen, incidentals }: DoubleBubbleProps): Dou
 
   const progressToScreen = (): void => {
     setTimeout(() => {
-      router.navigate(screen);
+      handleNavigate(screen);
       setShowSecondBubble(false);
       setCanProgress(false);
     }, 1500);

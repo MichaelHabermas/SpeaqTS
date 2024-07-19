@@ -1,4 +1,5 @@
 import { assets } from '@/assets';
+import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { OptionsButton } from 'components/buttons/OptionsButton';
 import { Screen } from '@/components/Screen';
 import { ScreenTitle } from '@/components/ScreenTitle';
@@ -12,7 +13,6 @@ import { getKeyByValue } from '@/ts/types/utils';
 import { appLanguageOptions, CHOOSE_OPTION_TRANSLATION_KEY } from '@/utils/constants';
 import { appLanguageNamesMap } from '@/utils/LanguageNamesMaps';
 import { useTranslations } from '@/utils/translations/useTranslations';
-import { useRouter } from 'expo-router';
 import { throttle } from 'lodash';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -23,9 +23,9 @@ const { color, font } = defaultTheme;
 
 const OptionsResetScreen = (): ReactElement => {
   const { t } = useTranslations();
-  const router = useRouter();
 
   const { resetProfile, userProfile, updateUserProfile } = useAppContext();
+  const { handleNavigate } = useNavigationContext();
   const { userLanguage } = userProfile;
 
   const fontSizeAdj = userLanguage === Language.English ? -2 : 0;
@@ -34,7 +34,7 @@ const OptionsResetScreen = (): ReactElement => {
 
   const handleReset = (): void => {
     resetProfile();
-    router.replace(ScreenName.Start);
+    handleNavigate(ScreenName.Start);
   };
 
   const handleUpdate = throttle((item: string): void => {
@@ -48,7 +48,7 @@ const OptionsResetScreen = (): ReactElement => {
   }, 200);
 
   const navButtonProps = {
-    navLeft: (): void => router.replace(ScreenName.Start),
+    navLeft: (): void => handleNavigate(ScreenName.Start),
     navLeftIcon: assets.buttons.backIconDark,
   };
 

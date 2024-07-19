@@ -17,7 +17,7 @@ import { LEVEL_MIN } from '@/utils/constants';
 import { initialLockedDecks } from '@/utils/createDeckOptions';
 import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { cloneDeep } from 'lodash';
-import { createContext, ReactElement, useContext, useEffect, useReducer } from 'react';
+import { createContext, ReactElement, useContext, useEffect, useReducer, useState } from 'react';
 import { AppDataActionType } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';

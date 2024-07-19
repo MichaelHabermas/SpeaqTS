@@ -1,3 +1,5 @@
+import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
+import { ScreenName } from '@/ts/enums/ScreenName';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { GameOverNavButtons } from 'components/gameOver/GameOverNavButtons';
@@ -12,11 +14,12 @@ import { GameOverDetails } from '@/components/gameOver/GameOverDetails';
 const GameOverScreen = (): ReactElement => {
   const { t } = useTranslations();
   const { gameSettings, getCurrentLevelStars } = useAppContext();
+  const { currentScreen } = useNavigationContext();
 
   const { currentLevel, currentDeckName } = gameSettings;
 
-  if (!currentLevel || !currentDeckName) {
-    throw new Error('GOS: Current game setup lost.');
+  if (!currentLevel || !currentDeckName || currentScreen !== ScreenName.GameOver) {
+    return <View></View>;
   }
 
   const nextLevel: number = currentLevel + 1;

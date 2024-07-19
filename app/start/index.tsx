@@ -1,7 +1,7 @@
 import { AppText } from '@/components/AppText';
+import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { Language } from '@/ts/enums/Language';
 import { isDevMode } from '@/utils/devMode';
-import { useRouter } from 'expo-router';
 import { ReactElement } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { assets } from '@/assets';
@@ -17,8 +17,8 @@ import * as myPkg from '@/package.json';
 const { baseUnit } = defaultTheme;
 
 const StartScreen = (): ReactElement => {
-  const router = useRouter();
   const { isProfileCreated, userProfile } = useAppContext();
+  const { handleNavigate } = useNavigationContext();
   const { OptionsReset, UserProfile, LevelSelect, Test } = ScreenName;
 
   const isLongTitle = [Language.French].includes(userProfile.userLanguage);
@@ -27,14 +27,14 @@ const StartScreen = (): ReactElement => {
   const versionText = `Version ${appVersion}`;
   const showTestButton = isDevMode;
 
-  const handleStartPress = (): void => router.replace(isProfileCreated ? LevelSelect : UserProfile);
+  const handleStartPress = (): void => handleNavigate(isProfileCreated ? LevelSelect : UserProfile);
 
-  const handleTestPress = (): void => router.replace(Test);
+  const handleTestPress = (): void => handleNavigate(Test);
 
   const navButtonProps = {
-    navLeft: (): void => router.replace(OptionsReset),
+    navLeft: (): void => handleNavigate(OptionsReset),
     navLeftIcon: assets.buttons.optionsIconLight,
-    // navRight: (): void => router.replace("THE STORE"),
+    // navRight: (): void => handleNavigate("THE STORE"),
     navRightIcon: assets.buttons.shopIconLight,
   };
 

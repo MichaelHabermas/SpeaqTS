@@ -1,6 +1,6 @@
 import { ScreenTitle } from '@/components/ScreenTitle';
+import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { AppText } from 'components/AppText';
-import { useRouter } from 'expo-router';
 import { ReactElement } from 'react';
 import s from './_styles';
 import { assets } from '@/assets';
@@ -12,12 +12,15 @@ import { useTranslations } from '@/utils/translations/useTranslations';
 
 const SentenceHelpScreen = (): ReactElement => {
   const { t } = useTranslations();
-  const router = useRouter();
   const { gameSettings } = useAppContext();
+  const { handleNavigate } = useNavigationContext();
 
   const screenTitle: string = `${t('level')} ${gameSettings.currentLevel}`;
+
+  const handleGoBack = (): void => handleNavigate(ScreenName.GamePlay);
+
   const navButtonProps = {
-    navLeft: (): void => router.back(),
+    navLeft: handleGoBack,
     navLeftIcon: assets.buttons.backIconDark,
   };
 
@@ -27,7 +30,7 @@ const SentenceHelpScreen = (): ReactElement => {
       <AppText fontSize={null} style={s.options_screen_message}>
         {'Dame ____, per favore. = Give me _____,' + ' please.'}
       </AppText>
-      <ButtonMain onPress={(): void => router.replace(ScreenName.Start)} textKey={'continue'} />
+      <ButtonMain onPress={(): void => handleNavigate(ScreenName.Start)} textKey={'continue'} />
     </Screen>
   );
 };

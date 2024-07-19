@@ -1,8 +1,9 @@
 import { assets } from '@/assets';
 import { Screen } from '@/components/Screen';
+import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
+import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from '@/utils/constants';
-import { useRouter } from 'expo-router';
 import { ReactElement, useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { PlayersContainer } from './PlayersContainer';
@@ -12,11 +13,11 @@ import { closers } from '@/data/incidentals/closers';
 import { RequestResponseModal } from './RequestResponseModal';
 
 export const GoFish = (): ReactElement => {
-  const router = useRouter();
+  const { handleNavigate } = useNavigationContext();
   const { isClosersOpen, isSpeechOpen, speechChars } = useGoFishContext();
 
   const handleNavButtonTap = (screen: ScreenName): void => {
-    router.navigate(screen);
+    handleNavigate(screen);
   };
 
   const handleHelpBtn = (): void => {

@@ -2,13 +2,13 @@ import { assets } from '@/assets';
 import { Screen } from '@/components/Screen';
 import { ScreenTitle } from '@/components/ScreenTitle';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
+import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { Language } from '@/ts/enums/Language';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { getResponsiveHeight, getResponsiveWidth, getTabletResize } from '@/utils/responsive';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { MenuButton } from 'components/buttons/MenuButton';
 import { LevelSelectionContainer } from 'components/levelSelect/LevelSelectionContainer';
-import { useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { defaultTheme } from '@/styles/themes';
@@ -43,9 +43,9 @@ const ScreenContainer = ({ menuChoice }: IProps): ReactElement => {
 
 const LevelSelectScreen = (): ReactElement => {
   const { t } = useTranslations();
-  const router = useRouter();
 
   const { gameSettings, userProfile } = useAppContext();
+  const { handleNavigate } = useNavigationContext();
 
   // Level or Deck (TODO: coming soon game choice, will need to change)
   const [menuChoice, setMenuChoice] = useState<MenuChoice>(MenuChoice.Game);
@@ -55,11 +55,11 @@ const LevelSelectScreen = (): ReactElement => {
   const fontSizeAdj = userProfile.userLanguage === Language.Spanish ? -(baseUnit / 3) : undefined;
 
   const handleGoBack = (): void => {
-    router.replace(ScreenName.Start);
+    handleNavigate(ScreenName.Start);
   };
 
   const handleStartGame = (): void => {
-    router.replace(ScreenName.Greeting);
+    handleNavigate(ScreenName.Greeting);
   };
 
   const updateMenuChoice = (choice: MenuChoice): void => {

@@ -1,4 +1,5 @@
 import { AppLoading } from '@/components/AppLoading';
+import { ProvideNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { useLoadedAssets } from '@/hooks/useLoadedAssets';
 import { SplashScreen, Stack } from 'expo-router';
 import * as React from 'react';
@@ -18,7 +19,9 @@ export default function Layout(): ReactElement {
   return (
     <ProvideAppContext>
       <ProvideAudioContext>
-        <Stack screenOptions={{ headerShown: false }} />
+        <ProvideNavigationContext>
+          <Stack screenOptions={{ headerShown: false }} />
+        </ProvideNavigationContext>
       </ProvideAudioContext>
     </ProvideAppContext>
   );

@@ -5,4 +5,5 @@ export interface IAudioContext {
   handlePlayAudio: (audioRequest: IAudioRequest) => void;
   isAudioClearedRef: MutableRefObject<boolean>;
   isAudioPlayingRef: MutableRefObject<boolean>;
+  handleAudioOops: () => void;
 }

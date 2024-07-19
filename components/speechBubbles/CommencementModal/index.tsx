@@ -1,18 +1,25 @@
 import { CommencementBubble } from '@/components/speechBubbles/CommencementBubble';
-import { ReactElement } from 'react';
-import { Modal, StyleSheet, View } from 'react-native';
+import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { IIncidentals } from '@/data/incidentals/types';
-import { getResponsiveHeight } from '@/utils/responsive';
 import { useDoubleBubble } from '@/hooks/useDoubleBubble';
 import { ScreenName } from '@/ts/enums/ScreenName';
+import { getResponsiveHeight } from '@/utils/responsive';
+import { ReactElement } from 'react';
+import { Modal, StyleSheet, View } from 'react-native';
 
 type IncidentalModalProps = {
   incidentals: IIncidentals;
   isOpen: boolean;
 };
 
+/** Used in gameplay screen */
 export const CommencementModal = ({ incidentals, isOpen }: IncidentalModalProps): ReactElement => {
+  const { currentScreen } = useNavigationContext();
   const { showSecondBubble, bubbleChars } = useDoubleBubble({ screen: ScreenName.GameOver, incidentals });
+
+  if (currentScreen !== ScreenName.GamePlay) {
+    return <View></View>;
+  }
 
   return (
     <Modal animationType={'fade'} transparent={true} visible={isOpen}>

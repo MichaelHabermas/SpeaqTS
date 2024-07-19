@@ -1,6 +1,6 @@
 import { ScreenTitle } from '@/components/ScreenTitle';
+import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { getResponsiveHeight } from '@/utils/responsive';
-import { useRouter } from 'expo-router';
 import { ReactElement, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { assets } from '@/assets';
@@ -28,8 +28,8 @@ const defaultTempUserProfile: Partial<IUserProfile> = {
 
 const UserProfileScreen = (): ReactElement => {
   const { t } = useTranslations();
-  const router = useRouter();
   const { updateUserProfile, resetLevelOptions, userProfile } = useAppContext();
+  const { currentScreen, handleNavigate } = useNavigationContext();
 
   const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
   const [tempUserProfile, setTempUserProfile] = useState<Partial<IUserProfile>>(defaultTempUserProfile);
@@ -53,11 +53,11 @@ const UserProfileScreen = (): ReactElement => {
 
     updateUserProfile(tempUserProfile);
     resetLevelOptions();
-    router.replace(ScreenName.LevelSelect);
+    handleNavigate(ScreenName.LevelSelect);
   };
 
   const resetToStartScreen = (): void => {
-    router.replace(ScreenName.Start);
+    handleNavigate(ScreenName.Start);
   };
 
   const handleLanguageToLearnUpdate = (item: LanguageLearningOptionsType | string): void => {
@@ -71,6 +71,10 @@ const UserProfileScreen = (): ReactElement => {
     navLeft: resetToStartScreen,
     navLeftIcon: assets.buttons.backIconDark,
   };
+
+  if (currentScreen !== ScreenName.UserProfile) {
+    return <View></View>;
+  }
 
   return (
     <Screen darkScreen navButtonProps={navButtonProps}>

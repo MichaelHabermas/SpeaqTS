@@ -3,13 +3,14 @@ import { HelpMenuItem } from '@/components/HelpMenuItem';
 import { Screen } from '@/components/Screen';
 import { ScreenTitle } from '@/components/ScreenTitle';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
+import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { Gender, genders } from '@/ts/enums/Gender';
+import { ScreenName } from '@/ts/enums/ScreenName';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { createGameDeck, deckShuffle, getRandomArrayElement } from '@/utils/gameLogic';
 import { getPollyVoice } from '@/utils/polly/pollyUtils';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
 import { getResponsiveHeight } from '@/utils/responsive';
-import { useRouter } from 'expo-router';
 import { throttle } from 'lodash';
 import { ReactElement, useRef } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
@@ -23,7 +24,7 @@ const { baseUnit } = defaultTheme;
 
 const HelpScreen = (): ReactElement => {
   const { t } = useTranslations();
-  const router = useRouter();
+  const { handleNavigate } = useNavigationContext();
   const { top } = useSafeAreaInsets();
 
   const { gameSettings, userProfile } = useAppContext();
@@ -31,7 +32,8 @@ const HelpScreen = (): ReactElement => {
   const { languageToLearn } = userProfile;
 
   if (!gameSettings.currentDeckName || !languageToLearn) {
-    throw new Error('Game improperly set up: Help Screen');
+    console.warn('Game improperly set up: Help Screen');
+    return <View></View>;
   }
 
   const containerHeight = getResponsiveHeight(90) - top;
@@ -46,8 +48,10 @@ const HelpScreen = (): ReactElement => {
     handlePlayAudio({ sentence: item.cardText, voice });
   }, 1000);
 
+  const handleGoBack = (): void => handleNavigate(ScreenName.GamePlay);
+
   const navButtonProps = {
-    navRight: (): void => router.back(),
+    navRight: handleGoBack,
     navRightIcon: assets.buttons.cancelIconDark,
     // navLeft: (): boolean => {} // To sentence Help screen
     navLeftIcon: assets.buttons.helpIconDark,

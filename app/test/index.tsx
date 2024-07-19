@@ -1,4 +1,4 @@
-import { useNavigation, useRouter } from 'expo-router';
+import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { ReactElement, useState } from 'react';
 import { Text, TouchableHighlight, View } from 'react-native';
 import s from '@/app/test/_styles';
@@ -32,10 +32,9 @@ const TestBtn = (props: IButtonProps): ReactElement => {
 };
 
 const TestScreen = (): ReactElement => {
-  const router = useRouter();
-  // const nav = useNavigation();
   const { unlockAllLevelOptions, userProfile } = useAppContext();
   const { handlePlayAudio } = useAudioContext();
+  const { currentScreen, handleNavigate } = useNavigationContext();
 
   const [audioErrorMessage, setAudioErrorMessage] = useState<string>('');
 
@@ -83,9 +82,12 @@ const TestScreen = (): ReactElement => {
   };
 
   const navButtonProps = {
-    navLeft: (): void => router.replace(ScreenName.Start),
+    navLeft: (): void => handleNavigate(ScreenName.Start),
     navLeftIcon: assets.buttons.optionsIconLight,
   };
+  if (currentScreen !== ScreenName.Test) {
+    return <View></View>;
+  }
 
   return (
     <Screen navButtonProps={navButtonProps}>
@@ -95,7 +97,7 @@ const TestScreen = (): ReactElement => {
         <TestBtn text={'delete db item'} onPress={deleteItem} />
         <TestBtn text={'get local db entries'} onPress={getDbEntries} />
 
-        {/* <TestBtn text={'reset stack'} onPress={() => router.} /> */}
+        {/* <TestBtn text={'reset stack'} onPress={() => handleNavigate()} /> */}
         <TestBtn text={'add to cache'} onPress={addCacheItem} />
         <TestBtn text={'get cache item'} onPress={getCacheItem} />
         <TestBtn text={'get cache entries'} onPress={getCacheEntries} />

@@ -6,7 +6,7 @@ import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 import { useGoFishContext } from '@/contexts/goFishContext/GoFishContextProvider';
 
 export const RequestResponseModal = (): ReactElement => {
-  const { isAudioClearedRef, isAudioPlayingRef } = useAudioContext();
+  const { isAudioClearedRef, handleAudioOops, isAudioPlayingRef } = useAudioContext();
   const { speechChars, handleEndTurn } = useGoFishContext();
 
   const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
@@ -48,12 +48,12 @@ export const RequestResponseModal = (): ReactElement => {
   return (
     <Modal animationType={'fade'} transparent={true}>
       <View style={s.bubblesContainer}>
-        <CommencementBubble opt={handleEndTurn} bubbleChar={speechChars.first} />
+        <CommencementBubble opt={handleAudioOops} bubbleChar={speechChars.first} />
         {/* TODO: SpeechButton */}
         {/* <Touchable onPress={() => {}}>
           <SpeechButton />
         </Touchable> */}
-        {showSecondBubble && <CommencementBubble opt={handleEndTurn} bubbleChar={speechChars.second} isReversed />}
+        {showSecondBubble && <CommencementBubble opt={handleAudioOops} bubbleChar={speechChars.second} isReversed />}
       </View>
     </Modal>
   );

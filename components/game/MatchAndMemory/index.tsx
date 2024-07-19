@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { assets } from '@/assets';
@@ -16,7 +16,7 @@ import { getRandomArrayElement } from '@/utils/gameLogic';
 import { useMatchAndMemoryContext } from '@/contexts/matchAndMemoryContext/MatchAndMemoryContextProvider';
 
 export const MatchAndMemory = (): ReactElement => {
-  const router = useRouter();
+  const { handleNavigate } = useNavigationContext();
   const { updateStars, setHelpClicks, speechCount } = useGameContext();
   const { speaker, streak, request, currCardToChoose, isClosersOpen } = useMatchAndMemoryContext();
   const { top } = useSafeAreaInsets();
@@ -28,7 +28,7 @@ export const MatchAndMemory = (): ReactElement => {
   const styleAdjustment = { height: WINDOW_HEIGHT - top };
 
   const handleNavButtonTap = (screen: ScreenName): void => {
-    streak > 0 && router.navigate(screen);
+    streak > 0 && handleNavigate(screen);
   };
 
   const handleHelpBtn = (): void => {

@@ -51,7 +51,10 @@ alt3: `npx expo install --check; npx expo-doctor@latest; npm ci; tsc --noEmit; n
   - `eas build --local`
 - Create and install a preview build for testing
   - `eas build -p android --profile preview`
-  - Prebuild to test in Android studio: `npx expo prebuild -p android`
+  - Prebuild to test in Android studio: 
+    - `npx expo prebuild -p android`
+    - in Android Studio
+      - `start "C:\Program Files\Android\Android Studio" ./android`
 - Create and install the development build on
   - an Android Emulator or device `eas build --profile development --platform android`
   - an iOS Simulator `eas build --profile development-simulator --platform ios`

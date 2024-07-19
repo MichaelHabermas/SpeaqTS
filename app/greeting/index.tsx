@@ -1,14 +1,21 @@
-import { ReactElement } from 'react';
-import { StyleSheet, View } from 'react-native';
 import { Screen } from '@/components/Screen';
 import { CommencementBubble } from '@/components/speechBubbles/CommencementBubble';
-import { ScreenName } from '@/ts/enums/ScreenName';
+import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { openers } from '@/data/incidentals/openers';
-import { getResponsiveHeight } from '@/utils/responsive';
 import { useDoubleBubble } from '@/hooks/useDoubleBubble';
+import { ScreenName } from '@/ts/enums/ScreenName';
+import { getResponsiveHeight } from '@/utils/responsive';
+import { ReactElement } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 const Greeting = (): ReactElement => {
+  const { currentScreen } = useNavigationContext();
+
   const { showSecondBubble, bubbleChars } = useDoubleBubble({ screen: ScreenName.GamePlay, incidentals: openers });
+
+  if (currentScreen !== ScreenName.Greeting) {
+    return <View></View>;
+  }
 
   return (
     <Screen navButtonProps={{}}>

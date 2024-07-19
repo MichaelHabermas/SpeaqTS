@@ -1,3 +1,5 @@
+import { assets } from '@/assets';
+import { Gender } from '@/ts/enums/Gender';
 import { createContext, ReactElement, useContext, useEffect, useRef, useState } from 'react';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IGoFishContext } from './IGoFishContext';
@@ -39,7 +41,12 @@ const useProvideGoFish = (): IGoFishContext => {
 
   // make a reducer for these? and combine the players
   const [npcs] = useState<IGameCharacter[]>(getInitialChars(playerChar, gameChars));
-  const [hands, setHands] = useState<Hands>({ 0: [], 1: [], 2: [], 3: [] });
+  const [hands, setHands] = useState<Hands>({
+    0: [{ cardText: 'test', id: '99', gender: GenderType.M, isFlipped: false, image: assets.cards.otherCards.cBack }],
+    1: [],
+    2: [],
+    3: [],
+  });
   const [scores, setScores] = useState<Scores>({ 0: 0, 1: 0, 2: 0, 3: 0 });
   const [currPlayerTurn, setCurrPlayerTurn] = useState<Player>(0);
   const [chosenCard, setChosenCard] = useState<IGameCard | null>(null);
@@ -190,7 +197,7 @@ const useProvideGoFish = (): IGoFishContext => {
 
   const handleNpcTurn = (): void => {
     if (!hands[currPlayerTurn]?.length) {
-      updateTurn(currPlayerTurn);
+      updateTurn();
       return;
     }
 
@@ -217,6 +224,8 @@ const useProvideGoFish = (): IGoFishContext => {
   useEffect(() => {
     if (currPlayerTurn !== 0) {
       handleNpcTurn();
+    } else if (!hands[currPlayerTurn]?.length) {
+      updateTurn();
     }
   }, [currPlayerTurn]);
 

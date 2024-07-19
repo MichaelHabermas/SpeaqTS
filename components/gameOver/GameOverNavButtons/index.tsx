@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import next from '@/assets/buttons/forward_icon_dark.png';
@@ -11,14 +11,14 @@ import { baseShadow } from '@/styles/styles';
 import { getTabletResize } from '@/utils/responsive';
 
 export const GameOverNavButtons = (): ReactElement => {
-  const router = useRouter();
   const { incrementGameLevel } = useAppContext();
+  const { handleNavigate } = useNavigationContext();
 
   const handleNavigation = (route: ScreenName, shouldProgress: boolean): void => {
     if (shouldProgress) {
       incrementGameLevel();
     }
-    router.replace(route);
+    handleNavigate(route);
   };
 
   return (
