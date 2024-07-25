@@ -1,9 +1,6 @@
 import { GFLevels, GFReqResMap, IResponses, Requests } from '@/ts/types/GoFish';
 import { enQP, enQPost, enSP, enSPost, nullPost, qPost, sPost } from '../sentenceEnders';
 
-//TODO: make GenderTypes for all, mandatory, and empty if need be. (?)
-//TODO: ending spreads
-
 /**
  * export const englishReq: Requests
  * Not typing this allows the levels inference in GoFishRequestMap, but we lose type safety on the IRequest object

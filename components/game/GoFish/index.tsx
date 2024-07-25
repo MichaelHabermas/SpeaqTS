@@ -1,6 +1,5 @@
 import { assets } from '@/assets';
 import { Screen } from '@/components/Screen';
-import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from '@/utils/constants';

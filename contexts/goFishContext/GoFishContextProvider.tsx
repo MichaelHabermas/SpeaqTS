@@ -39,7 +39,7 @@ const useProvideGoFish = (): IGoFishContext => {
 
   // const [goFishData, goFishDispatch] = useReducer(goFishReducer, defaultGoFishData);
 
-  // make a reducer for these? and combine the players
+  // make a reducer for these? and combine the players?
   const [npcs] = useState<IGameCharacter[]>(getInitialChars(playerChar, gameChars));
   const [hands, setHands] = useState<Hands>({
     0: [{ cardText: 'test', id: '99', gender: GenderType.M, isFlipped: false, image: assets.cards.otherCards.cBack }],

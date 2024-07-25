@@ -49,7 +49,7 @@ export const RequestResponseModal = (): ReactElement => {
     <Modal animationType={'fade'} transparent={true}>
       <View style={s.bubblesContainer}>
         <CommencementBubble opt={handleAudioOops} bubbleChar={speechChars.first} />
-        {/* TODO: SpeechButton */}
+        {/* TODO: Speech Input Button */}
         {/* <Touchable onPress={() => {}}>
           <SpeechButton />
         </Touchable> */}

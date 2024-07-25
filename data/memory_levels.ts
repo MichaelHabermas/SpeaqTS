@@ -1,11 +1,10 @@
 import { Language } from '@/ts/enums/Language';
 import { LanguageLevels } from '@/ts/types';
-import { enQP, enSP, frQ, q, s } from './sentenceEnders';
+import { deSP, enQP, enSP, esQP, esSP, frQ, frQP, frSP, q, ruSP, s } from './sentenceEnders';
 
 /**
  * Level number keys must be a string
  * TODO: move to outside database?
- * TODO: add "pleases" to all languages (see above)
  */
 export const memory_levels: LanguageLevels = {
   [Language.English]: {
@@ -22,11 +21,11 @@ export const memory_levels: LanguageLevels = {
       '10': [],
       '11': [{ pre: ['Is there '], post: q }],
       '12': [{ pre: ['Give me '], post: enSP }],
-      '13': [{ pre: ['Pass me '], post: enSP }],
-      '14': [{ pre: ['Hand me '], post: enSP }],
+      '13': [{ pre: ['Pass me ', 'Hand me '], post: enSP }],
+      '14': [{ pre: ['Grab ', 'Take '], post: enSP }],
       '15': [],
-      '16': [{ pre: ['Can you give me '], post: enQP }],
-      '17': [{ pre: ['Can I have '], post: enQP }],
+      '16': [{ pre: ['Can you give me ', 'Can I have '], post: enQP }],
+      '17': [{ pre: ['If you see '], post: [', grab it.', ', grab it please.', ', take it.', ', take it please.'] }],
       '18': [{ pre: ['Let me have '], post: enSP }],
       '19': [
         {
@@ -67,23 +66,23 @@ export const memory_levels: LanguageLevels = {
     levels: {
       '1': [{ pre: [''], post: [''] }],
       '2': [{ pre: ['Es '], post: s }],
-      '3': [{ pre: ['Quiero '], post: s }],
+      '3': [{ pre: ['Quiero '], post: esSP }],
       '4': [{ pre: ['Eso es '], post: s }],
       '5': [],
       '6': [{ pre: ['Esto es '], post: s }],
       '7': [{ pre: ['¿Tienes '], post: q }],
-      '8': [{ pre: ['Quisiera '], post: s }],
+      '8': [{ pre: ['Quisiera '], post: esSP }],
       '9': [{ pre: ['¿Ves '], post: q }],
       '10': [],
       '11': [{ pre: ['¿Hay '], post: q }],
-      '12': [{ pre: ['Dame '], post: s }],
-      '13': [{ pre: ['Pasame '], post: s }],
-      '14': [{ pre: ['Me puedes dar '], post: s }],
+      '12': [{ pre: ['Dame '], post: esSP }],
+      '13': [{ pre: ['Pasame '], post: esSP }],
+      '14': [{ pre: ['Me puedes dar '], post: esSP }],
       '15': [],
-      '16': [{ pre: ['¿Me das '], post: q }],
+      '16': [{ pre: ['¿Me das '], post: esQP }],
       '17': [{ pre: ['Déjame tener '], post: s }],
       '18': [{ pre: ['Si tienes '], post: [', dámelo.'] }],
-      '19': [{ pre: ['Si ves alguno pasame '], post: s }],
+      '19': [{ pre: ['Si ves alguno pasame '], post: esSP }],
       '20': [],
       '21': [{ pre: ['¿Me prestarás '], post: q }],
     },
@@ -93,22 +92,22 @@ export const memory_levels: LanguageLevels = {
       '1': [{ pre: [''], post: [''] }],
       '2': [{ pre: ['Il est '], post: s }],
       '3': [{ pre: ["C'est "], post: s }],
-      '4': [{ pre: ['Je veux '], post: s }],
+      '4': [{ pre: ['Je veux '], post: frSP }],
       '5': [],
       '6': [{ pre: ['As-tu '], post: frQ }],
       '7': [{ pre: ['Avez-vous '], post: frQ }],
-      '8': [{ pre: ['Je voudrais '], post: frQ }],
+      '8': [{ pre: ['Je voudrais '], post: frSP }],
       '9': [{ pre: ['Vous voyez '], post: frQ }],
       '10': [],
       '11': [{ pre: ['Y a-t-il '], post: frQ }],
-      '12': [{ pre: ['Passe moi '], post: s }],
-      '13': [{ pre: ['Donne-moi '], post: s }],
-      '14': [{ pre: ['Pouvez-vous me donner '], post: frQ }],
+      '12': [{ pre: ['Passe moi '], post: frSP }],
+      '13': [{ pre: ['Donne-moi '], post: frSP }],
+      '14': [{ pre: ['Pouvez-vous me donner '], post: frQP }],
       '15': [],
       '16': [{ pre: ['Puis-je avoir '], post: frQ }],
-      '17': [{ pre: ['Laisse moi avoir '], post: s }],
+      '17': [{ pre: ['Laisse moi avoir '], post: frSP }],
       '18': [{ pre: ['Si vous avez '], post: [", donnez-le' moi."] }],
-      '19': [{ pre: ['Si vous en voyez un, passez-moi '], post: s }],
+      '19': [{ pre: ['Si vous en voyez un, passez-moi '], post: frSP }],
       '20': [],
       '21': [{ pre: ['Voulez-vous me prêter '], post: frQ }],
     },
@@ -139,7 +138,7 @@ export const memory_levels: LanguageLevels = {
     levels: {
       '1': [{ pre: [''], post: [''] }],
       '2': [{ pre: ['Es ist '], post: s }],
-      '3': [{ pre: ['Ich will '], post: s }],
+      '3': [{ pre: ['Ich will '], post: deSP }],
       '4': [{ pre: ['Das ist '], post: s }],
       '5': [],
       '6': [{ pre: ['Haben Sie '], post: q }],
@@ -163,13 +162,13 @@ export const memory_levels: LanguageLevels = {
     levels: {
       '1': [{ pre: [''], post: [''] }],
       '2': [{ pre: ['Это '], post: s }],
-      '3': [{ pre: ['Я хочу '], post: s }],
+      '3': [{ pre: ['Я хочу '], post: ruSP }],
       '4': [{ pre: ['У вас '], post: q }],
       '5': [],
-      '6': [{ pre: ['Дайте мне '], post: s }],
+      '6': [{ pre: ['Дайте мне '], post: ruSP }],
       '7': [{ pre: ['У тебя есть '], post: q }],
-      '8': [{ pre: ['Я хотел бы '], post: s }],
-      '9': [{ pre: ['Мне нужен '], post: s }],
+      '8': [{ pre: ['Я хотел бы '], post: ruSP }],
+      '9': [{ pre: ['Мне нужен '], post: ruSP }],
       '10': [],
     },
   },

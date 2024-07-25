@@ -23,7 +23,7 @@ const GENERAL_OPENERS: GeneralIncidentals = {
   },
   '3': {
     [Language.English]: [
-      "What's happening?",
+      "Hey, what's happening?",
       'How have you been?',
       'Ready?',
       'Are you ready to play?',

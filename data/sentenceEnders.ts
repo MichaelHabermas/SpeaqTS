@@ -11,7 +11,7 @@ export const esSP = [...s, ', por favor.'];
 export const esQP = [...q, ', por favor?'];
 // fr
 export const frSP = [...s, ", s'il vous plaît."];
-export const frQP = [...q, ", s'il vous plaît ?"];
+export const frQP = [...frQ, ", s'il vous plaît ?"];
 // de
 export const deSP = [...s, ', bitte.'];
 export const deQP = [...q, ', bitte?'];
