@@ -3,14 +3,14 @@ import { GenderType } from '../enums/GenderType';
 
 interface ISentencePartsGF {
   pre: {
-    [GenderType.N]: string;
-    [GenderType.M]?: string;
-    [GenderType.F]?: string;
+    readonly [GenderType.N]: string;
+    readonly [GenderType.M]?: string;
+    readonly [GenderType.F]?: string;
   };
   post: {
-    [GenderType.N]: string[];
-    [GenderType.M]?: string[];
-    [GenderType.F]?: string[];
+    readonly [GenderType.N]: readonly string[];
+    readonly [GenderType.M]?: readonly string[];
+    readonly [GenderType.F]?: readonly string[];
   };
 }
 

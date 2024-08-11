@@ -123,7 +123,7 @@ const useProvideGoFish = (): IGoFishContext => {
     const { gender, cardText } = card;
     const req = requests[reqIndex];
     const pre = req.pre[gender] ?? req.pre[GenderType.N];
-    const post = getRandomArrayElement(req.post[gender] ?? req.post[GenderType.N]);
+    const post = getRandomArrayElement([...(req.post[gender] ?? req.post[GenderType.N])]);
     return capitalize(`${pre}${pre ? ' ' : ''}${cardText}${post}`);
   };
 
@@ -132,7 +132,7 @@ const useProvideGoFish = (): IGoFishContext => {
     const { pre, post, addItem } = responses[responseRef.current][reqIndex];
     const preOption = pre[gender] ?? pre[GenderType.N];
     const postOptions = post[gender] ?? post[GenderType.N];
-    return capitalize(`${preOption}${addItem ? cardText : ''}${getRandomArrayElement(postOptions)}`);
+    return capitalize(`${preOption}${addItem ? cardText : ''}${getRandomArrayElement([...postOptions])}`);
   };
 
   const updateSpeechChars = (card: IGameCard, opponent: Player) => {

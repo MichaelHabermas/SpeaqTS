@@ -127,9 +127,9 @@ export const englishRes: IResponses = {
     '1': { addItem: false, pre: { N: 'No' }, post: nullPost },
     '2': { addItem: false, pre: { N: 'Sorry' }, post: nullPost },
     '3': { addItem: false, pre: { N: 'Sorry, no' }, post: sPost },
-    '4': { addItem: false, pre: { N: 'Take a card' }, post: sPost },
-    '5': { addItem: false, pre: { N: 'No, take a card' }, post: sPost },
-    '6': { addItem: false, pre: { N: 'Sorry, take a card' }, post: sPost },
+    // '4': { addItem: false, pre: { N: 'Take a card' }, post: sPost },
+    // '5': { addItem: false, pre: { N: 'No, take a card' }, post: sPost },
+    // '6': { addItem: false, pre: { N: 'Sorry, take a card' }, post: sPost },
     '7': { addItem: false, pre: { N: 'I do not' }, post: sPost },
     '8': { addItem: false, pre: { N: "I don't" }, post: sPost },
     '9': { addItem: false, pre: { N: "No, I don't" }, post: sPost },
@@ -194,7 +194,7 @@ export const englishRes: IResponses = {
     '68': { addItem: true, pre: { N: "I can't, because I don't have" }, post: sPost },
     '69': { addItem: false, pre: { N: "I can't, because I don't have any" }, post: sPost },
     '70': { addItem: false, pre: { N: "I can't, because I don't have one" }, post: sPost },
-    '71': { addItem: false, pre: { N: "I can't, so take a card" }, post: sPost },
+    // '71': { addItem: false, pre: { N: "I can't, so take a card" }, post: sPost },
     '72': { addItem: false, pre: { N: 'I would if I could' }, post: sPost },
     '73': { addItem: false, pre: { N: "I don't have it" }, post: sPost },
     '74': { addItem: false, pre: { N: "No, I don't have it" }, post: sPost },
@@ -217,7 +217,7 @@ export const englishRes: IResponses = {
 /** This a map of Request keys to all their valid Response keys */
 export const englishGFReqResMap: GFReqResMap = {
   '1': { y: ['1', '3'], n: ['1'] },
-  '2': { y: ['21', '26', '30'], n: ['2', '4'] },
+  '2': { y: ['21', '26', '30'], n: ['2'] }, // n: also '4'
   '3': { y: [], n: [] },
   '4': { y: ['7', '8', '15', '16'], n: ['7', '8', '9', '10', '13', '14'] },
   '5': { y: ['33', '34', '18', '19'], n: ['24', '25', '26', '27', '28', '29'] },
@@ -244,7 +244,7 @@ export const englishGFReqResMap: GFReqResMap = {
 export const englishGFLevels: GFLevels = {
   '1': { '1': { y: ['1', '3'], n: ['1'] } },
   '2': { '2': { y: ['26', '30'], n: ['2'] } },
-  '3': { '2': { y: ['21'], n: ['4'] } },
+  '3': { '2': { y: ['21'], n: [] } }, // TODO: FIX ME ("no" response)
   '4': { '4': { y: ['7', '8'], n: ['7', '8', '9', '10'] } },
   '5': {},
   '6': { '4': { y: ['15', '16'], n: ['13', '14'] } },

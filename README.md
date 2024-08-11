@@ -19,7 +19,7 @@ Open android studio, or use your phone to scan the generated QR code.
 7. Save and push changes to GitHub
 8. Run `npm run autoSubmit`
 
-alt: `npx expo install --check; npx expo-doctor@latest; npm ci`
+alt: `npx expo install --check; npx expo-doctor@latest; npm ci; npm ci`
 
 alt2: `npx expo install --check; npx expo-doctor@latest; npm ci; tsc --noEmit; npx expo start`
 
@@ -62,3 +62,4 @@ alt3: `npx expo install --check; npx expo-doctor@latest; npm ci; tsc --noEmit; n
     - eas device:create
     - `eas build --profile development --platform ios`
 - Publish an update: `eas update --branch [branch-name] --message "[message]"`
+- To have the app working on their devices, we had to run `expo build:ios -t 'simulator' --release-channel staging` (which generated one .ipa file ready to be installed into the device emulator) and `expo build:android -t 'simulator' --release-channel staging`, an .apk file that could also be installed on an emulator or on an actual device, since Android is more flexible about applications being installed on their system.

@@ -1,4 +1,4 @@
 export interface ISentenceParts {
   pre: string[];
-  post: string[];
+  post: readonly string[];
 }

@@ -1,13 +1,37 @@
 import { GFLevels, GFReqResMap, IResponses, Requests } from '@/ts/types/GoFish';
-import { enQP, enQPost, enSP, enSPost, nullPost, qPost, sPost } from '../sentenceEnders';
+import { deSPost, enSPost, enQPost, deQPost, qPost, sPost, exPost, nullPost } from '../sentenceEnders';
 
 /**
- * export const germanReq: Requests
  * Not typing this allows the levels inference in GoFishRequestMap, but we lose type safety on the IRequest object
  */
 export const germanReq: Requests = {
-  '1': { pre: { N: '' }, post: enQPost },
-  '2': { pre: { N: 'I want' }, post: enSPost },
+  '1': { pre: { N: '' }, post: qPost },
+  '2': { pre: { N: 'Ich will' }, post: sPost },
+  '3': { pre: { N: 'Hast du' }, post: qPost },
+  '4': { pre: { N: 'Ich möchte' }, post: sPost },
+  '5': { pre: { N: 'Gibst du mir' }, post: qPost },
+  '6': { pre: { N: 'Gib mir' }, post: exPost },
+  '7': { pre: { N: 'Kannst du mir' }, post: { M: [], N: [' geben?'], F: [] } },
+  '8': { pre: { N: 'Könntest du mir' }, post: { M: [], N: [' geben?'], F: [] } },
+  '9': { pre: { N: 'Ich brauche' }, post: sPost },
+  '10': { pre: { N: 'Ich bräuchte' }, post: sPost },
+  '11': { pre: { N: 'Kann ich' }, post: { M: [], N: [' haben?'], F: [] } },
+  '12': { pre: { N: 'Könnte ich' }, post: { M: [], N: [' haben?'], F: [] } },
+  '13': { pre: { N: 'Gibst du mir' }, post: { M: [], N: [' falls du eine hast?'], F: [] } },
+  '14': { pre: { N: 'Kann ich' }, post: { M: [], N: [' bekommen?'], F: [] } },
+  '15': { pre: { N: 'Kann ich' }, post: { M: [], N: [' bekommen falls du eine hast?'], F: [] } },
+  '16': { pre: { N: 'Lass mich' }, post: { M: [], N: [' haben!'], F: [] } },
+  '17': { pre: { N: 'Lass mich bitte' }, post: { M: [], N: [' haben!'], F: [] } },
+  '18': { pre: { N: 'Ich hätte gerne' }, post: sPost },
+  '19': { pre: { N: 'Ich brauche noch' }, post: { M: [], N: [', hast du eine?'], F: [] } },
+  '20': { pre: { N: 'Ich bräuchte noch' }, post: { M: [], N: [', hast du eine?'], F: [] } },
+  '21': { pre: { N: 'Ich weiß, du hast' }, post: { M: [], N: [', gib sie mir!'], F: [] } },
+  '22': { pre: { N: 'Ich könnte noch' }, post: { M: [], N: [' gebrauchen.'], F: [] } },
+  '23': { pre: { N: '' }, post: { M: [], N: [' könnte ich gut gebrauchen.'], F: [] } },
+  '24': { pre: { N: 'Hast du mir vielleicht' }, post: qPost },
+  '25': { pre: { N: 'Würdest du mir' }, post: { M: [], N: [' geben?'], F: [] } },
+  '26': { pre: { N: 'Lässt du mich bitte' }, post: { M: [], N: [' haben?'], F: [] } },
+  '27': { pre: { N: 'Für ein Paar würde ich noch' }, post: { M: [], N: [' brauchen.'], F: [] } },
 };
 
 export const germanRes: IResponses = {
