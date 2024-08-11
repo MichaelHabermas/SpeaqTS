@@ -49,9 +49,8 @@ export interface IGoFishLevelMap {
 
 export type GoFishLanguageLevels = Record<LanguageLearningOptionsType, IGoFishLevelMap>;
 
-export type ResLevel = { y: string[]; n: string[] };
-export type RecResLevel = Record<string, ResLevel>;
+export type ResponseOptions = { y: string[]; n: string[] };
+export type RecResLevel = { [requestKey: string]: ResponseOptions };
 
 /** { [level #]: { [Request #]: { y: (+ Response keys)[]; n: (- Response keys)[] } } } */
-// export type GFLevels = Record<string, RecResLevel>;
-export type GFLevels = { [level: string]: RecResLevel };
+export type GFLevels = { [gameLevel: string]: RecResLevel };

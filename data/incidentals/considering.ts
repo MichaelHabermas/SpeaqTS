@@ -15,14 +15,7 @@ const GENERAL_CONSIDERING: GeneralIncidentals = {
   },
   '2': {
     [Language.English]: ["Let's see...", 'Is it my turn?', "I'm ready!", 'What, me?', 'Who, me?', 'Alright...'],
-    [Language.Spanish]: [
-      'Espera, dame un segundo...',
-      'Déjame mirar...',
-      'Espera, voy a mirar...',
-      'Espera, voy a ver...',
-      'Déjame revisar...',
-      'Dejame chequiar...',
-    ],
+    [Language.Spanish]: ['Espera, dame un segundo...', 'Déjame mirar...', 'Espera, voy a mirar...', 'Voy a ver...', 'Déjame revisar...', 'Dejame chequiar...'],
     [Language.French]: [
       'Attends un moment...',
       'Attends une seconde...',
@@ -64,7 +57,7 @@ const GENERAL_CONSIDERING: GeneralIncidentals = {
       "Let's go!",
     ],
     [Language.Spanish]: [
-      'Voy a ver...',
+      'Espera, voy a ver...',
       '¿Me toca a mí?',
       '¿A quién le toca?',
       '¡Por fin es mi turno!',
@@ -127,14 +120,11 @@ const GENERAL_CONSIDERING: GeneralIncidentals = {
     [Language.Spanish]: [
       '¡Por fin!',
       'Vale...',
-      'Espera, voy a mirar...',
-      'Espera, voy a ver...',
       'Dame un segundo a que mire...',
       'Dame un segundo a que vea...',
       'Espera, dame un segundo a que mire...',
       'Espera, dame un segundo a que vea...',
       'Voy a mirar...',
-      'Voy a ver...',
       'Deja que mire...',
       'Deja que vea...',
       'Déjame ver...',
@@ -158,6 +148,10 @@ const GENERAL_CONSIDERING: GeneralIncidentals = {
       'O sea',
       '¿Vas tu?',
       '¿Te toca a ti?',
+      'Dame un segundo que miro...',
+      'Dame un segundo que vea...',
+      'Espera, dame un segundo que miro...',
+      'Espera, dame un segundo que vea...',
     ],
     [Language.French]: [
       'À qui le tour ?',

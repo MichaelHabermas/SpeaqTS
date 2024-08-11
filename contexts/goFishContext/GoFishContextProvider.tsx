@@ -1,5 +1,4 @@
 import { assets } from '@/assets';
-import { Gender } from '@/ts/enums/Gender';
 import { createContext, ReactElement, useContext, useEffect, useRef, useState } from 'react';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IGoFishContext } from './IGoFishContext';
@@ -11,7 +10,7 @@ import { go_fish_levels } from '@/data/go_fish_levels';
 import { GenderType } from '@/ts/enums/GenderType';
 import { IGoFishLevelMap, RecResLevel } from '@/ts/types/GoFish';
 import { keysOf } from '@/ts/types/utils';
-import { cloneDeep, capitalize, set } from 'lodash';
+import { cloneDeep, capitalize } from 'lodash';
 import { useGameContext } from '../gameContext/GameContextProvider';
 import { ICommencementChars } from '@/ts/interfaces/ICommencementChars';
 
@@ -67,7 +66,7 @@ const useProvideGoFish = (): IGoFishContext => {
   const fishLevel: RecResLevel = levels[currentLevel];
 
   const dealCards = (): void => {
-    /** Create deck with 2 of each card */
+    // Create deck with 2 of each card
     const fishDeck = [...cloneDeep(currentDeck), ...cloneDeep(currentDeck)];
     const shuffledDeck = deckShuffle(fishDeck);
     const top: IGameCard[] = [];
@@ -117,7 +116,8 @@ const useProvideGoFish = (): IGoFishContext => {
     }
   };
 
-  const getReqKey = (): string => getRandomArrayElement(keysOf(fishLevel));
+  // Why to string? Why type not infer correctly?
+  const getReqKey = (): string => getRandomArrayElement(keysOf(fishLevel)).toString();
 
   const getRequest = (card: IGameCard, reqIndex: string): string => {
     const { gender, cardText } = card;
