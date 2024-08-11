@@ -93,17 +93,15 @@ const useProvideAudio = (): IAudioContext => {
   };
 
   const handleAudioOops = (): void => {
-    console.log('HITS OOPs');
     if (sound) {
       sound
         .getStatusAsync()
-        .then((s) => console.log('Oops:', s))
-        .catch((e) => console.log('Oops ERROR:', e));
+        .then((s) => console.warn('Oops:', s))
+        .catch((e) => console.error('Audio Player ERROR:', e));
     }
   };
 
   const onPlaybackStatusUpdate = async (playbackStatus: AVPlaybackStatus): Promise<void> => {
-    console.log(playbackStatus);
     if (isAVPlaybackStatusSuccess(playbackStatus) && playbackStatus.didJustFinish && !playbackStatus.isLooping) {
       isAudioPlayingRef.current = false;
       await unloadSound();
@@ -115,7 +113,6 @@ const useProvideAudio = (): IAudioContext => {
     isAudioPlayingRef.current = true;
     const uri = constructBase64AudioUri(audioString);
     const soundObj = new Audio.Sound();
-    // await soundObj.setProgressUpdateIntervalAsync(1000);
     soundObj.setOnPlaybackStatusUpdate(onPlaybackStatusUpdate);
     setSound(soundObj);
 
