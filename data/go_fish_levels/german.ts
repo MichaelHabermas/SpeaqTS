@@ -1,5 +1,5 @@
 import { GFLevels, GFReqResMap, IResponses, Requests } from '@/ts/types/GoFish';
-import { deSPost, enSPost, enQPost, deQPost, qPost, sPost, exPost, nullPost } from '../sentenceEnders';
+import { qPost, sPost, exPost, nullPost } from '../sentenceEnders';
 
 /**
  * Not typing this allows the levels inference in GoFishRequestMap, but we lose type safety on the IRequest object

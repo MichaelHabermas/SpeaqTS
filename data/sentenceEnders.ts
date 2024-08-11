@@ -3,32 +3,6 @@ import { GenderType } from '@/ts/enums/GenderType';
 export const s = ['.'] as const;
 export const q = ['?'] as const;
 export const ex = ['!'] as const;
-export const frQ = [' ?'] as const;
-// en
-export const enSP = [...s, ', please.'] as const;
-export const enQP = [...q, ', please?'] as const;
-// es
-export const esSP = [...s, ', por favor.'] as const;
-export const esQP = [...q, ', por favor?'] as const;
-// fr
-export const frSeP = [...s, ", si c'est possible."] as const;
-export const frSP = [...s, ", s'il vous plaît."] as const;
-export const frSPP = [...frSeP, ...frSP] as const;
-export const frQP = [...frQ, ", s'il vous plaît ?"] as const;
-export const frQhP = [...frQ, ', par hasard ?'] as const;
-export const frQthP = [...frQ, ', à tout hasard ?'] as const;
-export const frAllQP = [...frQP, ...frQhP, ...frQthP] as const;
-// de
-export const deSP = [...s, ', bitte.'] as const;
-export const deQP = [...q, ', bitte?'] as const;
-// ru
-export const ruSP = [...s, ', пожалуйста.'] as const;
-export const ruQP = [...q, ', пожалуйста?'] as const;
-// it
-export const itSP = [...s, ', per favore.', ', per piacere.'] as const;
-export const itQP = [...q, ', per favore?', ', per piacere?'] as const;
-export const itQPc = [...q, ', per caso?'] as const;
-export const itQCombo = [...itQP, ', per caso?'] as const;
 
 export const nullPost = {
   [GenderType.N]: [''],
@@ -50,6 +24,10 @@ export const exPost = {
   [GenderType.M]: ex,
   [GenderType.F]: ex,
 } as const;
+
+// en
+export const enSP = [...s, ', please.'] as const;
+export const enQP = [...q, ', please?'] as const;
 export const enSPost = {
   [GenderType.N]: enSP,
   [GenderType.M]: enSP,
@@ -60,6 +38,10 @@ export const enQPost = {
   [GenderType.M]: enQP,
   [GenderType.F]: enQP,
 } as const;
+
+// es
+export const esSP = [...s, ', por favor.'] as const;
+export const esQP = [...q, ', por favor?'] as const;
 export const esSPost = {
   [GenderType.N]: esSP,
   [GenderType.M]: esSP,
@@ -70,46 +52,16 @@ export const esQPost = {
   [GenderType.M]: esQP,
   [GenderType.F]: esQP,
 } as const;
-export const itSPost = {
-  [GenderType.N]: itSP,
-  [GenderType.M]: itSP,
-  [GenderType.F]: itSP,
-} as const;
-export const itQPost = {
-  [GenderType.N]: itQP,
-  [GenderType.M]: itQP,
-  [GenderType.F]: itQP,
-} as const;
-export const itPcPost = {
-  [GenderType.N]: itQPc,
-  [GenderType.M]: itQPc,
-  [GenderType.F]: itQPc,
-} as const;
-export const deSPost = {
-  [GenderType.N]: deSP,
-  [GenderType.M]: deSP,
-  [GenderType.F]: deSP,
-} as const;
-export const deQPost = {
-  [GenderType.N]: deQP,
-  [GenderType.M]: deQP,
-  [GenderType.F]: deQP,
-} as const;
-export const ruSPost = {
-  [GenderType.N]: ruSP,
-  [GenderType.M]: ruSP,
-  [GenderType.F]: ruSP,
-} as const;
-export const ruQPost = {
-  [GenderType.N]: ruQP,
-  [GenderType.M]: ruQP,
-  [GenderType.F]: ruQP,
-} as const;
-export const itQComboPost = {
-  [GenderType.N]: itQCombo,
-  [GenderType.M]: itQCombo,
-  [GenderType.F]: itQCombo,
-} as const;
+
+// fr
+export const frQ = [' ?'] as const;
+export const frSeP = [...s, ", si c'est possible."] as const;
+export const frSP = [...s, ", s'il vous plaît."] as const;
+export const frSPP = [...frSeP, ...frSP] as const;
+export const frQP = [...frQ, ", s'il vous plaît ?"] as const;
+export const frQhP = [...frQ, ', par hasard ?'] as const;
+export const frQthP = [...frQ, ', à tout hasard ?'] as const;
+export const frAllQP = [...frQP, ...frQhP, ...frQthP] as const;
 /** Polite French Statements */
 export const frSPost = {
   [GenderType.N]: frSP,
@@ -139,4 +91,58 @@ export const frAllQPost = {
   [GenderType.N]: frAllQP,
   [GenderType.M]: frAllQP,
   [GenderType.F]: frAllQP,
+} as const;
+
+// de
+export const deSP = [...s, ', bitte.'] as const;
+export const deQP = [...q, ', bitte?'] as const;
+export const deSPost = {
+  [GenderType.N]: deSP,
+  [GenderType.M]: deSP,
+  [GenderType.F]: deSP,
+} as const;
+export const deQPost = {
+  [GenderType.N]: deQP,
+  [GenderType.M]: deQP,
+  [GenderType.F]: deQP,
+} as const;
+
+// ru
+export const ruSP = [...s, ', пожалуйста.'] as const;
+export const ruQP = [...q, ', пожалуйста?'] as const;
+export const ruSPost = {
+  [GenderType.N]: ruSP,
+  [GenderType.M]: ruSP,
+  [GenderType.F]: ruSP,
+} as const;
+export const ruQPost = {
+  [GenderType.N]: ruQP,
+  [GenderType.M]: ruQP,
+  [GenderType.F]: ruQP,
+} as const;
+
+// it
+export const itSP = [...s, ', per favore.', ', per piacere.'] as const;
+export const itQP = [...q, ', per favore?', ', per piacere?'] as const;
+export const itQPc = [...q, ', per caso?'] as const;
+export const itQCombo = [...itQP, ', per caso?'] as const;
+export const itSPost = {
+  [GenderType.N]: itSP,
+  [GenderType.M]: itSP,
+  [GenderType.F]: itSP,
+} as const;
+export const itQPost = {
+  [GenderType.N]: itQP,
+  [GenderType.M]: itQP,
+  [GenderType.F]: itQP,
+} as const;
+export const itPcPost = {
+  [GenderType.N]: itQPc,
+  [GenderType.M]: itQPc,
+  [GenderType.F]: itQPc,
+} as const;
+export const itQComboPost = {
+  [GenderType.N]: itQCombo,
+  [GenderType.M]: itQCombo,
+  [GenderType.F]: itQCombo,
 } as const;

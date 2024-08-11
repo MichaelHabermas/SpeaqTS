@@ -1,5 +1,5 @@
 import { GFLevels, GFReqResMap, IResponses, Requests } from '@/ts/types/GoFish';
-import { enQP, enQPost, enSP, enSPost, nullPost, qPost, ruQPost, ruSPost, sPost } from '../sentenceEnders';
+import { nullPost, qPost, ruQPost, ruSPost, sPost } from '../sentenceEnders';
 
 /**
  * export const russianReq: Requests
