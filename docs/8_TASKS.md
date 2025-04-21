@@ -48,7 +48,16 @@ This document outlines the key tasks for Speaq's development, organized by prior
   - [ ] Implement comparative expressions for War game
   - [ ] Create directional language patterns for Catch a Ride game
 
-### Phase 2: Monetization Implementation
+### Phase 2: Update tooling and infrastructure to be scalable globally
+
+- [ ] Update backend to be scalable and support global users
+- [ ] Update frontend to be scalable and support global users
+- [ ] Update database to be scalable and support global users
+- [ ] Update authentication to be scalable and support global users
+- [ ] Update authorization to be scalable and support global users
+- [ ] Update payment processing to be scalable and support global users
+
+### Phase 3: Monetization Implementation
 
 - [ ] Set up subscription management system
   - [ ] Basic tier ($5.99/month)
