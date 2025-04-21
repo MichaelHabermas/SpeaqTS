@@ -12,7 +12,10 @@
     "forceConsistentCasingInFileNames": true,
     "inlineSources": true,
     "jsx": "react-native",
-    "lib": ["DOM", "ESNext"],
+    "lib": [
+      "DOM",
+      "ESNext"
+    ],
     "moduleResolution": "node",
     "module": "esnext",
     "noImplicitAny": false,
@@ -31,12 +34,7 @@
     "target": "ESNext",
     "typeRoots": [
       "./app/types",
-      "./node_modules/expo__*",
-      "./node_modules/@expo/*",
-      "./node_modules/@react-native-community",
-      "./node_modules/@types",
-      "./node_modules/@types/react",
-      "./node_modules/@types/node"
+      "./node_modules/@types"
     ],
     "types": [
       "node",

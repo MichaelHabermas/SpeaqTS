@@ -125,7 +125,7 @@ abstract class LRUCache {
       const node = this.cache.get(current);
 
       if (node) {
-        console.log(`Key: ${node.key}`);
+        // console.log(`Key: ${node.key}`);
         current = node.next;
       } else {
         break;

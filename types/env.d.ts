@@ -14,4 +14,8 @@ declare module '@env' {
   // export const FB_MEASUREMENT_ID: string;
 
   export const EXPO_PUBLIC_API_URL: string;
+  export const EXPO_PUBLIC_API_AUTH_KEY: string;
+
+  export const EXPO_PUBLIC_HASH_OFFSET: string;
+  export const EXPO_PUBLIC_HASH_PRIME: string;
 }

@@ -11,11 +11,13 @@ import { constructBase64AudioUri } from '@/utils/polly/pollyUtils';
 import { removeConsecutiveDuplicates } from '@/utils/removeConsecutiveDuplicates';
 import { isEqual } from 'lodash';
 import { audioCache } from './audioCache';
+import { EXPO_PUBLIC_API_URL, EXPO_PUBLIC_API_AUTH_KEY } from '@env';
 
-// const apiUrl = process.env.EXPO_PUBLIC_API_URL || process.env.API_URL || '';
-// const apiAuthKey = process.env.EXPO_PUBLIC_API_AUTH_KEY || process.env.API_AUTH_KEY || '';
-const apiUrl = 'https://speaq.decadev.co.uk/get_audio.php';
-const apiAuthKey = 'SVwzJHzjCKLvzghvzws879$uzgwhk78s78hik$vDdvdVkhckl$%2$FffCBc$zBeOPn$b$Op$lBFuT';
+const apiUrl = EXPO_PUBLIC_API_URL || '';
+const apiAuthKey = 'SVwzJHzjCKLvzghvzws879uzgwhk78s78hikvDdvdVkhckl2FffCBczBeOPnbOplBFuT';
+
+const MAX_RETRY_ATTEMPTS = 3;
+const AUDIO_POOL_SIZE = 2;
 
 const AudioContext = createContext<IAudioContext>({} as IAudioContext);
 
@@ -23,10 +25,15 @@ const useProvideAudio = (): IAudioContext => {
   const { userProfile } = useAppContext();
 
   const [sound, setSound] = useState<Audio.Sound | undefined>();
+  const [audioStatus, setAudioStatus] = useState<string>('');
   const [audioQueue, setAudioQueue] = useState<IAudioRequest[]>([]);
   const [shouldPlayNextAudio, setShouldPlayNextAudio] = useState<boolean>(true);
+  const [isLoadingAudio, setIsLoadingAudio] = useState<boolean>(false);
+
   const isAudioClearedRef = useRef<boolean>(!audioQueue.length && !sound && shouldPlayNextAudio);
   const isAudioPlayingRef = useRef<boolean>(false);
+  const audioPool = useRef<Audio.Sound[]>([]);
+  const retryCount = useRef<number>(0);
 
   const constructAudioTableName = (): string => `speaq_${userProfile.languageToLearn}`.toLowerCase();
 
@@ -56,7 +63,7 @@ const useProvideAudio = (): IAudioContext => {
     const audioFallback: IAudioFileData = { audio_key: 'testAudio.mp3', audio: testAudio };
 
     try {
-      const resp: Response | void = await fetch(apiUrl, reqData).catch((e) => console.warn('Error fetching audio: ', e));
+      const resp: Response | void = await fetch(`${apiUrl}/api/audio`, reqData).catch((e) => console.warn('Error fetching audio: ', e));
       const respJson: IAudioFileData | void = await resp
         ?.json()
         .catch((e) => console.warn('Error converting audio: ', e, '\n REQUEST:', JSON.stringify(reqData), '\n RESPONSE: ', resp));
@@ -88,8 +95,31 @@ const useProvideAudio = (): IAudioContext => {
   };
 
   const unloadSound = async (): Promise<void> => {
-    await sound?.unloadAsync().catch((e) => console.error('Error unloading sound: ', e));
-    setSound(undefined);
+    if (!sound) return;
+
+    try {
+      await sound.unloadAsync();
+      // Return the sound to the pool
+      audioPool.current.push(sound);
+    } catch (e) {
+      console.warn('Error unloading sound:', e);
+    } finally {
+      setSound(undefined);
+    }
+  };
+
+  const checkAudioModuleStatus = async (): Promise<void> => {
+    if (!sound) {
+      setAudioStatus('Sound Object not loaded.');
+      return;
+    }
+
+    try {
+      const status = await sound.getStatusAsync();
+      setAudioStatus(`getStatusAsync() result: ${JSON.stringify(status)}`);
+    } catch (e) {
+      setAudioStatus(`getStatusAsync() Error: ${JSON.stringify(e)}`);
+    }
   };
 
   const handleAudioOops = (): void => {
@@ -102,26 +132,83 @@ const useProvideAudio = (): IAudioContext => {
   };
 
   const onPlaybackStatusUpdate = async (playbackStatus: AVPlaybackStatus): Promise<void> => {
-    if (isAVPlaybackStatusSuccess(playbackStatus) && playbackStatus.didJustFinish && !playbackStatus.isLooping) {
+    if (isAVPlaybackStatusSuccess(playbackStatus)) {
+      if (playbackStatus.didJustFinish && !playbackStatus.isLooping) {
+        isAudioPlayingRef.current = false;
+        setShouldPlayNextAudio(true);
+        retryCount.current = 0;
+      }
+    }
+  };
+
+  const clearAudioQueue = (): void => {
+    setAudioQueue([]);
+    setShouldPlayNextAudio(false);
+  };
+
+  const pauseAudio = async (): Promise<void> => {
+    if (!sound) return;
+    try {
+      await sound.pauseAsync();
       isAudioPlayingRef.current = false;
-      await unloadSound();
-      setShouldPlayNextAudio(true);
+    } catch (error) {
+      console.warn('Error pausing audio:', error);
+    }
+  };
+
+  const resumeAudio = async (): Promise<void> => {
+    if (!sound) return;
+    try {
+      await sound.playAsync();
+      isAudioPlayingRef.current = true;
+    } catch (error) {
+      console.warn('Error resuming audio:', error);
     }
   };
 
   const playAudio = async (audioString: string): Promise<void> => {
-    isAudioPlayingRef.current = true;
-    const uri = constructBase64AudioUri(audioString);
-    const soundObj = new Audio.Sound();
-    soundObj.setOnPlaybackStatusUpdate(onPlaybackStatusUpdate);
-    setSound(soundObj);
+    if (retryCount.current >= MAX_RETRY_ATTEMPTS) {
+      console.warn('Max retry attempts reached for audio playback');
+      setShouldPlayNextAudio(true);
+      retryCount.current = 0;
+      return;
+    }
 
     try {
-      await soundObj
-        .loadAsync({ uri }, { shouldPlay: true, progressUpdateIntervalMillis: 5000 })
-        .catch((error) => console.error('Error loading audio:' + ' ', error));
+      setIsLoadingAudio(true);
+
+      const uri = constructBase64AudioUri(audioString);
+
+      let soundObj = audioPool.current.pop();
+      if (!soundObj) {
+        soundObj = new Audio.Sound();
+      }
+
+      soundObj.setOnPlaybackStatusUpdate(onPlaybackStatusUpdate);
+
+      // Set up the sound object before loading
+      await Audio.setAudioModeAsync({
+        playsInSilentModeIOS: true,
+        staysActiveInBackground: false,
+        shouldDuckAndroid: true,
+        playThroughEarpieceAndroid: false,
+      });
+
+      setSound(soundObj);
+
+      // Load and play the audio
+      await soundObj.loadAsync({ uri }, { shouldPlay: true });
+      isAudioPlayingRef.current = true;
     } catch (error) {
-      console.error('Error playing audio:', error);
+      console.warn('Error playing audio:', error);
+      isAudioPlayingRef.current = false;
+      retryCount.current += 1;
+      await unloadSound();
+      setTimeout(() => {
+        playAudio(audioString);
+      }, 1000);
+    } finally {
+      setIsLoadingAudio(false);
     }
   };
 
@@ -132,47 +219,91 @@ const useProvideAudio = (): IAudioContext => {
     });
   };
 
-  const handlePlayNextAudio = async (audioRequest: IAudioRequest): Promise<void> => {
-    const audioFileData: string | undefined = await checkForAudioFile(audioRequest);
-
-    if (audioFileData) {
-      await playAudio(audioFileData);
-    } else {
-      alert('No audio file found.');
-    }
-  };
-
+  // Initialize audio pool
   useEffect(() => {
-    if (audioQueue.length > 0 && shouldPlayNextAudio && !sound) {
-      isAudioClearedRef.current = false;
+    const initAudioPool = async () => {
+      for (let i = 0; i < AUDIO_POOL_SIZE; i++) {
+        const newSound = new Audio.Sound();
+        audioPool.current.push(newSound);
+      }
+    };
 
-      setAudioQueue((prev) => {
-        const audioToPlay = prev.shift();
+    initAudioPool();
 
-        if (audioToPlay) {
-          setShouldPlayNextAudio(false);
-          handlePlayNextAudio(audioToPlay);
-          return prev;
+    // Cleanup audio pool on unmount
+    return () => {
+      audioPool.current.forEach(async (pooledSound) => {
+        try {
+          await pooledSound.unloadAsync();
+        } catch (error) {
+          console.warn('Error cleaning up audio pool:', error);
         }
-        return [];
       });
-    }
+      audioPool.current = [];
+    };
+  }, []);
+
+  // Audio queue management
+  useEffect(() => {
+    const processAudioQueue = async () => {
+      if (audioQueue.length > 0 && shouldPlayNextAudio && !isAudioPlayingRef.current) {
+        isAudioClearedRef.current = false;
+
+        const nextAudio = audioQueue[0];
+        if (nextAudio) {
+          setShouldPlayNextAudio(false);
+          setAudioQueue((prev) => prev.slice(1));
+
+          // Ensure sound is unloaded before playing next
+          if (sound) {
+            await unloadSound();
+          }
+
+          const audioFileData = await checkForAudioFile(nextAudio);
+          if (audioFileData) {
+            await playAudio(audioFileData);
+          } else {
+            console.warn('No audio file found for:', nextAudio);
+            setShouldPlayNextAudio(true);
+          }
+        }
+      }
+    };
+
+    processAudioQueue();
   }, [sound, audioQueue.length, shouldPlayNextAudio]);
 
+  // Cleanup effect
   useEffect(() => {
     if (!audioQueue.length && !sound && !isAudioClearedRef.current && !isAudioPlayingRef.current) {
       isAudioClearedRef.current = true;
     }
   }, [audioQueue.length, sound]);
 
-  return { handlePlayAudio, isAudioClearedRef, isAudioPlayingRef, handleAudioOops };
+  return {
+    handlePlayAudio,
+    isAudioClearedRef,
+    isAudioPlayingRef,
+    handleAudioOops,
+    checkAudioModuleStatus,
+    audioQueueCount: audioQueue.length,
+    audioStatus,
+    clearAudioQueue,
+    pauseAudio,
+    resumeAudio,
+    isLoadingAudio,
+  };
 };
 
 export function useAudioContext(): IAudioContext {
   return useContext(AudioContext);
 }
 
-export function ProvideAudioContext({ children }): ReactElement {
+interface IChildren {
+  children: ReactElement;
+}
+
+export function ProvideAudioContext({ children }: IChildren): ReactElement {
   const contextValue: IAudioContext = useProvideAudio();
   return <AudioContext.Provider value={contextValue}>{children}</AudioContext.Provider>;
 }

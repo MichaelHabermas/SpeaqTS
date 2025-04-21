@@ -5,6 +5,7 @@ import { deSP, enQP, enSP, esQP, esSP, frQ, frQP, frSP, q, ruSP, s } from './sen
 /**
  * Level number keys must be a string
  * TODO: move to outside database?
+ * TODO: Unify the data structure with Go Fish
  */
 export const memory_levels: LanguageLevels = {
   [Language.English]: {

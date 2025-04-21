@@ -11,8 +11,6 @@ export const maleVoices: CharacterVoice = {
   [Language.Italian]: PollyVoice.Giorgio,
   [Language.Russian]: PollyVoice.Maxim,
   [Language.Spanish]: PollyVoice.Pedro,
-  // [Language.Korean]: 'Seoyeon',
-  // [Language.Mandarin]: 'Zhiyu',
 };
 export const femaleVoices: CharacterVoice = {
   [Language.English]: PollyVoice.Kendra,
@@ -21,8 +19,6 @@ export const femaleVoices: CharacterVoice = {
   [Language.Italian]: PollyVoice.Carla,
   [Language.Russian]: PollyVoice.Tatyana,
   [Language.Spanish]: PollyVoice.Mia,
-  // [Language.Korean]: 'Seoyeon',
-  // [Language.Mandarin]: 'Zhiyu',
 };
 
 export const characters: ICharacter[] = [
@@ -35,8 +31,6 @@ export const characters: ICharacter[] = [
       [Language.Italian]: 'Giorgia',
       [Language.German]: 'Gretchen',
       [Language.Russian]: 'Оксана',
-      // [Language.Korean]: 'Seoyeon',
-      // [Language.Mandarin]: 'Zhiyu',
     },
     bubble: assets.chars.bubbles.jessica,
     icon: assets.chars.icons.jessica,
@@ -52,8 +46,6 @@ export const characters: ICharacter[] = [
       [Language.Italian]: 'Mattia',
       [Language.German]: 'Siegfried',
       [Language.Russian]: 'Борис',
-      // [Language.Korean]: 'Seoyeon',
-      // [Language.Mandarin]: 'Zhiyu',
     },
     bubble: assets.chars.bubbles.toby,
     icon: assets.chars.icons.toby,
@@ -69,8 +61,6 @@ export const characters: ICharacter[] = [
       [Language.Italian]: 'Francesca',
       [Language.German]: 'Zelda',
       [Language.Russian]: 'Наташа',
-      // [Language.Korean]: 'Seoyeon',
-      // [Language.Mandarin]: 'Zhiyu',
     },
     bubble: assets.chars.bubbles.sasha,
     icon: assets.chars.icons.sasha,
@@ -86,8 +76,6 @@ export const characters: ICharacter[] = [
       [Language.Italian]: 'Giovanni',
       [Language.German]: 'Jürgen',
       [Language.Russian]: 'Гриша',
-      // [Language.Korean]: 'Seoyeon',
-      // [Language.Mandarin]: 'Zhiyu',
     },
     bubble: assets.chars.bubbles.steven,
     icon: assets.chars.icons.steven,
@@ -103,8 +91,6 @@ export const characters: ICharacter[] = [
       [Language.Italian]: 'Bella',
       [Language.German]: 'Hilde',
       [Language.Russian]: 'Anastassia',
-      // [Language.Korean]: 'Seoyeon',
-      // [Language.Mandarin]: 'Zhiyu',
     },
     bubble: assets.chars.bubbles.andrea,
     icon: assets.chars.icons.andrea,

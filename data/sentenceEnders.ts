@@ -55,6 +55,7 @@ export const esQPost = {
 
 // fr
 export const frQ = [' ?'] as const;
+export const frEx = [' !'] as const;
 export const frSeP = [...s, ", si c'est possible."] as const;
 export const frSP = [...s, ", s'il vous plaît."] as const;
 export const frSPP = [...frSeP, ...frSP] as const;
@@ -73,6 +74,12 @@ export const frSPPost = {
   [GenderType.N]: frSPP,
   [GenderType.M]: frSPP,
   [GenderType.F]: frSPP,
+} as const;
+/** Base French Exclamations */
+export const frExPost = {
+  [GenderType.N]: frEx,
+  [GenderType.M]: frEx,
+  [GenderType.F]: frEx,
 } as const;
 /** Base French Questions */
 export const frQPost = {

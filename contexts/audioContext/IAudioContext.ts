@@ -6,4 +6,12 @@ export interface IAudioContext {
   isAudioClearedRef: MutableRefObject<boolean>;
   isAudioPlayingRef: MutableRefObject<boolean>;
   handleAudioOops: () => void;
+  checkAudioModuleStatus: () => Promise<void>;
+  audioQueueCount: number;
+  audioStatus: string;
+  // New methods
+  clearAudioQueue: () => void;
+  pauseAudio: () => Promise<void>;
+  resumeAudio: () => Promise<void>;
+  isLoadingAudio: boolean;
 }

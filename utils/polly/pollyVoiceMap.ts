@@ -31,12 +31,4 @@ export const pollyVoiceMap: PollyLanguageVoiceMap = {
     [Gender.Female]: PollyVoice.Mia,
     [Gender.Male]: PollyVoice.Andres,
   },
-  // [Language.Korean]: { // Only has 1 voice atm, F
-  //     [Gender.Female]: PollyVoice.Seoyeon,
-  //     [Gender.Male]: PollyVoice.Seoyeon,
-  // },
-  // [Language.Mandarin]: { // Only has 1 voice atm, F
-  //     [Gender.Female]: PollyVoice.Zhiyu,
-  //     [Gender.Male]: PollyVoice.Zhiyu,
-  // },
 };
