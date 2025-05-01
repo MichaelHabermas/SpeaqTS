@@ -11,7 +11,7 @@
 - [x] Build reusable UI component library with Speaq's visual identity
 - [x] Implement navigation system with "Choices" style interface
 - [x] Set up Amazon Polly integration for voice generation
-- [x] Develop backend API endpoint for audio processing (https://speak-js-be.onrender.com)
+- [x] Develop backend API endpoint for audio processing (<https://speak-js-be.onrender.com>)
 - [x] Implement audio caching system with local and server storage
 
 ### Core Game Development
@@ -20,10 +20,14 @@
   - [x] Card matching mechanics
   - [x] Visual feedback systems
   - [x] Level progression structure
+  - [x] Implement indefinite singular vocabulary presentation
+  - [x] Design basic sentence templates for vocabulary introduction
 - [x] Develop Go Fish game framework
   - [x] Card request/response system
   - [x] AI opponent logic
   - [x] Turn-based gameplay mechanics
+  - [x] Implement request-response pattern templates
+  - [x] Design internalization of expected responses framework
 
 ### Audio System Development
 
@@ -33,6 +37,8 @@
 - [x] Implement retry logic for resilient audio playback
 - [x] Build audio caching layer with database integration
 - [x] Set up environment variables and secure API authentication
+- [x] Implement multi-modal presentation (text + audio)
+- [x] Create foundation for audio-only mode
 
 ### Content Creation
 
@@ -43,6 +49,8 @@
   - [x] Basic emotions
 - [x] Design character profiles for initial 4 characters
 - [x] Record voice samples for all game interactions
+- [x] Develop incidental language expressions for game contexts
+- [x] Create varied sentence structures (statements, questions, imperatives)
 
 ### User Experience
 
@@ -50,6 +58,7 @@
 - [x] Create user profile and settings screens
 - [x] Implement basic analytics tracking
 - [x] Design level selection interface
+- [x] Implement initial difficulty progression system (multi-modal to audio-only)
 
 ## Phase 2: Expansion (Months 4-6)
 
@@ -70,6 +79,8 @@
 - [x] Develop adaptive caching strategies based on usage patterns
 - [x] Create audio preprocessing pipeline for consistent quality
 - [x] Build monitoring and error tracking for audio services
+- [x] Expand audio-only mode capabilities
+- [x] Implement context-based audio selection
 
 ### Additional Game Development
 
@@ -77,9 +88,13 @@
   - [ ] Comparison mechanics
   - [ ] Visual comparison indicators
   - [ ] Winning/losing feedback systems
+  - [ ] Design comparative language structures
+  - [ ] Implement value expression templates
 - [ ] Begin prototyping Catch a Ride game
   - [ ] Direction-following mechanics
   - [ ] Basic map generation system
+  - [ ] Design directional language patterns
+  - [ ] Develop small talk conversation framework
 
 ### Content Expansion
 
@@ -91,6 +106,8 @@
   - [x] Numbers and counting
 - [x] Create language-specific cultural expressions
 - [x] Implement difficulty progression for all existing games
+- [x] Develop additional incidental language expressions
+- [x] Create context-specific sentence variations
 
 ### User Experience Refinement
 
@@ -98,6 +115,8 @@
 - [x] Refine UI based on initial user testing
 - [x] Implement tutorial refinements
 - [x] Create help system with contextual assistance
+- [x] Implement initial guided typing interfaces
+- [x] Design text input progression (guided to independent)
 
 ## Phase 3: Enhancement (Months 7-9)
 
@@ -109,6 +128,7 @@
 - [ ] Implement advanced analytics for learning effectiveness
 - [x] Optimize backend API response times and throughput
 - [x] Implement CDN integration for audio file delivery
+- [ ] Develop capability to track internalization of expected responses
 
 ### Complete Game Suite
 
@@ -116,8 +136,11 @@
   - [ ] Conversation mechanics during gameplay
   - [ ] Environment variety and progression
   - [ ] Landmark recognition system
+  - [ ] Implement directional vocabulary in context
+  - [ ] Create natural small talk interactions
 - [x] Refine all existing games based on user feedback
 - [ ] Implement cross-game achievement system
+- [ ] Create seamless pedagogical progression across games
 
 ### Content Completion
 
@@ -125,6 +148,8 @@
 - [x] Complete content for all six initial languages
 - [x] Implement adaptive difficulty based on user performance
 - [x] Develop culturally specific dialogue variations
+- [x] Expand complexity of sentence structures
+- [x] Create associative vocabulary groups (e.g., "a pair of pants")
 
 ### User Experience Polishing
 
@@ -132,6 +157,8 @@
 - [x] Implement smooth transitions between all screens
 - [x] Create celebration/reward animations
 - [x] Refine color schemes and visual hierarchy
+- [x] Implement independent typing interfaces
+- [x] Design initial speech recognition interface
 
 ## Phase 4: Launch Preparation (Months 10-12)
 
@@ -143,6 +170,7 @@
 - [x] Implementation of monetization framework (if applicable)
 - [x] Load testing and optimization of backend services
 - [x] Implementation of backend monitoring and alerting systems
+- [ ] Finalize speech recognition integration
 
 ### Game Suite Finalization
 
@@ -150,6 +178,8 @@
 - [x] Ensure consistent learning progression
 - [x] Final polish on all game mechanics
 - [ ] Implement end-game content for advanced learners
+- [ ] Create seamless pedagogical transitions between games
+- [ ] Validate complete learning progression path
 
 ### Final Content Addition
 
@@ -157,6 +187,8 @@
 - [x] Record all character voices with professional voice actors
 - [x] Create marketing assets from in-game content
 - [x] Prepare localized app store listings
+- [x] Finalize all language-specific incidental expressions
+- [x] Complete full range of sentence structures in all languages
 
 ### Launch Strategy
 
@@ -166,6 +198,7 @@
 - [x] App store optimization
 - [ ] Launch plan for staged rollout
 - [x] Backend scaling strategy for launch traffic
+- [ ] Prepare pedagogical explanation materials for marketing
 
 ## Phase 5: Post-Launch (Months 13+)
 
@@ -177,6 +210,7 @@
 - [ ] Begin planning content updates
 - [ ] Monitor and optimize backend performance
 - [ ] Analyze audio system usage patterns and optimize accordingly
+- [ ] Track effectiveness of pedagogical approach
 
 ### Mid-Term Expansion
 
@@ -186,6 +220,7 @@
 - [ ] Implement social features if appropriate
 - [ ] Enhance backend capabilities with new features
 - [ ] Implement advanced audio personalization features
+- [ ] Refine difficulty progression based on user data
 
 ### Long-Term Vision
 
@@ -195,6 +230,8 @@
 - [ ] Advanced personalization of learning paths
 - [ ] Voice recognition and pronunciation feedback
 - [ ] Real-time audio generation for dynamic conversations
+- [ ] Expand "internalization of expected responses" capabilities
+- [ ] Develop advanced context-based learning algorithms
 
 ## Resource Requirements
 
@@ -212,6 +249,13 @@
 - 1 Content coordinator
 - Language consultants for each supported language
 - AI voice actors for each language and character for fast development
+
+### Pedagogy Team
+
+- 1 Language acquisition specialist
+- 1 Game-based learning expert
+- Consultant for incidental language development
+- Data analyst for learning effectiveness
 
 ### Business & Marketing
 
@@ -236,6 +280,14 @@
 - 30-day retention > 25%
 - Average session length > 8 minutes
 - Level completion rate > 70%
+
+### Learning Effectiveness
+
+- Time to vocabulary acquisition (core 200 words)
+- Response time improvements in target language
+- Reduction in translation dependency over time
+- Progress through difficulty modes (text+audio to speech recognition)
+- Successful internalization of expected responses
 
 ### Business
 
