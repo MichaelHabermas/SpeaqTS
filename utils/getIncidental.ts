@@ -25,8 +25,8 @@ const getGenderedIncidentals = (incidentals: IIncidentals, language: LanguageLea
 
   targets.forEach((target) => {
     switch (target) {
-      case GenderTarget.User: {
-        addOptions(GenderTarget.User, userGender);
+      case GenderTarget.Other: {
+        addOptions(GenderTarget.Other, userGender);
         break;
       }
       case GenderTarget.Self: {

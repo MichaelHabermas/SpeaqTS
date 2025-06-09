@@ -39,7 +39,7 @@ const GENERAL_POINT_NEGATIVES: GeneralIncidentals = {
 } as const;
 
 const GENDERED_POINT_NEGATIVES: GenderedIncidentals = {
-  [GenderTarget.User]: {
+  [GenderTarget.Other]: {
     [Gender.Female]: {
       [Language.English]: [],
       [Language.Spanish]: [],

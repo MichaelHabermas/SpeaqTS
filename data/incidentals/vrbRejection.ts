@@ -39,7 +39,7 @@ const GENERAL_VRB_REJECTION: GeneralIncidentals = {
 } as const;
 
 const GENDERED_VRB_REJECTION: GenderedIncidentals = {
-  [GenderTarget.User]: {
+  [GenderTarget.Other]: {
     [Gender.Female]: {
       [Language.English]: [],
       [Language.Spanish]: [],

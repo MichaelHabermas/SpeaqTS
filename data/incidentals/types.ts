@@ -3,7 +3,7 @@ import { LanguageLearningOptionsType } from '@/utils/constants';
 import { TimeOfDay } from '@/utils/getTimeOfDay';
 
 export enum GenderTarget {
-  User = 'USER',
+  Other = 'OTHER',
   Self = 'SELF',
 }
 

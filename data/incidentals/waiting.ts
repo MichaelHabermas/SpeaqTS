@@ -192,7 +192,7 @@ const GENERAL_WAITING: GeneralIncidentals = {
 } as const;
 
 const GENDERED_WAITING: GenderedIncidentals = {
-  [GenderTarget.User]: {
+  [GenderTarget.Other]: {
     [Gender.Female]: {
       [Language.English]: [
         'Maybe its past her bedtime?',

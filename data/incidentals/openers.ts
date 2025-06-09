@@ -143,7 +143,7 @@ const GENERAL_OPENERS: GeneralIncidentals = {
 } as const;
 
 const GENDERED_OPENERS: GenderedIncidentals = {
-  [GenderTarget.User]: {
+  [GenderTarget.Other]: {
     [Gender.Female]: {
       [Language.English]: [],
       [Language.Spanish]: ['¿Lista?', '¿Estás lista?', '¿Estás lista para jugar?', '¿Estas lista para empezar?', '¿Preparada?', '¿Estás preparada?'],
