@@ -1,7 +1,7 @@
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useRouter } from 'expo-router';
 
-import { createContext, ReactElement, useContext, useState } from 'react';
+import { createContext, ReactElement, ReactNode, useContext, useState } from 'react';
 
 interface INavigationContext {
   currentScreen: ScreenName;
@@ -27,7 +27,7 @@ export function useNavigationContext(): INavigationContext {
   return useContext(NavigationContext);
 }
 
-export function ProvideNavigationContext({ children }): ReactElement {
+export function ProvideNavigationContext({ children }: { children: ReactNode }): ReactElement {
   const contextValue: INavigationContext = useProvideNavigation();
   return <NavigationContext.Provider value={contextValue}>{children}</NavigationContext.Provider>;
 }

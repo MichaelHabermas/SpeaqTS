@@ -7,6 +7,8 @@ import { cardGap } from '@/styles/styles';
 export const GameCardsContainer = (): ReactElement => {
   const { currentDeck } = useGameContext();
 
+  const cardHeight = useMemo(() => (getResponsiveHeight(80) - maxNavBtnSize) * 0.22, []);
+  // const cardWidth = useMemo(() => cardHeight * cardAspectRatio, [cardHeight]);
   return (
     <FlatList
       keyExtractor={({ id }): string => id}

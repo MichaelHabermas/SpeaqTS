@@ -3,7 +3,7 @@ import { Screen } from '@/components/Screen';
 import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from '@/utils/constants';
-import { ReactElement, useEffect } from 'react';
+import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { PlayersContainer } from './PlayersContainer';
 import { useGoFishContext } from '@/contexts/goFishContext/GoFishContextProvider';

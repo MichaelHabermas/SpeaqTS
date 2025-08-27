@@ -17,7 +17,7 @@ import { LEVEL_MIN } from '@/utils/constants';
 import { initialLockedDecks } from '@/utils/createDeckOptions';
 import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { cloneDeep } from 'lodash';
-import { createContext, ReactElement, useContext, useEffect, useReducer, useState } from 'react';
+import { createContext, ReactElement, ReactNode, useContext, useEffect, useReducer } from 'react';
 import { AppDataActionType } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';
@@ -182,28 +182,28 @@ const useProvideApp = (): IAppContext => {
   }
 
   // not yet used
-  const getCurrentGameTotalStars = (game: Game): number => {
-    let totalStars = 0;
-    const decks = Object.values(Deck);
+  // const getCurrentGameTotalStars = (game: Game): number => {
+  //   let totalStars = 0;
+  //   const decks = Object.values(Deck);
 
-    decks.forEach((deck) => {
-      totalStars += getCurrentGameDeckTotalStars(gameLevelOptions[game][deck]);
-    });
+  //   decks.forEach((deck) => {
+  //     totalStars += getCurrentGameDeckTotalStars(gameLevelOptions[game][deck]);
+  //   });
 
-    return totalStars;
-  };
+  //   return totalStars;
+  // };
 
   // not yet used
-  const getCurrentTotalStars = (): number => {
-    let totalStars = 0;
-    const games = Object.values(Game);
+  // const getCurrentTotalStars = (): number => {
+  //   let totalStars = 0;
+  //   const games = Object.values(Game);
 
-    games.forEach((game) => {
-      totalStars += getCurrentGameTotalStars(game);
-    });
+  //   games.forEach((game) => {
+  //     totalStars += getCurrentGameTotalStars(game);
+  //   });
 
-    return totalStars;
-  };
+  //   return totalStars;
+  // };
 
   // TODO: FIX ME levelOptions, across decks and games
   /** For testing purposes */
@@ -263,7 +263,7 @@ export function useAppContext(): IAppContext {
   return useContext(AppContext);
 }
 
-export function ProvideAppContext({ children }): ReactElement {
+export function ProvideAppContext({ children }: { children: ReactNode }): ReactElement {
   const contextValue: IAppContext = useProvideApp();
   return <AppContext.Provider value={contextValue}>{children}</AppContext.Provider>;
 }

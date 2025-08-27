@@ -1,4 +1,4 @@
-import { createContext, Dispatch, ReactElement, SetStateAction, useContext, useEffect, useState } from 'react';
+import { createContext, Dispatch, ReactElement, ReactNode, SetStateAction, useContext, useEffect, useState } from 'react';
 import { IGameContext } from './IGameContext';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IGameCard } from '@/ts/interfaces/ICard';
@@ -79,7 +79,7 @@ export function useGameContext(): IGameContext {
   return useContext(GameContext);
 }
 
-export function ProvideGameContext({ children }): ReactElement {
+export function ProvideGameContext({ children }: { children: ReactNode }): ReactElement {
   const contextValue: IGameContext = useProvideGame();
   return <GameContext.Provider value={contextValue}>{children}</GameContext.Provider>;
 }

@@ -1,5 +1,5 @@
 import { testAudio } from '@/assets/audio/testAudio/testAudio';
-import { createContext, ReactElement, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, ReactElement, useContext, useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import { Audio, AVPlaybackStatus, AVPlaybackStatusSuccess } from 'expo-av';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IAudioContext } from './IAudioContext';
@@ -11,7 +11,7 @@ import { constructBase64AudioUri } from '@/utils/polly/pollyUtils';
 import { removeConsecutiveDuplicates } from '@/utils/removeConsecutiveDuplicates';
 import { isEqual } from 'lodash';
 import { audioCache } from './audioCache';
-import { EXPO_PUBLIC_API_URL, EXPO_PUBLIC_API_AUTH_KEY } from '@env';
+import { EXPO_PUBLIC_API_URL } from '@env';
 
 const apiUrl = EXPO_PUBLIC_API_URL || '';
 const apiAuthKey = 'SVwzJHzjCKLvzghvzws879uzgwhk78s78hikvDdvdVkhckl2FffCBczBeOPnbOplBFuT';

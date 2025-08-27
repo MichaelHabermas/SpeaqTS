@@ -9,9 +9,10 @@ import { ISentenceParts } from '@/ts/interfaces/ISentenceParts';
 import { CHALLENGE_LEVEL_MULTIPLE, LEVEL_MIN } from '@/utils/constants';
 import { useGameContext } from '../gameContext/GameContextProvider';
 
-export const INIT_STREAK = 12;
 
 const MatchAndMemoryContext = createContext<IMatchAndMemoryContext>({} as IMatchAndMemoryContext);
+
+const INIT_STREAK = 12;
 
 const useProvideMatchAndMemory = (): IMatchAndMemoryContext => {
   const { userProfile, gameSettings, gameChars } = useAppContext();
@@ -142,7 +143,7 @@ export function useMatchAndMemoryContext(): IMatchAndMemoryContext {
   return useContext(MatchAndMemoryContext);
 }
 
-export function ProvideMatchAndMemoryContext({ children }): ReactElement {
+export function ProvideMatchAndMemoryContext({ children }: { children: ReactNode }): ReactElement {
   const contextValue: IMatchAndMemoryContext = useProvideMatchAndMemory();
   return <MatchAndMemoryContext.Provider value={contextValue}>{children}</MatchAndMemoryContext.Provider>;
 }

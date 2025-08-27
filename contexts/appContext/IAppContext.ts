@@ -1,5 +1,3 @@
-import { type Language } from '@/ts/enums/Language';
-import { ScreenName } from '@/ts/enums/ScreenName';
 import { type IGameLevel, Stars } from '@/ts/interfaces/IGameLevel';
 import { type IGameSettings } from '@/ts/interfaces/IGameSettings';
 import { type IUserProfile } from '@/ts/interfaces/IUserProfile';

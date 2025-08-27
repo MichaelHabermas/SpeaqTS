@@ -1,5 +1,5 @@
 import { CommencementBubble } from '@/components/speechBubbles/CommencementBubble';
-import { ReactElement, useEffect, useLayoutEffect, useState } from 'react';
+import { ReactElement, useEffect, useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
 import { getResponsiveHeight } from '@/utils/responsive';
 import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';

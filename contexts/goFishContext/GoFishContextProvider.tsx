@@ -1,5 +1,5 @@
 import { assets } from '@/assets';
-import { createContext, ReactElement, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, ReactElement, ReactNode, useContext, useEffect, useRef, useState } from 'react';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IGoFishContext } from './IGoFishContext';
 import { Hands, Scores, Player } from '@/components/game/GoFish/types';
@@ -36,8 +36,6 @@ const useProvideGoFish = (): IGoFishContext => {
   const { currentDeckName, currentLevel } = gameSettings;
   const { languageToLearn, playerChar } = userProfile;
 
-  // const [goFishData, goFishDispatch] = useReducer(goFishReducer, defaultGoFishData);
-
   // make a reducer for these? and combine the players?
   const [npcs] = useState<IGameCharacter[]>(getInitialChars(playerChar, gameChars));
   const [hands, setHands] = useState<Hands>({
@@ -51,7 +49,6 @@ const useProvideGoFish = (): IGoFishContext => {
   const [chosenCard, setChosenCard] = useState<IGameCard | null>(null);
 
   // first: Requester; second: Responder
-  // const [speechChars, setSpeechChars] = useState<ICommencementChars>({ first: { char: playerChar, text: '' }, second: { char: playerChar, text: '' } });
   const [speechChars, setSpeechChars] = useState<ICommencementChars | null>(null);
   const responseRef = useRef<'y' | 'n'>('n');
 
@@ -62,7 +59,7 @@ const useProvideGoFish = (): IGoFishContext => {
     throw new Error('Game improperly set up: Go Fish Context');
   }
 
-  const { levels, requests, responses, req_res_map }: IGoFishLevelMap = go_fish_levels[languageToLearn];
+  const { levels, requests, responses }: IGoFishLevelMap = go_fish_levels[languageToLearn];
   const fishLevel: RecResLevel = levels[currentLevel];
 
   const dealCards = (): void => {
@@ -167,12 +164,12 @@ const useProvideGoFish = (): IGoFishContext => {
   const handleFoundPair = (): void => {
     if (responseRef.current === 'y' && chosenCard && speechChars) {
       const secondId = speechChars.second.char.id;
-      const opponent = secondId === playerChar.id ? 0 : npcs.findIndex(({ id }) => id === secondId) + 1;
+      const opponent: Player = secondId === playerChar.id ? 0 : ((npcs.findIndex(({ id }) => id === secondId) + 1) as Player);
 
       setHands((prev) => {
         const newHands = cloneDeep(prev);
         newHands[currPlayerTurn] = newHands[currPlayerTurn].filter(({ id }) => id !== chosenCard.id);
-        newHands[opponent] = newHands[opponent].filter(({ id }) => id !== chosenCard.id);
+        newHands[opponent] = newHands[opponent].filter(({ id }: { id: string }) => id !== chosenCard.id);
         return newHands;
       });
       setScores((prev) => ({ ...prev, [currPlayerTurn]: prev[currPlayerTurn] + 1 }));
@@ -260,7 +257,7 @@ export function useGoFishContext(): IGoFishContext {
   return useContext(GoFishContext);
 }
 
-export function ProvideGoFishContext({ children }): ReactElement {
+export function ProvideGoFishContext({ children }: { children: ReactNode }): ReactElement {
   const contextValue: IGoFishContext = useProvideGoFish();
   return <GoFishContext.Provider value={contextValue}>{children}</GoFishContext.Provider>;
 }

@@ -3,6 +3,12 @@ import { pollyVoiceMap } from './pollyVoiceMap';
 import { Gender } from '@/ts/enums/Gender';
 import { Language } from '@/ts/enums/Language';
 
-export const getPollyVoice = (gender: Gender, language: Language): PollyVoice => pollyVoiceMap[language][gender];
+export const getPollyVoice = (gender: Gender, language: Language): PollyVoice => {
+  if (language in pollyVoiceMap) {
+    return pollyVoiceMap[language as keyof typeof pollyVoiceMap][gender];
+  }
+  // Fallback to English for unsupported languages
+  return pollyVoiceMap[Language.English][gender];
+};
 
 export const constructBase64AudioUri = (base64Audio: string): string => 'data:audio/mp3;base64,' + base64Audio;

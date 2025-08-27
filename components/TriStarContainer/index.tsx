@@ -2,7 +2,6 @@ import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Stars } from '@/ts/interfaces/IGameLevel';
 import { StarSocket } from '../StarSocket';
-import { border } from '@/styles/styles';
 
 interface ITriStarContainerProps {
   stars: Stars;

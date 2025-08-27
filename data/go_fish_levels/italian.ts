@@ -3,8 +3,8 @@ import { GFLevels, GFReqResMap, IResponses, Requests } from '@/ts/types/GoFish';
 import { itQComboPost, itPcPost, itQPost, itSPost, qPost, sPost } from '../sentenceEnders';
 
 /**
- * export const italianReq: Requests
- * Not typing this allows the levels inference in GoFishRequestMap, but we lose type safety on the IRequest object
+ * Italian Go Fish Requests - Progressive complexity from basic to advanced
+ * Follows Italian grammar rules: cases, formality levels, modal verbs, conditional statements, hypothetical questions, direct appeals, hedging, indirect expressions of need, suggestions, pseudo-questions, assertions, declarations of intent, very polite and formal requests, strategic and game-oriented requests, expressions of urgency, complex conditional statements, hypothetical questions, direct appeals, speculative requests, exchange proposals
  */
 export const italianReq: Requests = {
   '1': { pre: { N: '' }, post: itQPost },

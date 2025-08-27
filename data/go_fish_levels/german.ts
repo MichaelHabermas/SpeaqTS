@@ -1,37 +1,126 @@
 import { GFLevels, GFReqResMap, IResponses, Requests } from '@/ts/types/GoFish';
-import { qPost, sPost, exPost } from '../sentenceEnders';
+import { qPost, sPost, exPost, deQPost, deSPost } from '../sentenceEnders';
 
 /**
- * Not typing this allows the levels inference in GoFishRequestMap, but we lose type safety on the IRequest object
+ * German Go Fish Requests - Progressive complexity from basic to advanced
+ * Follows German grammar rules: cases, formality levels, modal verbs, conditional statements, hypothetical questions, direct appeals, hedging, indirect expressions of need, suggestions, pseudo-questions, assertions, declarations of intent, very polite and formal requests, strategic and game-oriented requests, expressions of urgency, complex conditional statements, hypothetical questions, direct appeals, speculative requests, exchange proposals
  */
 export const germanReq: Requests = {
+  // VOCABULARY INTRODUCTION LEVEL (1)
   '1': { pre: { N: '' }, post: qPost },
+
+  // BASIC DIRECT REQUESTS (2-10)
   '2': { pre: { N: 'Ich will' }, post: sPost },
   '3': { pre: { N: 'Hast du' }, post: qPost },
   '4': { pre: { N: 'Ich möchte' }, post: sPost },
   '5': { pre: { N: 'Gibst du mir' }, post: qPost },
   '6': { pre: { N: 'Gib mir' }, post: exPost },
-  '7': { pre: { N: 'Kannst du mir' }, post: { N: [' geben?'] } },
-  '8': { pre: { N: 'Könntest du mir' }, post: { N: [' geben?'] } },
-  '9': { pre: { N: 'Ich brauche' }, post: sPost },
-  '10': { pre: { N: 'Ich bräuchte' }, post: sPost },
+  '7': { pre: { N: 'Ich brauche' }, post: sPost },
+  '8': { pre: { N: 'Ich bräuchte' }, post: sPost },
+  '9': { pre: { N: 'Ich hätte gerne' }, post: sPost },
+  '10': { pre: { N: 'Ich benötige' }, post: deSPost },
+
+  // POLITE MODAL VERB CONSTRUCTIONS (11-25)
   '11': { pre: { N: 'Kann ich' }, post: { N: [' haben?'] } },
   '12': { pre: { N: 'Könnte ich' }, post: { N: [' haben?'] } },
-  '13': { pre: { N: 'Gibst du mir' }, post: { N: [' falls du eine hast?'] } },
-  '14': { pre: { N: 'Kann ich' }, post: { N: [' bekommen?'] } },
-  '15': { pre: { N: 'Kann ich' }, post: { N: [' bekommen falls du eine hast?'] } },
-  '16': { pre: { N: 'Lass mich' }, post: { N: [' haben!'] } },
-  '17': { pre: { N: 'Lass mich bitte' }, post: { N: [' haben!'] } },
-  '18': { pre: { N: 'Ich hätte gerne' }, post: sPost },
-  '19': { pre: { N: 'Ich brauche noch' }, post: { N: [', hast du eine?'] } },
-  '20': { pre: { N: 'Ich bräuchte noch' }, post: { N: [', hast du eine?'] } },
-  '21': { pre: { N: 'Ich weiß, du hast' }, post: { N: [', gib sie mir!'] } },
-  '22': { pre: { N: 'Ich könnte noch' }, post: { N: [' gebrauchen.'] } },
-  '23': { pre: { N: '' }, post: { N: [' könnte ich gut gebrauchen.'] } },
-  '24': { pre: { N: 'Hast du mir vielleicht' }, post: qPost },
-  '25': { pre: { N: 'Würdest du mir' }, post: { N: [' geben?'] } },
-  '26': { pre: { N: 'Lässt du mich bitte' }, post: { N: [' haben?'] } },
-  '27': { pre: { N: 'Für ein Paar würde ich noch' }, post: { N: [' brauchen.'] } },
+  '13': { pre: { N: 'Kann ich' }, post: { N: [' bekommen?'] } },
+  '14': { pre: { N: 'Kann ich' }, post: { N: [' bekommen falls du eine hast?'] } },
+  '15': { pre: { N: 'Kannst du mir' }, post: { N: [' geben?'] } },
+  '16': { pre: { N: 'Könntest du mir' }, post: { N: [' geben?'] } },
+  '17': { pre: { N: 'Würdest du mir' }, post: { N: [' geben?'] } },
+  '18': { pre: { N: 'Darf ich haben' }, post: deQPost },
+  '19': { pre: { N: 'Dürfte ich haben' }, post: deQPost },
+  '20': { pre: { N: 'Könnte ich bekommen' }, post: deQPost },
+  '21': { pre: { N: 'Können Sie mir geben' }, post: deQPost },
+  '22': { pre: { N: 'Könnten Sie mir geben' }, post: deQPost },
+  '23': { pre: { N: 'Magst du mir geben' }, post: deQPost },
+  '24': { pre: { N: 'Mögen Sie mir geben' }, post: deQPost },
+  '25': { pre: { N: 'Wäre es möglich, dass ich bekomme' }, post: deQPost },
+
+  // CONDITIONAL REQUESTS WITH CONTEXT (26-40)
+  '26': { pre: { N: 'Gibst du mir' }, post: { N: [' falls du eine hast?'] } },
+  '27': { pre: { N: 'Lässt du mich bitte' }, post: { N: [' haben?'] } },
+  '28': { pre: { N: 'Lass mich' }, post: { N: [' haben!'] } },
+  '29': { pre: { N: 'Lass mich bitte' }, post: { N: [' haben!'] } },
+  '30': { pre: { N: 'Ich brauche noch' }, post: { N: [', hast du eine?'] } },
+  '31': { pre: { N: 'Ich bräuchte noch' }, post: { N: [', hast du eine?'] } },
+  '32': { pre: { N: 'Ich könnte noch' }, post: { N: [' gebrauchen.'] } },
+  '33': { pre: { N: '' }, post: { N: [' könnte ich gut gebrauchen.'] } },
+  '34': { pre: { N: 'Für ein Paar würde ich noch' }, post: { N: [' brauchen.'] } },
+  '35': { pre: { N: 'Hast du mir vielleicht' }, post: qPost },
+  '36': { pre: { N: 'Hast du vielleicht' }, post: deQPost },
+  '37': { pre: { N: 'Haben Sie vielleicht' }, post: deQPost },
+  '38': { pre: { N: 'Hast du zufällig' }, post: deQPost },
+  '39': { pre: { N: 'Haben Sie zufällig' }, post: deQPost },
+  '40': { pre: { N: 'Ich weiß, du hast' }, post: { N: [', gib sie mir!'] } },
+
+  // SUBJUNCTIVE II AND FORMAL CONSTRUCTIONS (41-55)
+  '41': { pre: { N: 'Hätten Sie' }, post: deQPost },
+  '42': { pre: { N: 'Hättest du' }, post: deQPost },
+  '43': { pre: { N: 'Hätten Sie vielleicht' }, post: deQPost },
+  '44': { pre: { N: 'Hättest du vielleicht' }, post: deQPost },
+  '45': { pre: { N: 'Hätten Sie zufällig' }, post: deQPost },
+  '46': { pre: { N: 'Hättest du zufällig' }, post: deQPost },
+  '47': { pre: { N: 'Wäre es möglich, dass Sie haben' }, post: deQPost },
+  '48': { pre: { N: 'Wäre es möglich, dass du hast' }, post: deQPost },
+  '49': { pre: { N: 'Könnten Sie eventuell haben' }, post: deQPost },
+  '50': { pre: { N: 'Könntest du eventuell haben' }, post: deQPost },
+  '51': { pre: { N: 'Ich wäre Ihnen dankbar, wenn Sie hätten' }, post: deSPost },
+  '52': { pre: { N: 'Ich wäre dir dankbar, wenn du hättest' }, post: deSPost },
+  '53': { pre: { N: 'Falls Sie haben sollten' }, post: { N: [', könnte ich es bekommen?'] } },
+  '54': { pre: { N: 'Falls du haben solltest' }, post: { N: [', könnte ich es bekommen?'] } },
+  '55': { pre: { N: 'Sollten Sie haben' }, post: { N: [', wäre das großartig.'] } },
+
+  // COMPLEX HYPOTHETICAL CONSTRUCTIONS (56-70)
+  '56': { pre: { N: 'Wenn Sie hätten' }, post: { N: [', würde ich mich freuen.'] } },
+  '57': { pre: { N: 'Wenn du hättest' }, post: { N: [', würde ich mich freuen.'] } },
+  '58': { pre: { N: 'Für den Fall, dass Sie haben' }, post: { N: [', könnte ich es haben?'] } },
+  '59': { pre: { N: 'Für den Fall, dass du hast' }, post: { N: [', könnte ich es haben?'] } },
+  '60': { pre: { N: 'Angenommen, Sie haben' }, post: { N: [', dürfte ich es bekommen?'] } },
+  '61': { pre: { N: 'Angenommen, du hast' }, post: { N: [', dürfte ich es bekommen?'] } },
+  '62': { pre: { N: 'Es wäre schön, wenn Sie hätten' }, post: deSPost },
+  '63': { pre: { N: 'Es wäre schön, wenn du hättest' }, post: deSPost },
+  '64': { pre: { N: 'Ich hoffe, Sie haben' }, post: deSPost },
+  '65': { pre: { N: 'Ich hoffe, du hast' }, post: deSPost },
+  '66': { pre: { N: 'Ich vermute, Sie haben' }, post: deSPost },
+  '67': { pre: { N: 'Ich vermute, du hast' }, post: deSPost },
+  '68': { pre: { N: 'Bestimmt haben Sie' }, post: deSPost },
+  '69': { pre: { N: 'Bestimmt hast du' }, post: deSPost },
+  '70': { pre: { N: 'Wahrscheinlich haben Sie' }, post: deSPost },
+
+  // FORMAL AND ELABORATE REQUESTS (71-85)
+  '71': { pre: { N: 'Dürfte ich Sie bitten um' }, post: deQPost },
+  '72': { pre: { N: 'Dürfte ich dich bitten um' }, post: deQPost },
+  '73': { pre: { N: 'Wäre es Ihnen möglich, mir zu geben' }, post: deQPost },
+  '74': { pre: { N: 'Wäre es dir möglich, mir zu geben' }, post: deQPost },
+  '75': { pre: { N: 'Könnten Sie so freundlich sein und mir geben' }, post: deQPost },
+  '76': { pre: { N: 'Könntest du so freundlich sein und mir geben' }, post: deQPost },
+  '77': { pre: { N: 'Es würde mich sehr freuen, wenn Sie hätten' }, post: deSPost },
+  '78': { pre: { N: 'Es würde mich sehr freuen, wenn du hättest' }, post: deSPost },
+  '79': { pre: { N: 'Ich wäre Ihnen sehr verbunden, wenn Sie mir geben könnten' }, post: deSPost },
+  '80': { pre: { N: 'Ich wäre dir sehr verbunden, wenn du mir geben könntest' }, post: deSPost },
+  '81': { pre: { N: 'Würde es Ihnen etwas ausmachen, mir zu geben' }, post: deQPost },
+  '82': { pre: { N: 'Würde es dir etwas ausmachen, mir zu geben' }, post: deQPost },
+  '83': { pre: { N: 'Ich hoffe, es ist nicht zu viel verlangt, aber hätten Sie' }, post: deQPost },
+  '84': { pre: { N: 'Ich hoffe, es ist nicht zu viel verlangt, aber hättest du' }, post: deQPost },
+  '85': { pre: { N: 'Entschuldigen Sie, aber hätten Sie' }, post: deQPost },
+
+  // NUANCED AND IDIOMATIC EXPRESSIONS (86-100)
+  '86': { pre: { N: 'Entschuldige, aber hättest du' }, post: deQPost },
+  '87': { pre: { N: 'Ich nehme an, Sie haben' }, post: deQPost },
+  '88': { pre: { N: 'Ich nehme an, du hast' }, post: deQPost },
+  '89': { pre: { N: 'Rein zufällig haben Sie nicht' }, post: deQPost },
+  '90': { pre: { N: 'Rein zufällig hast du nicht' }, post: deQPost },
+  '91': { pre: { N: 'Sie haben doch sicher' }, post: { N: [', oder?'] } },
+  '92': { pre: { N: 'Du hast doch sicher' }, post: { N: [', oder?'] } },
+  '93': { pre: { N: 'Sie haben nicht etwa' }, post: deQPost },
+  '94': { pre: { N: 'Du hast nicht etwa' }, post: deQPost },
+  '95': { pre: { N: 'Ich denke, Sie haben' }, post: deSPost },
+  '96': { pre: { N: 'Ich denke, du hast' }, post: deSPost },
+  '97': { pre: { N: 'Meinen Sie nicht auch, dass Sie haben' }, post: deQPost },
+  '98': { pre: { N: 'Meinst du nicht auch, dass du hast' }, post: deQPost },
+  '99': { pre: { N: 'Um ein Paar zu machen, bräuchte ich' }, post: deSPost },
+  '100': { pre: { N: 'Zur Vervollständigung meines Paares hätte ich gern' }, post: deSPost },
 };
 
 const canHavePost = { N: [', du kannst sie haben.'] } as const;
@@ -341,6 +430,48 @@ export const germanRes: IResponses = {
     '296': { addItem: false, pre: { N: 'Natürlich, mache ich' }, post: sPost },
     '297': { addItem: false, pre: { N: 'Da, mache ich' }, post: sPost },
     '298': { addItem: false, pre: { N: 'Nimm, mache ich' }, post: sPost },
+    '299': { addItem: false, pre: { N: 'Leider kann ich dir nicht weiterhelfen' }, post: sPost },
+    '300': { addItem: false, pre: { N: 'Nein, leider kann ich dir nicht weiterhelfen' }, post: sPost },
+    '301': { addItem: false, pre: { N: 'Nee, leider kann ich dir nicht weiterhelfen' }, post: sPost },
+    '302': { addItem: false, pre: { N: 'Nö, leider kann ich dir nicht weiterhelfen' }, post: sPost },
+    '303': { addItem: false, pre: { N: 'Tut mir leid, leider kann ich dir nicht weiterhelfen' }, post: sPost },
+    '304': { addItem: false, pre: { N: 'Leider nicht, leider kann ich dir nicht weiterhelfen' }, post: sPost },
+    '305': { addItem: false, pre: { N: 'Leider kann ich dir nicht helfen' }, post: sPost },
+    '306': { addItem: false, pre: { N: 'Nein, leider kann ich dir nicht helfen' }, post: sPost },
+    '307': { addItem: false, pre: { N: 'Nee, leider kann ich dir nicht helfen' }, post: sPost },
+    '308': { addItem: false, pre: { N: 'Nö, leider kann ich dir nicht helfen' }, post: sPost },
+    '309': { addItem: false, pre: { N: 'Tut mir leid, leider kann ich dir nicht helfen' }, post: sPost },
+    '310': { addItem: false, pre: { N: 'Leider nicht, leider kann ich dir nicht helfen' }, post: sPost },
+    '311': { addItem: false, pre: { N: 'Du kannst keine haben' }, post: sPost },
+    '312': { addItem: false, pre: { N: 'Nein, du kannst keine haben' }, post: sPost },
+    '313': { addItem: false, pre: { N: 'Nee, du kannst keine haben' }, post: sPost },
+    '314': { addItem: false, pre: { N: 'Nö, du kannst keine haben' }, post: sPost },
+    '315': { addItem: false, pre: { N: 'Tut mir leid, du kannst keine haben' }, post: sPost },
+    '316': { addItem: false, pre: { N: 'Leider nicht, du kannst keine haben' }, post: sPost },
+    '317': { addItem: false, pre: { N: 'Du musst ziehen' }, post: sPost },
+    '318': { addItem: false, pre: { N: 'Nein, du musst ziehen' }, post: sPost },
+    '319': { addItem: false, pre: { N: 'Nee, du musst ziehen' }, post: sPost },
+    '320': { addItem: false, pre: { N: 'Nö, du musst ziehen' }, post: sPost },
+    '321': { addItem: false, pre: { N: 'Tut mir leid, du musst ziehen' }, post: sPost },
+    '322': { addItem: false, pre: { N: 'Leider nicht, du musst ziehen' }, post: sPost },
+    '323': { addItem: false, pre: { N: 'Du musst eine Karte ziehen' }, post: sPost },
+    '324': { addItem: false, pre: { N: 'Nein, du musst eine Karte ziehen' }, post: sPost },
+    '325': { addItem: false, pre: { N: 'Nee, du musst eine Karte ziehen' }, post: sPost },
+    '326': { addItem: false, pre: { N: 'Nö, du musst eine Karte ziehen' }, post: sPost },
+    '327': { addItem: false, pre: { N: 'Tut mir leid, du musst eine Karte ziehen' }, post: sPost },
+    '328': { addItem: false, pre: { N: 'Leider nicht, du musst eine Karte ziehen' }, post: sPost },
+    '329': { addItem: false, pre: { N: 'Du musst eine ziehen' }, post: sPost },
+    '330': { addItem: false, pre: { N: 'Nein, du musst eine ziehen' }, post: sPost },
+    '331': { addItem: false, pre: { N: 'Nee, du musst eine ziehen' }, post: sPost },
+    '332': { addItem: false, pre: { N: 'Nö, du musst eine ziehen' }, post: sPost },
+    '333': { addItem: false, pre: { N: 'Tut mir leid, du musst eine ziehen' }, post: sPost },
+    '334': { addItem: false, pre: { N: 'Leider nicht, du musst eine ziehen' }, post: sPost },
+    '335': { addItem: false, pre: { N: 'Das ist nicht möglich' }, post: sPost },
+    '336': { addItem: false, pre: { N: 'Nein, das ist nicht möglich' }, post: sPost },
+    '337': { addItem: false, pre: { N: 'Nee, das ist nicht möglich' }, post: sPost },
+    '338': { addItem: false, pre: { N: 'Nö, das ist nicht möglich' }, post: sPost },
+    '339': { addItem: false, pre: { N: 'Tut mir leid, das ist nicht möglich' }, post: sPost },
+    '340': { addItem: false, pre: { N: 'Leider nicht, das ist nicht möglich' }, post: sPost },
   },
   n: {
     '1': { addItem: false, pre: { N: 'Nein' }, post: sPost },
@@ -484,35 +615,594 @@ export const germanRes: IResponses = {
 
 /** This a map of Request keys to all their valid Response keys */
 export const germanGFReqResMap: GFReqResMap = {
-  '1': { y: [], n: [] },
-  '2': { y: [], n: [] },
-  '3': { y: [], n: [] },
-  '4': { y: [], n: [] },
-  '5': { y: [], n: [] },
-  '6': { y: [], n: [] },
-  '7': { y: [], n: [] },
-  '8': { y: [], n: [] },
-  '9': { y: [], n: [] },
-  '10': { y: [], n: [] },
-  '11': { y: [], n: [] },
-  '12': { y: [], n: [] },
-  '13': { y: [], n: [] },
-  '14': { y: [], n: [] },
-  '15': { y: [], n: [] },
-  '16': { y: [], n: [] },
-  '17': { y: [], n: [] },
-  '18': { y: [], n: [] },
-  '19': { y: [], n: [] },
-  '20': { y: [], n: [] },
+  // VOCABULARY INTRODUCTION LEVEL (1) - Empty request for vocabulary learning
+  '1': {
+    y: ['1', '2', '3', '4', '5', '6', '7', '8', '12', '13', '14'],
+    n: ['1', '2', '3', '4', '8', '9', '10', '11'],
+  },
+
+  // BASIC DIRECT REQUESTS (2-10)
+  // "Ich will" - I want (direct)
+  '2': {
+    y: ['24', '25', '26', '27', '28', '29', '30', '31', '32', '51', '52', '53', '54', '55', '56'],
+    n: ['13', '14', '15', '16', '18', '19', '20', '21', '22', '23', '24', '25'],
+  },
+  // "Hast du" - Do you have (casual)
+  '3': {
+    y: ['15', '16', '17', '18', '19', '20', '21', '22', '23', '33', '34', '35', '36', '37', '38'],
+    n: ['13', '14', '15', '16', '18', '19', '40', '41', '42', '43', '44', '45'],
+  },
+
+  // "Ich möchte" - I would like (polite)
+  '4': {
+    y: ['42', '43', '44', '45', '46', '47', '48', '49', '50', '60', '61', '62', '63', '64', '65'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+
+  // "Gibst du mir" - Will you give me (casual question)
+  '5': {
+    y: ['69', '70', '71', '72', '73', '74', '75', '76', '77', '78', '79', '80', '81', '82', '83'],
+    n: ['60', '61', '62', '63', '64', '65', '66', '68', '69', '70', '71', '72'],
+  },
+  // "Gib mir" - Give me (imperative)
+  '6': {
+    y: ['1', '6', '12', '13', '14', '254', '255', '256', '257', '258', '259', '260', '261'],
+    n: ['85', '86', '88', '89', '90', '91', '92', '93', '94', '95', '96'],
+  },
+
+  // "Ich brauche" - I need
+  '7': {
+    y: ['24', '25', '26', '27', '28', '29', '30', '31', '32', '78', '79', '80', '81', '82', '83'],
+    n: ['13', '14', '15', '16', '18', '19', '53', '54', '55', '56', '58', '59'],
+  },
+
+  // "Ich bräuchte" - I would need (conditional)
+  '8': {
+    y: ['42', '43', '44', '45', '46', '47', '48', '49', '50', '272', '273', '274', '275', '276', '277'],
+    n: ['20', '21', '22', '23', '24', '25', '66', '68', '69', '70', '71', '72'],
+  },
+  // "Ich hätte gerne" - I would like to have
+  '9': {
+    y: ['51', '52', '53', '54', '55', '56', '57', '58', '59', '272', '273', '274', '275', '276', '277'],
+    n: ['20', '21', '22', '23', '24', '25', '73', '74', '75', '76', '78'],
+  },
+
+  // "Ich benötige" - I require (formal)
+  '10': {
+    y: ['24', '25', '26', '27', '28', '29', '30', '31', '32', '78', '79', '80', '81', '82', '83'],
+    n: ['13', '14', '15', '16', '18', '19', '53', '54', '55', '56', '58', '59'],
+  },
+
+  // POLITE MODAL VERB CONSTRUCTIONS (11-25)
+  // "Kann ich haben?" - Can I have?
+  '11': {
+    y: ['87', '88', '89', '90', '91', '92', '93', '94', '95', '132', '133', '134', '135', '136', '137'],
+    n: ['85', '86', '88', '89', '90', '91', '119', '120', '121', '122', '123', '124'],
+  },
+  '12': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '13': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '14': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '15': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '16': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '17': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '18': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '19': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '20': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '21': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '22': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '23': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '24': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '25': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '26': {
+    y: ['15', '16', '17', '18', '19', '20', '21', '22', '23', '69', '70', '71', '72', '73', '74'],
+    n: ['13', '14', '15', '16', '18', '19', '60', '61', '62', '63', '64', '65'],
+  },
+  '27': {
+    y: ['132', '133', '134', '135', '136', '137', '138', '139', '140', '175', '176', '177', '178', '179', '180'],
+    n: ['112', '113', '114', '115', '116', '118', '119', '120', '121', '122', '123', '124'],
+  },
+  '28': {
+    y: ['132', '133', '134', '135', '136', '137', '138', '139', '140', '175', '176', '177', '178', '179', '180'],
+    n: ['112', '113', '114', '115', '116', '118', '119', '120', '121', '122', '123', '124'],
+  },
+  '29': {
+    y: ['132', '133', '134', '135', '136', '137', '138', '139', '140', '175', '176', '177', '178', '179', '180'],
+    n: ['112', '113', '114', '115', '116', '118', '119', '120', '121', '122', '123', '124'],
+  },
+  '30': {
+    y: ['132', '133', '134', '135', '136', '137', '138', '139', '140', '175', '176', '177', '178', '179', '180'],
+    n: ['112', '113', '114', '115', '116', '118', '119', '120', '121', '122', '123', '124'],
+  },
+  '31': {
+    y: ['132', '133', '134', '135', '136', '137', '138', '139', '140', '175', '176', '177', '178', '179', '180'],
+    n: ['112', '113', '114', '115', '116', '118', '119', '120', '121', '122', '123', '124'],
+  },
+  '32': {
+    y: ['132', '133', '134', '135', '136', '137', '138', '139', '140', '175', '176', '177', '178', '179', '180'],
+    n: ['112', '113', '114', '115', '116', '118', '119', '120', '121', '122', '123', '124'],
+  },
+  '33': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '34': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '35': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '36': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '37': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '38': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '39': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '40': {
+    y: ['132', '133', '134', '135', '136', '137', '138', '139', '140', '175', '176', '177', '178', '179', '180'],
+    n: ['112', '113', '114', '115', '116', '118', '119', '120', '121', '122', '123', '124'],
+  },
+  '41': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '42': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '43': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '44': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '45': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '46': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '47': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '48': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '49': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '50': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '46', '48', '49', '50', '51', '52'],
+  },
+  '51': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '281', '282', '283', '284', '285', '286'],
+    n: ['99', '100', '101', '102', '103', '104', '105', '106', '108', '109', '110', '111'],
+  },
+  '52': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '281', '282', '283', '284', '285', '286'],
+    n: ['99', '100', '101', '102', '103', '104', '105', '106', '108', '109', '110', '111'],
+  },
+  '53': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '54': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '55': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '56': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '57': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '58': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '59': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '60': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '61': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '62': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '63': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '64': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '65': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '66': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '67': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '68': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '69': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '70': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '71': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '72': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '73': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '74': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '75': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '76': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '77': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '78': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '79': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '80': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '81': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '82': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '83': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '84': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '85': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '86': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '87': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '88': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '89': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '90': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '91': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '92': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '93': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '94': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '95': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '96': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '97': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '98': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '99': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
+  '100': {
+    y: ['272', '273', '274', '275', '276', '277', '278', '279', '280', '42', '43', '44', '45', '46', '47'],
+    n: ['20', '21', '22', '23', '24', '25', '53', '54', '55', '56', '58', '59'],
+  },
 };
 
 /**
- * Every 5th level is a challenge level, and should be empty (as well as the Sandbox level)
+ * German Go Fish Levels - Scaffolding progression from basic to advanced
+ * Every 5th level is a challenge level and should be empty
+ * 2-3 responses per request type for optimal learning
  */
 export const germanGFLevels: GFLevels = {
-  '1': { '1': { y: [''], n: [''] } },
-  '2': { '2': { y: ['', ''], n: [''] } },
-  '3': { '': { y: [''], n: [''] } },
-  '4': { '': { y: [''], n: [''] } },
+  // FOUNDATION LEVELS (1-4): Vocabulary and basic present tense
+
+  // Level 1: Pure vocabulary introduction - empty request
+  '1': {
+    '1': { y: ['1', '2', '3'], n: ['1', '2'] },
+  },
+
+  // Level 2: Basic direct statement - "Ich will" (I want)
+  '2': {
+    '2': { y: ['24', '25', '26'], n: ['13', '14'] },
+  },
+
+  // Level 3: Simple present tense question - "Hast du" (Do you have)
+  '3': {
+    '3': { y: ['15', '16', '17'], n: ['13', '14', '15'] },
+  },
+
+  // Level 4: Polite request introduction - "Ich möchte" (I would like)
+  '4': {
+    '4': { y: ['42', '43', '44'], n: ['20', '21', '22'] },
+  },
+
+  // Level 5: Challenge level - empty
   '5': {},
+
+  // MODAL VERB INTRODUCTION (6-9): Building on vocabulary with modal constructions
+
+  // Level 6: First modal verb - "Kann ich haben?" (Can I have?)
+  '6': {
+    '11': { y: ['87', '88', '89'], n: ['85', '86', '88'] },
+  },
+
+  // Level 7: Conditional politeness - "Könnte ich haben?" (Could I have?)
+  '7': {
+    '12': { y: ['96', '97', '98'], n: ['85', '86', '88'] },
+  },
+
+  // Level 8: Imperative form - "Gib mir" (Give me) + recycling modal
+  '8': {
+    '6': { y: ['1', '6', '12'], n: ['85', '86'] },
+    '11': { y: ['87', '88'], n: ['85', '86'] },
+  },
+
+  // Level 9: Need expressions - "Ich brauche" (I need) + recycling
+  '9': {
+    '7': { y: ['24', '25', '26'], n: ['13', '14', '15'] },
+    '3': { y: ['15', '16'], n: ['13', '14'] },
+  },
+
+  // Level 10: Challenge level - empty
+  '10': {},
+
+  // POLITE CONSTRUCTIONS (11-14): Advanced politeness and conditionals
+
+  // Level 11: Conditional need - "Ich bräuchte" (I would need)
+  '11': {
+    '8': { y: ['42', '43', '44'], n: ['20', '21', '22'] },
+  },
+
+  // Level 12: Polite preference - "Ich hätte gerne" (I would like to have)
+  '12': {
+    '9': { y: ['51', '52', '53'], n: ['20', '21', '22'] },
+  },
+
+  // Level 13: Question with giving - "Gibst du mir" (Will you give me) + recycling
+  '13': {
+    '5': { y: ['69', '70', '71'], n: ['60', '61', '62'] },
+    '8': { y: ['42', '43'], n: ['20', '21'] },
+  },
+
+  // Level 14: Permission request - "Darf ich haben?" (May I have?) + recycling
+  '14': {
+    '18': { y: ['87', '88', '89'], n: ['85', '86', '88'] },
+    '9': { y: ['51', '52'], n: ['20', '21'] },
+  },
+
+  // Level 15: Challenge level - empty
+  '15': {},
+
+  // FORMALITY PATTERNS (16-19): Du/Sie distinctions and complex politeness
+
+  // Level 16: Formal modal - "Können Sie mir geben?" (Can you give me - formal)
+  '16': {
+    '21': { y: ['69', '70', '71'], n: ['60', '61', '62'] },
+  },
+
+  // Level 17: Formal conditional - "Könnten Sie mir geben?" (Could you give me - formal)
+  '17': {
+    '22': { y: ['78', '79', '80'], n: ['66', '68', '69'] },
+  },
+
+  // Level 18: Contextual requests - "Kann ich bekommen falls du eine hast?" + recycling
+  '18': {
+    '14': { y: ['15', '16', '17'], n: ['13', '14', '15'] },
+    '21': { y: ['69', '70'], n: ['60', '61'] },
+  },
+
+  // Level 19: Advanced politeness - "Dürfte ich haben?" (Might I have?) + recycling
+  '19': {
+    '19': { y: ['96', '97', '98'], n: ['85', '86', '88'] },
+    '17': { y: ['236', '237'], n: ['73', '74'] },
+  },
+
+  // Level 20: Challenge level - empty
+  '20': {},
+
+  // SUBJUNCTIVE AND HYPOTHETICAL (21-24): Advanced German constructions
+
+  // Level 21: Subjunctive II - "Hätten Sie" (Would you have - formal)
+  '21': {
+    '41': { y: ['272', '273', '274'], n: ['20', '21', '22'] },
+  },
+
+  // Level 22: Informal subjunctive - "Hättest du" (Would you have - informal)
+  '22': {
+    '42': { y: ['272', '273', '274'], n: ['20', '21', '22'] },
+  },
+
+  // Level 23: Conditional with context - "Falls Sie haben sollten" + recycling
+  '23': {
+    '53': { y: ['15', '16', '17'], n: ['13', '14', '15'] },
+    '41': { y: ['272', '273'], n: ['20', '21'] },
+  },
+
+  // Level 24: Gratitude conditional - "Ich wäre Ihnen dankbar" + recycling
+  '24': {
+    '51': { y: ['272', '273', '274'], n: ['99', '100', '101'] },
+    '42': { y: ['272', '273'], n: ['20', '21'] },
+  },
+
+  // Level 25: Challenge level - empty
+  '25': {},
+
+  // MASTER LEVEL (26-29): Idiomatic and sophisticated expressions
+
+  // Level 26: Contextual giving - "Gibst du mir falls du eine hast?" + advanced recycling
+  '26': {
+    '26': { y: ['15', '16', '17'], n: ['13', '14', '15'] },
+    '51': { y: ['272', '273'], n: ['99', '100'] },
+  },
+
+  // Level 27: Permission with politeness - "Lässt du mich bitte haben?" + recycling
+  '27': {
+    '27': { y: ['132', '133', '134'], n: ['112', '113', '114'] },
+    '53': { y: ['15', '16'], n: ['13', '14'] },
+  },
+
+  // Level 28: Advanced need expressions - "Ich könnte noch gebrauchen" + recycling
+  '28': {
+    '32': { y: ['24', '25', '26'], n: ['13', '14', '15'] },
+    '27': { y: ['132', '133'], n: ['112', '113'] },
+  },
+
+  // Level 29: Master level - Complex formal request + multiple recycling
+  '29': {
+    '71': { y: ['96', '97', '98'], n: ['145', '146', '148'] },
+    '32': { y: ['24', '25'], n: ['13', '14'] },
+    '51': { y: ['272', '273'], n: ['99', '100'] },
+  },
+
+  // Level 30: Challenge level - empty
+  '30': {},
 };

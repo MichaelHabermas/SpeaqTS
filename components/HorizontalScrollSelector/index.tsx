@@ -55,7 +55,7 @@ export const HorizontalScrollSelector = (props: IHorizontalSelectorProps): React
         snapToInterval={ITEM_WIDTH}
         scrollEventThrottle={100}
         initialScrollIndex={initialItem ? scrollOptions.indexOf(initialItem) : 0}
-        onScrollToIndexFailed={(info): void => {
+        onScrollToIndexFailed={(_info): void => {
           // console.warn('ScrollToIndexFailed: ', info);
         }}
       />

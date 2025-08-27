@@ -1,6 +1,6 @@
 import { ReactElement } from 'react';
 import { Image, ImageStyle, StyleSheet, View, ViewStyle } from 'react-native';
-import { baseShadow, border, StyleSheetTypes } from '@/styles/styles';
+import { baseShadow, StyleSheetTypes } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 import { assets } from '@/assets';
 
