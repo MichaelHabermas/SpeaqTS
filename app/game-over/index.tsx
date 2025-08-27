@@ -3,7 +3,7 @@ import { ScreenName } from '@/ts/enums/ScreenName';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { GameOverNavButtons } from 'components/gameOver/GameOverNavButtons';
-import { Screen } from '@/components/Screen';
+import { INavButtonProps, Screen } from '@/components/Screen';
 import { TriStarContainer } from '@/components/TriStarContainer';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { Stars } from '@/ts/interfaces/IGameLevel';
@@ -28,9 +28,10 @@ const GameOverScreen = (): ReactElement => {
   const currDeckText: string = `${t('deck')}: ${translatedDeckName}`;
   const nextLevelText: string = `${t('next_level')}: ${nextLevel}`;
   const currentGameStars: Stars = getCurrentLevelStars();
+  const navButtonProps: INavButtonProps = {};
 
   return (
-    <Screen darkScreen navButtonProps={{}}>
+    <Screen darkScreen navButtonProps={navButtonProps}>
       <View style={s.c}>
         <GameOverBanner currLevelText={currLevelText} />
         <View style={s.c_stars}>

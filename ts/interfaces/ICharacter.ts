@@ -1,10 +1,9 @@
 import { ImageSourcePropType } from 'react-native';
-import { LanguageLearningOptionsType } from '@/utils/constants';
 import { PollyVoice } from '@/utils/polly/PollyVoice';
 import { Gender } from '../enums/Gender';
-import { LanguageMap } from '../types';
+import { LanguageLearningType, LanguageMap } from '../types';
 
-export type CharacterVoice = Record<LanguageLearningOptionsType, PollyVoice>;
+export type CharacterVoice = Record<LanguageLearningType, PollyVoice>;
 
 export interface IGameCharacter {
   readonly id: string;

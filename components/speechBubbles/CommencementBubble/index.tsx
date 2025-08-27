@@ -5,7 +5,7 @@ import { ICommencementChar } from '@/ts/interfaces/ICommencementChars';
 interface ICommencementBubbleProps {
   bubbleChar: ICommencementChar;
   isReversed?: boolean;
-  opt?: () => void;
+  opt?: undefined | (() => void);
 }
 
 export const CommencementBubble = ({ bubbleChar, opt, isReversed = false }: ICommencementBubbleProps): ReactElement => (

@@ -1,9 +1,10 @@
+import { LanguageLearningOptionsType } from '../constants';
 import { PollyVoice } from './PollyVoice';
 import { pollyVoiceMap } from './pollyVoiceMap';
 import { Gender } from '@/ts/enums/Gender';
 import { Language } from '@/ts/enums/Language';
 
-export const getPollyVoice = (gender: Gender, language: Language): PollyVoice => {
+export const getPollyVoice = (gender: Gender, language: LanguageLearningOptionsType): PollyVoice => {
   if (language in pollyVoiceMap) {
     return pollyVoiceMap[language as keyof typeof pollyVoiceMap][gender];
   }

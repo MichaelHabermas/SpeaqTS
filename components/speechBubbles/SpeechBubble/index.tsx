@@ -16,7 +16,7 @@ interface ISpeechBubbleProps {
   speaker: IGameCharacter;
   isReversed?: boolean;
   isTappable?: boolean;
-  opt?: () => void;
+  opt?: undefined | (() => void);
 }
 
 export const SpeechBubble = (props: ISpeechBubbleProps): ReactElement => {

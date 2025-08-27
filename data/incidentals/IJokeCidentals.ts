@@ -1,6 +1,6 @@
 import { GenderTarget, IncidentalCategory } from './types';
 import { Gender } from '@/ts/enums/Gender';
-import { LanguageLearningOptionsType } from '@/utils/constants';
+import { LanguageLearningType } from '@/ts/types';
 import { TimeOfDay } from '@/utils/getTimeOfDay';
 
 export interface IJoke {
@@ -8,7 +8,7 @@ export interface IJoke {
   punchline: string;
 }
 
-export type Jokes = Record<LanguageLearningOptionsType, IJoke[]>;
+export type Jokes = Record<LanguageLearningType, IJoke[]>;
 export type GenericJoke<T extends string> = Record<T, Jokes>;
 export type TimeOfDayJokes = GenericJoke<TimeOfDay>;
 export type GenderedJokes = Record<GenderTarget, GenericJoke<Gender>>;

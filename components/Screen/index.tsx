@@ -7,10 +7,10 @@ import { assets } from '@/assets';
 import { flexCentered } from '@/styles/styles';
 
 export interface INavButtonProps {
-  navLeft?: () => void;
-  navLeftIcon?: ImageSourcePropType;
-  navRight?: () => void;
-  navRightIcon?: ImageSourcePropType;
+  navLeft?: undefined | (() => void);
+  navLeftIcon?: undefined | ImageSourcePropType;
+  navRight?: undefined | (() => void);
+  navRightIcon?: undefined | ImageSourcePropType;
 }
 
 interface IScreenProps {

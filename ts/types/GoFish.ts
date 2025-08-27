@@ -1,4 +1,4 @@
-import { LanguageLearningOptionsType } from '@/utils/constants';
+import { LanguageLearningType } from '@/ts/types';
 import { GenderType } from '../enums/GenderType';
 
 interface ISentencePartsGF {
@@ -47,7 +47,7 @@ export interface IGoFishLevelMap {
   req_res_map: GFReqResMap;
 }
 
-export type GoFishLanguageLevels = Record<LanguageLearningOptionsType, IGoFishLevelMap>;
+export type GoFishLanguageLevels = Record<LanguageLearningType, IGoFishLevelMap>;
 
 export type ResponseOptions = { y: string[]; n: string[] };
 export type RecResLevel = { [requestKey: string]: ResponseOptions };

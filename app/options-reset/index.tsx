@@ -1,7 +1,7 @@
 import { assets } from '@/assets';
 import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { OptionsButton } from 'components/buttons/OptionsButton';
-import { Screen } from '@/components/Screen';
+import { INavButtonProps, Screen } from '@/components/Screen';
 import { ScreenTitle } from '@/components/ScreenTitle';
 import { getResponsiveWidth, getTabletResize } from '@/utils/responsive';
 import { AppText } from 'components/AppText';
@@ -29,7 +29,7 @@ const OptionsResetScreen = (): ReactElement => {
   const { userLanguage } = userProfile;
 
   const fontSizeAdj = userLanguage === Language.English ? -2 : 0;
-  const scrollOptions: string[] = appLanguageOptions.map((lang: Language | string) => appLanguageNamesMap[lang]);
+  const scrollOptions: string[] = appLanguageOptions.map((lang: Language | typeof CHOOSE_OPTION_TRANSLATION_KEY) => appLanguageNamesMap[lang]);
   const initialItem: string | undefined = scrollOptions.find((scrollOption) => scrollOption === appLanguageNamesMap[userLanguage]);
 
   const handleReset = (): void => {
@@ -47,7 +47,7 @@ const OptionsResetScreen = (): ReactElement => {
     updateUserProfile({ userLanguage: newUserLang });
   }, 200);
 
-  const navButtonProps = {
+  const navButtonProps: INavButtonProps = {
     navLeft: (): void => handleNavigate(ScreenName.Start),
     navLeftIcon: assets.buttons.backIconDark,
   };
@@ -58,7 +58,7 @@ const OptionsResetScreen = (): ReactElement => {
       <ScreenTitle title={t('options.options')} fontSizeAdj={fontSizeAdj} />
 
       <View style={s.screen_container}>
-        <HorizontalSelector labelKey={'user_language'} scrollOptions={scrollOptions} update={handleUpdate} initialItem={initialItem} />
+        <HorizontalSelector labelKey='user_language' scrollOptions={scrollOptions} update={handleUpdate} initialItem={initialItem} />
         <View style={s.reset}>
           <AppText style={s.message} fontSize={getTabletResize(font.XL, font.M)}>
             {t('options.reset_profile')}

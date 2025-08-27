@@ -36,7 +36,7 @@ const UserProfileScreen = (): ReactElement => {
 
   const fontSizeAdj = [Language.Italian, Language.French].includes(userProfile.userLanguage) ? -5 : 0;
   const isUserFemale: boolean = tempUserProfile.userGender === Gender.Female;
-  const scrollOptions: Array<LanguageLearningOptionsType | string> = LanguageLearningScrollOptions.map((lang: LanguageLearningOptionsType | string) =>
+  const scrollOptions: Array<LanguageLearningOptionsType | string> = LanguageLearningScrollOptions.map((lang: LanguageLearningOptionsType) =>
     lang !== CHOOSE_OPTION_TRANSLATION_KEY ? languageLearningNamesMap[lang] : t('choose'),
   );
 
@@ -61,7 +61,7 @@ const UserProfileScreen = (): ReactElement => {
   };
 
   const handleLanguageToLearnUpdate = (item: LanguageLearningOptionsType | string): void => {
-    const langKey: LanguageLearningOptionsType | typeof CHOOSE_OPTION_TRANSLATION_KEY | undefined = getKeyByValue(languageLearningNamesMap, item);
+    const langKey: LanguageLearningOptionsType | undefined = getKeyByValue(languageLearningNamesMap, item);
     const newLangToLearn: LanguageLearningOptionsType | null = !langKey || langKey === CHOOSE_OPTION_TRANSLATION_KEY ? null : langKey;
 
     setTempUserProfile((prev) => ({ ...prev, languageToLearn: newLangToLearn }));

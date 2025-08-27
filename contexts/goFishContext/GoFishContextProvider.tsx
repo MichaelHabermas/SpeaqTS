@@ -13,6 +13,7 @@ import { keysOf } from '@/ts/types/utils';
 import { cloneDeep, capitalize } from 'lodash';
 import { useGameContext } from '../gameContext/GameContextProvider';
 import { ICommencementChars } from '@/ts/interfaces/ICommencementChars';
+import { CHOOSE_OPTION_TRANSLATION_KEY } from '@/utils/constants';
 
 const OPPONENT_ORDER = [0, 1, 2, 3] as const;
 const FULL_HAND_LENGTH = 6;
@@ -55,7 +56,7 @@ const useProvideGoFish = (): IGoFishContext => {
   const [isClosersOpen, setIsClosersOpen] = useState<boolean>(false);
   const [isSpeechOpen, setIsSpeechOpen] = useState<boolean>(false);
 
-  if (!currentDeckName || !currentLevel || !languageToLearn) {
+  if (!currentDeckName || !currentLevel || !languageToLearn || languageToLearn === CHOOSE_OPTION_TRANSLATION_KEY) {
     throw new Error('Game improperly set up: Go Fish Context');
   }
 

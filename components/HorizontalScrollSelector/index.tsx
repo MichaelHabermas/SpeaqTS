@@ -14,8 +14,8 @@ export const ITEM_WIDTH = WINDOW_WIDTH * CONTAINER_WIDTH_AS_PERCENT;
 export interface IHorizontalSelectorProps {
   scrollOptions: string[];
   update: (item: string) => void;
-  initialItem?: string;
-  style?: StyleSheetTypes;
+  initialItem?: string | undefined;
+  style?: StyleSheetTypes | undefined;
 }
 
 export const HorizontalScrollSelector = (props: IHorizontalSelectorProps): ReactElement => {

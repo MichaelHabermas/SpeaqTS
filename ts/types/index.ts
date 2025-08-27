@@ -1,4 +1,4 @@
-import { LanguageLearningOptionsType } from '@/utils/constants';
+import { CHOOSE_OPTION_TRANSLATION_KEY, LanguageLearningOptionsType } from '@/utils/constants';
 import { Deck } from '../enums/Deck';
 import { Game } from '../enums/Game';
 import { ICard } from '../interfaces/ICard';
@@ -12,12 +12,14 @@ interface IGameCardData {
   gender: GenderType;
 }
 
-export type CardLanguageMap = Record<LanguageLearningOptionsType, IGameCardData>;
+export type LanguageLearningType = Exclude<LanguageLearningOptionsType, typeof CHOOSE_OPTION_TRANSLATION_KEY>;
 
-export type LanguageMap = Record<LanguageLearningOptionsType, string>;
+export type CardLanguageMap = Record<LanguageLearningType, IGameCardData>;
+
+export type LanguageMap = Record<LanguageLearningType, string>;
 
 export type Levels = Record<string, ISentenceParts[]>;
 
-export type LanguageLevels = Record<LanguageLearningOptionsType, { levels: Levels }>;
+export type LanguageLevels = Record<LanguageLearningType, { levels: Levels }>;
 
 export type GameLevels = Record<Game, LanguageLevels>;

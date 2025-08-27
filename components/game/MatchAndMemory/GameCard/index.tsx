@@ -1,5 +1,5 @@
 import { useGameContext } from '@/contexts/gameContext/GameContextProvider';
-import { ReactElement, useEffect, useLayoutEffect, useRef } from 'react';
+import { ReactElement, useLayoutEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet } from 'react-native';
 import { cardAspectRatio, fullSize, maxNavBtnSize } from '@/styles/styles';
 import { assets } from '@/assets';
@@ -26,16 +26,7 @@ export const GameCard = ({ card }: IGameCardProps): ReactElement => {
   };
   const frontStyle = { ...s.game_card, ...flipToFrontStyle, ...(isHidden && s.hidden_card) } as AnimatedStyle;
 
-  useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    let flipRotation = 0;
-    const listenerId = flipAnimation.addListener(({ value }) => (flipRotation = value));
-    return () => flipAnimation.removeListener(listenerId);
-  }, []);
-
-  useLayoutEffect(() => {
-    flipToBack(flipAnimation);
-  }, [currentDeck]);
+  useLayoutEffect(() => flipToBack(flipAnimation), [currentDeck]);
 
   const flipToBackStyle: AnimatedStyle = {
     transform: [

@@ -16,6 +16,7 @@ import { ReactElement, useRef } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
+import { CHOOSE_OPTION_TRANSLATION_KEY } from '@/utils/constants';
 import { optionsGap, platformBottom } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -31,7 +32,7 @@ const HelpScreen = (): ReactElement => {
   const { handlePlayAudio } = useAudioContext();
   const { languageToLearn } = userProfile;
 
-  if (!gameSettings.currentDeckName || !languageToLearn) {
+  if (!gameSettings.currentDeckName || !languageToLearn || languageToLearn === CHOOSE_OPTION_TRANSLATION_KEY) {
     console.warn('Game improperly set up: Help Screen');
     return <View></View>;
   }

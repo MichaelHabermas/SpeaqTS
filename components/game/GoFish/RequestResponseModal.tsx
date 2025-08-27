@@ -11,8 +11,8 @@ export const RequestResponseModal = (): ReactElement => {
 
   const [showSecondBubble, setShowSecondBubble] = useState<boolean>(false);
   const [canProgress, setCanProgress] = useState<boolean>(false);
-  // not used yet
-  const [userInputRequested, setUserInputRequested] = useState<boolean>(false);
+  // not used yet (for typing or maybe speaking)
+  // const [userInputRequested, setUserInputRequested] = useState<boolean>(false);
 
   if (!speechChars) {
     throw new Error('Speech chars are not defined: RequestResponseModal');
@@ -36,9 +36,10 @@ export const RequestResponseModal = (): ReactElement => {
       return;
     }
 
-    if (userInputRequested) {
-      // handle user input scenario
-    } else if (!showSecondBubble) {
+    // if (userInputRequested) {
+    // handle user input scenario
+    // } else
+    if (!showSecondBubble) {
       setShowSecondBubble(true);
     } else if (canProgress) {
       handleEndTurn();

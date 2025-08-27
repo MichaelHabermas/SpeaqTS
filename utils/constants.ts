@@ -9,7 +9,14 @@ export const { width, height } = Dimensions.get('window');
 export const WINDOW_WIDTH = width;
 export const WINDOW_HEIGHT = height;
 
-export type LanguageLearningOptionsType = Language.English | Language.Spanish | Language.French | Language.German | Language.Russian | Language.Italian;
+export type LanguageLearningOptionsType =
+  | Language.English
+  | Language.Spanish
+  | Language.French
+  | Language.German
+  | Language.Russian
+  | Language.Italian
+  | typeof CHOOSE_OPTION_TRANSLATION_KEY;
 
 export const languageLearningOptions: readonly LanguageLearningOptionsType[] = [
   Language.English,

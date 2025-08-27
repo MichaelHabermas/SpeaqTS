@@ -1,7 +1,7 @@
 import { decks } from '@/data/decks';
 import { Deck } from '@/ts/enums/Deck';
 import { IGameCard } from '@/ts/interfaces/ICard';
-import { LanguageLearningOptionsType } from '../constants';
+import { LanguageLearningType } from '@/ts/types';
 
 export const getRandomIdx = (length: number): number => Math.floor(Math.random() * length);
 
@@ -27,7 +27,7 @@ export const deckShuffle = (deck: IGameCard[]): IGameCard[] => {
   return shuffler(newDeck);
 };
 
-export const createGameDeck = (deckName: Deck, languageToLearn: LanguageLearningOptionsType): IGameCard[] => {
+export const createGameDeck = (deckName: Deck, languageToLearn: LanguageLearningType): IGameCard[] => {
   const deck: IGameCard[] = decks[deckName].map(({ id, image, languages }) => ({
     id,
     image,

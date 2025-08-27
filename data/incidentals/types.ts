@@ -1,5 +1,5 @@
 import { Gender } from '@/ts/enums/Gender';
-import { LanguageLearningOptionsType } from '@/utils/constants';
+import { LanguageLearningType } from '@/ts/types';
 import { TimeOfDay } from '@/utils/getTimeOfDay';
 
 export enum GenderTarget {
@@ -13,7 +13,7 @@ export enum IncidentalCategory {
   Gender = 'GENDER',
 }
 
-type IncidentalGroup = Record<LanguageLearningOptionsType, string[]>;
+type IncidentalGroup = Record<LanguageLearningType, string[]>;
 
 type GenericIncidentals<T extends string> = Record<T, IncidentalGroup>;
 

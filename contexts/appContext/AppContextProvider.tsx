@@ -13,7 +13,7 @@ import { Levels } from '@/ts/types';
 import { GFLevels } from '@/ts/types/GoFish';
 import { keysOf } from '@/ts/types/utils';
 import { useStorage } from '@/utils/appStorage/useStorage';
-import { LEVEL_MIN } from '@/utils/constants';
+import { CHOOSE_OPTION_TRANSLATION_KEY, LEVEL_MIN } from '@/utils/constants';
 import { initialLockedDecks } from '@/utils/createDeckOptions';
 import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { cloneDeep } from 'lodash';
@@ -65,7 +65,7 @@ const useProvideApp = (): IAppContext => {
   const setLevelOptions = (updatedLevels: GamesLevels): void => appDataDispatch({ type: SetLevelOptions, payload: updatedLevels });
 
   const setGameCharacters = (): void => {
-    if (!languageToLearn) {
+    if (!languageToLearn || languageToLearn === CHOOSE_OPTION_TRANSLATION_KEY) {
       return;
     }
     const newGameChars: IGameCharacter[] = [];
@@ -144,7 +144,7 @@ const useProvideApp = (): IAppContext => {
   };
 
   const createDefaultLevelOptions = (): GamesLevels => {
-    if (!languageToLearn) {
+    if (!languageToLearn || languageToLearn === CHOOSE_OPTION_TRANSLATION_KEY) {
       return defaultGameLevels;
     }
 

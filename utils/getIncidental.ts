@@ -1,4 +1,4 @@
-import { LanguageLearningOptionsType } from './constants';
+import { LanguageLearningType } from '@/ts/types';
 import { getRandomArrayElement } from './gameLogic';
 import { getTimeOfDay, TimeOfDay } from './getTimeOfDay';
 import { GenderedIncidentals, GenderTarget, GeneralIncidentals, IIncidentals, IncidentalCategory } from '@/data/incidentals/types';
@@ -7,7 +7,7 @@ import { keysOf } from '@/ts/types/utils';
 
 interface IGetIncidentalsProps {
   incidentals: IIncidentals;
-  languageToLearn: LanguageLearningOptionsType;
+  languageToLearn: LanguageLearningType;
   speakerGender: Gender;
   userGender: Gender;
   gameLevel: number;
@@ -15,7 +15,7 @@ interface IGetIncidentalsProps {
 
 const targets: GenderTarget[] = Object.values(GenderTarget);
 
-const getGenderedIncidentals = (incidentals: IIncidentals, language: LanguageLearningOptionsType, speakerGender: Gender, userGender: Gender): string[] => {
+const getGenderedIncidentals = (incidentals: IIncidentals, language: LanguageLearningType, speakerGender: Gender, userGender: Gender): string[] => {
   const genderedIncidentals: GenderedIncidentals = incidentals[IncidentalCategory.Gender];
   let incidentalList: string[] = [];
 
@@ -42,7 +42,7 @@ const getGenderedIncidentals = (incidentals: IIncidentals, language: LanguageLea
   return incidentalList;
 };
 
-const getGeneralIncidentals = (incidentals: IIncidentals, language: LanguageLearningOptionsType, gameLevel: number): string[] => {
+const getGeneralIncidentals = (incidentals: IIncidentals, language: LanguageLearningType, gameLevel: number): string[] => {
   const generalIncidentals: GeneralIncidentals = incidentals[IncidentalCategory.General];
   const levelGroups: string[] = keysOf(generalIncidentals);
   let incidentalList: string[] = [];
@@ -56,7 +56,7 @@ const getGeneralIncidentals = (incidentals: IIncidentals, language: LanguageLear
   return incidentalList;
 };
 
-const getTimeOfDayIncidentals = (incidentals: IIncidentals, language: LanguageLearningOptionsType): string[] => {
+const getTimeOfDayIncidentals = (incidentals: IIncidentals, language: LanguageLearningType): string[] => {
   const currTimeOfDay: TimeOfDay = getTimeOfDay();
   const timeOfDayIncidentals: GeneralIncidentals = incidentals[IncidentalCategory.TimeOfDay];
 

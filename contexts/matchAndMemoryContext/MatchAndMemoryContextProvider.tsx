@@ -6,7 +6,7 @@ import { getRandomArrayElement, getRandomIdx } from '@/utils/gameLogic';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { memory_levels } from '@/data/memory_levels';
 import { ISentenceParts } from '@/ts/interfaces/ISentenceParts';
-import { CHALLENGE_LEVEL_MULTIPLE, LEVEL_MIN } from '@/utils/constants';
+import { CHALLENGE_LEVEL_MULTIPLE, CHOOSE_OPTION_TRANSLATION_KEY, LEVEL_MIN } from '@/utils/constants';
 import { useGameContext } from '../gameContext/GameContextProvider';
 
 const MatchAndMemoryContext = createContext<IMatchAndMemoryContext>({} as IMatchAndMemoryContext);
@@ -20,7 +20,7 @@ const useProvideMatchAndMemory = (): IMatchAndMemoryContext => {
   const { currentDeckName, currentLevel } = gameSettings;
   const { languageToLearn } = userProfile;
 
-  if (!currentDeckName || !currentLevel || !languageToLearn) {
+  if (!currentDeckName || !currentLevel || !languageToLearn || languageToLearn === CHOOSE_OPTION_TRANSLATION_KEY) {
     throw new Error('Game improperly set up: Match and Memory Context');
   }
 

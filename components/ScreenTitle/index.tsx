@@ -12,7 +12,7 @@ const labelContainerWidth = usableScreenWidth - doubleNavBtnWidth - 15;
 
 interface IScreenTitle {
   title: string;
-  fontSizeAdj?: number;
+  fontSizeAdj?: number | undefined;
 }
 
 export const ScreenTitle = (props: IScreenTitle): ReactElement => {
