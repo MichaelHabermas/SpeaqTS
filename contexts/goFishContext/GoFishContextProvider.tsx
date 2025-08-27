@@ -92,7 +92,7 @@ const useProvideGoFish = (): IGoFishContext => {
   };
 
   const isGameOver = (): boolean => {
-    const numberOfCardsInPlay: number = Object.values(hands).reduce((acc, hand) => acc + hand.length ?? 0, 0);
+    const numberOfCardsInPlay: number = Object.values(hands).reduce((acc, hand) => acc + hand.length, 0);
     return numberOfCardsInPlay <= 0;
   };
 

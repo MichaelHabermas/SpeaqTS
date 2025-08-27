@@ -1,5 +1,5 @@
 import { testAudio } from '@/assets/audio/testAudio/testAudio';
-import { createContext, ReactElement, useContext, useEffect, useRef, useState, useMemo, useCallback } from 'react';
+import { createContext, ReactElement, useContext, useEffect, useRef, useState } from 'react';
 import { Audio, AVPlaybackStatus, AVPlaybackStatusSuccess } from 'expo-av';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IAudioContext } from './IAudioContext';

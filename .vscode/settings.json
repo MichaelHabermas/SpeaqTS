@@ -63,7 +63,7 @@
     ".git/objects",
     ".vscode",
     ".vscode-insiders",
-    "app/data/incidentals/*"
+    "data/**/*"
   ],
   "java.compile.nullAnalysis.mode": "automatic",
   "compile-hero.disable-compile-files-on-did-save-code": true,

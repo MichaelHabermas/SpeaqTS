@@ -1,4 +1,4 @@
-import { createContext, ReactElement, useContext, useEffect, useState } from 'react';
+import { createContext, ReactElement, ReactNode, useContext, useEffect, useState } from 'react';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IMatchAndMemoryContext } from './IMatchAndMemoryContext';
 import { IGameCharacter } from '@/ts/interfaces/ICharacter';
@@ -8,7 +8,6 @@ import { memory_levels } from '@/data/memory_levels';
 import { ISentenceParts } from '@/ts/interfaces/ISentenceParts';
 import { CHALLENGE_LEVEL_MULTIPLE, LEVEL_MIN } from '@/utils/constants';
 import { useGameContext } from '../gameContext/GameContextProvider';
-
 
 const MatchAndMemoryContext = createContext<IMatchAndMemoryContext>({} as IMatchAndMemoryContext);
 
@@ -108,7 +107,7 @@ const useProvideMatchAndMemory = (): IMatchAndMemoryContext => {
 
     for (let i = CHALLENGE_LEVEL_MULTIPLE; i > LEVEL_MIN; i--) {
       const levelToAddIdx: number = currentLevel - i;
-      const newRequests: ISentenceParts[] = memory_levels[levelToAddIdx] ?? [];
+      const newRequests: ISentenceParts[] = memory_levels[languageToLearn].levels[levelToAddIdx] ?? [];
       cumulativeRequests = [...cumulativeRequests, ...newRequests];
     }
 
