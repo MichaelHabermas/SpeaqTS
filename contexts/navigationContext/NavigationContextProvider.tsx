@@ -17,7 +17,12 @@ const useProvideNavigation = (): INavigationContext => {
 
   const handleNavigate = (newScreen: ScreenName): void => {
     setCurrentScreen(newScreen);
-    router.navigate(newScreen);
+
+    if (currentScreen === ScreenName.GameOver) {
+      router.dismissTo(newScreen);
+    } else {
+      router.navigate(newScreen);
+    }
   };
 
   return { currentScreen, handleNavigate };

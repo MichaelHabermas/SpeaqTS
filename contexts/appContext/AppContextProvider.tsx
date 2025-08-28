@@ -87,10 +87,12 @@ const useProvideApp = (): IAppContext => {
       // TODO: handle challenge level
       if (isSandBoxLevel) {
         // TODO: handle Sandbox level
-      } else if (currLvl === Number(lvl.level)) {
+      }
+      if (currLvl === Number(lvl.level)) {
         // same level
         return { ...lvl, stars };
-      } else if (currLvl + 1 === Number(lvl.level)) {
+      }
+      if (currLvl + 1 === Number(lvl.level)) {
         // level after
         return { ...lvl, unlocked: true };
       }

@@ -36,11 +36,7 @@ const useProvideMatchAndMemory = (): IMatchAndMemoryContext => {
   const request: ISentenceParts | undefined = requests[requestIdx];
 
   const handleCardTap = (cardText: string): void => {
-    /**
-     * Prevents over-selecting cards, or from rushing ahead of the audio.
-     * TODO: consider stopping the audio prematurely on tap, or preventing progress until audio is done
-     * if (streak <= 0 || isAudioClearedRef.current && !isAudioPlayingRef.current) {
-     */
+    /** Prevents over-selecting cards, or from rushing ahead of the audio. */
     if (streak <= 0) {
       return;
     }
