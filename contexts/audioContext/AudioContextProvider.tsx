@@ -1,6 +1,6 @@
 import { testAudio } from '@/assets/audio/testAudio/testAudio';
 import { createContext, ReactElement, useContext, useEffect, useRef, useState } from 'react';
-import { Audio, AVPlaybackStatus, AVPlaybackStatusSuccess } from 'expo-av';
+import { createAudioPlayer, AudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IAudioContext } from './IAudioContext';
 import { IAudioFetch, IAudioFetchBody, IAudioRequest } from './IAudioFetchBody';
@@ -24,7 +24,7 @@ const AudioContext = createContext<IAudioContext>({} as IAudioContext);
 const useProvideAudio = (): IAudioContext => {
   const { userProfile } = useAppContext();
 
-  const [sound, setSound] = useState<Audio.Sound | undefined>();
+  const [sound, setSound] = useState<AudioPlayer | undefined>();
   const [audioStatus, setAudioStatus] = useState<string>('');
   const [audioQueue, setAudioQueue] = useState<IAudioRequest[]>([]);
   const [shouldPlayNextAudio, setShouldPlayNextAudio] = useState<boolean>(true);
@@ -32,7 +32,7 @@ const useProvideAudio = (): IAudioContext => {
 
   const isAudioClearedRef = useRef<boolean>(!audioQueue.length && !sound && shouldPlayNextAudio);
   const isAudioPlayingRef = useRef<boolean>(false);
-  const audioPool = useRef<Audio.Sound[]>([]);
+  const audioPool = useRef<AudioPlayer[]>([]);
   const retryCount = useRef<number>(0);
 
   const constructAudioTableName = (): string => `speaq_${userProfile.languageToLearn}`.toLowerCase();
@@ -90,15 +90,11 @@ const useProvideAudio = (): IAudioContext => {
     return audioDbRes?.audio ?? '';
   };
 
-  const isAVPlaybackStatusSuccess = (res: AVPlaybackStatus | void): res is AVPlaybackStatusSuccess => {
-    return (res as AVPlaybackStatusSuccess).didJustFinish !== undefined;
-  };
-
   const unloadSound = async (): Promise<void> => {
     if (!sound) return;
 
     try {
-      await sound.unloadAsync();
+      sound.remove();
       // Return the sound to the pool
       audioPool.current.push(sound);
     } catch (e) {
@@ -115,8 +111,19 @@ const useProvideAudio = (): IAudioContext => {
     }
 
     try {
-      const status = await sound.getStatusAsync();
-      setAudioStatus(`getStatusAsync() result: ${JSON.stringify(status)}`);
+      const status = {
+        isLoaded: sound.isLoaded,
+        playing: sound.playing,
+        paused: sound.paused,
+        currentTime: sound.currentTime,
+        duration: sound.duration,
+        loop: sound.loop,
+        volume: sound.volume,
+        muted: sound.muted,
+        isBuffering: sound.isBuffering,
+        playbackRate: sound.playbackRate,
+      };
+      setAudioStatus(`getStatus() result: ${JSON.stringify(status)}`);
     } catch (e) {
       setAudioStatus(`getStatusAsync() Error: ${JSON.stringify(e)}`);
     }
@@ -124,19 +131,17 @@ const useProvideAudio = (): IAudioContext => {
 
   const handleAudioOops = (): void => {
     if (sound) {
-      sound
-        .getStatusAsync()
-        .then((s) => console.warn('Oops:', s))
-        .catch((e) => console.error('Audio Player ERROR:', e));
-    }
-  };
-
-  const onPlaybackStatusUpdate = async (playbackStatus: AVPlaybackStatus): Promise<void> => {
-    if (isAVPlaybackStatusSuccess(playbackStatus)) {
-      if (playbackStatus.didJustFinish && !playbackStatus.isLooping) {
-        isAudioPlayingRef.current = false;
-        setShouldPlayNextAudio(true);
-        retryCount.current = 0;
+      try {
+        const status = {
+          isLoaded: sound.isLoaded,
+          playing: sound.playing,
+          paused: sound.paused,
+          currentTime: sound.currentTime,
+          duration: sound.duration,
+        };
+        console.warn('Oops:', status);
+      } catch (e) {
+        console.error('Audio Player ERROR:', e);
       }
     }
   };
@@ -149,7 +154,7 @@ const useProvideAudio = (): IAudioContext => {
   const pauseAudio = async (): Promise<void> => {
     if (!sound) return;
     try {
-      await sound.pauseAsync();
+      sound.pause();
       isAudioPlayingRef.current = false;
     } catch (error) {
       console.warn('Error pausing audio:', error);
@@ -159,7 +164,7 @@ const useProvideAudio = (): IAudioContext => {
   const resumeAudio = async (): Promise<void> => {
     if (!sound) return;
     try {
-      await sound.playAsync();
+      sound.play();
       isAudioPlayingRef.current = true;
     } catch (error) {
       console.warn('Error resuming audio:', error);
@@ -181,23 +186,22 @@ const useProvideAudio = (): IAudioContext => {
 
       let soundObj = audioPool.current.pop();
       if (!soundObj) {
-        soundObj = new Audio.Sound();
+        soundObj = createAudioPlayer({ uri });
+      } else {
+        soundObj.replace({ uri });
       }
 
-      soundObj.setOnPlaybackStatusUpdate(onPlaybackStatusUpdate);
-
       // Set up the sound object before loading
-      await Audio.setAudioModeAsync({
-        playsInSilentModeIOS: true,
-        staysActiveInBackground: false,
-        shouldDuckAndroid: true,
-        playThroughEarpieceAndroid: false,
+      await setAudioModeAsync({
+        playsInSilentMode: true,
+        shouldPlayInBackground: false,
+        shouldRouteThroughEarpiece: false,
       });
 
       setSound(soundObj);
 
-      // Load and play the audio
-      await soundObj.loadAsync({ uri }, { shouldPlay: true });
+      // Play the audio
+      soundObj.play();
       isAudioPlayingRef.current = true;
     } catch (error) {
       console.warn('Error playing audio:', error);
@@ -223,7 +227,7 @@ const useProvideAudio = (): IAudioContext => {
   useEffect(() => {
     const initAudioPool = async () => {
       for (let i = 0; i < AUDIO_POOL_SIZE; i++) {
-        const newSound = new Audio.Sound();
+        const newSound = createAudioPlayer();
         audioPool.current.push(newSound);
       }
     };
@@ -234,7 +238,7 @@ const useProvideAudio = (): IAudioContext => {
     return () => {
       audioPool.current.forEach(async (pooledSound) => {
         try {
-          await pooledSound.unloadAsync();
+          pooledSound.remove();
         } catch (error) {
           console.warn('Error cleaning up audio pool:', error);
         }
