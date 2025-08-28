@@ -11,9 +11,11 @@ import { removeConsecutiveDuplicates } from '@/utils/removeConsecutiveDuplicates
 import { isEqual } from 'lodash';
 import { audioCache } from './audioCache';
 import { EXPO_PUBLIC_API_URL } from '@env';
+import { getPollyVoice } from '@/utils/polly/pollyUtils';
+import { Language } from '@/ts/enums/Language';
 
 export interface IAudioContext {
-  handlePlayAudio: (audioRequest: IAudioRequest) => Promise<void>;
+  handlePlayAudio: (text: string) => Promise<void>;
   clearAudioQueue: () => void;
   pauseAudio: () => Promise<void>;
   resumeAudio: () => Promise<void>;
@@ -71,7 +73,17 @@ const useProvideAudio = (): IAudioContext => {
     }
   };
 
-  const checkForAudioFile = async (audioRequest: IAudioRequest): Promise<string | undefined> => {
+  const checkForAudioFile = async (text: string): Promise<string | undefined> => {
+    // Determine the voice based on current language and character gender
+    const languageToLearn = userProfile.languageToLearn || Language.English; // Fallback to English if null
+    const voice = getPollyVoice(userProfile.playerChar.gender, languageToLearn);
+
+    // Create the audio request object
+    const audioRequest: IAudioRequest = {
+      sentence: text,
+      voice: voice,
+    };
+
     const hashedKey: string = constructAudioFileKey(audioRequest);
     const localAudio: string | null | void = await audioCache.get(hashedKey).catch((e) => console.error('Error checking for audio file: ', e));
 
@@ -125,15 +137,15 @@ const useProvideAudio = (): IAudioContext => {
     }
   };
 
-  const handlePlayAudio = async (audioRequest: IAudioRequest): Promise<void> => {
+  const handlePlayAudio = async (text: string): Promise<void> => {
     try {
       setIsLoadingAudio(true);
 
       // Get the audio string (from cache, database, or Amazon Polly)
-      const audioString = await checkForAudioFile(audioRequest);
+      const audioString = await checkForAudioFile(text);
 
       if (!audioString) {
-        console.error('No audio string found for request:', audioRequest);
+        console.error('No audio string found for text:', text);
         setIsLoadingAudio(false);
         return;
       }
