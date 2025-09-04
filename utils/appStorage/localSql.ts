@@ -39,7 +39,7 @@ const getAudioEntry = async (key: string): Promise<IDbEntry | null> => {
   let res: IDbEntry | null = null;
 
   try {
-    let result = await statement.executeAsync<IDbEntry>({ $key: key });
+    const result = await statement.executeAsync<IDbEntry>({ $key: key });
     res = (await result.getFirstAsync()) ?? null;
   } catch (error) {
     Logger.error('Error executing Get Audio Entry SQL query', error);

@@ -33,6 +33,10 @@ const HelpScreen = (): ReactElement => {
   const { handlePlayAudio } = useAudioContext();
   const { languageToLearn } = userProfile;
 
+  // This is a ref to prevent shuffle on each card tap, but a shuffle for every time returned to screen.
+  // Initialize with empty array, will be set properly if game is configured
+  const listData = useRef<IGameCard[]>([]);
+
   if (!gameSettings.currentDeckName || !languageToLearn || languageToLearn === CHOOSE_OPTION_TRANSLATION_KEY) {
     Logger.warn('Game improperly set up: Help Screen', { currentDeckName: gameSettings.currentDeckName, languageToLearn });
     return <View></View>;
@@ -40,8 +44,10 @@ const HelpScreen = (): ReactElement => {
 
   const containerHeight = getResponsiveHeight(90) - top;
   const currentDeck: IGameCard[] = createGameDeck(gameSettings.currentDeckName, languageToLearn);
-  // This is a ref to prevent shuffle on each card tap, but a shuffle for every time returned to screen.
-  const listData = useRef<IGameCard[]>(deckShuffle(currentDeck));
+  // Set the ref value now that we know the game is properly configured
+  if (listData.current.length === 0) {
+    listData.current = deckShuffle(currentDeck);
+  }
 
   //TODO: prevent multiple taps be same means as commencement bubbles, when fixed
   const handlePress = throttle((item: IGameCard): void => {

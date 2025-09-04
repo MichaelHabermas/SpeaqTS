@@ -15,7 +15,7 @@ export const LevelSelectionContainer = (): ReactElement => {
   const { levelOptions, resetLevelOptions } = useAppContext();
 
   const numOfColumns = (): number => {
-    let columns = Math.floor(WINDOW_WIDTH / ITEM_WIDTH);
+    const columns = Math.floor(WINDOW_WIDTH / ITEM_WIDTH);
 
     if (columns > 5) {
       return 5;
