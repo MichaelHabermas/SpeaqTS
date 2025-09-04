@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { retrieveAppDataFromStorage } from './retrieveStateFromStorage';
 import { saveAppDataToStorage } from './saveStateToStorage';
 import { IAppData } from '@/contexts/appContext/appDataReducer';
+import { Logger } from '@/utils/logger';
 
 interface IUseStorageProps {
   appData: IAppData;
@@ -24,7 +25,7 @@ export const useStorage = ({ appData, setAppData }: IUseStorageProps): void => {
   const loadAppData = (): void => {
     retrieveAppDataFromStorage()
       .then((storedState: IAppData | null) => updateAppData(storedState))
-      .catch((e) => console.error('Error loading app data: ', e));
+      .catch((e) => Logger.error('Error loading app data', e));
   };
 
   useEffect(() => {

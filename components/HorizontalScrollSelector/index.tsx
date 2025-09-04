@@ -6,6 +6,7 @@ import { assets } from '@/assets';
 import { StyleSheetTypes } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 import { WINDOW_WIDTH } from '@/utils/constants';
+import Logger from '@/utils/logger';
 
 const { color, font } = defaultTheme;
 const CONTAINER_WIDTH_AS_PERCENT = 0.785;
@@ -55,9 +56,7 @@ export const HorizontalScrollSelector = (props: IHorizontalSelectorProps): React
         snapToInterval={ITEM_WIDTH}
         scrollEventThrottle={100}
         initialScrollIndex={initialItem ? scrollOptions.indexOf(initialItem) : 0}
-        onScrollToIndexFailed={(_info): void => {
-          // console.warn('ScrollToIndexFailed: ', info);
-        }}
+        onScrollToIndexFailed={(info): void => Logger.warn('ScrollToIndexFailed: ', info)}
       />
     </View>
   );

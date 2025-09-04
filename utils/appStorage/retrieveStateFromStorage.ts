@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { LocalStorageKey } from './LocalStorageKey';
 import { IAppData } from '@/contexts/appContext/appDataReducer';
+import { Logger } from '@/utils/logger';
 
 export const retrieveAppDataFromStorage = async (): Promise<IAppData | null> => {
   try {
@@ -9,7 +10,7 @@ export const retrieveAppDataFromStorage = async (): Promise<IAppData | null> => 
 
     return serializedState !== null ? JSON.parse(serializedState) : null;
   } catch (error) {
-    console.error('Error retrieving AppData from storage:', error);
+    Logger.error('Error retrieving AppData from storage', error);
     return null;
   }
 };

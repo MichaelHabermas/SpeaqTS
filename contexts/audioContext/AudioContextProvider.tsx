@@ -12,6 +12,7 @@ import { removeConsecutiveDuplicates } from '@/utils/removeConsecutiveDuplicates
 import { isEqual } from 'lodash';
 import { audioCache } from './audioCache';
 import { EXPO_PUBLIC_API_URL } from '@env';
+import { Logger } from '@/utils/logger';
 
 const apiUrl = EXPO_PUBLIC_API_URL || '';
 const apiAuthKey = 'SVwzJHzjCKLvzghvzws879uzgwhk78s78hikvDdvdVkhckl2FffCBczBeOPnbOplBFuT';
@@ -63,27 +64,27 @@ const useProvideAudio = (): IAudioContext => {
     const audioFallback: IAudioFileData = { audio_key: 'testAudio.mp3', audio: testAudio };
 
     try {
-      const resp: Response | void = await fetch(`${apiUrl}/api/audio`, reqData).catch((e) => console.warn('Error fetching audio: ', e));
+      const resp: Response | void = await fetch(`${apiUrl}/api/audio`, reqData).catch((e) => Logger.warn('Error fetching audio', e));
       const respJson: IAudioFileData | void = await resp
         ?.json()
-        .catch((e) => console.warn('Error converting audio: ', e, '\n REQUEST:', JSON.stringify(reqData), '\n RESPONSE: ', resp));
+        .catch((e) => Logger.warn('Error converting audio', { error: e, request: reqData, response: resp }));
       return respJson ?? audioFallback;
     } catch (e) {
-      console.warn('No audio data found' + JSON.stringify(e));
+      Logger.warn('No audio data found', e);
       return audioFallback;
     }
   };
 
   const checkForAudioFile = async (audioRequest: IAudioRequest): Promise<string | undefined> => {
     const hashedKey: string = constructAudioFileKey(audioRequest);
-    const localAudio: string | null | void = await audioCache.get(hashedKey).catch((e) => console.error('Error checking for audio file: ', e));
+    const localAudio: string | null | void = await audioCache.get(hashedKey).catch((e) => Logger.error('Error checking for audio file', e));
 
     if (localAudio) {
       return localAudio;
     }
 
     const audioDbRes: IAudioFileData | void = await fetchAudioJson({ hashed_key: hashedKey, ...audioRequest }).catch((e) =>
-      console.error('Error fetching audio: ', e),
+      Logger.error('Error fetching audio', e),
     );
     audioDbRes && audioCache.put({ key: audioDbRes.audio_key, value: audioDbRes.audio });
 
@@ -102,7 +103,7 @@ const useProvideAudio = (): IAudioContext => {
       // Return the sound to the pool
       audioPool.current.push(sound);
     } catch (e) {
-      console.warn('Error unloading sound:', e);
+      Logger.warn('Error unloading sound', e);
     } finally {
       setSound(undefined);
     }
@@ -126,8 +127,8 @@ const useProvideAudio = (): IAudioContext => {
     if (sound) {
       sound
         .getStatusAsync()
-        .then((s) => console.warn('Oops:', s))
-        .catch((e) => console.error('Audio Player ERROR:', e));
+        .then((s) => Logger.warn('Audio status check', s))
+        .catch((e) => Logger.error('Audio Player ERROR', e));
     }
   };
 
@@ -152,7 +153,7 @@ const useProvideAudio = (): IAudioContext => {
       await sound.pauseAsync();
       isAudioPlayingRef.current = false;
     } catch (error) {
-      console.warn('Error pausing audio:', error);
+      Logger.warn('Error pausing audio', error);
     }
   };
 
@@ -162,13 +163,13 @@ const useProvideAudio = (): IAudioContext => {
       await sound.playAsync();
       isAudioPlayingRef.current = true;
     } catch (error) {
-      console.warn('Error resuming audio:', error);
+      Logger.warn('Error resuming audio', error);
     }
   };
 
   const playAudio = async (audioString: string): Promise<void> => {
     if (retryCount.current >= MAX_RETRY_ATTEMPTS) {
-      console.warn('Max retry attempts reached for audio playback');
+      Logger.warn('Max retry attempts reached for audio playback');
       setShouldPlayNextAudio(true);
       retryCount.current = 0;
       return;
@@ -200,7 +201,7 @@ const useProvideAudio = (): IAudioContext => {
       await soundObj.loadAsync({ uri }, { shouldPlay: true });
       isAudioPlayingRef.current = true;
     } catch (error) {
-      console.warn('Error playing audio:', error);
+      Logger.warn('Error playing audio', error);
       isAudioPlayingRef.current = false;
       retryCount.current += 1;
       await unloadSound();
@@ -236,7 +237,7 @@ const useProvideAudio = (): IAudioContext => {
         try {
           await pooledSound.unloadAsync();
         } catch (error) {
-          console.warn('Error cleaning up audio pool:', error);
+          Logger.warn('Error cleaning up audio pool', error);
         }
       });
       audioPool.current = [];
@@ -263,7 +264,7 @@ const useProvideAudio = (): IAudioContext => {
           if (audioFileData) {
             await playAudio(audioFileData);
           } else {
-            console.warn('No audio file found for:', nextAudio);
+            Logger.warn('No audio file found for request', nextAudio);
             setShouldPlayNextAudio(true);
           }
         }

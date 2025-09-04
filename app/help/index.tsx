@@ -20,6 +20,7 @@ import { CHOOSE_OPTION_TRANSLATION_KEY } from '@/utils/constants';
 import { optionsGap, platformBottom } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Logger } from '@/utils/logger';
 
 const { baseUnit } = defaultTheme;
 
@@ -33,7 +34,7 @@ const HelpScreen = (): ReactElement => {
   const { languageToLearn } = userProfile;
 
   if (!gameSettings.currentDeckName || !languageToLearn || languageToLearn === CHOOSE_OPTION_TRANSLATION_KEY) {
-    console.warn('Game improperly set up: Help Screen');
+    Logger.warn('Game improperly set up: Help Screen', { currentDeckName: gameSettings.currentDeckName, languageToLearn });
     return <View></View>;
   }
 
