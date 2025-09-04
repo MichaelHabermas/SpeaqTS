@@ -11,6 +11,7 @@ import { PollyVoice } from '@/utils/polly/PollyVoice';
 import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 import { IDbEntry, localDb } from '@/utils/appStorage/localSql';
 import { audioCache } from '@/contexts/audioContext/audioCache';
+import { Logger } from '@/utils/logger';
 
 export interface IButtonProps {
   onPress: () => void;
@@ -61,11 +62,11 @@ const TestScreen = (): ReactElement => {
 
   const getDbItem = async (): Promise<void> => {
     const item = await localDb.getAudioEntry(testEntry.key);
-    console.log('Retrieved item: ', item);
+    Logger.info('Retrieved item', item);
   };
 
   const getDbEntries = async (): Promise<void> => {
-    console.log(await localDb.getEntries());
+    Logger.info('Database entries', await localDb.getEntries());
   };
 
   const addCacheItem = (): void => {
@@ -74,11 +75,18 @@ const TestScreen = (): ReactElement => {
 
   const getCacheItem = async (): Promise<void> => {
     const item = await audioCache.get(testEntry.key);
-    console.log('Retrieved item: ', item);
+    Logger.info('Retrieved cache item', item);
   };
 
   const getCacheEntries = (): void => {
     audioCache.display();
+  };
+
+  const testLogging = (): void => {
+    Logger.debug('Test debug message', { testData: 'debug info' });
+    Logger.info('Test info message', { testData: 'info data' });
+    Logger.warn('Test warning message', { testData: 'warning data' });
+    Logger.error('Test error message', { testData: 'error data' });
   };
 
   const navButtonProps = {
@@ -104,6 +112,7 @@ const TestScreen = (): ReactElement => {
 
         <TestBtn text={'audio test'} onPress={handleTestPlay} />
         <AppText fontSize={null}>{audioErrorMessage}</AppText>
+        <TestBtn text={'test logging'} onPress={testLogging} />
         <TestBtn text={'unlock levels'} onPress={unlockAllLevelOptions} />
       </View>
     </Screen>

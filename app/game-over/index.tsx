@@ -10,6 +10,7 @@ import { Stars } from '@/ts/interfaces/IGameLevel';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { GameOverBanner } from '@/components/gameOver/GameOverBanner';
 import { GameOverDetails } from '@/components/gameOver/GameOverDetails';
+import { Logger } from '@/utils/logger';
 
 const GameOverScreen = (): ReactElement => {
   const { t } = useTranslations();
@@ -19,7 +20,7 @@ const GameOverScreen = (): ReactElement => {
   const { currentLevel, currentDeckName } = gameSettings;
 
   if (!currentLevel || !currentDeckName || currentScreen !== ScreenName.GameOver) {
-    console.error('Game Over Screen improperly set up:', currentLevel, currentDeckName, currentScreen);
+    Logger.error('Game Over Screen improperly set up', { currentLevel, currentDeckName, currentScreen });
     return (
       <View>
         <Text>No Dice</Text>

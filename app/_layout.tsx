@@ -6,8 +6,9 @@ import * as React from 'react';
 import { ReactElement } from 'react';
 import { ProvideAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ProvideAudioContext } from '@/contexts/audioContext/AudioContextProvider';
+import { Logger } from '@/utils/logger';
 
-SplashScreen.preventAutoHideAsync().catch((error) => console.error('SplashScreen:', error));
+SplashScreen.preventAutoHideAsync().catch((error) => Logger.error('SplashScreen error', error));
 
 export default function Layout(): ReactElement {
   const isLoadingComplete = useLoadedAssets();

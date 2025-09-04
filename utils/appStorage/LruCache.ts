@@ -125,7 +125,6 @@ abstract class LRUCache {
       const node = this.cache.get(current);
 
       if (node) {
-        // console.log(`Key: ${node.key}`);
         current = node.next;
       } else {
         break;
@@ -135,12 +134,10 @@ abstract class LRUCache {
 }
 
 const remove = (key: string): void => {
-  // console.log('Remove [', key, ']');
   localDb.removeEntry(key);
 };
 
 const add = (entry: IDbEntry): void => {
-  // console.log('Add [', entry.key, '->', entry.value.substring(0, 10), ']');
   localDb.addEntry(entry);
 };
 
@@ -174,11 +171,9 @@ export class DLRUCache extends LRUCache {
     localDb
       .createAudioTable()
       .then(() => {
-        // console.log('localDb entries: ', res);
         return localDb.getEntries();
       })
       .then((entries) => {
-        // console.log('handle entries: ', entries);
         entries.forEach((entry) => {
           this.put(entry);
         });
