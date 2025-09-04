@@ -1,4 +1,5 @@
 import { ScreenName } from '@/ts/enums/ScreenName';
+import { Logger } from '@/utils/logger';
 import { useRouter } from 'expo-router';
 
 import { createContext, ReactElement, ReactNode, useContext, useState } from 'react';
@@ -16,13 +17,12 @@ const useProvideNavigation = (): INavigationContext => {
   const [currentScreen, setCurrentScreen] = useState<ScreenName>(ScreenName.Start);
 
   const handleNavigate = (newScreen: ScreenName): void => {
+    Logger.info('Navigating to screen', { newScreen });
     setCurrentScreen(newScreen);
 
-    if (currentScreen === ScreenName.GameOver) {
-      router.dismissTo(newScreen);
-    } else {
-      router.navigate(newScreen);
-    }
+    // Use proper Expo Router navigation with forward slash
+    const routePath = `/${newScreen}`;
+    router.push(routePath);
   };
 
   return { currentScreen, handleNavigate };

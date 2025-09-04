@@ -20,6 +20,7 @@ import { languageLearningNamesMap } from '@/utils/LanguageNamesMaps';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { centered } from '@/styles/styles';
 import { Language } from '@/ts/enums/Language';
+import { Logger } from '@/utils/logger';
 
 const defaultTempUserProfile: Partial<IUserProfile> = {
   userGender: defaultUserProfile.userGender,
@@ -29,7 +30,7 @@ const defaultTempUserProfile: Partial<IUserProfile> = {
 const UserProfileScreen = (): ReactElement => {
   const { t } = useTranslations();
   const { updateUserProfile, resetLevelOptions, userProfile } = useAppContext();
-  const { currentScreen, handleNavigate } = useNavigationContext();
+  const { handleNavigate } = useNavigationContext();
 
   const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
   const [tempUserProfile, setTempUserProfile] = useState<Partial<IUserProfile>>(defaultTempUserProfile);
@@ -48,7 +49,8 @@ const UserProfileScreen = (): ReactElement => {
 
   const handleSaveProfile = (): void => {
     if (!tempUserProfile?.languageToLearn) {
-      return; // TODO: also create an alert?
+      Logger.error('User Profile improperly set up', { tempUserProfile });
+      return;
     }
 
     updateUserProfile(tempUserProfile);
@@ -72,9 +74,9 @@ const UserProfileScreen = (): ReactElement => {
     navLeftIcon: assets.buttons.backIconDark,
   };
 
-  if (currentScreen !== ScreenName.UserProfile) {
-    return <View></View>;
-  }
+  // if (currentScreen !== ScreenName.UserProfile) {
+  //   return <View></View>;
+  // }
 
   return (
     <Screen darkScreen navButtonProps={navButtonProps}>
