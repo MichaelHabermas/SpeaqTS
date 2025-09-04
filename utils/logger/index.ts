@@ -78,7 +78,7 @@ const rotateLogsIfNeeded = async (): Promise<void> => {
 };
 
 // Write log entry to file
-const writeToFile = async (level: string, message: string, data?: any): Promise<void> => {
+const writeToFile = async (level: string, message: string, data?: unknown): Promise<void> => {
   try {
     const timestamp = new Date().toISOString();
     const logEntry = `[${timestamp}] [${level.toUpperCase()}] ${message}`;
@@ -96,26 +96,26 @@ const writeToFile = async (level: string, message: string, data?: any): Promise<
 
 // Enhanced logger with file system integration
 export const Logger = {
-  debug: (message: string, data?: any): void => {
+  debug: (message: string, data?: unknown): void => {
     logger.debug(message, data);
     if (!__DEV__) {
       writeToFile('debug', message, data);
     }
   },
 
-  info: (message: string, data?: any): void => {
+  info: (message: string, data?: unknown): void => {
     logger.info(message, data);
     if (!__DEV__) {
       writeToFile('info', message, data);
     }
   },
 
-  warn: (message: string, data?: any): void => {
+  warn: (message: string, data?: unknown): void => {
     logger.warn(message, data);
     writeToFile('warn', message, data);
   },
 
-  error: (message: string, error?: any): void => {
+  error: (message: string, error?: unknown): void => {
     logger.error(message, error);
     writeToFile('error', message, error);
   },

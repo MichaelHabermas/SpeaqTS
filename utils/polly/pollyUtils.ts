@@ -12,4 +12,4 @@ export const getPollyVoice = (gender: Gender, language: LanguageLearningOptionsT
   return pollyVoiceMap[Language.English][gender];
 };
 
-export const constructBase64AudioUri = (base64Audio: string): string => 'data:audio/mp3;base64,' + base64Audio;
+export const constructBase64AudioUri = (base64Audio: string): string => `data:audio/mp3;base64,${base64Audio}`;

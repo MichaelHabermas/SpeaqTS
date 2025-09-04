@@ -73,14 +73,6 @@ const s = StyleSheet.create({
     aspectRatio: cardAspectRatio,
     height: getTabletResizeUnit(7, 5),
   },
-  card_side: {
-    marginTop: -35,
-    transform: [{ rotate: '90deg' }],
-  },
-  chars: {
-    // ...border(),
-    flex: 1,
-  },
   npc_img: {
     height: 100,
     resizeMode: 'contain',

@@ -50,11 +50,4 @@ const s = StyleSheet.create({
     height: WINDOW_HEIGHT,
     width: WINDOW_WIDTH,
   },
-  c_middle: {
-    flex: 1,
-    flexDirection: 'row',
-  },
-  chars: {
-    flex: 1,
-  },
 });

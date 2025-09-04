@@ -58,10 +58,6 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     marginLeft: 15,
   },
-  chars: {
-    // ...border(),
-    flex: 1,
-  },
   score_text: {
     color: color.white,
     textAlign: 'center',

@@ -4,7 +4,7 @@
   "type": "module",
   "main": "expo-router/entry",
   "scripts": {
-    "cleanCheck": "npx expo install --check && npx expo-doctor@latest && npm i && tsc --noEmit",
+    "cleanCheck": "npx expo install --check && npx expo-doctor@latest && npm i && tsc --noEmit && npm run lint",
     "cleanStart": "npx expo install --check && npx expo-doctor@latest && npm i && tsc --noEmit && npx expo start -c",
     "start": "npm i && tsc --noEmit && npx expo start",
     "buildAndroid": "eas build --platform android",

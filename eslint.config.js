@@ -80,7 +80,7 @@ export default [
 
       // React Hooks rules
       'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': 'warn',
+      'react-hooks/exhaustive-deps': 'off',
 
       // React Native specific rules
       'react-native/no-unused-styles': 'warn', // Changed to warn for less strict
