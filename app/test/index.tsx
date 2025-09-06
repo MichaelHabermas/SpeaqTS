@@ -35,7 +35,7 @@ const TestBtn = (props: IButtonProps): ReactElement => {
 const TestScreen = (): ReactElement => {
   const { unlockAllLevelOptions, userProfile } = useAppContext();
   const { handlePlayAudio } = useAudioContext();
-  const { currentScreen, handleNavigate } = useNavigationContext();
+  const { handleNavigate } = useNavigationContext();
 
   const [audioErrorMessage, setAudioErrorMessage] = useState<string>('');
 
@@ -93,9 +93,6 @@ const TestScreen = (): ReactElement => {
     navLeft: (): void => handleNavigate(ScreenName.Start),
     navLeftIcon: assets.buttons.optionsIconLight,
   };
-  if (currentScreen !== ScreenName.Test) {
-    return <View></View>;
-  }
 
   return (
     <Screen navButtonProps={navButtonProps}>

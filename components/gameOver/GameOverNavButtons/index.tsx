@@ -12,7 +12,7 @@ import { getTabletResize } from '@/utils/responsive';
 
 export const GameOverNavButtons = (): ReactElement => {
   const { incrementGameLevel } = useAppContext();
-  const { handleNavigate } = useNavigationContext();
+  const { handleNavigate, dismissTo } = useNavigationContext();
 
   const handleNavigation = (route: ScreenName, shouldProgress: boolean): void => {
     if (shouldProgress) {
@@ -21,11 +21,18 @@ export const GameOverNavButtons = (): ReactElement => {
     handleNavigate(route);
   };
 
+  const handleDismissTo = (route: ScreenName, shouldProgress: boolean = true): void => {
+    if (shouldProgress) {
+      incrementGameLevel();
+    }
+    dismissTo(route);
+  };
+
   return (
     <View style={s.c}>
-      <NavButton icon={home} onPress={(): void => handleNavigation(ScreenName.Start, true)} positionAndSize={s.button_pos} />
+      <NavButton icon={home} onPress={(): void => handleDismissTo(ScreenName.Start)} positionAndSize={s.button_pos} />
       <NavButton icon={replay} onPress={(): void => handleNavigation(ScreenName.Greeting, false)} positionAndSize={s.button_pos} />
-      <NavButton icon={next} onPress={(): void => handleNavigation(ScreenName.Greeting, true)} positionAndSize={s.button_pos} />
+      <NavButton icon={next} onPress={(): void => handleDismissTo(ScreenName.Greeting)} positionAndSize={s.button_pos} />
     </View>
   );
 };

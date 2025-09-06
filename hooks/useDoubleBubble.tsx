@@ -56,7 +56,7 @@ export const useDoubleBubble = ({ screen, incidentals }: DoubleBubbleProps): Dou
     } else if (canProgress) {
       progressToScreen();
     }
-  }, [canProgress, isAudioClearedRef.current, isAudioPlayingRef.current]);
+  }, [canProgress, isAudioClearedRef.current]);
 
   return { showSecondBubble, bubbleChars };
 };

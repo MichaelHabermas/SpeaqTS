@@ -1,5 +1,5 @@
 import { testAudio } from '@/assets/audio/testAudio/testAudio';
-import { createContext, ReactElement, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, PropsWithChildren, ReactElement, useContext, useEffect, useRef, useState } from 'react';
 import { Audio, AVPlaybackStatus, AVPlaybackStatusSuccess } from 'expo-av';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IAudioContext } from './IAudioContext';
@@ -11,11 +11,11 @@ import { constructBase64AudioUri } from '@/utils/polly/pollyUtils';
 import { removeConsecutiveDuplicates } from '@/utils/removeConsecutiveDuplicates';
 import { isEqual } from 'lodash';
 import { audioCache } from './audioCache';
-import { EXPO_PUBLIC_API_URL } from '@env';
 import { Logger } from '@/utils/logger';
+import { API_URL, API_AUTH_KEY } from '@env';
 
-const apiUrl = EXPO_PUBLIC_API_URL || '';
-const apiAuthKey = 'SVwzJHzjCKLvzghvzws879uzgwhk78s78hikvDdvdVkhckl2FffCBczBeOPnbOplBFuT';
+const apiUrl = API_URL || '';
+const apiAuthKey = API_AUTH_KEY || '';
 
 const MAX_RETRY_ATTEMPTS = 3;
 const AUDIO_POOL_SIZE = 2;
@@ -84,7 +84,7 @@ const useProvideAudio = (): IAudioContext => {
     }
 
     const audioDbRes: IAudioFileData | void = await fetchAudioJson({ hashed_key: hashedKey, ...audioRequest }).catch((e) =>
-      Logger.error('Error fetching audio', e),
+      Logger.error('Error fetching audio (checkForAudioFile)', e),
     );
     audioDbRes && audioCache.put({ key: audioDbRes.audio_key, value: audioDbRes.audio });
 
@@ -300,11 +300,7 @@ export function useAudioContext(): IAudioContext {
   return useContext(AudioContext);
 }
 
-interface IChildren {
-  children: ReactElement;
-}
-
-export function ProvideAudioContext({ children }: IChildren): ReactElement {
+export function ProvideAudioContext({ children }: PropsWithChildren): ReactElement {
   const contextValue: IAudioContext = useProvideAudio();
   return <AudioContext.Provider value={contextValue}>{children}</AudioContext.Provider>;
 }

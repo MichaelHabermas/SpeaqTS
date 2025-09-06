@@ -11,11 +11,11 @@ import { StyleSheet, View } from 'react-native';
 const Greeting = (): ReactElement => {
   const { currentScreen } = useNavigationContext();
 
-  const { showSecondBubble, bubbleChars } = useDoubleBubble({ screen: ScreenName.GamePlay, incidentals: openers });
-
   if (currentScreen !== ScreenName.Greeting) {
     return <View></View>;
   }
+
+  const { showSecondBubble, bubbleChars } = useDoubleBubble({ screen: ScreenName.GamePlay, incidentals: openers });
 
   return (
     <Screen navButtonProps={{}}>
