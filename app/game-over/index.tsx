@@ -1,7 +1,7 @@
 import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { ReactElement } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { GameOverNavButtons } from 'components/gameOver/GameOverNavButtons';
 import { INavButtonProps, Screen } from '@/components/Screen';
 import { TriStarContainer } from '@/components/TriStarContainer';
@@ -10,7 +10,7 @@ import { Stars } from '@/ts/interfaces/IGameLevel';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { GameOverBanner } from '@/components/gameOver/GameOverBanner';
 import { GameOverDetails } from '@/components/gameOver/GameOverDetails';
-import { Logger } from '@/utils/logger';
+// import { Logger } from '@/utils/logger';
 
 const GameOverScreen = (): ReactElement => {
   const { t } = useTranslations();
@@ -20,12 +20,7 @@ const GameOverScreen = (): ReactElement => {
   const { currentLevel, currentDeckName } = gameSettings;
 
   if (!currentLevel || !currentDeckName || currentScreen !== ScreenName.GameOver) {
-    Logger.error('Game Over Screen improperly set up', { currentLevel, currentDeckName, currentScreen });
-    return (
-      <View>
-        <Text>No Dice</Text>
-      </View>
-    );
+    return <View></View>;
   }
 
   const nextLevel: number = currentLevel + 1;

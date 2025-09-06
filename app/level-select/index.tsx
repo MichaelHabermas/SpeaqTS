@@ -47,7 +47,6 @@ const LevelSelectScreen = (): ReactElement => {
   const { gameSettings, userProfile } = useAppContext();
   const { handleNavigate } = useNavigationContext();
 
-  // Level or Deck (TODO: coming soon game choice, will need to change)
   const [menuChoice, setMenuChoice] = useState<MenuChoice>(MenuChoice.Game);
 
   const showRightButton = !!gameSettings.currentLevel && !!gameSettings.currentDeckName;

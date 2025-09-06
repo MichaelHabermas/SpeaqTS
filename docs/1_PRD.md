@@ -107,7 +107,7 @@ The app strategically incorporates casual, non-essential language elements that 
 - Caching: Expo database cache for fast, frequently used audio files
 - Audio: Integration with voice services (Amazon Polly)
 - Asset Management: Local storage with cloud syncing
-- Backend: Custom API hosted on Render (https://speak-js-be.onrender.com)
+- Backend: Custom API hosted on Render (<https://speak-js-be.onrender.com>)
 - Environment Variables: React Native Dotenv for configuration management
 
 ### 7.2 Audio System Architecture

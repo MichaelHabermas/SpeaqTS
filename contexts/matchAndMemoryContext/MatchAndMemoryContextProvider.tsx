@@ -1,4 +1,4 @@
-import { createContext, ReactElement, ReactNode, useContext, useEffect, useState } from 'react';
+import { createContext, PropsWithChildren, ReactElement, useContext, useEffect, useState } from 'react';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IMatchAndMemoryContext } from './IMatchAndMemoryContext';
 import { IGameCharacter } from '@/ts/interfaces/ICharacter';
@@ -138,7 +138,7 @@ export function useMatchAndMemoryContext(): IMatchAndMemoryContext {
   return useContext(MatchAndMemoryContext);
 }
 
-export function ProvideMatchAndMemoryContext({ children }: { children: ReactNode }): ReactElement {
+export function ProvideMatchAndMemoryContext({ children }: PropsWithChildren): ReactElement {
   const contextValue: IMatchAndMemoryContext = useProvideMatchAndMemory();
   return <MatchAndMemoryContext.Provider value={contextValue}>{children}</MatchAndMemoryContext.Provider>;
 }

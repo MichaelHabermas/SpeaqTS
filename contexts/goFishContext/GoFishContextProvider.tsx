@@ -1,5 +1,5 @@
 import { assets } from '@/assets';
-import { createContext, ReactElement, ReactNode, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, PropsWithChildren, ReactElement, useContext, useEffect, useRef, useState } from 'react';
 import { useAppContext } from '../appContext/AppContextProvider';
 import { IGoFishContext } from './IGoFishContext';
 import { Hands, Scores, Player } from '@/components/game/GoFish/types';
@@ -258,7 +258,7 @@ export function useGoFishContext(): IGoFishContext {
   return useContext(GoFishContext);
 }
 
-export function ProvideGoFishContext({ children }: { children: ReactNode }): ReactElement {
+export function ProvideGoFishContext({ children }: PropsWithChildren): ReactElement {
   const contextValue: IGoFishContext = useProvideGoFish();
   return <GoFishContext.Provider value={contextValue}>{children}</GoFishContext.Provider>;
 }

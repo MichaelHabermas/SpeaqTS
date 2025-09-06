@@ -1,5 +1,5 @@
 import { getLineHeight, getTabletResize, getTabletResizeUnit } from '@/utils/responsive';
-import { ReactElement, ReactNode, useState } from 'react';
+import { PropsWithChildren, ReactElement, useState } from 'react';
 import { LayoutChangeEvent, Platform, StyleSheet, Text, TextLayoutLine } from 'react-native';
 import { StyleSheetTypes } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
@@ -11,8 +11,7 @@ export enum FontEnum {
   bowlby = 'BowlbyOneSC_400Regular',
 }
 
-interface IAppText {
-  children: ReactNode;
+interface IAppText extends PropsWithChildren {
   fontFam?: FontEnum;
   style?: StyleSheetTypes;
   // "null" means use default font size
