@@ -25,8 +25,12 @@ const OptionsResetScreen = (): ReactElement => {
   const { t } = useTranslations();
 
   const { resetProfile, userProfile, updateUserProfile } = useAppContext();
-  const { handleNavigate } = useNavigationContext();
+  const { handleNavigate, currentScreen } = useNavigationContext();
   const { userLanguage } = userProfile;
+
+  if (currentScreen !== ScreenName.OptionsReset) {
+    return <View></View>;
+  }
 
   const fontSizeAdj = userLanguage === Language.English ? -2 : 0;
   const scrollOptions: string[] = appLanguageOptions.map((lang: Language | typeof CHOOSE_OPTION_TRANSLATION_KEY) => appLanguageNamesMap[lang]);

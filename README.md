@@ -88,7 +88,7 @@ Speaq uses a custom backend API hosted on Render:
    Create a `.env` file in the root directory with the following variables:
 
    ```bash
-   EXPO_PUBLIC_API_URL=https://speak-js-be.onrender.com
+   EXPO_PUBLIC_API_URL=https://example.com
    EXPO_PUBLIC_API_AUTH_KEY=your_auth_key_here
    ```
 

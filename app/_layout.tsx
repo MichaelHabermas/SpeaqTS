@@ -19,11 +19,11 @@ export default function Layout(): ReactElement {
 
   return (
     <ProvideAppContext>
-      <ProvideAudioContext>
-        <ProvideNavigationContext>
+      <ProvideNavigationContext>
+        <ProvideAudioContext>
           <Stack screenOptions={{ headerShown: false }} />
-        </ProvideNavigationContext>
-      </ProvideAudioContext>
+        </ProvideAudioContext>
+      </ProvideNavigationContext>
     </ProvideAppContext>
   );
 }

@@ -5,7 +5,6 @@ import { ScreenTitle } from '@/components/ScreenTitle';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
 import { Gender, genders } from '@/ts/enums/Gender';
-import { ScreenName } from '@/ts/enums/ScreenName';
 import { IGameCard } from '@/ts/interfaces/ICard';
 import { createGameDeck, deckShuffle, getRandomArrayElement } from '@/utils/gameLogic';
 import { getPollyVoice } from '@/utils/polly/pollyUtils';
@@ -26,9 +25,9 @@ const { baseUnit } = defaultTheme;
 
 const HelpScreen = (): ReactElement => {
   const { t } = useTranslations();
-  const { handleNavigate } = useNavigationContext();
   const { top } = useSafeAreaInsets();
 
+  const { goBack } = useNavigationContext();
   const { gameSettings, userProfile } = useAppContext();
   const { handlePlayAudio } = useAudioContext();
   const { languageToLearn } = userProfile;
@@ -43,17 +42,15 @@ const HelpScreen = (): ReactElement => {
   // This is a ref to prevent shuffle on each card tap, but a shuffle for every time returned to screen.
   const listData = useRef<IGameCard[]>(deckShuffle(currentDeck));
 
-  //TODO: prevent multiple taps be same means as commencement bubbles, when fixed
+  // Prevent multiple taps be same means as commencement bubbles
   const handlePress = throttle((item: IGameCard): void => {
     const randomGender: Gender = getRandomArrayElement(genders);
     const voice: PollyVoice = getPollyVoice(randomGender, languageToLearn);
     handlePlayAudio({ sentence: item.cardText, voice });
   }, 1000);
 
-  const handleGoBack = (): void => handleNavigate(ScreenName.GamePlay);
-
   const navButtonProps = {
-    navRight: handleGoBack,
+    navRight: goBack,
     navRightIcon: assets.buttons.cancelIconDark,
     // navLeft: (): boolean => {} // To sentence Help screen
     navLeftIcon: assets.buttons.helpIconDark,

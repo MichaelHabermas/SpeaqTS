@@ -17,7 +17,7 @@ import { CHOOSE_OPTION_TRANSLATION_KEY, LEVEL_MIN } from '@/utils/constants';
 import { initialLockedDecks } from '@/utils/createDeckOptions';
 import { getIsChallengeLevel } from '@/utils/getIsChallengeLevel';
 import { cloneDeep } from 'lodash';
-import { createContext, ReactElement, ReactNode, useContext, useEffect, useReducer } from 'react';
+import { createContext, PropsWithChildren, ReactElement, useContext, useEffect, useReducer } from 'react';
 import { AppDataActionType } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';
@@ -265,7 +265,7 @@ export function useAppContext(): IAppContext {
   return useContext(AppContext);
 }
 
-export function ProvideAppContext({ children }: { children: ReactNode }): ReactElement {
+export function ProvideAppContext({ children }: PropsWithChildren): ReactElement {
   const contextValue: IAppContext = useProvideApp();
   return <AppContext.Provider value={contextValue}>{children}</AppContext.Provider>;
 }

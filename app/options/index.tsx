@@ -15,15 +15,16 @@ const { color } = defaultTheme;
 const mainFontSize = getTabletResize(70, 50);
 const subFontSize = getTabletResize(30, 19);
 
-/** Gameplay  options screen */
-const OptionsScreen = (): ReactElement => {
+const GameplayOptionsScreen = (): ReactElement => {
   const { t } = useTranslations();
-  const { handleNavigate } = useNavigationContext();
+  const { currentScreen, goBack, dismissTo } = useNavigationContext();
 
-  const handleGoBack = (): void => handleNavigate(ScreenName.GamePlay);
+  if (currentScreen !== ScreenName.Options) {
+    return <View></View>;
+  }
 
   const navButtonProps = {
-    navLeft: handleGoBack,
+    navLeft: goBack,
     navLeftIcon: assets.buttons.backIconDark,
   };
 
@@ -40,14 +41,14 @@ const OptionsScreen = (): ReactElement => {
               {t('options.all_progress_lost')}
             </AppText>
           </View>
-          <OptionsButton onPress={(): void => handleNavigate(ScreenName.Start)} textKey={'options.exit'} />
+          <OptionsButton onPress={(): void => dismissTo(ScreenName.Start)} textKey={'options.exit'} />
         </View>
       </View>
     </Screen>
   );
 };
 
-export default OptionsScreen;
+export default GameplayOptionsScreen;
 
 const s = StyleSheet.create({
   c: {
