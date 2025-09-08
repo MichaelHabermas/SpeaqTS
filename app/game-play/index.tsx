@@ -4,6 +4,9 @@ import { Game } from '@/ts/enums/Game';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { GoFishWrapper } from '@/components/game/GoFish/GoFishWrapper';
 import { MatchAndMemoryWrapper } from '@/components/game/MatchAndMemory/MatchAndMemoryWrapper';
+import Logger from '@/utils/logger';
+import { View } from 'react-native';
+import { CHOOSE_OPTION_TRANSLATION_KEY } from '@/utils/constants';
 
 const getCurrentGameComponent = (currentGame: Game): ReactElement => {
   switch (currentGame) {
@@ -16,13 +19,23 @@ const getCurrentGameComponent = (currentGame: Game): ReactElement => {
   }
 };
 
-// TODO: Maybe don't render game component if screen isn't on the forefront? (consider options and help screens)
-const GamePlayScreen = (): ReactElement => {
-  const { gameSettings } = useAppContext();
-
-  const currentGameComponent = getCurrentGameComponent(gameSettings.currentGame);
+const GamePlayScreenView = ({ currentGame }: { currentGame: Game }): ReactElement => {
+  const currentGameComponent = getCurrentGameComponent(currentGame);
 
   return <ProvideGameContext>{currentGameComponent}</ProvideGameContext>;
+};
+
+const GamePlayScreen = (): ReactElement => {
+  const { userProfile, gameSettings } = useAppContext();
+  const { currentDeckName, currentLevel } = gameSettings;
+  const { languageToLearn } = userProfile;
+
+  if (!currentDeckName || !currentLevel || !languageToLearn || languageToLearn === CHOOSE_OPTION_TRANSLATION_KEY) {
+    Logger.error('Game Context Error:', { currentDeckName, currentLevel, languageToLearn });
+    return <View></View>;
+  }
+
+  return <GamePlayScreenView currentGame={gameSettings.currentGame} />;
 };
 
 export default GamePlayScreen;

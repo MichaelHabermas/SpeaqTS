@@ -13,7 +13,6 @@ import { defaultTheme } from '@/styles/themes';
 
 const { color } = defaultTheme;
 
-// hi
 const SentenceHelpScreen = (): ReactElement => {
   const { t } = useTranslations();
 

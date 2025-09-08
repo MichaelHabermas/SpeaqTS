@@ -5,6 +5,7 @@ import { IGameCard } from '@/ts/interfaces/ICard';
 import { createGameDeck, deckShuffle } from '@/utils/gameLogic';
 import { isStar, Stars } from '@/ts/interfaces/IGameLevel';
 import { CHOOSE_OPTION_TRANSLATION_KEY } from '@/utils/constants';
+import Logger from '@/utils/logger';
 
 const INITIAL_GAME_STARS = 3;
 const INITIAL_CLICKS = 0;
@@ -18,7 +19,8 @@ const useProvideGame = (): IGameContext => {
   const { languageToLearn } = userProfile;
 
   if (!currentDeckName || !currentLevel || !languageToLearn || languageToLearn === CHOOSE_OPTION_TRANSLATION_KEY) {
-    throw new Error('Game improperly set up: Game Context');
+    Logger.error('Game Context Error:', { currentDeckName, currentLevel, languageToLearn });
+    throw new Error('Game improperly set up: Game Context: useProvideGame()');
   }
 
   const [currentDeck, setCurrentDeck] = useState<IGameCard[]>(createGameDeck(currentDeckName, languageToLearn));
