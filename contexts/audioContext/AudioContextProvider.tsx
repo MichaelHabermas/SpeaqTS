@@ -139,6 +139,8 @@ const useProvideAudio = (): IAudioContext => {
         setShouldPlayNextAudio(true);
         retryCount.current = 0;
       }
+    } else {
+      Logger.info('Playback status update', playbackStatus);
     }
   };
 
@@ -254,6 +256,7 @@ const useProvideAudio = (): IAudioContext => {
         if (nextAudio) {
           setShouldPlayNextAudio(false);
           setAudioQueue((prev) => prev.slice(1));
+          Logger.info('Playing audio', audioQueue);
 
           // Ensure sound is unloaded before playing next
           if (sound) {

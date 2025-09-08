@@ -26,7 +26,7 @@ export const GameOverBanner = ({ currLevelText }: IGameOverBannerProps): ReactEl
           {currLevelText}
         </AppText>
         <AppText style={s.text} fontSize={fontSize}>
-          {t('complete') + '!'}
+          {`${t('complete')}!`}
         </AppText>
       </View>
     </View>

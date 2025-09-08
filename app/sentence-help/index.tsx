@@ -9,7 +9,6 @@ import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { ScreenName } from '@/ts/enums/ScreenName';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { StyleSheet, View } from 'react-native';
-import { centered, removedTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 
 const { color } = defaultTheme;
@@ -45,12 +44,6 @@ const SentenceHelpScreen = (): ReactElement => {
 export default SentenceHelpScreen;
 
 const s = StyleSheet.create({
-  button_text: {
-    ...centered,
-    ...removedTextShadow,
-    color: color.light_blue,
-    fontSize: 30,
-  },
   options_screen_message: {
     color: color.white,
     fontSize: 60,

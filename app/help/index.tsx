@@ -31,16 +31,20 @@ const HelpScreen = (): ReactElement => {
   const { gameSettings, userProfile } = useAppContext();
   const { handlePlayAudio } = useAudioContext();
   const { languageToLearn } = userProfile;
+  const { currentDeckName } = gameSettings;
 
-  if (!gameSettings.currentDeckName || !languageToLearn || languageToLearn === CHOOSE_OPTION_TRANSLATION_KEY) {
-    Logger.warn('Game improperly set up: Help Screen', { currentDeckName: gameSettings.currentDeckName, languageToLearn });
+  // This is a ref to prevent shuffle on each card tap, but a shuffle for every time returned to screen.
+  // Initialize with empty array, will be set properly if game is configured
+  const currentDeck: IGameCard[] =
+    currentDeckName && !!languageToLearn && languageToLearn !== CHOOSE_OPTION_TRANSLATION_KEY ? createGameDeck(currentDeckName, languageToLearn) : [];
+  const listData = useRef<IGameCard[]>(deckShuffle(currentDeck));
+
+  if (!currentDeckName || !languageToLearn || languageToLearn === CHOOSE_OPTION_TRANSLATION_KEY) {
+    Logger.warn('Game improperly set up: Help Screen', { currentDeckName, languageToLearn });
     return <View></View>;
   }
 
   const containerHeight = getResponsiveHeight(90) - top;
-  const currentDeck: IGameCard[] = createGameDeck(gameSettings.currentDeckName, languageToLearn);
-  // This is a ref to prevent shuffle on each card tap, but a shuffle for every time returned to screen.
-  const listData = useRef<IGameCard[]>(deckShuffle(currentDeck));
 
   // Prevent multiple taps be same means as commencement bubbles
   const handlePress = throttle((item: IGameCard): void => {

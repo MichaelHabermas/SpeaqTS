@@ -74,10 +74,6 @@ const s = StyleSheet.create({
   cards_right: {
     // ...border(),
   },
-  chars: {
-    // ...border(),
-    flex: 1,
-  },
   npc_img: {
     height: 100,
     resizeMode: 'contain',

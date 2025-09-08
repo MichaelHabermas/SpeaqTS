@@ -1,10 +1,11 @@
 {
   "name": "speaqts",
   "version": "1.0.10",
+  "type": "module",
   "main": "expo-router/entry",
   "scripts": {
-    "cleanCheck": "npx expo install --check && npx expo-doctor@latest && npm i && tsc --noEmit",
-    "cleanStart": "npx expo install --check && npx expo-doctor@latest && npm i && tsc --noEmit && npx expo start -c",
+    "cleanCheck": "npx expo install --check && npx expo-doctor@latest && npm i && tsc --noEmit && npm run lint",
+    "cleanStart": "npx expo install --check && npx expo-doctor@latest && npm i && tsc --noEmit && npm run lint && npx expo start -c",
     "start": "npm i && tsc --noEmit && npx expo start",
     "buildAndroid": "eas build --platform android",
     "buildIOS": "eas build --platform ios",
@@ -13,10 +14,11 @@
     "autoSubmit": "eas build --auto-submit",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "lint": "eslint . --ext .js,.jsx,.ts,.tsx,.md",
-    "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx,.md --fix",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "typeCheck": "tsc --noEmit",
-    "pretty": "prettier --write \"./**/*.{ts,tsx}\""
+    "pretty": "prettier \"./**/*.{ts,tsx}\"",
+    "pretty:fix": "prettier --write \"./**/*.{ts,tsx}\""
   },
   "dependencies": {
     "@expo-google-fonts/alfa-slab-one": "^0.3.0",
@@ -55,6 +57,12 @@
     "@types/lodash": "^4.17.16",
     "@types/node": "^22.14.0",
     "@types/react": "^18.3.12",
+    "@typescript-eslint/eslint-plugin": "^8.42.0",
+    "@typescript-eslint/parser": "^8.42.0",
+    "eslint": "^9.34.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-native": "^5.0.0",
     "prettier": "^3.5.3",
     "react-native-dotenv": "^3.4.11",
     "ts-node": "^10.9.2",

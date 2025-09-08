@@ -8,13 +8,7 @@ import { getResponsiveHeight } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-const Greeting = (): ReactElement => {
-  const { currentScreen } = useNavigationContext();
-
-  if (currentScreen !== ScreenName.Greeting) {
-    return <View></View>;
-  }
-
+const GreetingView = (): ReactElement => {
   const { showSecondBubble, bubbleChars } = useDoubleBubble({ screen: ScreenName.GamePlay, incidentals: openers });
 
   return (
@@ -25,6 +19,12 @@ const Greeting = (): ReactElement => {
       </View>
     </Screen>
   );
+};
+
+const Greeting = (): ReactElement => {
+  const { currentScreen } = useNavigationContext();
+
+  return currentScreen !== ScreenName.Greeting ? <View></View> : <GreetingView />;
 };
 
 export default Greeting;
