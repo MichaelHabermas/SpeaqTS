@@ -1,10 +1,10 @@
 import { WINDOW_WIDTH } from '@/utils/constants';
 import { ScreenHeaderButtons } from '@/components/buttons/ScreenHeaderButtons';
 import { PropsWithChildren, ReactElement } from 'react';
-import { ImageBackground, ImageSourcePropType, StyleSheet, View } from 'react-native';
+import { ImageBackground, ImageSourcePropType, Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { assets } from '@/assets';
-import { flexCentered } from '@/styles/styles';
+import { flexCentered, OS } from '@/styles/styles';
 
 export interface INavButtonProps {
   navLeft?: undefined | (() => void);
@@ -23,8 +23,10 @@ export const Screen = (props: IScreenProps): ReactElement => {
 
   const screen: ReactElement = (
     <SafeAreaView>
-      <ScreenHeaderButtons navButtonProps={navButtonProps} />
-      <View style={s.view}>{children}</View>
+      <View style={s.shell}>
+        <ScreenHeaderButtons navButtonProps={navButtonProps} />
+        <View style={s.view}>{children}</View>
+      </View>
     </SafeAreaView>
   );
 
@@ -47,6 +49,9 @@ const s = StyleSheet.create({
   background: {
     ...flexCentered,
     width: '100%',
+  },
+  shell: {
+    paddingTop: Platform.OS === OS.iOS ? 0 : 10,
   },
   view: {
     flex: 1,

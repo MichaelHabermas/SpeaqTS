@@ -6,6 +6,7 @@ import { defaultTheme } from '@/styles/themes';
 import { getTitleFontSize } from '@/styles/getTitleFontSize';
 import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { getTabletResize } from '@/utils/responsive';
+import { Language } from '@/ts/enums/Language';
 
 const { color } = defaultTheme;
 
@@ -102,7 +103,7 @@ export const AppLoading = (): ReactElement => {
     outputRange: [0.3, 1],
   });
 
-  const titleFontSize = getTitleFontSize(userProfile.userLanguage);
+  const titleFontSize = getTitleFontSize(userProfile?.userLanguage ?? Language.English);
 
   return (
     <View style={s.container} accessibilityLabel='Loading'>
