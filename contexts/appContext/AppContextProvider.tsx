@@ -46,7 +46,7 @@ const useProvideApp = (): IAppContext => {
   const unlockedDecks: Deck[] = deckOptions[currentGame]?.filter(({ unlocked }) => unlocked).map(({ name }) => name) ?? []; // look at me
   const edgeDeck: Deck | null = unlockedDecks.length ? unlockedDecks[unlockedDecks.length - 1] : null;
   const currentGameDeckTotalStars = getCurrentGameDeckTotalStars(levelOptions);
-  const isSandBoxLevel: boolean = currLvl === levelOptions.length + 1;
+  const isSandBoxLevel: boolean = levelOptions.length > 0 && currLvl === levelOptions.length + 1;
   const isChallengeLevel: boolean = getIsChallengeLevel(currLvl, isSandBoxLevel);
 
   const resetProfile = (): void => appDataDispatch({ type: FullDataReset });

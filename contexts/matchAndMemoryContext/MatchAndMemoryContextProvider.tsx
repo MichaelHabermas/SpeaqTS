@@ -23,8 +23,7 @@ const useProvideMatchAndMemory = (): IMatchAndMemoryContext => {
   if (!currentDeckName || !currentLevel || !languageToLearn || languageToLearn === CHOOSE_OPTION_TRANSLATION_KEY) {
     throw new Error('Game improperly set up: Match and Memory Context');
   }
-
-  const currSentenceParts: ISentenceParts[] = memory_levels[languageToLearn].levels[currentLevel];
+  const currSentenceParts: ISentenceParts[] = memory_levels[languageToLearn].levels[String(currentLevel)];
 
   const [requests, setRequests] = useState<ISentenceParts[]>(currSentenceParts);
   const [requestIdx, setRequestIdx] = useState<number>(getRandomIdx(requests.length) ?? 0);

@@ -21,8 +21,8 @@ export const MatchAndMemory = (): ReactElement => {
   const { speaker, streak, request, currCardToChoose, isClosersOpen } = useMatchAndMemoryContext();
   const { top } = useSafeAreaInsets();
 
-  const preText: string = getRandomArrayElement(request?.pre ?? []);
-  const postText: string = getRandomArrayElement(request?.post ? [...request.post] : []);
+  const preText: string = request?.pre?.length ? getRandomArrayElement([...request.pre]) : '';
+  const postText: string = request?.post?.length ? getRandomArrayElement([...request.post]) : '';
   const currCardText: string | undefined = currCardToChoose?.cardText;
   const gamePlayBubbleText: string = `${preText}${currCardText}${postText}`;
   const styleAdjustment = { height: WINDOW_HEIGHT - top };
