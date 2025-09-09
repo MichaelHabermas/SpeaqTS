@@ -18,6 +18,7 @@ import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { centered, removedTextShadow } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
+import { Loading } from '@/components/Loading';
 
 const { color, font } = defaultTheme;
 
@@ -29,7 +30,7 @@ const OptionsResetScreen = (): ReactElement => {
   const { userLanguage } = userProfile;
 
   if (currentScreen !== ScreenName.OptionsReset) {
-    return <View></View>;
+    return <Loading />;
   }
 
   const fontSizeAdj = userLanguage === Language.English ? -2 : 0;
@@ -72,7 +73,7 @@ const OptionsResetScreen = (): ReactElement => {
             {t('options.reset_profile_warning')}
           </AppText>
 
-          <OptionsButton onPress={handleReset} style={s.button_text} textKey={'reset'} />
+          <OptionsButton onPress={handleReset} style={s.button_text} textKey='reset' />
         </View>
       </View>
     </Screen>

@@ -6,6 +6,7 @@ import { ScreenName } from '@/ts/enums/ScreenName';
 import { getResponsiveHeight } from '@/utils/responsive';
 import { ReactElement } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
+import { Loading } from '@/components/Loading';
 
 type IncidentalModalProps = {
   incidentals: IIncidentals;
@@ -18,11 +19,11 @@ export const CommencementModal = ({ incidentals, isOpen }: IncidentalModalProps)
   const { showSecondBubble, bubbleChars } = useDoubleBubble({ screen: ScreenName.GameOver, incidentals });
 
   if (currentScreen !== ScreenName.GamePlay) {
-    return <View></View>;
+    return <Loading />;
   }
 
   return (
-    <Modal animationType={'fade'} transparent={true} visible={isOpen}>
+    <Modal animationType='fade' transparent visible={isOpen}>
       <View style={s.bubblesContainer}>
         <CommencementBubble bubbleChar={bubbleChars.first} />
         {showSecondBubble && <CommencementBubble bubbleChar={bubbleChars.second} isReversed />}

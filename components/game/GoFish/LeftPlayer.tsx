@@ -11,7 +11,7 @@ import { imageStyleProps } from '@/ts/types/imageStyleProps';
 export const LeftPlayer = ({ hand, onPress, score, char }: IGoFishNpcProps): ReactElement => {
   return (
     <View style={s.c}>
-      <TouchableOpacity accessibilityLabel={'Left Npc'} style={s.p_left} onPress={(): void => onPress()}>
+      <TouchableOpacity accessibilityLabel='Left Npc' style={s.p_left} onPress={(): void => onPress()}>
         <View style={s.cards_left}>
           {hand.map((card) => (
             <View style={[s.card_npc, s.card_side]} accessibilityLabel={card.cardText} key={card.id}>

@@ -3,5 +3,5 @@ import { GoFish } from '.';
 import { ProvideGoFishContext } from '@/contexts/goFishContext/GoFishContextProvider';
 
 export const GoFishWrapper = (): ReactElement => {
-  return <ProvideGoFishContext>{<GoFish />}</ProvideGoFishContext>;
+  return <ProvideGoFishContext><GoFish /></ProvideGoFishContext>;
 };

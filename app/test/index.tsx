@@ -11,7 +11,7 @@ import { PollyVoice } from '@/utils/polly/PollyVoice';
 import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
 import { IDbEntry, localDb } from '@/utils/appStorage/localSql';
 import { audioCache } from '@/contexts/audioContext/audioCache';
-import { Logger } from '@/utils/logger';
+import Logger from '@/utils/logger';
 
 export interface IButtonProps {
   onPress: () => void;
@@ -24,7 +24,7 @@ const TestBtn = (props: IButtonProps): ReactElement => {
   return (
     <TouchableHighlight accessibilityLabel={text} style={s.main_button} onPress={onPress}>
       <View accessibilityLabel={text} style={s.button}>
-        <Text adjustsFontSizeToFit={true} allowFontScaling={true} numberOfLines={1} style={s.text}>
+        <Text adjustsFontSizeToFit allowFontScaling numberOfLines={1} style={s.text}>
           {text}
         </Text>
       </View>
@@ -97,20 +97,20 @@ const TestScreen = (): ReactElement => {
   return (
     <Screen navButtonProps={navButtonProps}>
       <View style={s.test_container}>
-        <TestBtn text={'add to db'} onPress={addDbItem} />
-        <TestBtn text={'get db item'} onPress={getDbItem} />
-        <TestBtn text={'delete db item'} onPress={deleteItem} />
-        <TestBtn text={'get local db entries'} onPress={getDbEntries} />
+        <TestBtn text='add to db' onPress={addDbItem} />
+        <TestBtn text='get db item' onPress={getDbItem} />
+        <TestBtn text='delete db item' onPress={deleteItem} />
+        <TestBtn text='get local db entries' onPress={getDbEntries} />
 
         {/* <TestBtn text={'reset stack'} onPress={() => handleNavigate()} /> */}
-        <TestBtn text={'add to cache'} onPress={addCacheItem} />
-        <TestBtn text={'get cache item'} onPress={getCacheItem} />
-        <TestBtn text={'get cache entries'} onPress={getCacheEntries} />
+        <TestBtn text='add to cache' onPress={addCacheItem} />
+        <TestBtn text='get cache item' onPress={getCacheItem} />
+        <TestBtn text='get cache entries' onPress={getCacheEntries} />
 
-        <TestBtn text={'audio test'} onPress={handleTestPlay} />
+        <TestBtn text='audio test' onPress={handleTestPlay} />
         <AppText fontSize={null}>{audioErrorMessage}</AppText>
-        <TestBtn text={'test logging'} onPress={testLogging} />
-        <TestBtn text={'unlock levels'} onPress={unlockAllLevelOptions} />
+        <TestBtn text='test logging' onPress={testLogging} />
+        <TestBtn text='unlock levels' onPress={unlockAllLevelOptions} />
       </View>
     </Screen>
   );

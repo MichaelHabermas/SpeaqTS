@@ -47,12 +47,12 @@ export const HorizontalScrollSelector = (props: IHorizontalSelectorProps): React
         keyExtractor={(item): string => item}
         contentContainerStyle={[s.contentContainer, { width: contentWidth }]}
         data={scrollOptions}
-        decelerationRate={'fast'}
+        decelerationRate="fast"
         horizontal
         onScroll={handleScroll}
         showsHorizontalScrollIndicator={false}
         renderItem={renderItem}
-        snapToAlignment={'center'}
+        snapToAlignment="center"
         snapToInterval={ITEM_WIDTH}
         scrollEventThrottle={100}
         initialScrollIndex={initialItem ? scrollOptions.indexOf(initialItem) : 0}

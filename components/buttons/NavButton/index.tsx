@@ -14,8 +14,8 @@ export const NavButton = (props: INavButton): ReactElement => {
   const { icon, onPress, positionAndSize } = props;
 
   return (
-    <Pressable accessibilityLabel={'Nav'} onPress={onPress} style={[s.nav_button_over_container, positionAndSize]}>
-      <View style={s.nav_button_container} accessibilityLabel={'Nav'}>
+    <Pressable accessibilityLabel="Nav" onPress={onPress} style={[s.nav_button_over_container, positionAndSize]}>
+      <View style={s.nav_button_container} accessibilityLabel="Nav">
         {icon && <Image source={icon} style={s.icon} />}
       </View>
     </Pressable>

@@ -47,7 +47,7 @@ export const RequestResponseModal = (): ReactElement => {
   }, [canProgress, isAudioClearedRef.current, isAudioPlayingRef.current]);
 
   return (
-    <Modal animationType={'fade'} transparent={true}>
+    <Modal animationType='fade' transparent>
       <View style={s.bubblesContainer}>
         <CommencementBubble opt={handleAudioOops} bubbleChar={speechChars.first} />
         {/* TODO: Speech Input Button */}

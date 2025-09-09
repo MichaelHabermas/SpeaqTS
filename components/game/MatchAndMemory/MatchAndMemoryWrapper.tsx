@@ -3,5 +3,5 @@ import { ProvideMatchAndMemoryContext } from '@/contexts/matchAndMemoryContext/M
 import { MatchAndMemory } from '.';
 
 export const MatchAndMemoryWrapper = (): ReactElement => {
-  return <ProvideMatchAndMemoryContext>{<MatchAndMemory />}</ProvideMatchAndMemoryContext>;
+  return <ProvideMatchAndMemoryContext><MatchAndMemory /></ProvideMatchAndMemoryContext>;
 };

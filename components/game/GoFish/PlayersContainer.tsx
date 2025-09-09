@@ -11,7 +11,7 @@ export const PlayersContainer = (): ReactElement => {
 
   // TODO: clean up the prop drilling
   return (
-    <View accessibilityLabel={'Characters'} style={s.c}>
+    <View accessibilityLabel="Characters" style={s.c}>
       <TopPlayer char={npcs[1]} hand={hands['2']} score={scores['2']} onPress={(): void => handlePlayerChoice(2)} />
 
       <View style={s.c_middle}>

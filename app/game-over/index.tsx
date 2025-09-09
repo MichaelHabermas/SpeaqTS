@@ -10,7 +10,7 @@ import { Stars } from '@/ts/interfaces/IGameLevel';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { GameOverBanner } from '@/components/gameOver/GameOverBanner';
 import { GameOverDetails } from '@/components/gameOver/GameOverDetails';
-// import { Logger } from '@/utils/logger';
+import { Loading } from '@/components/Loading';
 
 const GameOverScreen = (): ReactElement => {
   const { t } = useTranslations();
@@ -20,7 +20,7 @@ const GameOverScreen = (): ReactElement => {
   const { currentLevel, currentDeckName } = gameSettings;
 
   if (!currentLevel || !currentDeckName || currentScreen !== ScreenName.GameOver) {
-    return <View></View>;
+    return <Loading />;
   }
 
   const nextLevel: number = currentLevel + 1;

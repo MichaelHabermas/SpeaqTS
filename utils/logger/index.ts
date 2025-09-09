@@ -95,7 +95,7 @@ const writeToFile = async (level: string, message: string, data?: unknown): Prom
 };
 
 // Enhanced logger with file system integration
-export const Logger = {
+const Logger = {
   debug: (message: string, data?: unknown): void => {
     logger.debug(message, data);
     if (!__DEV__) {

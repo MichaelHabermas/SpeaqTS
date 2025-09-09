@@ -42,8 +42,8 @@ const StartScreen = (): ReactElement => {
     <Screen navButtonProps={navButtonProps}>
       <View style={s.container}>
         <Image source={assets.menuAssets.betaTitle} style={s.logo} />
-        <ButtonMain textKey={'start'} onPress={handleStartPress} fontSizeMultiplier={fontSizeMultiplier} />
-        {showTestButton && <ButtonMain textKey={'test'} onPress={handleTestPress} />}
+        <ButtonMain textKey="start" onPress={handleStartPress} fontSizeMultiplier={fontSizeMultiplier} />
+        {showTestButton && <ButtonMain textKey="test" onPress={handleTestPress} />}
       </View>
       <AppText fontSize={baseUnit}>{versionText}</AppText>
     </Screen>

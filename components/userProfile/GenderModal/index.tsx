@@ -19,7 +19,7 @@ export const GenderModal = (props: IGenderModal): ReactElement => {
   const { t } = useTranslations();
 
   return (
-    <Modal animationType={'slide'} transparent={true} visible={isModalVisible} onRequestClose={(): void => setIsModalVisible(!isModalVisible)}>
+    <Modal animationType='slide' transparent visible={isModalVisible} onRequestClose={(): void => setIsModalVisible(!isModalVisible)}>
       <View style={s.c}>
         <View style={s.modal_view}>
           <View style={s.modal_text}>

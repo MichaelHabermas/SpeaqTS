@@ -65,6 +65,7 @@ export default [
       'react/jsx-key': 'error',
       'react/jsx-no-duplicate-props': 'error',
       'react/jsx-no-undef': 'error',
+      'react/jsx-curly-brace-presence': ['error', { props: 'never', children: 'never' }],
       'react/no-children-prop': 'error',
       'react/no-danger-with-children': 'error',
       'react/no-deprecated': 'error',

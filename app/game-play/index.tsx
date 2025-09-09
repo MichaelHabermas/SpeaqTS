@@ -5,7 +5,7 @@ import { useAppContext } from '@/contexts/appContext/AppContextProvider';
 import { GoFishWrapper } from '@/components/game/GoFish/GoFishWrapper';
 import { MatchAndMemoryWrapper } from '@/components/game/MatchAndMemory/MatchAndMemoryWrapper';
 import Logger from '@/utils/logger';
-import { View } from 'react-native';
+import { Loading } from '@/components/Loading';
 import { CHOOSE_OPTION_TRANSLATION_KEY } from '@/utils/constants';
 
 const getCurrentGameComponent = (currentGame: Game): ReactElement => {
@@ -32,7 +32,7 @@ const GamePlayScreen = (): ReactElement => {
 
   if (!currentDeckName || !currentLevel || !languageToLearn || languageToLearn === CHOOSE_OPTION_TRANSLATION_KEY) {
     Logger.error('Game Context Error:', { currentDeckName, currentLevel, languageToLearn });
-    return <View></View>;
+    return <Loading />;
   }
 
   return <GamePlayScreenView currentGame={gameSettings.currentGame} />;

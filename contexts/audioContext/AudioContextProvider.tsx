@@ -11,7 +11,7 @@ import { constructBase64AudioUri } from '@/utils/polly/pollyUtils';
 import { removeConsecutiveDuplicates } from '@/utils/removeConsecutiveDuplicates';
 import { isEqual } from 'lodash';
 import { audioCache } from './audioCache';
-import { Logger } from '@/utils/logger';
+import Logger from '@/utils/logger';
 import { API_URL, API_AUTH_KEY } from '@env';
 
 const apiUrl = API_URL || '';

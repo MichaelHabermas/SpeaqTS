@@ -20,7 +20,7 @@ export const UserPlayer = (): ReactElement => {
         ))}
       </View>
       <View style={s.c_npc_right}>
-        <Image accessibilityLabel={'Player'} source={playerChar.icon} />
+        <Image accessibilityLabel="Player" source={playerChar.icon} />
         <View style={s.c_score}>
           <AppText fontSize={15} style={s.score_text}>
             {scores['0']}

@@ -19,7 +19,8 @@ import { CHOOSE_OPTION_TRANSLATION_KEY } from '@/utils/constants';
 import { optionsGap, platformBottom } from '@/styles/styles';
 import { defaultTheme } from '@/styles/themes';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Logger } from '@/utils/logger';
+import Logger from '@/utils/logger';
+import { Loading } from '@/components/Loading';
 
 const { baseUnit } = defaultTheme;
 
@@ -41,7 +42,7 @@ const HelpScreen = (): ReactElement => {
 
   if (!currentDeckName || !languageToLearn || languageToLearn === CHOOSE_OPTION_TRANSLATION_KEY) {
     Logger.warn('Game improperly set up: Help Screen', { currentDeckName, languageToLearn });
-    return <View></View>;
+    return <Loading />;
   }
 
   const containerHeight = getResponsiveHeight(90) - top;

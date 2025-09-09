@@ -13,8 +13,8 @@ export const GenderButtons = (props: IGenderButtons): ReactElement => {
 
   return (
     <View style={s.c}>
-      <OptionsButton isSelected={isUserFemale} onPress={(): void => handleSelectGender(Gender.Female)} textKey={'female'} />
-      <OptionsButton isSelected={!isUserFemale} onPress={(): void => handleSelectGender(Gender.Male)} textKey={'male'} />
+      <OptionsButton isSelected={isUserFemale} onPress={(): void => handleSelectGender(Gender.Female)} textKey="female" />
+      <OptionsButton isSelected={!isUserFemale} onPress={(): void => handleSelectGender(Gender.Male)} textKey="male" />
     </View>
   );
 };

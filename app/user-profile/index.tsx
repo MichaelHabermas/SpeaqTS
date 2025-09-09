@@ -20,7 +20,8 @@ import { languageLearningNamesMap } from '@/utils/LanguageNamesMaps';
 import { useTranslations } from '@/utils/translations/useTranslations';
 import { centered } from '@/styles/styles';
 import { Language } from '@/ts/enums/Language';
-import { Logger } from '@/utils/logger';
+import Logger from '@/utils/logger';
+import { Loading } from '@/components/Loading';
 
 const defaultTempUserProfile: Partial<IUserProfile> = {
   userGender: defaultUserProfile.userGender,
@@ -36,7 +37,7 @@ const UserProfileScreen = (): ReactElement => {
   const [tempUserProfile, setTempUserProfile] = useState<Partial<IUserProfile>>(defaultTempUserProfile);
 
   if (currentScreen !== ScreenName.UserProfile) {
-    return <View></View>;
+    return <Loading />;
   }
 
   const fontSizeAdj = [Language.Italian, Language.French].includes(userProfile.userLanguage) ? -5 : 0;
@@ -89,8 +90,8 @@ const UserProfileScreen = (): ReactElement => {
           isModalVisible={isModalVisible}
           setIsModalVisible={setIsModalVisible}
         />
-        <HorizontalSelector labelKey={'learning'} scrollOptions={scrollOptions} update={handleLanguageToLearnUpdate} />
-        <View style={s.save_container}>{tempUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} textKey={'save'} />}</View>
+        <HorizontalSelector labelKey='learning' scrollOptions={scrollOptions} update={handleLanguageToLearnUpdate} />
+        <View style={s.save_container}>{tempUserProfile?.languageToLearn && <ButtonMain onPress={handleSaveProfile} textKey='save' />}</View>
       </View>
     </Screen>
   );

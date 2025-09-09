@@ -10,6 +10,7 @@ import { AppText } from 'components/AppText';
 import { OptionsButton } from 'components/buttons/OptionsButton';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { Loading } from '@/components/Loading';
 
 const { color } = defaultTheme;
 const mainFontSize = getTabletResize(70, 50);
@@ -20,7 +21,7 @@ const GameplayOptionsScreen = (): ReactElement => {
   const { currentScreen, goBack, dismissTo } = useNavigationContext();
 
   if (currentScreen !== ScreenName.Options) {
-    return <View></View>;
+    return <Loading />;
   }
 
   const navButtonProps = {
@@ -41,7 +42,7 @@ const GameplayOptionsScreen = (): ReactElement => {
               {t('options.all_progress_lost')}
             </AppText>
           </View>
-          <OptionsButton onPress={(): void => dismissTo(ScreenName.Start)} textKey={'options.exit'} />
+          <OptionsButton onPress={(): void => dismissTo(ScreenName.Start)} textKey='options.exit' />
         </View>
       </View>
     </Screen>

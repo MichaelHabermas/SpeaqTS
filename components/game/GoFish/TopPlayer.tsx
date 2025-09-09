@@ -11,7 +11,7 @@ import { imageStyleProps } from '@/ts/types/imageStyleProps';
 export const TopPlayer = ({ hand, onPress, score, char }: IGoFishNpcProps): ReactElement => {
   return (
     <View style={s.c}>
-      <TouchableOpacity accessibilityLabel={'Top Npc'} style={s.p_top} onPress={(): void => onPress()}>
+      <TouchableOpacity accessibilityLabel="Top Npc" style={s.p_top} onPress={(): void => onPress()}>
         <View style={s.cards_top}>
           {hand.map((card) => (
             <View style={[s.card_npc, s.card_top]} accessibilityLabel={card.cardText} key={card.id}>

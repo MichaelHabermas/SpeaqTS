@@ -80,9 +80,9 @@ const LevelSelectScreen = (): ReactElement => {
         <View style={s.select_header}>
           <ScreenTitle title={t('level_select')} fontSizeAdj={fontSizeAdj} />
           <View style={s.selections}>
-            <MenuButton chosen={menuChoice === MenuChoice.Game} onPress={(): void => updateMenuChoice(MenuChoice.Game)} titleKey={'game'} />
-            <MenuButton chosen={menuChoice === MenuChoice.Deck} onPress={(): void => updateMenuChoice(MenuChoice.Deck)} titleKey={'deck'} />
-            <MenuButton chosen={menuChoice === MenuChoice.Level} onPress={(): void => updateMenuChoice(MenuChoice.Level)} titleKey={'level'} />
+            <MenuButton chosen={menuChoice === MenuChoice.Game} onPress={(): void => updateMenuChoice(MenuChoice.Game)} titleKey='game' />
+            <MenuButton chosen={menuChoice === MenuChoice.Deck} onPress={(): void => updateMenuChoice(MenuChoice.Deck)} titleKey='deck' />
+            <MenuButton chosen={menuChoice === MenuChoice.Level} onPress={(): void => updateMenuChoice(MenuChoice.Level)} titleKey='level' />
           </View>
         </View>
         <ScreenContainer menuChoice={menuChoice} />
