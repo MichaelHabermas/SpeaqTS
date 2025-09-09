@@ -18,6 +18,10 @@ export const RequestResponseModal = (): ReactElement => {
     throw new Error('Speech chars are not defined: RequestResponseModal');
   }
 
+  /**
+   * Reset audio state when modal mounts to ensure proper audio flow initialization.
+   * This prevents the modal from immediately progressing before audio can be queued.
+   */
   useEffect(() => {
     isAudioClearedRef.current = false;
   }, []);

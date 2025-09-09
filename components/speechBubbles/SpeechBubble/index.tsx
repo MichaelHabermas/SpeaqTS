@@ -40,15 +40,14 @@ export const SpeechBubble = (props: ISpeechBubbleProps): ReactElement => {
   };
 
   const handleBubbleTap = (): void => {
-    opt && opt();
+    opt?.();
+
     if (isTappable) {
       handleBubbleSpeech();
     }
   };
 
-  useEffect(() => {
-    handleBubbleSpeech();
-  }, [speechBubbleText]);
+  useEffect(() => handleBubbleSpeech(), [speechBubbleText]);
 
   return (
     <Pressable accessibilityLabel={viewText} style={s.c} onPress={handleBubbleTap}>
