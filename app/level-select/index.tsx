@@ -1,18 +1,18 @@
-import { assets } from '@/assets';
-import { Screen } from '@/components/Screen';
-import { ScreenTitle } from '@/components/ScreenTitle';
-import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
-import { Language } from '@/ts/enums/Language';
-import { ScreenName } from '@/ts/enums/ScreenName';
-import { getResponsiveHeight, getResponsiveWidth, getTabletResize } from '@/utils/responsive';
-import { useTranslations } from '@/utils/translations/useTranslations';
-import { MenuButton } from 'components/buttons/MenuButton';
-import { LevelSelectionContainer } from 'components/levelSelect/LevelSelectionContainer';
+import { assets } from '@/src/assets';
+import { Screen } from '@/src/components/Screen';
+import { ScreenTitle } from '@/src/components/ScreenTitle';
+import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { Language } from '@/src/ts/enums/Language';
+import { ScreenName } from '@/src/ts/enums/ScreenName';
+import { getResponsiveHeight, getResponsiveWidth, getTabletResize } from '@/src/utils/responsive';
+import { useTranslations } from '@/src/utils/translations/useTranslations';
+import { MenuButton } from '@/src/components/buttons/MenuButton';
+import { LevelSelectionContainer } from '@/src/components/levelSelect/LevelSelectionContainer';
 import { ReactElement, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { defaultTheme } from '@/styles/themes';
-import { SelectionContainer } from '@/components/levelSelect/SelectionContainer';
+import { defaultTheme } from '@/src/styles/themes';
+import { SelectionContainer } from '@/src/components/levelSelect/SelectionContainer';
 
 const { baseUnit } = defaultTheme;
 

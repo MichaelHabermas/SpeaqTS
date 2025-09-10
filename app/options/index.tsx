@@ -1,16 +1,16 @@
-import { assets } from '@/assets';
-import { Screen } from '@/components/Screen';
-import { ScreenTitle } from '@/components/ScreenTitle';
-import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
-import { defaultTheme } from '@/styles/themes';
-import { ScreenName } from '@/ts/enums/ScreenName';
-import { getResponsiveWidth, getTabletResize } from '@/utils/responsive';
-import { useTranslations } from '@/utils/translations/useTranslations';
-import { AppText } from 'components/AppText';
-import { OptionsButton } from 'components/buttons/OptionsButton';
+import { assets } from '@/src/assets';
+import { Screen } from '@/src/components/Screen';
+import { ScreenTitle } from '@/src/components/ScreenTitle';
+import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { defaultTheme } from '@/src/styles/themes';
+import { ScreenName } from '@/src/ts/enums/ScreenName';
+import { getResponsiveWidth, getTabletResize } from '@/src/utils/responsive';
+import { useTranslations } from '@/src/utils/translations/useTranslations';
+import { AppText } from '@/src/components/AppText';
+import { OptionsButton } from '@/src/components/buttons/OptionsButton';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Loading } from '@/components/Loading';
+import { Loading } from '@/src/components/Loading';
 
 const { color } = defaultTheme;
 const mainFontSize = getTabletResize(70, 50);

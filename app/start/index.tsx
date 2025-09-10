@@ -1,17 +1,17 @@
-import { AppText } from '@/components/AppText';
-import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
-import { Language } from '@/ts/enums/Language';
-import { isDevMode } from '@/utils/devMode';
+import { AppText } from '@/src/components/AppText';
+import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { Language } from '@/src/ts/enums/Language';
+import { isDevMode } from '@/src/utils/devMode';
 import { ReactElement } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
-import { assets } from '@/assets';
-import { ButtonMain } from 'components/buttons/ButtonMain';
-import { Screen } from '@/components/Screen';
-import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { ScreenName } from '@/ts/enums/ScreenName';
-import { centered } from '@/styles/styles';
-import { WINDOW_WIDTH } from '@/utils/constants';
-import { defaultTheme } from '@/styles/themes';
+import { assets } from '@/src/assets';
+import { ButtonMain } from '@/src/components/buttons/ButtonMain';
+import { Screen } from '@/src/components/Screen';
+import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { ScreenName } from '@/src/ts/enums/ScreenName';
+import { centered } from '@/src/styles/styles';
+import { WINDOW_WIDTH } from '@/src/utils/constants';
+import { defaultTheme } from '@/src/styles/themes';
 import * as myPkg from '@/package.json';
 
 const { baseUnit } = defaultTheme;
@@ -42,8 +42,8 @@ const StartScreen = (): ReactElement => {
     <Screen navButtonProps={navButtonProps}>
       <View style={s.container}>
         <Image source={assets.menuAssets.betaTitle} style={s.logo} />
-        <ButtonMain textKey="start" onPress={handleStartPress} fontSizeMultiplier={fontSizeMultiplier} />
-        {showTestButton && <ButtonMain textKey="test" onPress={handleTestPress} />}
+        <ButtonMain textKey='start' onPress={handleStartPress} fontSizeMultiplier={fontSizeMultiplier} />
+        {showTestButton && <ButtonMain textKey='test' onPress={handleTestPress} />}
       </View>
       <AppText fontSize={baseUnit}>{versionText}</AppText>
     </Screen>

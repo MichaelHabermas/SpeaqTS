@@ -1,16 +1,16 @@
-import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
-import { ScreenName } from '@/ts/enums/ScreenName';
+import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { ScreenName } from '@/src/ts/enums/ScreenName';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { GameOverNavButtons } from 'components/gameOver/GameOverNavButtons';
-import { INavButtonProps, Screen } from '@/components/Screen';
-import { TriStarContainer } from '@/components/TriStarContainer';
-import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { Stars } from '@/ts/interfaces/IGameLevel';
-import { useTranslations } from '@/utils/translations/useTranslations';
-import { GameOverBanner } from '@/components/gameOver/GameOverBanner';
-import { GameOverDetails } from '@/components/gameOver/GameOverDetails';
-import { Loading } from '@/components/Loading';
+import { GameOverNavButtons } from '@/src/components/gameOver/GameOverNavButtons';
+import { INavButtonProps, Screen } from '@/src/components/Screen';
+import { TriStarContainer } from '@/src/components/TriStarContainer';
+import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { Stars } from '@/src/ts/interfaces/IGameLevel';
+import { useTranslations } from '@/src/utils/translations/useTranslations';
+import { GameOverBanner } from '@/src/components/gameOver/GameOverBanner';
+import { GameOverDetails } from '@/src/components/gameOver/GameOverDetails';
+import { Loading } from '@/src/components/Loading';
 
 const GameOverScreen = (): ReactElement => {
   const { t } = useTranslations();

@@ -1,10 +1,10 @@
-import { Screen } from '@/components/Screen';
-import { CommencementBubble } from '@/components/speechBubbles/CommencementBubble';
-import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
-import { openers } from '@/data/incidentals/openers';
-import { useDoubleBubble } from '@/hooks/useDoubleBubble';
-import { ScreenName } from '@/ts/enums/ScreenName';
-import { getResponsiveHeight } from '@/utils/responsive';
+import { Screen } from '@/src/components/Screen';
+import { CommencementBubble } from '@/src/components/speechBubbles/CommencementBubble';
+import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { openers } from '@/src/data/incidentals/openers';
+import { useDoubleBubble } from '@/src/hooks/useDoubleBubble';
+import { ScreenName } from '@/src/ts/enums/ScreenName';
+import { getResponsiveHeight } from '@/src/utils/responsive';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 

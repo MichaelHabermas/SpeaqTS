@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
-import { centered } from '@/styles/styles';
-import { defaultTheme } from '@/styles/themes';
+import { centered } from '@/src/styles/styles';
+import { defaultTheme } from '@/src/styles/themes';
 
 const { color, baseUnit } = defaultTheme;
 

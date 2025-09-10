@@ -1,12 +1,12 @@
-import { AppLoading } from '@/components/AppLoading';
-import { ProvideNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
-import { useLoadedAssets } from '@/hooks/useLoadedAssets';
+import { AppLoading } from '@/src/components/AppLoading';
+import { ProvideNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { useLoadedAssets } from '@/src/hooks/useLoadedAssets';
 import { SplashScreen, Stack } from 'expo-router';
 import * as React from 'react';
 import { ReactElement } from 'react';
-import { ProvideAppContext } from '@/contexts/appContext/AppContextProvider';
-import { ProvideAudioContext } from '@/contexts/audioContext/AudioContextProvider';
-import Logger from '@/utils/logger';
+import { ProvideAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { ProvideAudioContext } from '@/src/contexts/audioContext/AudioContextProvider';
+import Logger from '@/src/utils/logger';
 
 SplashScreen.preventAutoHideAsync().catch((error) => Logger.error('SplashScreen error', error));
 

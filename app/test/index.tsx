@@ -1,17 +1,17 @@
-import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
 import { ReactElement, useState } from 'react';
 import { Text, TouchableHighlight, View } from 'react-native';
 import s from '@/app/test/_styles';
-import { assets } from '@/assets';
-import { Screen } from '@/components/Screen';
-import { AppText } from 'components/AppText';
-import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { ScreenName } from '@/ts/enums/ScreenName';
-import { PollyVoice } from '@/utils/polly/PollyVoice';
-import { useAudioContext } from '@/contexts/audioContext/AudioContextProvider';
-import { IDbEntry, localDb } from '@/utils/appStorage/localSql';
-import { audioCache } from '@/contexts/audioContext/audioCache';
-import Logger from '@/utils/logger';
+import { assets } from '@/src/assets';
+import { Screen } from '@/src/components/Screen';
+import { AppText } from '@/src/components/AppText';
+import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { ScreenName } from '@/src/ts/enums/ScreenName';
+import { PollyVoice } from '@/src/utils/polly/PollyVoice';
+import { useAudioContext } from '@/src/contexts/audioContext/AudioContextProvider';
+import { IDbEntry, localDb } from '@/src/utils/appStorage/localSql';
+import { audioCache } from '@/src/contexts/audioContext/audioCache';
+import Logger from '@/src/utils/logger';
 
 export interface IButtonProps {
   onPress: () => void;

@@ -1,12 +1,12 @@
 import { ReactElement } from 'react';
-import { ProvideGameContext } from '@/contexts/gameContext/GameContextProvider';
-import { Game } from '@/ts/enums/Game';
-import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { GoFishWrapper } from '@/components/game/GoFish/GoFishWrapper';
-import { MatchAndMemoryWrapper } from '@/components/game/MatchAndMemory/MatchAndMemoryWrapper';
-import Logger from '@/utils/logger';
-import { Loading } from '@/components/Loading';
-import { CHOOSE_OPTION_TRANSLATION_KEY } from '@/utils/constants';
+import { ProvideGameContext } from '@/src/contexts/gameContext/GameContextProvider';
+import { Game } from '@/src/ts/enums/Game';
+import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { GoFishWrapper } from '@/src/components/game/GoFish/GoFishWrapper';
+import { MatchAndMemoryWrapper } from '@/src/components/game/MatchAndMemory/MatchAndMemoryWrapper';
+import Logger from '@/src/utils/logger';
+import { Loading } from '@/src/components/Loading';
+import { CHOOSE_OPTION_TRANSLATION_KEY } from '@/src/utils/constants';
 
 const getCurrentGameComponent = (currentGame: Game): ReactElement => {
   switch (currentGame) {

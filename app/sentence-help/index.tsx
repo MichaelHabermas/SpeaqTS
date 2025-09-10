@@ -1,16 +1,16 @@
-import { ScreenTitle } from '@/components/ScreenTitle';
-import { useNavigationContext } from '@/contexts/navigationContext/NavigationContextProvider';
-import { AppText } from 'components/AppText';
+import { ScreenTitle } from '@/src/components/ScreenTitle';
+import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { AppText } from '@/src/components/AppText';
 import { ReactElement } from 'react';
-import { assets } from '@/assets';
-import { ButtonMain } from 'components/buttons/ButtonMain';
-import { Screen } from '@/components/Screen';
-import { useAppContext } from '@/contexts/appContext/AppContextProvider';
-import { ScreenName } from '@/ts/enums/ScreenName';
-import { useTranslations } from '@/utils/translations/useTranslations';
+import { assets } from '@/src/assets';
+import { ButtonMain } from '@/src/components/buttons/ButtonMain';
+import { Screen } from '@/src/components/Screen';
+import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { ScreenName } from '@/src/ts/enums/ScreenName';
+import { useTranslations } from '@/src/utils/translations/useTranslations';
 import { StyleSheet } from 'react-native';
-import { Loading } from '@/components/Loading';
-import { defaultTheme } from '@/styles/themes';
+import { Loading } from '@/src/components/Loading';
+import { defaultTheme } from '@/src/styles/themes';
 
 const { color } = defaultTheme;
 

@@ -3,7 +3,7 @@
     "newArchEnabled": true,
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/system/adaptive-icon.png",
+        "foregroundImage": "./src/assets/system/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.habermoose.SpeaqTS",
@@ -33,7 +33,7 @@
         ]
       }
     },
-    "icon": "./assets/system/icon.png",
+    "icon": "./src/assets/system/icon.png",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.habermoose.SpeaqTS",
@@ -79,7 +79,7 @@
     "scheme": "speaq",
     "slug": "speaq",
     "splash": {
-      "image": "./assets/menuAssets/splash.png",
+      "image": "./src/assets/menuAssets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -91,7 +91,7 @@
     "version": "1.0.9",
     "web": {
       "bundler": "metro",
-      "favicon": "./assets/menuAssets/favicon.png"
+      "favicon": "./src/assets/menuAssets/favicon.png"
     }
   }
 }
