@@ -1,4 +1,4 @@
-import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/useNavigationContext';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import next from '@/src/assets/buttons/forward_icon_dark.png';

@@ -1,5 +1,5 @@
 import { assets } from '@/src/assets';
-import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/useNavigationContext';
 import { OptionsButton } from '@/src/components/buttons/OptionsButton';
 import { INavButtonProps, Screen } from '@/src/components/Screen';
 import { ScreenTitle } from '@/src/components/ScreenTitle';

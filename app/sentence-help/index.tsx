@@ -1,5 +1,5 @@
 import { ScreenTitle } from '@/src/components/ScreenTitle';
-import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/useNavigationContext';
 import { AppText } from '@/src/components/AppText';
 import { ReactElement } from 'react';
 import { assets } from '@/src/assets';

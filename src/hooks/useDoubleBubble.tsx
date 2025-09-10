@@ -1,7 +1,7 @@
 import { createIncidentalBubbleChars } from '@/src/components/speechBubbles/createIncidentalBubbleChars';
 import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
 import { useAudioContext } from '@/src/contexts/audioContext/AudioContextProvider';
-import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/useNavigationContext';
 import { IIncidentals } from '@/src/data/incidentals/types';
 import { ScreenName } from '@/src/ts/enums/ScreenName';
 import { ICommencementChars } from '@/src/ts/interfaces/ICommencementChars';

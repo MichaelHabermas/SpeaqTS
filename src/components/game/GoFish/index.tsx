@@ -1,6 +1,6 @@
 import { assets } from '@/src/assets';
 import { Screen } from '@/src/components/Screen';
-import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/useNavigationContext';
 import { ScreenName } from '@/src/ts/enums/ScreenName';
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from '@/src/utils/constants';
 import { ReactElement } from 'react';

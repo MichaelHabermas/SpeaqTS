@@ -1,5 +1,5 @@
 import { ScreenTitle } from '@/src/components/ScreenTitle';
-import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/useNavigationContext';
 import { getResponsiveHeight } from '@/src/utils/responsive';
 import { ReactElement, useState } from 'react';
 import { StyleSheet, View } from 'react-native';

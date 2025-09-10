@@ -1,4 +1,4 @@
-import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/useNavigationContext';
 import { ScreenName } from '@/src/ts/enums/ScreenName';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';

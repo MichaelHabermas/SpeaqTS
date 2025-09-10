@@ -2,7 +2,7 @@ import { assets } from '@/src/assets';
 import { Screen } from '@/src/components/Screen';
 import { ScreenTitle } from '@/src/components/ScreenTitle';
 import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
-import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/useNavigationContext';
 import { Language } from '@/src/ts/enums/Language';
 import { ScreenName } from '@/src/ts/enums/ScreenName';
 import { getResponsiveHeight, getResponsiveWidth, getTabletResize } from '@/src/utils/responsive';

@@ -1,4 +1,4 @@
-import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/useNavigationContext';
 import { ReactElement, useState } from 'react';
 import { Text, TouchableHighlight, View } from 'react-native';
 import s from '@/app/test/_styles';

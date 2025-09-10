@@ -1,18 +1,9 @@
 import { ScreenName } from '@/src/ts/enums/ScreenName';
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { INavigationContext } from './INavigationContext';
 
-import { createContext, PropsWithChildren, ReactElement, useContext, useState } from 'react';
-
-interface INavigationContext {
-  currentScreen: ScreenName;
-  handleNavigate: (newScreen: ScreenName) => void;
-  goBack: () => void;
-  dismissTo: (screen: ScreenName) => void;
-}
-
-const NavigationContext = createContext<INavigationContext>({} as INavigationContext);
-
-const useProvideNavigation = (): INavigationContext => {
+export const useProvideNavigation = (): INavigationContext => {
   const router = useRouter();
 
   const [currentScreen, setCurrentScreen] = useState<ScreenName>(ScreenName.Start);
@@ -44,12 +35,3 @@ const useProvideNavigation = (): INavigationContext => {
 
   return { currentScreen, handleNavigate, goBack, dismissTo };
 };
-
-export function useNavigationContext(): INavigationContext {
-  return useContext(NavigationContext);
-}
-
-export function ProvideNavigationContext({ children }: PropsWithChildren): ReactElement {
-  const contextValue: INavigationContext = useProvideNavigation();
-  return <NavigationContext.Provider value={contextValue}>{children}</NavigationContext.Provider>;
-}

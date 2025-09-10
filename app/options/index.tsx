@@ -1,7 +1,7 @@
 import { assets } from '@/src/assets';
 import { Screen } from '@/src/components/Screen';
 import { ScreenTitle } from '@/src/components/ScreenTitle';
-import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/useNavigationContext';
 import { defaultTheme } from '@/src/styles/themes';
 import { ScreenName } from '@/src/ts/enums/ScreenName';
 import { getResponsiveWidth, getTabletResize } from '@/src/utils/responsive';

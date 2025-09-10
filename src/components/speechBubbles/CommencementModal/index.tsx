@@ -1,5 +1,5 @@
 import { CommencementBubble } from '@/src/components/speechBubbles/CommencementBubble';
-import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/useNavigationContext';
 import { IIncidentals } from '@/src/data/incidentals/types';
 import { useDoubleBubble } from '@/src/hooks/useDoubleBubble';
 import { ScreenName } from '@/src/ts/enums/ScreenName';

@@ -1,6 +1,6 @@
 import { Screen } from '@/src/components/Screen';
 import { CommencementBubble } from '@/src/components/speechBubbles/CommencementBubble';
-import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/useNavigationContext';
 import { openers } from '@/src/data/incidentals/openers';
 import { useDoubleBubble } from '@/src/hooks/useDoubleBubble';
 import { ScreenName } from '@/src/ts/enums/ScreenName';

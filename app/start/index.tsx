@@ -1,5 +1,5 @@
 import { AppText } from '@/src/components/AppText';
-import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/useNavigationContext';
 import { Language } from '@/src/ts/enums/Language';
 import { isDevMode } from '@/src/utils/devMode';
 import { ReactElement } from 'react';

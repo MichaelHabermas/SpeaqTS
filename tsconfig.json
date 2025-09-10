@@ -1,4 +1,5 @@
 {
+  "extends": "expo/tsconfig.base",
   "compileOnSave": true,
   "compilerOptions": {
     "allowJs": true,
@@ -51,7 +52,14 @@
     "**/__tests__/*"
   ],
   "include": [
-    "**/*.ts*"
+    "**/*.ts*",
+    "app/**/*.spec.ts",
+    "app/**/*.spec.tsx",
+    "app/**/*.test.ts",
+    "app/**/*.test.tsx",
+    "app/**/*.spec.js",
+    "app/**/*.spec.jsx",
+    "app/**/*.test.js",
+    "app/**/*.test.jsx",
   ],
-  "extends": "expo/tsconfig.base"
 }

@@ -1,5 +1,5 @@
 import { AppLoading } from '@/src/components/AppLoading';
-import { ProvideNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { ProvideNavigationContext } from '@/src/contexts/navigationContext/ProvideNavigationContext';
 import { useLoadedAssets } from '@/src/hooks/useLoadedAssets';
 import { SplashScreen, Stack } from 'expo-router';
 import * as React from 'react';

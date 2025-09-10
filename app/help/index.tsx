@@ -3,7 +3,7 @@ import { HelpMenuItem } from '@/src/components/HelpMenuItem';
 import { Screen } from '@/src/components/Screen';
 import { ScreenTitle } from '@/src/components/ScreenTitle';
 import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
-import { useNavigationContext } from '@/src/contexts/navigationContext/NavigationContextProvider';
+import { useNavigationContext } from '@/src/contexts/navigationContext/useNavigationContext';
 import { Gender, genders } from '@/src/ts/enums/Gender';
 import { IGameCard } from '@/src/ts/interfaces/ICard';
 import { createGameDeck, deckShuffle, getRandomArrayElement } from '@/src/utils/gameLogic';
