@@ -5,13 +5,13 @@ import s from '@/app/test/_styles';
 import { assets } from '@/src/assets';
 import { Screen } from '@/src/components/Screen';
 import { AppText } from '@/src/components/AppText';
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { ScreenName } from '@/src/ts/enums/ScreenName';
 import { PollyVoice } from '@/src/utils/polly/PollyVoice';
-import { useAudioContext } from '@/src/contexts/audioContext/AudioContextProvider';
+import { useAudioContext } from '@/src/contexts/audioContext/useAudioContext';
 import { IDbEntry, localDb } from '@/src/utils/appStorage/localSql';
 import { audioCache } from '@/src/contexts/audioContext/audioCache';
-import Logger from '@/src/utils/logger';
+import { Logger } from '@/src/utils/logger';
 
 export interface IButtonProps {
   onPress: () => void;

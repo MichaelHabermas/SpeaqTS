@@ -4,7 +4,7 @@ import { UserPlayer } from './UserPlayer';
 import { RightPlayer } from './RightPlayer';
 import { LeftPlayer } from './LeftPlayer';
 import { TopPlayer } from './TopPlayer';
-import { useGoFishContext } from '@/src/contexts/goFishContext/GoFishContextProvider';
+import { useGoFishContext } from '@/src/contexts/goFishContext/useGoFishContext';
 
 export const PlayersContainer = (): ReactElement => {
   const { npcs, hands, scores, handlePlayerChoice } = useGoFishContext();

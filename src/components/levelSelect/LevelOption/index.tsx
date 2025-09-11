@@ -2,7 +2,7 @@ import { getResponsiveWidth, getTabletResizeUnit } from '@/src/utils/responsive'
 import { AppText } from '@/src/components/AppText';
 import { ReactElement } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { baseShadow, cardAspectRatio, lockedOption, optionsGap, removedTextShadow, StyleSheetTypes } from '@/src/styles/styles';
 import { IGameLevel } from '@/src/ts/interfaces/IGameLevel';
 import { TriStarContainer } from '../../TriStarContainer';

@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import next from '@/src/assets/buttons/forward_icon_dark.png';
 import home from '@/src/assets/buttons/home_icon_dark.png';
 import replay from '@/src/assets/buttons/replay_icon_dark.png';
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { ScreenName } from '@/src/ts/enums/ScreenName';
 import { NavButton } from '../../buttons/NavButton';
 import { baseShadow } from '@/src/styles/styles';

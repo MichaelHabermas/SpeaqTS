@@ -77,5 +77,6 @@
   "files.trimTrailingWhitespace": true,
   "editor.wordWrapColumn": 160,
   "editor.wordWrap": "off",
-  "notebook.formatOnSave.enabled": true
+  "notebook.formatOnSave.enabled": true,
+  "typescript.updateImportsOnFileMove.enabled": "always"
 }

@@ -1,6 +1,6 @@
 import { ReactElement, useEffect } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { defaultTheme } from '@/src/styles/themes';
 import { WINDOW_WIDTH } from '@/src/utils/constants';
 import { LevelOption } from '../LevelOption';

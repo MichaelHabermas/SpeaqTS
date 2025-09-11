@@ -5,7 +5,7 @@ import { ReactElement } from 'react';
 import { assets } from '@/src/assets';
 import { ButtonMain } from '@/src/components/buttons/ButtonMain';
 import { Screen } from '@/src/components/Screen';
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { ScreenName } from '@/src/ts/enums/ScreenName';
 import { useTranslations } from '@/src/utils/translations/useTranslations';
 import { StyleSheet } from 'react-native';

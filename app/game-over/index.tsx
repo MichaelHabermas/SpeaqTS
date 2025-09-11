@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { GameOverNavButtons } from '@/src/components/gameOver/GameOverNavButtons';
 import { INavButtonProps, Screen } from '@/src/components/Screen';
 import { TriStarContainer } from '@/src/components/TriStarContainer';
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { Stars } from '@/src/ts/interfaces/IGameLevel';
 import { useTranslations } from '@/src/utils/translations/useTranslations';
 import { GameOverBanner } from '@/src/components/gameOver/GameOverBanner';

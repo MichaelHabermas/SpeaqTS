@@ -1,4 +1,4 @@
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { fontLangAdjust, getTabletResize } from '@/src/utils/responsive';
 import { AppText } from '@/src/components/AppText';
 import { ReactElement } from 'react';

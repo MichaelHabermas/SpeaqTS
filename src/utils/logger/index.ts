@@ -157,4 +157,4 @@ const Logger = {
 // Initialize file logging on import
 Logger.initialize();
 
-export default Logger;
+export { Logger };

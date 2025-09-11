@@ -1,6 +1,6 @@
 import { assets } from '@/src/assets';
-import { createContext, PropsWithChildren, ReactElement, useContext, useEffect, useRef, useState } from 'react';
-import { useAppContext } from '../appContext/AppContextProvider';
+import { useEffect, useRef, useState } from 'react';
+import { useAppContext } from '../appContext/useAppContext';
 import { IGoFishContext } from './IGoFishContext';
 import { Hands, Scores, Player } from '@/src/components/game/GoFish/types';
 import { IGameCard } from '@/src/ts/interfaces/ICard';
@@ -11,7 +11,7 @@ import { GenderType } from '@/src/ts/enums/GenderType';
 import { IGoFishLevelMap, RecResLevel } from '@/src/ts/types/GoFish';
 import { keysOf } from '@/src/ts/types/utils';
 import { cloneDeep, capitalize } from 'lodash';
-import { useGameContext } from '../gameContext/GameContextProvider';
+import { useGameContext } from '../gameContext/useGameContext';
 import { ICommencementChars } from '@/src/ts/interfaces/ICommencementChars';
 import { CHOOSE_OPTION_TRANSLATION_KEY } from '@/src/utils/constants';
 
@@ -28,9 +28,7 @@ const getInitialChars = (playerChar: IGameCharacter, gameChars: IGameCharacter[]
   return shuffledChars.slice(0, 3);
 };
 
-const GoFishContext = createContext<IGoFishContext>({} as IGoFishContext);
-
-const useProvideGoFish = (): IGoFishContext => {
+export const useProvideGoFish = (): IGoFishContext => {
   const { userProfile, gameSettings, gameChars } = useAppContext();
   const { currentDeck, endCurrentGamePlay } = useGameContext();
 
@@ -253,12 +251,3 @@ const useProvideGoFish = (): IGoFishContext => {
     handleEndTurn,
   };
 };
-
-export function useGoFishContext(): IGoFishContext {
-  return useContext(GoFishContext);
-}
-
-export function ProvideGoFishContext({ children }: PropsWithChildren): ReactElement {
-  const contextValue: IGoFishContext = useProvideGoFish();
-  return <GoFishContext.Provider value={contextValue}>{children}</GoFishContext.Provider>;
-}

@@ -1,4 +1,4 @@
-import { useGameContext } from '@/src/contexts/gameContext/GameContextProvider';
+import { useGameContext } from '@/src/contexts/gameContext/useGameContext';
 import { ReactElement, useLayoutEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet } from 'react-native';
 import { cardAspectRatio, fullSize, maxNavBtnSize } from '@/src/styles/styles';
@@ -6,7 +6,7 @@ import { assets } from '@/src/assets';
 import { IGameCard } from '@/src/ts/interfaces/ICard';
 import { AnimatedStyle } from '@/src/ts/types/AnimatedStyle';
 import { getResponsiveHeight } from '@/src/utils/responsive';
-import { useMatchAndMemoryContext } from '@/src/contexts/matchAndMemoryContext/MatchAndMemoryContextProvider';
+import { useMatchAndMemoryContext } from '@/src/contexts/matchAndMemoryContext/useMatchAndMemoryContext';
 
 const cardHeight: number = (getResponsiveHeight(80) - maxNavBtnSize) * 0.22;
 

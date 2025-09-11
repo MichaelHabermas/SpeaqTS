@@ -6,7 +6,7 @@ import { WINDOW_HEIGHT, WINDOW_WIDTH } from '@/src/utils/constants';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { PlayersContainer } from './PlayersContainer';
-import { useGoFishContext } from '@/src/contexts/goFishContext/GoFishContextProvider';
+import { useGoFishContext } from '@/src/contexts/goFishContext/useGoFishContext';
 import { CommencementModal } from '@/src/components/speechBubbles/CommencementModal';
 import { closers } from '@/src/data/incidentals/closers';
 import { RequestResponseModal } from './RequestResponseModal';

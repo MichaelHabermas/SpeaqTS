@@ -1,5 +1,5 @@
 import { SQLiteRunResult, openDatabaseSync } from 'expo-sqlite';
-import Logger from '@/src/utils/logger';
+import { Logger } from '@/src/utils/logger';
 
 const DB_NAME = 'localSpeaqDb.db';
 const AUDIO_DB_TABLE_NAME = 'audio';

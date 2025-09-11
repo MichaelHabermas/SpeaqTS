@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { LocalStorageKey } from './LocalStorageKey';
 import { IAppData } from '@/src/contexts/appContext/appDataReducer';
-import Logger from '@/src/utils/logger';
+import { Logger } from '@/src/utils/logger';
 
 export const retrieveAppDataFromStorage = async (): Promise<IAppData | null> => {
   try {

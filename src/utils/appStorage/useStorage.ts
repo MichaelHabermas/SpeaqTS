@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { retrieveAppDataFromStorage } from './retrieveStateFromStorage';
 import { saveAppDataToStorage } from './saveStateToStorage';
 import { IAppData } from '@/src/contexts/appContext/appDataReducer';
-import Logger from '@/src/utils/logger';
+import { Logger } from '@/src/utils/logger';
 
 interface IUseStorageProps {
   appData: IAppData;

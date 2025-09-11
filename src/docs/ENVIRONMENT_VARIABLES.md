@@ -194,7 +194,7 @@ import { constructBase64AudioUri } from '@/src/utils/polly/pollyUtils';
 import { removeConsecutiveDuplicates } from '@/src/utils/removeConsecutiveDuplicates';
 import { isEqual } from 'lodash';
 import { audioCache } from './audioCache';
-import Logger from '@/src/utils/logger';
+import { Logger } from '@/src/utils/logger';
 
 // Use process.env for public variables
 const apiUrl = process.env.EXPO_PUBLIC_API_URL || '';

@@ -6,7 +6,7 @@ import { assets } from '@/src/assets';
 import { StyleSheetTypes } from '@/src/styles/styles';
 import { defaultTheme } from '@/src/styles/themes';
 import { WINDOW_WIDTH } from '@/src/utils/constants';
-import Logger from '@/src/utils/logger';
+import { Logger } from '@/src/utils/logger';
 
 const { color, font } = defaultTheme;
 const CONTAINER_WIDTH_AS_PERCENT = 0.785;

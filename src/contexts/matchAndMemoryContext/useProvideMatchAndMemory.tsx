@@ -1,5 +1,5 @@
-import { createContext, PropsWithChildren, ReactElement, useContext, useEffect, useState } from 'react';
-import { useAppContext } from '../appContext/AppContextProvider';
+import { useEffect, useState } from 'react';
+import { useAppContext } from '../appContext/useAppContext';
 import { IMatchAndMemoryContext } from './IMatchAndMemoryContext';
 import { IGameCharacter } from '@/src/ts/interfaces/ICharacter';
 import { getRandomArrayElement, getRandomIdx } from '@/src/utils/gameLogic';
@@ -7,13 +7,11 @@ import { IGameCard } from '@/src/ts/interfaces/ICard';
 import { memory_levels } from '@/src/data/memory_levels';
 import { ISentenceParts } from '@/src/ts/interfaces/ISentenceParts';
 import { CHALLENGE_LEVEL_MULTIPLE, CHOOSE_OPTION_TRANSLATION_KEY, LEVEL_MIN } from '@/src/utils/constants';
-import { useGameContext } from '../gameContext/GameContextProvider';
-
-const MatchAndMemoryContext = createContext<IMatchAndMemoryContext>({} as IMatchAndMemoryContext);
+import { useGameContext } from '../gameContext/useGameContext';
 
 const INIT_STREAK = 12;
 
-const useProvideMatchAndMemory = (): IMatchAndMemoryContext => {
+export const useProvideMatchAndMemory = (): IMatchAndMemoryContext => {
   const { userProfile, gameSettings, gameChars } = useAppContext();
   const { currentDeck, shuffleCurrentDeck, isChallengeLevel, setSpeechCount, updateStars, setWrongChoiceClicks, endCurrentGamePlay } = useGameContext();
 
@@ -132,12 +130,3 @@ const useProvideMatchAndMemory = (): IMatchAndMemoryContext => {
     isClosersOpen,
   };
 };
-
-export function useMatchAndMemoryContext(): IMatchAndMemoryContext {
-  return useContext(MatchAndMemoryContext);
-}
-
-export function ProvideMatchAndMemoryContext({ children }: PropsWithChildren): ReactElement {
-  const contextValue: IMatchAndMemoryContext = useProvideMatchAndMemory();
-  return <MatchAndMemoryContext.Provider value={contextValue}>{children}</MatchAndMemoryContext.Provider>;
-}

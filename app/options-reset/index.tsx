@@ -6,7 +6,7 @@ import { ScreenTitle } from '@/src/components/ScreenTitle';
 import { getResponsiveWidth, getTabletResize } from '@/src/utils/responsive';
 import { AppText } from '@/src/components/AppText';
 import { HorizontalSelector } from '@/src/components/HorizontalSelector';
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { Language } from '@/src/ts/enums/Language';
 import { ScreenName } from '@/src/ts/enums/ScreenName';
 import { getKeyByValue } from '@/src/ts/types/utils';

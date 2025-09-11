@@ -17,7 +17,7 @@ import { CHOOSE_OPTION_TRANSLATION_KEY, LEVEL_MIN } from '@/src/utils/constants'
 import { initialLockedDecks } from '@/src/utils/createDeckOptions';
 import { getIsChallengeLevel } from '@/src/utils/getIsChallengeLevel';
 import { cloneDeep } from 'lodash';
-import { createContext, PropsWithChildren, ReactElement, useContext, useEffect, useReducer } from 'react';
+import { useEffect, useReducer } from 'react';
 import { AppDataActionType } from './AppDataAction';
 import { appDataReducer, IAppData } from './appDataReducer';
 import { defaultAppData } from './defaultAppData';
@@ -30,9 +30,7 @@ const DECK_UNLOCK_PROGRESSION: Deck[] = [Numbers1, Numbers2, ShapesAndColors1, F
 const NUM_STARS_PER_LVL = 3;
 const PERCENT_COMPLETED_TO_UNLOCK = 0.7;
 
-const AppContext = createContext<IAppContext>({} as IAppContext);
-
-const useProvideApp = (): IAppContext => {
+export const useProvideApp = (): IAppContext => {
   const [appData, appDataDispatch] = useReducer(appDataReducer, defaultAppData);
 
   const { userProfile, gameSettings, deckOptions, gameChars, gameOptions, gameLevelOptions } = appData;
@@ -271,12 +269,3 @@ const useProvideApp = (): IAppContext => {
     gameChars,
   };
 };
-
-export function useAppContext(): IAppContext {
-  return useContext(AppContext);
-}
-
-export function ProvideAppContext({ children }: PropsWithChildren): ReactElement {
-  const contextValue: IAppContext = useProvideApp();
-  return <AppContext.Provider value={contextValue}>{children}</AppContext.Provider>;
-}

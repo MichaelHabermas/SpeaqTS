@@ -2,10 +2,10 @@ import { ReactElement, useEffect } from 'react';
 import { ImageBackground, Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '../../AppText';
 import { imageStyleProps } from '@/src/ts/types/imageStyleProps';
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { IGameCharacter } from '@/src/ts/interfaces/ICharacter';
 import { PollyVoice } from '@/src/utils/polly/PollyVoice';
-import { useAudioContext } from '@/src/contexts/audioContext/AudioContextProvider';
+import { useAudioContext } from '@/src/contexts/audioContext/useAudioContext';
 import { bubbleTextFontSize, getResponsiveHeight } from '@/src/utils/responsive';
 
 const BUBBLE_TEXT_REPLACEMENT = '...'; // See about using an emoji?

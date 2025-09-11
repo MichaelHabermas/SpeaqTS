@@ -1,4 +1,4 @@
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { getTitleFontSize } from '@/src/styles/getTitleFontSize';
 import { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';

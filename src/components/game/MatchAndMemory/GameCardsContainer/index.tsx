@@ -1,7 +1,7 @@
 import { ReactElement } from 'react';
 import { FlatList, StyleSheet } from 'react-native';
 import { GameCard } from '../GameCard';
-import { useGameContext } from '@/src/contexts/gameContext/GameContextProvider';
+import { useGameContext } from '@/src/contexts/gameContext/useGameContext';
 import { cardGap } from '@/src/styles/styles';
 
 export const GameCardsContainer = (): ReactElement => {

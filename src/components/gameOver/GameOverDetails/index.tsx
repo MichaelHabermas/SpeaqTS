@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { defaultTheme } from '@/src/styles/themes';
 import { getTabletResize } from '@/src/utils/responsive';
 import { useTranslations } from '@/src/utils/translations/useTranslations';
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 
 const { font } = defaultTheme;
 

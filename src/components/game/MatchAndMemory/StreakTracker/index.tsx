@@ -4,7 +4,7 @@ import { AppText } from '../../../AppText';
 import { StyleSheet, View } from 'react-native';
 import { centered, maxNavBtnSize } from '@/src/styles/styles';
 import { defaultTheme } from '@/src/styles/themes';
-import { useMatchAndMemoryContext } from '@/src/contexts/matchAndMemoryContext/MatchAndMemoryContextProvider';
+import { useMatchAndMemoryContext } from '@/src/contexts/matchAndMemoryContext/useMatchAndMemoryContext';
 
 const { color } = defaultTheme;
 

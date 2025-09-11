@@ -4,7 +4,7 @@ import { assets } from '@/src/assets';
 import { AppText, FontEnum } from '../AppText';
 import { defaultTheme } from '@/src/styles/themes';
 import { getTitleFontSize } from '@/src/styles/getTitleFontSize';
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { getTabletResize } from '@/src/utils/responsive';
 import { Language } from '@/src/ts/enums/Language';
 

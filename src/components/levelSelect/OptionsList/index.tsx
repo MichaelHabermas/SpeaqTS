@@ -1,7 +1,7 @@
 import { ReactElement } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '../../AppText';
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { IGameOption } from '@/src/ts/interfaces/IGameOption';
 import { useTranslations } from '@/src/utils/translations/useTranslations';
 import { baseShadow, lockedOption, optionsGap, removedTextShadow } from '@/src/styles/styles';

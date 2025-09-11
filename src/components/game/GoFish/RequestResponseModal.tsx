@@ -2,8 +2,8 @@ import { CommencementBubble } from '@/src/components/speechBubbles/CommencementB
 import { ReactElement, useEffect, useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
 import { getResponsiveHeight } from '@/src/utils/responsive';
-import { useAudioContext } from '@/src/contexts/audioContext/AudioContextProvider';
-import { useGoFishContext } from '@/src/contexts/goFishContext/GoFishContextProvider';
+import { useAudioContext } from '@/src/contexts/audioContext/useAudioContext';
+import { useGoFishContext } from '@/src/contexts/goFishContext/useGoFishContext';
 
 export const RequestResponseModal = (): ReactElement => {
   const { isAudioClearedRef, handleAudioOops, isAudioPlayingRef } = useAudioContext();

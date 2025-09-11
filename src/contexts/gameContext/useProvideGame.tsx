@@ -1,18 +1,16 @@
-import { createContext, Dispatch, PropsWithChildren, ReactElement, SetStateAction, useContext, useEffect, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { IGameContext } from './IGameContext';
-import { useAppContext } from '../appContext/AppContextProvider';
+import { useAppContext } from '../appContext/useAppContext';
 import { IGameCard } from '@/src/ts/interfaces/ICard';
 import { createGameDeck, deckShuffle } from '@/src/utils/gameLogic';
 import { isStar, Stars } from '@/src/ts/interfaces/IGameLevel';
 import { CHOOSE_OPTION_TRANSLATION_KEY } from '@/src/utils/constants';
-import Logger from '@/src/utils/logger';
+import { Logger } from '@/src/utils/logger';
 
 const INITIAL_GAME_STARS = 3;
 const INITIAL_CLICKS = 0;
 
-const GameContext = createContext<IGameContext>({} as IGameContext);
-
-const useProvideGame = (): IGameContext => {
+export const useProvideGame = (): IGameContext => {
   const { userProfile, gameSettings, updateLevel, levelOptions, isChallengeLevel } = useAppContext();
 
   const { currentDeckName, currentLevel } = gameSettings;
@@ -77,12 +75,3 @@ const useProvideGame = (): IGameContext => {
     endCurrentGamePlay,
   };
 };
-
-export function useGameContext(): IGameContext {
-  return useContext(GameContext);
-}
-
-export function ProvideGameContext({ children }: PropsWithChildren): ReactElement {
-  const contextValue: IGameContext = useProvideGame();
-  return <GameContext.Provider value={contextValue}>{children}</GameContext.Provider>;
-}

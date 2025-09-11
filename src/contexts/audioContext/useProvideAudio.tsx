@@ -1,7 +1,7 @@
 import { testAudio } from '@/src/assets/audio/testAudio/testAudio';
-import { createContext, PropsWithChildren, ReactElement, useContext, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Audio, AVPlaybackStatus, AVPlaybackStatusSuccess } from 'expo-av';
-import { useAppContext } from '../appContext/AppContextProvider';
+import { useAppContext } from '../appContext/useAppContext';
 import { IAudioContext } from './IAudioContext';
 import { IAudioFetch, IAudioFetchBody, IAudioRequest } from './IAudioFetchBody';
 import { IRequestData } from '@/src/ts/interfaces/IRequestData';
@@ -11,7 +11,8 @@ import { constructBase64AudioUri } from '@/src/utils/polly/pollyUtils';
 import { removeConsecutiveDuplicates } from '@/src/utils/removeConsecutiveDuplicates';
 import { isEqual } from 'lodash';
 import { audioCache } from './audioCache';
-import Logger from '@/src/utils/logger';
+import { Logger } from '@/src/utils/logger';
+
 import { API_URL, API_AUTH_KEY } from '@env';
 
 const apiUrl = API_URL || '';
@@ -20,9 +21,7 @@ const apiAuthKey = API_AUTH_KEY || '';
 const MAX_RETRY_ATTEMPTS = 3;
 const AUDIO_POOL_SIZE = 2;
 
-const AudioContext = createContext<IAudioContext>({} as IAudioContext);
-
-const useProvideAudio = (): IAudioContext => {
+export const useProvideAudio = (): IAudioContext => {
   const { userProfile } = useAppContext();
 
   const [sound, setSound] = useState<Audio.Sound | undefined>();
@@ -295,12 +294,3 @@ const useProvideAudio = (): IAudioContext => {
     isLoadingAudio,
   };
 };
-
-export function useAudioContext(): IAudioContext {
-  return useContext(AudioContext);
-}
-
-export function ProvideAudioContext({ children }: PropsWithChildren): ReactElement {
-  const contextValue: IAudioContext = useProvideAudio();
-  return <AudioContext.Provider value={contextValue}>{children}</AudioContext.Provider>;
-}

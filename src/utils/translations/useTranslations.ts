@@ -1,4 +1,4 @@
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { Language } from '@/src/ts/enums/Language';
 import { translationMap } from '@/src/utils/translations/translationMap';
 import { getLocales } from 'expo-localization';

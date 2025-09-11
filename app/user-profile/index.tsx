@@ -9,7 +9,7 @@ import { GenderModal } from '@/src/components/userProfile/GenderModal';
 import { GenderOptions } from '@/src/components/userProfile/GenderOptions';
 import { Screen } from '@/src/components/Screen';
 import { HorizontalSelector } from '@/src/components/HorizontalSelector';
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { defaultUserProfile } from '@/src/contexts/appContext/defaultAppData';
 import { Gender } from '@/src/ts/enums/Gender';
 import { ScreenName } from '@/src/ts/enums/ScreenName';
@@ -20,7 +20,7 @@ import { languageLearningNamesMap } from '@/src/utils/LanguageNamesMaps';
 import { useTranslations } from '@/src/utils/translations/useTranslations';
 import { centered } from '@/src/styles/styles';
 import { Language } from '@/src/ts/enums/Language';
-import Logger from '@/src/utils/logger';
+import { Logger } from '@/src/utils/logger';
 import { Loading } from '@/src/components/Loading';
 
 const defaultTempUserProfile: Partial<IUserProfile> = {
@@ -30,6 +30,7 @@ const defaultTempUserProfile: Partial<IUserProfile> = {
 
 const UserProfileScreen = (): ReactElement => {
   const { t } = useTranslations();
+
   const { updateUserProfile, resetLevelOptions, userProfile } = useAppContext();
   const { handleNavigate, currentScreen } = useNavigationContext();
 

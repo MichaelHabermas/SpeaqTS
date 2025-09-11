@@ -7,7 +7,7 @@ import { Image, StyleSheet, View } from 'react-native';
 import { assets } from '@/src/assets';
 import { ButtonMain } from '@/src/components/buttons/ButtonMain';
 import { Screen } from '@/src/components/Screen';
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { ScreenName } from '@/src/ts/enums/ScreenName';
 import { centered } from '@/src/styles/styles';
 import { WINDOW_WIDTH } from '@/src/utils/constants';

@@ -9,11 +9,11 @@ import { SpeechBubble } from '@/src/components/speechBubbles/SpeechBubble';
 import { StreakTracker } from '@/src/components/game/MatchAndMemory/StreakTracker';
 import { closers } from '@/src/data/incidentals/closers';
 import { ScreenName } from '@/src/ts/enums/ScreenName';
-import { useGameContext } from '@/src/contexts/gameContext/GameContextProvider';
+import { useGameContext } from '@/src/contexts/gameContext/useGameContext';
 import { WINDOW_HEIGHT } from '@/src/utils/constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getRandomArrayElement } from '@/src/utils/gameLogic';
-import { useMatchAndMemoryContext } from '@/src/contexts/matchAndMemoryContext/MatchAndMemoryContextProvider';
+import { useMatchAndMemoryContext } from '@/src/contexts/matchAndMemoryContext/useMatchAndMemoryContext';
 
 export const MatchAndMemory = (): ReactElement => {
   const { handleNavigate } = useNavigationContext();

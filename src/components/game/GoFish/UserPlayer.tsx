@@ -4,8 +4,8 @@ import { Image, View, StyleSheet } from 'react-native';
 import { UserCard } from './UserCard';
 import { border } from '@/src/styles/styles';
 import { defaultTheme } from '@/src/styles/themes';
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
-import { useGoFishContext } from '@/src/contexts/goFishContext/GoFishContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
+import { useGoFishContext } from '@/src/contexts/goFishContext/useGoFishContext';
 
 export const UserPlayer = (): ReactElement => {
   const { userProfile } = useAppContext();

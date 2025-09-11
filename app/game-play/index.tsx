@@ -1,10 +1,10 @@
 import { ReactElement } from 'react';
-import { ProvideGameContext } from '@/src/contexts/gameContext/GameContextProvider';
+import { ProvideGameContext } from '@/src/contexts/gameContext/ProvideGameContext';
 import { Game } from '@/src/ts/enums/Game';
-import { useAppContext } from '@/src/contexts/appContext/AppContextProvider';
+import { useAppContext } from '@/src/contexts/appContext/useAppContext';
 import { GoFishWrapper } from '@/src/components/game/GoFish/GoFishWrapper';
 import { MatchAndMemoryWrapper } from '@/src/components/game/MatchAndMemory/MatchAndMemoryWrapper';
-import Logger from '@/src/utils/logger';
+import { Logger } from '@/src/utils/logger';
 import { Loading } from '@/src/components/Loading';
 import { CHOOSE_OPTION_TRANSLATION_KEY } from '@/src/utils/constants';
 

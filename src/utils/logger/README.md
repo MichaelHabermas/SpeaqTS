@@ -15,7 +15,7 @@ This directory contains the centralized logging system for the Speaq app, built 
 ### Basic Logging
 
 ```typescript
-import Logger from '@/src/utils/logger';
+import { Logger } from '@/src/utils/logger';
 
 // Different log levels
 Logger.debug('Debug message', { someData: 'value' });
