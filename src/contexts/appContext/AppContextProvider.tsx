@@ -64,10 +64,12 @@ const useProvideApp = (): IAppContext => {
 
   const setLevelOptions = (updatedLevels: GamesLevels): void => appDataDispatch({ type: SetLevelOptions, payload: updatedLevels });
 
+  // This will need to change when the User can select their character
   const setGameCharacters = (): void => {
     if (!languageToLearn || languageToLearn === CHOOSE_OPTION_TRANSLATION_KEY) {
       return;
     }
+
     const newGameChars: IGameCharacter[] = [];
 
     characters.forEach((char) => {
@@ -78,6 +80,15 @@ const useProvideApp = (): IAppContext => {
         charVoice: voices[languageToLearn],
       });
     });
+
+    // Find the first character with the matching gender and move it to the front
+    const playerCharIndex = newGameChars.findIndex((char) => char.gender === userProfile.userGender);
+    if (playerCharIndex !== -1) {
+      const playerChar = newGameChars[playerCharIndex];
+      newGameChars.splice(playerCharIndex, 1);
+      newGameChars.unshift(playerChar);
+      updateUserProfile({ playerChar });
+    }
 
     appDataDispatch({ type: SetGameCharacters, payload: newGameChars });
   };
