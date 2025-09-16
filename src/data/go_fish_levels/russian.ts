@@ -2,8 +2,8 @@ import { GFLevels, GFReqResMap, IResponses, Requests } from '@/src/ts/types/GoFi
 import { qPost, ruQPost, ruSPost, sPost } from '../sentenceEnders';
 
 /**
- * export const russianReq: Requests
- * Not typing this allows the levels inference in GoFishRequestMap, but we lose type safety on the IRequest object
+ * Russian Go Fish Requests - Progressive complexity from basic to advanced
+ * Follows Russian grammar rules: cases, formality levels, modal verbs, conditional statements, hypothetical questions, direct appeals, hedging, indirect expressions of need, suggestions, pseudo-questions, assertions, declarations of intent, very polite and formal requests, strategic and game-oriented requests, expressions of urgency, complex conditional statements, hypothetical questions, direct appeals, speculative requests, exchange proposals
  */
 export const russianReq: Requests = {
   '1': { pre: { N: '' }, post: qPost },

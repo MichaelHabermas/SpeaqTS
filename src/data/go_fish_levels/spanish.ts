@@ -2,8 +2,8 @@ import { GFLevels, GFReqResMap, type IResponses, type Requests } from '@/src/ts/
 import { esQPost, esSPost, sPost, qPost } from '../sentenceEnders';
 
 /**
- * export const spanishReq: Requests
- * Not typing this allows the levels inference in GoFishRequestMap, but we lose type safety on the IRequest object
+ * Spanish Go Fish Requests - Progressive complexity from basic to advanced
+ * Follows Spanish grammar rules: cases, formality levels, modal verbs, conditional statements, hypothetical questions, direct appeals, hedging, indirect expressions of need, suggestions, pseudo-questions, assertions, declarations of intent, very polite and formal requests, strategic and game-oriented requests, expressions of urgency, complex conditional statements, hypothetical questions, direct appeals, speculative requests, exchange proposals
  */
 export const spanishReq: Requests = {
   '1': { pre: { N: '' }, post: esQPost },

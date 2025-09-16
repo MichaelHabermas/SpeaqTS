@@ -65,8 +65,8 @@
     ".git/objects",
     ".vscode",
     ".vscode-insiders",
-    "data/**/*",
-    "utils/LanguageNamesMaps.ts",
+    "src/data/**/*",
+    "src/utils/LanguageNamesMaps.ts",
     ".cursor"
   ],
   "java.compile.nullAnalysis.mode": "automatic",
