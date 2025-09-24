@@ -6,7 +6,7 @@
         "foregroundImage": "./src/assets/system/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
       },
-      "package": "com.habermoose.SpeaqTS",
+      "package": "com.decamoose.SpeaqTS",
       "permissions": [
         "ACCESS_NETWORK_STATE",
         "ACCESS_WIFI_STATE",
@@ -36,7 +36,7 @@
     "icon": "./src/assets/system/icon.png",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.habermoose.SpeaqTS",
+      "bundleIdentifier": "com.decamoose.SpeaqTS",
       "runtimeVersion": {
         "policy": "appVersion"
       }
