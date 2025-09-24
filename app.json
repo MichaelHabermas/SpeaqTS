@@ -79,7 +79,7 @@
       "url": "https://u.expo.dev/8d4b59d1-0377-4f8c-9b5a-82289414a3f5"
     },
     "userInterfaceStyle": "light",
-    "version": "1.0.9",
+    "version": "1.0.11",
     "web": {
       "bundler": "metro",
       "favicon": "./src/assets/menuAssets/favicon.png"
