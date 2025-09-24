@@ -47,15 +47,6 @@
     "owner": "speaq",
     "plugins": [
       [
-        "expo-font",
-        {
-          "fonts": [
-            "node_modules/@expo-google-fonts/alfa-slab-one/AlfaSlabOne_400Regular.ttf",
-            "node_modules/@expo-google-fonts/bowlby-one-sc/BowlbyOneSC_400Regular.ttf"
-          ]
-        }
-      ],
-      [
         "expo-av",
         {
           "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone."
