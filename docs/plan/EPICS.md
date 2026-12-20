@@ -39,10 +39,12 @@ The wave column says when each feature is scheduled ([ROADMAP.md](ROADMAP.md)).
   *Accept:* `docs/decisions/` with ADRs 0001-0009.
 - **E01.F01.S03** As a contributor I know what the legacy branches hold and what happens to them.
   *Accept:* ADR-0007; branches archived only after Michael agrees.
+- **E01.F01.S04** As Michael I get the open questions and the board in one place, so I can answer and steer.
+  *Accept:* OPEN_QUESTIONS.md and the board link sent; answers recorded in the ADRs.
 
 ### E01.F02 Reproducible local setup (W01)
 - **E01.F02.S01** As a contributor I can install dependencies with `npm ci`.
-  *Accept:* lockfile in sync; `npm ci` succeeds on Windows, macOS and Linux.
+  *Accept:* lockfile in sync; `npm ci` succeeds on Windows and in CI (Linux).
 - **E01.F02.S02** As a contributor I can configure the app from a documented `.env.example`.
   *Accept:* `.env.example` committed; README lists how to get real values.
 - **E01.F02.S03** As a contributor I can run the app on a device or simulator with a dev build.

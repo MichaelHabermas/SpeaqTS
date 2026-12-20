@@ -14,7 +14,7 @@ the code does not show something, it may still exist elsewhere (for example in t
 | Games | Match and Memory, Go Fish (`Game` enum has only these two) |
 | Decks | 8 decks, 96 cards: Numbers 1-3, Food 1, Animals 1, Feelings 1, Prepositions 1, Shapes and Colors 1 |
 | Languages | English, Spanish, French, Italian, German, Russian (Korean and Mandarin in the enum, unused) |
-| Characters | 4 or more, each with a name per language and a male or female Polly voice per language |
+| Characters | 5, each with a name per language and a male or female Polly voice per language |
 | Audio | `expo-av` playback with a queue, a pool of two sounds, three retries, a local cache, and the backend (`POST /api/audio`) for synthesis |
 | Progress | Levels, stars, locks and challenge levels; stored on the device (AsyncStorage, `expo-sqlite` helper) |
 | Incidental language | Openers, closers, considering, waiting, jokes, positive and negative points, rejections, by level group, time of day and gender |

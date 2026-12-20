@@ -1,9 +1,9 @@
 # ADR-0002: Planning model
 
-- **Status:** Accepted
+- **Status:** Accepted for contributors; Proposed to Michael for the repository
 - **Date:** 2026-12-20
 - **Wave:** W00
-- **Decider:** Tom; to be shown to Michael
+- **Decider:** Tom for contributor planning; Michael for the repository's issues, labels and milestones
 
 ## Context
 
@@ -18,7 +18,9 @@ what order to do things in or how big each item is. Michael may be tracking else
 
 ## Decision
 
-Option 2, as described in [PLAN_OVERVIEW.md](../plan/PLAN_OVERVIEW.md).
+Option 2, as described in [PLAN_OVERVIEW.md](../plan/PLAN_OVERVIEW.md). The issues, labels and milestones were
+created in the repository before Michael saw the model; if he prefers another tracker or shape, they are closed or
+reshaped and this ADR is superseded.
 
 - Epics (`E05`) say **what**; waves (`W05`) say **when**.
 - Epics and features become GitHub issues, with features as sub-issues of their epic.

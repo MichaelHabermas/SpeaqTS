@@ -1,9 +1,9 @@
 # ADR-0001: Branching and workflow
 
-- **Status:** Accepted
+- **Status:** Accepted for contributors; Proposed to Michael for the repository
 - **Date:** 2026-12-20
 - **Wave:** W00
-- **Decider:** Tom (contributor workflow); Michael owns `main`
+- **Decider:** Tom for how contributors work; Michael for the repository (`dev`, `main`, its rules)
 
 ## Context
 
@@ -19,7 +19,8 @@ putting half-finished work on `main`, which is protected and is what Michael shi
 
 ## Decision
 
-Option 3.
+Option 3, which contributors follow from now on. Using `dev` as the repository's integration branch is Michael's
+call: if he prefers otherwise, contributors adapt and this ADR is superseded.
 
 - `dev` is branched from `main` and is the base for all new work.
 - Each issue gets a short-lived branch off `dev`, named `<issue number>-<short-name>` (for example `42-expo-53`).

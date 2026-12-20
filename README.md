@@ -285,7 +285,7 @@ SpeaqTS/
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
-- New work branches from `dev` and returns to it through a PR; `dev` reaches `main` in reviewed batches
+- Contributors currently branch new work from `dev` and returns to it through a PR; `dev` reaches `main` in reviewed batches
   ([ADR-0001](docs/decisions/ADR-0001-branching-and-workflow.md)).
 - The plan (epics, waves, slices) is in [docs/plan/](docs/plan/PLAN_OVERVIEW.md), and decisions are in
   [docs/decisions/](docs/decisions/README.md).

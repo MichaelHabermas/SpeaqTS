@@ -29,13 +29,13 @@ Done 2026-12-20: board https://github.com/users/decagondev/projects/20 with the 
        Needs Michael. Labels and milestones W00-W13 (with tentative due dates) in the repo. The board cannot be linked
        to the repo, as it belongs to another account.
 
-### [x] W00-S05 Issues for epics, features and W01-W03 slices (E01.F01.S01)
-Goal:  every epic and feature as an issue, features as sub-issues of their epic, W01-W03 slices as sub-issues of their
+### [x] W00-S05 Issues for epics, features and W00-W03 slices (E01.F01.S01)
+Goal:  every epic and feature as an issue, features as sub-issues of their epic, W00-W03 slices as sub-issues of their
        feature, each on the board with its fields set, in wave order.
 Check: the board's counts match this folder.
 Done 2026-12-20: issues #22-#111: 17 epics, 46 features, 27 slices, generated from EPICS.md and the wave files,
        linked as sub-issues and placed on the board with every field set.
 
-### [ ] W00-S06 Questions for Michael (E01.F01.S03)
+### [ ] W00-S06 Questions for Michael (E01.F01.S04)
 Goal:  send [OPEN_QUESTIONS.md](../OPEN_QUESTIONS.md) and the board link to Michael; record his answers in the ADRs.
 Check: each `[michael]` item answered or explicitly deferred.
